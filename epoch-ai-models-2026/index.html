@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.9em%27 font-size=%2790%27>📊</text></svg>">
 <title>Epoch AI Models Dataset (Nov 2026) — Interactive Insights</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -235,7 +236,7 @@
     <div class="kpi">
       <div class="kpi-label">Frontier Compute Growth</div>
       <div class="kpi-val navy">4.62&times;/yr</div>
-      <div class="kpi-sub">Doubling every <strong>5.4 mo</strong> (2010&ndash;2026, R&sup2;=0.973); peak 9.4&times;10&sup2;&sup6; FLOP (<em>GPT-6 Astra</em>)</div>
+      <div class="kpi-sub">Doubling every <strong>5.4 mo</strong> (2010&ndash;2026, R&sup2;=0.973); peak 9.4&times;10<sup>26</sup> FLOP (<em>GPT-6 Astra</em>)</div>
     </div>
     <div class="kpi">
       <div class="kpi-label">Closed vs Open Gap (2026)</div>
@@ -283,11 +284,11 @@
     <div class="insights-grid">
       <div class="insight-card">
         <strong>No pre-training plateau</strong>
-        <p>Post-Transformer frontier scaling (2018&ndash;2026) actually edged up to 4.93&times;/yr (5.2-month doubling). <em>GPT-6 Astra</em> (Sep 2026) sits at 9.4&times;10&sup2;&sup6; FLOP &mdash; ~3,000&times; GPT-3 and ~45&times; GPT-4.</p>
+        <p>Post-Transformer frontier scaling (2018&ndash;2026) actually edged up to 4.93&times;/yr (5.2-month doubling). <em>GPT-6 Astra</em> (Sep 2026) sits at 9.4&times;10<sup>26</sup> FLOP &mdash; ~3,000&times; GPT-3 and ~45&times; GPT-4.</p>
       </div>
       <div class="insight-card">
         <strong>The 2024 open parity was temporary</strong>
-        <p>In 2024, <em>Llama 3.1-405B</em> (3.8&times;10&sup2;&sup5;) matched closed frontier runs (0.8&times; ratio). By 2025&ndash;2026, closed models surged past 10&sup2;&sup6; FLOP while open models capped around 2&ndash;4&times;10&sup2;&sup5; FLOP (47&times; gap).</p>
+        <p>In 2024, <em>Llama 3.1-405B</em> (3.8&times;10<sup>25</sup>) matched closed frontier runs (0.8&times; ratio). By 2025&ndash;2026, closed models surged past 10<sup>26</sup> FLOP while open models capped around 2&ndash;4&times;10<sup>25</sup> FLOP (47&times; gap).</p>
       </div>
     </div>
   </section>
@@ -355,7 +356,7 @@
       </div>
       <div class="insight-card">
         <strong>Only two credible non-NVIDIA stacks</strong>
-        <p><strong>Google TPU</strong> holds 11&ndash;15% (advancing to <em>TPU v6e Trillium</em> &amp; <em>v7 Ironwood</em> for Gemini 3 Pro). <strong>Huawei Ascend</strong> hit a major milestone in Feb 2026: Z.ai&rsquo;s 744B <em>GLM-5</em> (6.84&times;10&sup2;&sup4; FLOP) trained on <em>Ascend 910C</em>.</p>
+        <p><strong>Google TPU</strong> holds 11&ndash;15% (advancing to <em>TPU v6e Trillium</em> &amp; <em>v7 Ironwood</em> for Gemini 3 Pro). <strong>Huawei Ascend</strong> hit a major milestone in Feb 2026: Z.ai&rsquo;s 744B <em>GLM-5</em> (6.84&times;10<sup>24</sup> FLOP) trained on <em>Ascend 910C</em>.</p>
       </div>
     </div>
   </section>
@@ -501,7 +502,7 @@ function baseLayout(title, xTitle, yTitle, extra={}) {
     margin: { l: 62, r: 22, t: 46, b: 54 },
     xaxis: { title: xTitle, gridcolor: p.grid, zerolinecolor: p.grid, tickfont: { color: p.muted } },
     yaxis: { title: yTitle, gridcolor: p.grid, zerolinecolor: p.grid, tickfont: { color: p.muted } },
-    legend: { orientation: 'h', y: -0.2, x: 0.5, xanchor: 'center', font: { size: 11.5 } },
+    legend: { orientation: 'h', y: -0.22, x: 0.5, xanchor: 'center', font: { size: 11 } },
     hovermode: 'closest',
     hoverlabel: { bgcolor: isDark() ? '#1e293b' : '#0f172a', font: { color: '#f8fafc', family: 'Inter', size: 12 } }
   }, extra);
@@ -577,7 +578,7 @@ function renderCompute() {
     xaxis: { title: 'Publication Year', range: xRange, gridcolor: p.grid, tickfont: { color: p.muted } },
     yaxis: { title: 'Training Compute (FLOP, log)', type: 'log', range: yRange, gridcolor: p.grid, tickfont: { color: p.muted }, exponentformat: 'power' },
     annotations: annots,
-    margin: { l: 70, r: 22, t: 20, b: 68 }
+    margin: { l: 70, r: 22, t: 38, b: 72 }
   }), CFG);
 }
 
@@ -739,7 +740,7 @@ function renderMoe() {
   const m = DATA.moe_data;
   const tracesBar = [
     {
-      type: 'bar', name: 'Sparse MoE (<95% Active)', x: m.years, y: m.moe_pct,
+      type: 'bar', name: 'Sparse MoE', x: m.years, y: m.moe_pct,
       customdata: m.moe_cnt,
       text: m.moe_pct.map((v, i) => v >= 10 ? `${v}% (${m.moe_cnt[i]})` : ''),
       textposition: 'inside', insidetextanchor: 'middle', textfont: { color: '#fff', size: 11.5 },
@@ -747,7 +748,7 @@ function renderMoe() {
       marker: { color: p.teal }
     },
     {
-      type: 'bar', name: 'Dense (100% Active)', x: m.years, y: m.dense_pct,
+      type: 'bar', name: 'Dense', x: m.years, y: m.dense_pct,
       customdata: m.dense_cnt,
       text: m.dense_pct.map(v => v >= 15 ? `${v}%` : ''),
       textposition: 'inside', insidetextanchor: 'middle', textfont: { color: isDark() ? '#0f172a' : '#334155', size: 11 },
@@ -762,9 +763,9 @@ function renderMoe() {
   }), CFG);
 
   const grps = [
-    ['Dense (2024–2026)', '#94a3b8', 7, 0.6],
-    ['Sparse MoE (2024–2025)', p.sky, 8, 0.78],
-    ['Sparse MoE (2026)', p.teal, 10, 0.92]
+    ['Dense', '#94a3b8', 7, 0.6],
+    ['MoE 2024–25', p.sky, 8, 0.78],
+    ['MoE 2026', p.teal, 10, 0.92]
   ];
   const tracesS = [
     { type: 'scatter', mode: 'lines', name: '100% Dense', x: [5, 3500], y: [5, 3500], line: { color: '#94a3b8', width: 1.2 }, hoverinfo: 'skip', showlegend: false },
