@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>235 Years of Technological Booms &amp; Busts (1790–2026)</title>
+  <meta name="description" content="An interactive financial-history monograph across 8 technological revolutions, 59 landmark companies, and 216 GDP-normalized financial snapshots (1790–2026)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Editorial Header -->
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a href="#top" class="brand-mark" aria-label="Home">
+        <span class="brand-kicker">FINANCIAL HISTORY MONOGRAPH</span>
+        <span class="brand-title">235 Years of Tech Booms &amp; Busts</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary sections">
+        <a href="#verdict">Verdict</a>
+        <a href="#macro-gdp">GDP Scale</a>
+        <a href="#optimism-matrix">Optimism Matrix</a>
+        <a href="#drawdowns">Drawdowns</a>
+        <a href="#era-explorer">8 Eras</a>
+        <a href="#ledger">59-Company Ledger</a>
+        <a href="#mechanisms">7 Mechanisms</a>
+        <a href="#archive">Archive</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle Light / Dark theme">
+          <span class="theme-icon" aria-hidden="true">☾</span>
+          <span class="theme-label">Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <!-- SECTION 1: MASTHEAD & EXECUTIVE VERDICT -->
+    <section id="verdict" class="section hero-section">
+      <div class="hero-meta-row">
+        <span class="edition-tag">RESEARCH ARCHIVE · 1790s – DECEMBER 2026</span>
+        <span class="audit-badge" id="audit-badge">Source-Verified · Fact-Checked Audit Applied</span>
+      </div>
+      <h1 class="hero-title">235 Years of Technological Booms &amp; Busts <span class="hero-years">(1790–2026)</span></h1>
+      <p class="hero-deck" id="hero-headline">Right About the Future, Ruined by the Bill: Founder Optimism, Capital Cycles &amp; Wealth Creation</p>
+      <p class="hero-subdeck" id="hero-subheadline">Loading verified synthesis dataset…</p>
+
+      <!-- 5 Headline KPI Stat Cards -->
+      <div class="kpi-grid" id="hero-kpis" aria-label="Headline statistics">
+        <article class="kpi-card">
+          <div class="kpi-label">Technological Revolutions</div>
+          <div class="kpi-value mono" id="kpi-booms">8 Booms</div>
+          <div class="kpi-sub">1790s Canals &amp; Rail to 2026 GenAI</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Landmark Companies</div>
+          <div class="kpi-value mono" id="kpi-companies">59 Companies</div>
+          <div class="kpi-sub">Founders, leaders, survivors &amp; busts</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">GDP-Normalized Ledger</div>
+          <div class="kpi-value mono" id="kpi-snapshots">216 Snapshots</div>
+          <div class="kpi-sub">Historical revenues, market caps &amp; GDPs</div>
+        </article>
+        <article class="kpi-card kpi-highlight-amber">
+          <div class="kpi-label">Optimists Right vs. Equity Ruin</div>
+          <div class="kpi-value mono" id="kpi-optimism-split">93.2% / 54.5%</div>
+          <div class="kpi-sub">41/44 right on tech · 24/44 severe loss</div>
+        </article>
+        <article class="kpi-card kpi-highlight-crimson">
+          <div class="kpi-label">Low-Optimism Incumbents</div>
+          <div class="kpi-value mono" id="kpi-incumbents">100% Disrupted</div>
+          <div class="kpi-sub">4 of 4 skeptics lost market leadership</div>
+        </article>
+      </div>
+
+      <!-- Executive Thesis + Key Callout Boxes -->
+      <div class="thesis-layout">
+        <div class="thesis-prose" id="executive-thesis-body">
+          <!-- Populated from synthesis.json -->
+        </div>
+        <aside class="thesis-sidebar">
+          <div class="callout-card callout-emerald">
+            <div class="callout-kicker">THE CORE VERDICT</div>
+            <h3 class="callout-title">Technological Inevitability ≠ Equity Compounding</h3>
+            <p id="verdict-summary-text"></p>
+          </div>
+          <div class="callout-card callout-indigo">
+            <div class="callout-kicker">GDP BENCHMARKS AT A GLANCE</div>
+            <ul class="callout-metrics" id="gdp-benchmarks-list">
+              <!-- Populated from headline_stats -->
+            </ul>
+          </div>
+          <div class="callout-card callout-amber">
+            <div class="callout-kicker">THE VALLEY OF DEATH</div>
+            <p class="callout-stat-line"><span class="mono big-num" id="valley-count">12</span> compounding winners endured a <span class="mono">≥60%</span> crash before achieving multi-bagger dominance.</p>
+            <p class="callout-small">Amazon (-94%), Apple (-82%), NVIDIA (-66%), Tesla (-73%), Microsoft (-65%), Meta (-77%), and Intel (-82%) all forced shareholders through brutal drawdowns.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <hr class="section-rule" />
+
+    <!-- SECTION 2: MACRO GDP SCALE ACROSS 235 YEARS (CHART #1) -->
+    <section id="macro-gdp" class="section">
+      <div class="section-header">
+        <div>
+          <span class="section-num mono">01 / MACRO SCALE</span>
+          <h2 class="section-title">Macro GDP Scale Across 235 Years</h2>
+          <p class="section-desc">Comparing raw nominal dollars across centuries misleads; normalizing boom capex, sector valuations, and single-company peaks against contemporaneous home-country nominal GDP puts every revolution on a single ruler.</p>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-toolbar">
+          <div class="segmented-control" role="tablist" aria-label="GDP comparison metric">
+            <button type="button" class="seg-btn active" data-gdp-mode="capex" role="tab" aria-selected="true">Peak Boom Capex % GDP</button>
+            <button type="button" class="seg-btn" data-gdp-mode="sector_mktcap" role="tab" aria-selected="false">Peak Sector Market Cap % GDP</button>
+            <button type="button" class="seg-btn" data-gdp-mode="largest_company" role="tab" aria-selected="false">Largest Single Company % GDP</button>
+          </div>
+          <label class="toggle-chip hidden" id="small-econ-wrapper">
+            <input type="checkbox" id="toggle-small-econ" />
+            <span>Include small-economy champions (Nokia 194.4% Finland, TSMC 128.7% Taiwan)</span>
+          </label>
+        </div>
+        <div class="chart-subtitle" id="gdp-chart-subtitle">Annual peak infrastructure capital expenditure as a percentage of domestic nominal GDP across all 8 technological booms.</div>
+        <div id="chart-macro-gdp" class="plotly-container plotly-tall"></div>
+        <div class="chart-footnote" id="gdp-chart-footnote">Hover any bar for historical GDP denominators and primary context.</div>
+      </div>
+
+      <!-- Compact Cross-Era Comparison Strip -->
+      <div class="era-strip-wrapper">
+        <div class="table-scroll">
+          <table class="data-table compact-table" id="cross-era-table">
+            <thead>
+              <tr>
+                <th>Era</th>
+                <th>Peak Year</th>
+                <th>Country GDP at Peak</th>
+                <th class="num">Boom Capex % GDP</th>
+                <th class="num">Sector Mkt Cap % GDP</th>
+                <th>Largest Benchmark Company</th>
+                <th class="num">Boom Drawdown</th>
+                <th class="num">Recovery (Yrs)</th>
+              </tr>
+            </thead>
+            <tbody id="cross-era-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-rule" />
+
+    <!-- SECTION 3: FOUNDER OPTIMISM VS REALITY MATRIX (CHART #2) -->
+    <section id="optimism-matrix" class="section">
+      <div class="section-header">
+        <div>
+          <span class="section-num mono">02 / FOUNDER OPTIMISM VERDICT</span>
+          <h2 class="section-title">Founder Optimism vs. Reality Matrix</h2>
+          <p class="section-desc">All 59 landmark companies mapped by Founder Optimism (1–5) against either Shareholder Return or Technology Vindication. Bubble area scales logarithmically with Peak Market Cap % of GDP. <strong>Click any company dot to open its full Dossier.</strong></p>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-toolbar">
+          <div class="segmented-control" role="tablist" aria-label="Matrix Y-axis metric">
+            <button type="button" class="seg-btn active" data-matrix-y="shareholder_return_score" role="tab" aria-selected="true">Y-Axis: Shareholder Return Score (1–5)</button>
+            <button type="button" class="seg-btn" data-matrix-y="tech_vindication_score" role="tab" aria-selected="false">Y-Axis: Tech Vindication Score (1–5)</button>
+          </div>
+          <div class="toolbar-right">
+            <label class="inline-select-label" for="matrix-era-filter">Era:</label>
+            <select id="matrix-era-filter" class="ui-select">
+              <option value="all">All 8 Eras (59 companies)</option>
+            </select>
+          </div>
+        </div>
+        <div class="archetype-legend" id="matrix-legend"></div>
+        <div id="chart-optimism-matrix" class="plotly-container plotly-matrix"></div>
+        <div class="chart-footnote">
+          <strong>Reading the Matrix:</strong> Toggle to <em>Tech Vindication</em> to see 93.2% of high-optimism founders cluster at the top-right; switch back to <em>Shareholder Return</em> to watch half of those exact visionaries drop into the bottom-right equity graveyard. Hollow-ring markers indicate private or pre-equity firms without a public peak market-cap % GDP. Click any point for the full financial dossier.
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-rule" />
+
+    <!-- SECTION 4: RETURN DISPERSION & PEAK-TO-TROUGH DRAWDOWNS (CHART #3) -->
+    <section id="drawdowns" class="section">
+      <div class="section-header">
+        <div>
+          <span class="section-num mono">03 / CAPITAL SURVIVAL &amp; DISPERSION</span>
+          <h2 class="section-title">Return Dispersion &amp; Peak-to-Trough Drawdowns</h2>
+          <p class="section-desc">Even generational compounders suffered gut-wrenching drawdowns; the difference between ruin and compounding was balance-sheet duration and business-model survival through the trough.</p>
+        </div>
+      </div>
+
+      <!-- 4 Archetype Summary Scorecard Cards -->
+      <div class="archetype-grid" id="archetype-cards"></div>
+
+      <div class="chart-card">
+        <div class="chart-toolbar">
+          <div class="filter-group">
+            <label class="inline-select-label" for="dd-era-filter">Era:</label>
+            <select id="dd-era-filter" class="ui-select">
+              <option value="all">All 8 Eras</option>
+            </select>
+            <label class="inline-select-label" for="dd-arch-filter">Archetype:</label>
+            <select id="dd-arch-filter" class="ui-select">
+              <option value="all">All 4 Archetypes</option>
+            </select>
+            <button type="button" id="dd-reset-btn" class="ghost-btn">Reset</button>
+          </div>
+          <div class="chart-count mono" id="dd-count-label">54 companies shown</div>
+        </div>
+        <div id="chart-drawdowns" class="plotly-container plotly-drawdown"></div>
+        <div class="chart-footnote" id="dd-footnote">
+          Click any bar to inspect the company's full financial history &amp; dossier. Five private or pre-public-equity companies (Ford, Atwater Kent, Sperry Rand/UNIVAC, OpenAI, Anthropic) do not have a public peak-to-trough equity drawdown series and are excluded from this waterfall.
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-rule" />
+
+    <!-- SECTION 5: ERA-BY-ERA DEEP DIVE EXPLORER (8 INTERACTIVE TABS) -->
+    <section id="era-explorer" class="section">
+      <div class="section-header">
+        <div>
+          <span class="section-num mono">04 / CHRONOLOGICAL DEEP DIVE</span>
+          <h2 class="section-title">Era-by-Era Deep Dive Explorer</h2>
+          <p class="section-desc">Select any of the eight technological booms to examine its macroeconomic GDP footprint, boom-to-bust mechanics, winners vs. busts peer table, archival photography, and contemporaneous press clippings.</p>
+        </div>
+      </div>
+
+      <div class="era-tabs" id="era-tabs" role="tablist" aria-label="Historical technological eras"></div>
+
+      <div class="era-panel" id="era-panel">
+        <div class="era-hero-bar">
+          <div>
+            <div class="era-eyebrow mono" id="era-eyebrow">ERA 1 · 1790s–1890s · UNITED KINGDOM &amp; UNITED STATES</div>
+            <h3 class="era-panel-title" id="era-title">Canals &amp; Railway Mania</h3>
+          </div>
+          <div class="era-peak-pill">
+            <span class="pill-label">Peak Boom Year</span>
+            <span class="pill-val mono" id="era-peak-year">1847</span>
+          </div>
+        </div>
+
+        <p class="era-macro-summary" id="era-macro-summary"></p>
+
+        <!-- Era Macro & GDP KPI Strip -->
+        <div class="era-kpi-strip" id="era-kpi-strip"></div>
+
+        <!-- Chart #4: Era Macro Timeseries -->
+        <div class="chart-card era-chart-card">
+          <div class="chart-card-head">
+            <h4 class="sub-card-title" id="era-chart-title">Macro GDP &amp; Boom Cycle Timeline</h4>
+            <span class="mono muted-xs" id="era-gdp-source"></span>
+          </div>
+          <div id="chart-era-timeseries" class="plotly-container plotly-era"></div>
+          <div class="milestone-strip" id="era-milestones"></div>
+        </div>
+
+        <!-- Promise vs Reality & Boom-to-Bust Mechanism Cards -->
+        <div class="two-col-grid">
+          <article class="editorial-card">
+            <div class="card-kicker">TECHNOLOGY PROMISE VS. REALITY</div>
+            <p id="era-promise-text"></p>
+          </article>
+          <article class="editorial-card">
+            <div class="card-kicker">BOOM-TO-BUST MECHANISM</div>
+            <p id="era-mechanism-text"></p>
+          </article>
+        </div>
+
+        <!-- Era Peer Comparison Table -->
+        <div class="subsection-block">
+          <div class="subsection-head">
+            <h4 class="subsection-title">Era Peer Comparison: Leaders, Survivors &amp; Busts</h4>
+            <span class="muted-sm">Click any company row to open its full Dossier &amp; financial table</span>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table interactive-table" id="era-peers-table">
+              <thead>
+                <tr>
+                  <th>Company</th>
+                  <th>Founders / Leaders</th>
+                  <th>Archetype</th>
+                  <th class="num">Optimism</th>
+                  <th class="num">Return</th>
+                  <th class="num">Peak Mkt Cap % GDP</th>
+                  <th class="num">Drawdown</th>
+                  <th>Outcome</th>
+                </tr>
+              </thead>
+              <tbody id="era-peers-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Era Archival Photo Strip -->
+        <div class="subsection-block">
+          <div class="subsection-head">
+            <h4 class="subsection-title">Archival Photography from This Era</h4>
+            <span class="muted-sm">Click any photograph to open full-resolution lightbox &amp; attribution</span>
+          </div>
+          <div class="photo-strip-grid" id="era-photo-strip"></div>
+        </div>
+
+        <!-- Era Primary News Clippings -->
+        <div class="subsection-block">
+          <div class="subsection-head">
+            <h4 class="subsection-title">Primary Press &amp; Contemporary Clippings</h4>
+            <span class="muted-sm">Verified archival scans, filings, and primary reporting</span>
+          </div>
+          <div class="news-grid" id="era-news-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-rule" />
+
+    <!-- SECTION 6: COMPLETE COMPANY FINANCIAL & GDP LEDGER (ALL 59 COMPANIES + 216 ROWS) -->
+    <section id="ledger" class="section">
+      <div class="section-header">
+        <div>
+          <span class="section-num mono">05 / MASTER LEDGER</span>
+          <h2 class="section-title">Complete Company Financial &amp; GDP Ledger</h2>
+          <p class="section-desc">Search, filter, and sort all 59 companies across 236 years. Click any row to open the full Company Dossier with its interactive Revenue &amp; Market Cap vs. GDP chart, 216 historical financial snapshots, and primary source links.</p>
+        </div>
+      </div>
+
+      <div class="ledger-controls">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input type="search" id="ledger-search" placeholder="Search company, founder, country, quote, or verdict…" aria-label="Search companies" />
+        </div>
+        <select id="ledger-era-filter" class="ui-select" aria-label="Filter by era">
+          <option value="all">All Eras</option>
+        </select>
+        <select id="ledger-arch-filter" class="ui-select" aria-label="Filter by archetype">
+          <option value="all">All Archetypes</option>
+        </select>
+        <select id="ledger-outcome-filter" class="ui-select" aria-label="Filter by outcome category">
+          <option value="all">All Outcomes</option>
+        </select>
+        <select id="ledger-founder-filter" class="ui-select" aria-label="Filter by founder outcome">
+          <option value="all">All Founder Outcomes</option>
+        </select>
+        <button type="button" id="ledger-reset-btn" class="ghost-btn">Reset</button>
+      </div>
+
+      <div class="ledger-meta-bar">
+        <span class="mono" id="ledger-count-summary">Showing 59 of 59 companies · 216 financial snapshots</span>
+        <span class="muted-sm">Click any column header to sort · Click any row for full Dossier</span>
+      </div>
+
+      <div class="table-scroll ledger-table-wrap">
+        <table class="data-table interactive-table sortable-table" id="master-ledger-table">
+          <thead>
+            <tr>
+              <th data-sort="name" class="sortable">Company <span class="sort-ind"></span></th>
+              <th data-sort="era_id" class="sortable">Era <span class="sort-ind"></span></th>
+              <th data-sort="founders" class="sortable">Founders / Leaders <span class="sort-ind"></span></th>
+              <th data-sort="archetype" class="sortable">Archetype <span class="sort-ind"></span></th>
+              <th data-sort="optimism_score" class="sortable num">Optimism <span class="sort-ind"></span></th>
+              <th data-sort="shareholder_return_score" class="sortable num">Return <span class="sort-ind"></span></th>
+              <th data-sort="peak_market_cap_pct_gdp" class="sortable num">Peak Mkt Cap % GDP <span class="sort-ind"></span></th>
+              <th data-sort="peak_to_trough_drawdown_pct" class="sortable num">Drawdown % <span class="sort-ind"></span></th>
+              <th data-sort="outcome_category" class="sortable">Outcome <span class="sort-ind"></span></th>
+              <th data-sort="founder_outcome" class="sortable">Founder Wealth <span class="sort-ind"></span></th>
+            </tr>
+          </thead>
+          <tbody id="master-ledger-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <hr class="section-rule" />
+
+    <!-- SECTION 7: THE 7 RECURRING MECHANISMS OF BOOMS & BUSTS -->
+    <section id="mechanisms" class="section">
+      <div class="section-header">
+        <div>
+          <span class="section-num mono">06 / STRUCTURAL ANATOMY</span>
+          <h2 class="section-title">The 7 Recurring Mechanisms of Booms &amp; Busts</h2>
+          <p class="section-desc">Why different technologies across three centuries repeat the same financial drama—and what each structural law implies for the live 2026 Generative AI cycle.</p>
+        </div>
+      </div>
+
+      <div class="mechanisms-layout">
+        <div class="mechanisms-nav" id="mechanisms-nav" role="tablist" aria-label="7 recurring mechanisms"></div>
+        <div class="mechanism-detail-card" id="mechanism-detail"></div>
+      </div>
+    </section>
+
+    <hr class="section-rule" />
+
+    <!-- SECTION 8: ARCHIVAL PHOTOGRAPHY GALLERY & PRIMARY NEWS ARCHIVE -->
+    <section id="archive" class="section">
+      <div class="section-header">
+        <div>
+          <span class="section-num mono">07 / PRIMARY ARCHIVE</span>
+          <h2 class="section-title">Archival Photography Gallery &amp; Primary News Archive</h2>
+          <p class="section-desc">All 30 verified Wikimedia Commons historical photographs and 35 primary press clippings, filings, and contemporary analyses across every era.</p>
+        </div>
+      </div>
+
+      <div class="archive-switcher">
+        <div class="segmented-control" role="tablist" aria-label="Archive view">
+          <button type="button" class="seg-btn active" data-archive-view="photos" role="tab" aria-selected="true">Archival Photography (30)</button>
+          <button type="button" class="seg-btn" data-archive-view="news" role="tab" aria-selected="false">Primary News Archive (35)</button>
+        </div>
+        <div class="archive-filters">
+          <div class="era-pill-row" id="archive-era-pills"></div>
+          <input type="search" id="archive-search" class="archive-search-input" placeholder="Filter archive by keyword, company, publication…" aria-label="Filter archive" />
+        </div>
+      </div>
+
+      <div id="archive-photos-panel">
+        <div class="gallery-grid" id="full-photo-gallery"></div>
+      </div>
+
+      <div id="archive-news-panel" class="hidden">
+        <div class="news-grid news-archive-grid" id="full-news-archive"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- METHODOLOGY & DATA VERIFICATION FOOTER -->
+  <footer class="site-footer" id="methodology">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <span class="section-num mono">METHODOLOGY &amp; DATA VERIFICATION</span>
+          <h2 class="footer-title">Audit Transparency, Comparability &amp; Sources</h2>
+        </div>
+        <div class="footer-stamp mono" id="footer-stamp">As of December 3, 2026 · Schema v1.0.0</div>
+      </div>
+
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Comparability &amp; Normalization Notes</h4>
+          <ul class="methodology-list" id="methodology-notes-list"></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Verification Audit Corrections Applied</h4>
+          <div id="verifier-summary-box" class="verifier-box"></div>
+          <h4 class="mt-lg">Media Verification Summary</h4>
+          <p class="footer-small" id="media-audit-summary"></p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>235 Years of Technological Booms &amp; Busts (1790–2026) · Interactive Financial-History Monograph</span>
+        <span>All data loaded directly from audited <code>data/synthesis.json</code> · Charts powered by Plotly.js</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- COMPANY DOSSIER SLIDE-OVER MODAL -->
+  <div class="modal-backdrop hidden" id="dossier-backdrop" aria-hidden="true">
+    <aside class="dossier-drawer" id="dossier-drawer" role="dialog" aria-modal="true" aria-labelledby="dossier-company-name">
+      <div class="dossier-header">
+        <div>
+          <div class="dossier-meta-line" id="dossier-meta-line"></div>
+          <h2 class="dossier-title" id="dossier-company-name">Company Name</h2>
+          <p class="dossier-founders" id="dossier-founders"></p>
+        </div>
+        <button type="button" class="close-btn" id="dossier-close-btn" aria-label="Close company dossier">✕</button>
+      </div>
+      <div class="dossier-body" id="dossier-body">
+        <!-- Populated dynamically when a company is clicked -->
+      </div>
+    </aside>
+  </div>
+
+  <!-- ARCHIVAL PHOTO LIGHTBOX MODAL -->
+  <div class="modal-backdrop hidden" id="lightbox-backdrop" aria-hidden="true">
+    <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+      <button type="button" class="close-btn lightbox-close" id="lightbox-close-btn" aria-label="Close photo lightbox">✕</button>
+      <div class="lightbox-img-wrap">
+        <img id="lightbox-img" src="" alt="" referrerpolicy="no-referrer" />
+      </div>
+      <div class="lightbox-caption-panel">
+        <div class="lightbox-eyebrow mono" id="lightbox-eyebrow"></div>
+        <h3 class="lightbox-title" id="lightbox-title"></h3>
+        <p class="lightbox-caption" id="lightbox-caption"></p>
+        <div class="lightbox-meta" id="lightbox-meta"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
