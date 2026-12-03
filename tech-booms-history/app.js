@@ -1893,6 +1893,7 @@
     if (isFiniteNum(c.peak_market_cap_year)) {
       const peakIdx = fh.findIndex((r) => r.year === c.peak_market_cap_year);
       if (peakIdx >= 0) {
+        const alignRight = peakIdx >= Math.max(1, fh.length - 2);
         shapes.push({
           type: 'line',
           xref: 'x',
@@ -1907,23 +1908,29 @@
           xref: 'x',
           yref: 'paper',
           x: peakIdx,
-          y: 1.02,
+          y: 0.97,
+          xanchor: alignRight ? 'right' : 'left',
+          xshift: alignRight ? -6 : 6,
+          yanchor: 'top',
           text: `<b>Peak (${c.peak_market_cap_year})</b>`,
           showarrow: false,
-          yanchor: 'bottom',
+          bgcolor: p.paperBg,
+          bordercolor: p.amber,
+          borderwidth: 1,
+          borderpad: 3,
           font: { size: 10, color: p.amber, family: 'JetBrains Mono, monospace' }
         });
       }
     }
 
     const layout = {
-      height: 325,
+      height: 335,
       barmode: 'group',
       paper_bgcolor: p.paperBg,
       plot_bgcolor: p.paperBg,
       font: { family: 'Inter, sans-serif', color: p.ink, size: 11.5 },
-      margin: { t: 36, r: useDualAxis ? 68 : 20, b: 44, l: 64 },
-      legend: { orientation: 'h', y: 1.16, x: 0, font: { size: 11 } },
+      margin: { t: 46, r: useDualAxis ? 68 : 20, b: 44, l: 64 },
+      legend: { orientation: 'h', y: 1.07, yanchor: 'bottom', x: 0, font: { size: 11 } },
       xaxis: { type: 'category', gridcolor: 'transparent', linecolor: p.zeroLine, tickfont: { size: 10.5 } },
       yaxis: {
         title: {
