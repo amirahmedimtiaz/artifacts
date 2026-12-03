@@ -1,0 +1,2489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpenAI vs. Anthropic: Revenue per $ of Compute vs. Revenue per GW</title>
+<meta name="description" content="Auditing Situational Awareness LP Letter 5 (Page 76) against Anthropic SEC Filings and OpenAI Disclosures: Revenue per Dollar of Compute, the Q3 2026 Divergence, Figure 38 GW Sensitivity, Margin Ladder, and Figure 39 Payback Audit.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><rect width=%27100%27 height=%27100%27 rx=%2718%27 fill=%27%23c2591a%27/><text x=%2750%25%27 y=%2766%25%27 text-anchor=%27middle%27 font-family=%27Georgia,serif%27 font-size=%2756%27 font-weight=%27700%27 fill=%27%23faf9f6%27>A</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<style>
+  :root {
+    --bg: #faf9f6;
+    --surface: #ffffff;
+    --surface-muted: #f4f1eb;
+    --border: #e5e2dc;
+    --border-strong: #d4cfc5;
+    --text: #1c1917;
+    --text-secondary: #44403c;
+    --muted: #6b655e;
+    --subtle: #8a837a;
+    --anth: #c2591a;
+    --anth-light: #e07a3d;
+    --anth-soft: #fdf2eb;
+    --anth-border: #efc4a7;
+    --oai: #1e5aa8;
+    --oai-light: #4a82cc;
+    --oai-soft: #edf4fc;
+    --oai-border: #b8d1ee;
+    --sage: #2b6e58;
+    --sage-soft: #edf7f3;
+    --sage-border: #b7dccd;
+    --amber: #b45309;
+    --amber-soft: #fef6e7;
+    --amber-border: #f3d299;
+    --crimson: #b42318;
+    --crimson-soft: #fef2f2;
+    --f-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+    --f-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --f-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --radius: 12px;
+    --shadow: 0 1px 2px rgba(28, 25, 23, 0.04), 0 4px 14px rgba(28, 25, 23, 0.03);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--f-sans);
+    font-size: 14.5px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Top sticky editorial nav */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(250, 249, 246, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .back-link {
+    font-family: var(--f-mono);
+    font-size: 12px;
+    color: var(--muted);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: color 0.15s;
+  }
+  .back-link:hover { color: var(--text); }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .nav-links a {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-decoration: none;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+    transition: background 0.15s, color 0.15s;
+  }
+  @media (max-width: 720px) {
+    .topbar-inner {
+      padding: 8px 14px;
+      gap: 8px;
+      flex-wrap: nowrap;
+    }
+    .nav-links {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+  }
+
+  code {
+    font-family: var(--f-mono);
+    font-size: 0.87em;
+    font-variant-numeric: tabular-nums;
+    background: var(--surface-muted);
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: var(--text);
+  }
+  h2 code, .callout-title code {
+    font-size: 0.84em;
+    font-weight: 600;
+    padding: 1px 6px;
+    background: var(--surface-muted);
+    border: 1px solid var(--border);
+  }
+  table code {
+    background: transparent;
+    padding: 0;
+    font-size: 0.92em;
+  }
+  .nav-links a:hover {
+    background: var(--surface-muted);
+    color: var(--text);
+  }
+
+  /* Main Container */
+  .container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 36px 24px 72px;
+  }
+
+  /* Editorial Masthead */
+  .masthead {
+    margin-bottom: 28px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .kicker-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .kicker {
+    font-family: var(--f-mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--anth);
+    background: var(--anth-soft);
+    border: 1px solid var(--anth-border);
+    padding: 3px 9px;
+    border-radius: 5px;
+  }
+  .meta-date {
+    font-family: var(--f-mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  h1 {
+    font-family: var(--f-serif);
+    font-size: clamp(28px, 4.2vw, 42px);
+    font-weight: 600;
+    line-height: 1.13;
+    letter-spacing: -0.015em;
+    margin: 0 0 10px;
+    color: var(--text);
+  }
+  .subtitle {
+    font-family: var(--f-serif);
+    font-style: italic;
+    font-size: clamp(16px, 2vw, 19.5px);
+    color: var(--text-secondary);
+    margin: 0 0 16px;
+    max-width: 820px;
+  }
+  .legend-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .legend-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .swatch {
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+  .swatch-anth { background: var(--anth); }
+  .swatch-oai { background: var(--oai); }
+  .swatch-hatch {
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--oai),
+      var(--oai) 3px,
+      #ffffff 3px,
+      #ffffff 5.5px
+    );
+    border: 1px solid var(--oai);
+  }
+
+  /* Direct Answer Callout */
+  .callout {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--anth);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    box-shadow: var(--shadow);
+    margin-bottom: 22px;
+  }
+  .callout-label {
+    font-family: var(--f-mono);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--anth);
+    margin-bottom: 6px;
+  }
+  .callout-title {
+    font-family: var(--f-serif);
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0 0 10px;
+    color: var(--text);
+    line-height: 1.3;
+  }
+  .callout p {
+    margin: 0 0 10px;
+    color: var(--text-secondary);
+  }
+  .callout p:last-child { margin-bottom: 0; }
+  .callout-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .callout-item {
+    font-size: 13.5px;
+    color: var(--text-secondary);
+  }
+  .callout-item strong {
+    color: var(--text);
+  }
+
+  /* Executive KPI Strip */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 30px;
+  }
+  @media (max-width: 960px) {
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .kpi-grid { grid-template-columns: 1fr; }
+  }
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .kpi-tag {
+    font-family: var(--f-mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .kpi-val {
+    font-family: var(--f-mono);
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+  .kpi-val.anth { color: var(--anth); }
+  .kpi-val.oai { color: var(--oai); }
+  .kpi-val.split { font-size: 20px; }
+  .kpi-sub {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    line-height: 1.45;
+  }
+  .kpi-foot {
+    margin-top: auto;
+    padding-top: 6px;
+    font-family: var(--f-mono);
+    font-size: 11px;
+    color: var(--subtle);
+  }
+  .pos { color: var(--sage); font-weight: 600; }
+  .neg { color: var(--crimson); font-weight: 600; }
+  .mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+
+  /* Chart Panel Card */
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 26px 22px;
+    box-shadow: var(--shadow);
+    margin-bottom: 26px;
+    scroll-margin-top: 64px;
+  }
+  @media (max-width: 640px) {
+    .panel { padding: 18px 16px; }
+  }
+  .panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .panel-num {
+    font-family: var(--f-mono);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .panel h2 {
+    font-family: var(--f-serif);
+    font-size: clamp(20px, 2.5vw, 25px);
+    font-weight: 600;
+    margin: 0 0 6px;
+    color: var(--text);
+    line-height: 1.22;
+  }
+  .panel-desc {
+    margin: 0;
+    font-size: 13.8px;
+    color: var(--text-secondary);
+    max-width: 800px;
+  }
+
+  /* Controls & Segmented Buttons */
+  .controls-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 12px 14px;
+    background: var(--surface-muted);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    margin: 14px 0 16px;
+  }
+  .btn-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .ctrl-label {
+    font-family: var(--f-mono);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    margin-right: 4px;
+  }
+  button.seg-btn {
+    font-family: var(--f-sans);
+    font-size: 12.8px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 7px;
+    padding: 6px 12px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  button.seg-btn:hover {
+    border-color: var(--text-secondary);
+    color: var(--text);
+  }
+  button.seg-btn[aria-pressed="true"],
+  button.seg-btn.active {
+    background: var(--text);
+    color: #faf9f6;
+    border-color: var(--text);
+  }
+  button.seg-btn.anth-active[aria-pressed="true"] {
+    background: var(--anth);
+    border-color: var(--anth);
+    color: #ffffff;
+  }
+  button.chip-btn {
+    font-family: var(--f-mono);
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 4px 10px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  button.chip-btn:hover {
+    border-color: var(--oai);
+    color: var(--oai);
+  }
+  button.chip-btn.active {
+    background: var(--oai);
+    border-color: var(--oai);
+    color: #ffffff;
+  }
+  button.chip-btn.anth-chip.active {
+    background: var(--anth);
+    border-color: var(--anth);
+    color: #ffffff;
+  }
+  .live-pill {
+    font-family: var(--f-mono);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--anth);
+    background: var(--anth-soft);
+    border: 1px solid var(--anth-border);
+    padding: 5px 11px;
+    border-radius: 7px;
+  }
+
+  /* Chart wrappers */
+  .chart-box {
+    width: 100%;
+    min-height: 410px;
+    position: relative;
+  }
+  .chart-box.tall { min-height: 440px; }
+  .chart-box.compact { min-height: 360px; }
+
+  /* Chart 3 Interactive Studio Grid */
+  .fig38-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 14px 0 16px;
+  }
+  @media (max-width: 780px) {
+    .fig38-controls { grid-template-columns: 1fr; }
+  }
+  .slider-card {
+    background: var(--surface-muted);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 13px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .slider-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .slider-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .slider-val {
+    font-family: var(--f-mono);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--oai);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    border-radius: 5px;
+  }
+  .slider-val.anth { color: var(--anth); }
+  input[type="range"] {
+    width: 100%;
+    height: 6px;
+    accent-color: var(--oai);
+    cursor: pointer;
+    margin: 2px 0;
+  }
+  input[type="range"].anth-range { accent-color: var(--anth); }
+  .slider-scale {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--f-mono);
+    font-size: 11px;
+    color: var(--subtle);
+  }
+  .presets-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+
+  /* Live Readout Strip for Chart 3 */
+  .readout-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 760px) {
+    .readout-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .readout-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .readout-box.highlight {
+    background: var(--anth-soft);
+    border-color: var(--anth-border);
+  }
+  .readout-label {
+    font-family: var(--f-mono);
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+  .readout-num {
+    font-family: var(--f-mono);
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+  .readout-num.anth { color: var(--anth); }
+  .readout-num.oai { color: var(--oai); }
+  .readout-detail {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* Tabs (Chart 4) */
+  .tabs-bar {
+    display: flex;
+    gap: 8px;
+    border-bottom: 2px solid var(--border);
+    margin: 14px 0 18px;
+    flex-wrap: wrap;
+  }
+  button.tab-btn {
+    font-family: var(--f-sans);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    padding: 9px 16px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  button.tab-btn:hover { color: var(--text); }
+  button.tab-btn[aria-selected="true"] {
+    color: var(--anth);
+    border-bottom-color: var(--anth);
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Toggle pills for multi-series lines */
+  .series-toggles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    align-items: center;
+  }
+  button.toggle-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--f-sans);
+    font-size: 12.2px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 5px 11px;
+    cursor: pointer;
+    transition: all 0.14s;
+  }
+  button.toggle-pill .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  button.toggle-pill[aria-pressed="false"] {
+    opacity: 0.45;
+    background: var(--surface-muted);
+    text-decoration: line-through;
+  }
+
+  /* Notes & Footnotes inside cards */
+  .footnote-box {
+    margin-top: 14px;
+    padding: 12px 15px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 12.8px;
+    color: var(--text-secondary);
+    line-height: 1.55;
+  }
+  .footnote-box strong { color: var(--text); }
+  .insight-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .insight-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 12.8px;
+    color: var(--text-secondary);
+  }
+  .insight-card h4 {
+    font-family: var(--f-mono);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text);
+    margin: 0 0 5px;
+  }
+
+  /* Tables */
+  .table-wrap {
+    overflow-x: auto;
+    margin-top: 16px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    background: var(--surface);
+  }
+  thead th {
+    background: var(--surface-muted);
+    color: var(--text-secondary);
+    font-weight: 600;
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  thead th.num, tbody td.num {
+    text-align: right;
+    font-family: var(--f-mono);
+    font-variant-numeric: tabular-nums;
+  }
+  tbody td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-secondary);
+    vertical-align: top;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr.clickable-row {
+    cursor: pointer;
+    transition: background 0.12s;
+  }
+  tbody tr.clickable-row:hover { background: var(--anth-soft); }
+  tbody tr.clickable-row.selected-row { background: var(--anth-soft); }
+  tbody tr.clickable-row.selected-row td:first-child { font-weight: 600; color: var(--anth); }
+  .badge {
+    display: inline-block;
+    font-family: var(--f-mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .badge-anth { background: var(--anth-soft); color: var(--anth); border: 1px solid var(--anth-border); }
+  .badge-oai { background: var(--oai-soft); color: var(--oai); border: 1px solid var(--oai-border); }
+  .badge-sage { background: var(--sage-soft); color: var(--sage); border: 1px solid var(--sage-border); }
+  .badge-amber { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); }
+
+  /* Sources Grid */
+  .sources-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 14px;
+    margin-top: 18px;
+  }
+  .source-group {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 14px 16px;
+  }
+  .source-group h3 {
+    font-family: var(--f-mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text);
+    margin: 0 0 9px;
+  }
+  .source-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 7px;
+    font-size: 12.8px;
+  }
+  .source-list a {
+    color: var(--oai);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .source-list a:hover { text-decoration: underline; }
+  .source-note {
+    color: var(--muted);
+    font-size: 12px;
+    display: block;
+  }
+
+  footer {
+    margin-top: 32px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    font-size: 12.5px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="Section navigation">
+  <div class="topbar-inner">
+    <a class="back-link" href="../">&larr; Research Artifacts</a>
+    <div class="nav-links">
+      <a href="#overview">Overview</a>
+      <a href="#chart1">1. Rev / $ Compute</a>
+      <a href="#chart2">2. 3Q26 Divergence</a>
+      <a href="#chart3">3. Fig 38 Sensitivity</a>
+      <a href="#chart4">4. Margins &amp; Payback</a>
+      <a href="#sources">Sources &amp; Data Audit</a>
+    </div>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- Masthead -->
+  <header class="masthead" id="overview">
+    <div class="kicker-row">
+      <span class="kicker">Primary-Filing Audit &bull; SALP Letter 5 (Page 76)</span>
+      <span class="meta-date">Verified 2026-12-03 &bull; Anthropic S-1 / S-1/A2 / 424B4 &amp; OpenAI Audited Leaks</span>
+    </div>
+    <h1>OpenAI vs. Anthropic: Revenue per $ of Compute vs. Revenue per GW</h1>
+    <p class="subtitle">Auditing Situational Awareness LP Letter 5 (Page 76) against Anthropic SEC Filings &amp; OpenAI Disclosures</p>
+    <div class="legend-pills">
+      <span class="legend-pill"><span class="swatch swatch-anth"></span><strong>Anthropic</strong> (Copper &mdash; SEC S-1/A2 &amp; 424B4 actuals)</span>
+      <span class="legend-pill"><span class="swatch swatch-oai"></span><strong>OpenAI</strong> (Slate Blue &mdash; Audited FY24&ndash;25 &amp; investor disclosures)</span>
+      <span class="legend-pill"><span class="swatch swatch-hatch"></span><strong>Forecast / Estimate</strong> (Hatched bars explicitly separated from actuals)</span>
+    </div>
+  </header>
+
+  <!-- Direct Answer Callout -->
+  <section class="callout" aria-label="Direct Answer">
+    <div class="callout-label">Direct Answer &mdash; Why SALP Used Revenue per GW Instead of Revenue per $ of Compute</div>
+    <h2 class="callout-title">No: SALP&rsquo;s choice of <code>Rev/GW</code> was primarily a portfolio thesis choice, not merely an OpenAI data constraint.</h2>
+    <p>
+      Nowhere in Letter 5&rsquo;s 167 pages does Situational Awareness LP claim it used <strong>Revenue per GW</strong> because OpenAI dollar compute spend was unavailable (it notes only on p. 10 fn 4 that Anthropic&rsquo;s S-1 gives richer disclosures). Instead, <code>Rev/GW</code>&mdash;identically <code>$/kWh = Rev/GW &divide; 8.76</code> (<em>&ldquo;intelligence per watt,&rdquo;</em> pp. 75&ndash;78 &amp; 98&ndash;104)&mdash;is the unifying physical-unit lens linking all four pillars of SALP&rsquo;s Recursive Self-Improvement (RSI) portfolio: <strong>Anthropic&rsquo;s</strong> locked-in compute torque (<code>~$1/kWh</code> vs <code>$10/kWh</code> inference revenue, p. 101), <strong>spot compute</strong> repricing (<code>$1&rarr;$5.50/kWh</code>, pp. 100&ndash;104), <strong>SK Hynix</strong> memory value capture per GW (Fig 49, p. 92), and <strong>Fluidstack</strong> equity value per GW (p. 151).
+    </p>
+    <div class="callout-grid">
+      <div class="callout-item">
+        <strong>Data-availability reality:</strong> For FY24&ndash;FY25, leaked <em>audited</em> OpenAI dollar financials were actually <strong>better documented</strong> than GW. For 2026, active GW is <strong>undisclosed for both labs</strong> (zero GW/MW mentions in Anthropic&rsquo;s S-1/A; OpenAI stopped disclosing GW after end-2025&rsquo;s <code>1.9 GW</code>), whereas dollar anchors exist for both.
+      </div>
+      <div class="callout-item">
+        <strong>What holds vs. what breaks:</strong> Switching to apples-to-apples <strong>Revenue per $ of Compute</strong> confirms Anthropic&rsquo;s genuine ~2.1x economic lead (<code>~1.50x</code> net vs <code>~0.70x</code> FY26E) and status as the only lab above <code>1.0x</code> breakeven&mdash;while exposing a <strong>-17.3% QoQ margin compression</strong> in 3Q26 that SALP&rsquo;s rising <code>Rev / GW</code> line hides.
+      </div>
+    </div>
+  </section>
+
+  <!-- Executive KPI Strip -->
+  <section class="kpi-grid" aria-label="Headline KPIs">
+    <div class="kpi-card">
+      <div class="kpi-tag">Anthropic 9M26 Rev / $ Compute</div>
+      <div class="kpi-val anth">1.77x <span style="font-size:15px;font-weight:500;color:var(--muted)">gross</span></div>
+      <div class="kpi-sub"><strong>~1.50x</strong> net of est. partner fees (<code>1.47x</code> ex-S&amp;M&amp;P) &mdash; only lab above <strong>1.0x</strong> breakeven.</div>
+      <div class="kpi-foot">$33.24B GAAP rev &divide; $18.81B compute (S-1/A2 p. F-7)</div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-tag">OpenAI FY26E Rev / $ Compute</div>
+      <div class="kpi-val oai">~0.70x <span style="font-size:15px;font-weight:500;color:var(--muted)">net (E)</span></div>
+      <div class="kpi-sub">Remains below <strong>1.0x</strong> breakeven (<strong>-42.9%</strong> implied post-compute margin).</div>
+      <div class="kpi-foot">$35.0B BBG rev E &divide; $50.0B Brockman compute E</div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-tag">Anthropic 3Q26 Divergence</div>
+      <div class="kpi-val split" style="display:flex;flex-direction:column;gap:2px;">
+        <span><span class="pos">+9.7%</span> <span style="font-size:12.5px;font-weight:500;color:var(--muted)">SALP Rev/GW</span></span>
+        <span><span class="neg">&minus;17.3%</span> <span style="font-size:12.5px;font-weight:500;color:var(--muted)">Rev/$ Compute</span></span>
+      </div>
+      <div class="kpi-sub">SALP <code>Rev/GW</code> rose <code>$21.57B&rarr;$23.67B</code> while <code>Rev/$</code> fell <code>2.08x&rarr;1.72x</code>.</div>
+      <div class="kpi-foot">Implied Cost/GW surged +32.7% ($5.0B ST leases)</div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-tag">Sep 30 Fig 38 Rev / GW Ratio</div>
+      <div class="kpi-val" style="display:flex;flex-direction:column;gap:2px;">
+        <span>2.13x <span style="font-size:13px;font-weight:500;color:var(--muted)">headline</span></span>
+        <span style="font-size:19px;color:var(--sage);white-space:nowrap;">&rarr; 1.03x&ndash;1.54x</span>
+      </div>
+      <div class="kpi-sub">Gross-vs-gross parity (<code>$69B</code> OAI) &amp; active GW (<code>3.0&ndash;4.5 GW</code>) explain most of the gap.</div>
+      <div class="kpi-foot">Vector-verified Sep 30 ($71B &divide; 3.00 GW), not Oct 31</div>
+    </div>
+  </section>
+
+  <!-- CHART 1 -->
+  <section class="panel" id="chart1">
+    <div class="panel-header">
+      <div>
+        <div class="panel-num">Chart 1 &bull; Booked Revenue &divide; Total Compute Spend (FY2023&ndash;2026)</div>
+        <h2>Revenue per $ of Compute: Anthropic vs. OpenAI</h2>
+        <p class="panel-desc">
+          Booked GAAP revenue divided by total dollar compute spend directly governs unit economics via the exact identity
+          <code class="mono">Post-Compute Margin = 1 &minus; 1 / (Rev / $ Compute)</code>.
+          Toggle revenue bases below to test gross-vs-net cloud partner accounting.
+        </p>
+      </div>
+    </div>
+
+    <div class="controls-bar">
+      <div class="btn-group" role="group" aria-label="Chart 1 Revenue Basis">
+        <span class="ctrl-label">Basis:</span>
+        <button type="button" class="seg-btn anth-active" data-c1="net_est" aria-pressed="true">Apples-to-Apples Net Basis</button>
+        <button type="button" class="seg-btn anth-active" data-c1="gross" aria-pressed="false">Reported Gross vs. Net</button>
+        <button type="button" class="seg-btn anth-active" data-c1="net_smp" aria-pressed="false">Net of All S&amp;M&amp;P</button>
+      </div>
+      <div class="live-pill" id="c1-summary">2026 Ratio: Anthropic ~1.50x vs OpenAI ~0.70x (E) &rarr; 2.14x Lead</div>
+    </div>
+
+    <div id="plot-chart1" class="chart-box"></div>
+
+    <div class="footnote-box" id="c1-note">
+      <strong>Apples-to-Apples Net Basis (Default):</strong> Deducts estimated cloud-partner revenue-share fees from Anthropic (<code>~$5.0B</code> in 9M26, ~90% of S&amp;M&amp;P, yielding <code>~1.50x</code>) so both labs are compared net of unshared CSP marketplace fees. OpenAI FY2023 dollar compute is undisclosed (<code>N/D</code>). OpenAI FY24 (<code>0.64x</code>; <code>0.54x</code> at Epoch&rsquo;s <code>$6.8B</code> amort.-adj. compute) and FY25 (<code>0.80x</code>; <code>0.76x</code> vs <code>$17.2B</code> paid to Microsoft) pair audited GAAP revenue (FT/Zitron) with <em>The Information</em> compute spend. OpenAI <strong>FY26E (hatched)</strong> pairs Bloomberg&rsquo;s <code>$35.0B</code> revenue estimate with President Greg Brockman&rsquo;s sworn <code>$50.0B</code> compute forecast (Reuters, May 5, 2026).
+    </div>
+  </section>
+
+  <!-- CHART 2 -->
+  <section class="panel" id="chart2">
+    <div class="panel-header">
+      <div>
+        <div class="panel-num">Chart 2 &bull; Anthropic Quarterly Divergence (1Q25&ndash;3Q26)</div>
+        <h2>The Q3 2026 Divergence: SALP <code>Rev/GW</code> Climbs While <code>Rev/$ Compute</code> Falls</h2>
+        <p class="panel-desc">
+          Because <code>Rev/GW</code> measures revenue against physical capacity while holding input prices out of view, SALP&rsquo;s Fig 38/40 line rose <strong>+9.7% QoQ</strong> in 3Q26 (<code>$21.57B&rarr;$23.67B/GW</code>) even as Anthropic&rsquo;s S-1/A headline <code>Rev/$ Compute</code> dropped <strong>&minus;17.3% QoQ</strong> (<code>2.08x&rarr;1.72x</code>) due to <strong>$5.0B</strong> of high-cost short-term compute commitments.
+        </p>
+      </div>
+    </div>
+
+    <div class="controls-bar">
+      <div class="series-toggles" id="c2-toggles" aria-label="Chart 2 series visibility">
+        <span class="ctrl-label">Series:</span>
+        <button type="button" class="toggle-pill" data-c2-series="0" aria-pressed="true"><span class="dot" style="background:#c2591a"></span>Gross Rev / $ Compute (L)</button>
+        <button type="button" class="toggle-pill" data-c2-series="1" aria-pressed="true"><span class="dot" style="background:#e08a52"></span>Net-of-S&amp;M&amp;P Rev / $ Compute (L)</button>
+        <button type="button" class="toggle-pill" data-c2-series="2" aria-pressed="true"><span class="dot" style="background:#1e5aa8"></span>SALP Rev / GW (R)</button>
+        <button type="button" class="toggle-pill" data-c2-series="3" aria-pressed="true"><span class="dot" style="background:#b42318"></span>SALP Implied Cost / GW (R)</button>
+      </div>
+      <div class="live-pill" style="color:var(--crimson);background:var(--crimson-soft);border-color:#f3c4c0">3Q26 Cost/GW: $10.37B &rarr; $13.76B (+32.7% QoQ)</div>
+    </div>
+
+    <div id="plot-chart2" class="chart-box tall"></div>
+
+    <div class="footnote-box">
+      <strong>Why physical output &ne; economic margin:</strong> In 3Q26, Anthropic&rsquo;s GAAP revenue rose from <code>$11,555M</code> to <code>$16,956M</code> (+46.7% QoQ), but total Compute &amp; Infrastructure jumped +77.5% QoQ (<code>$5,558M &rarr; $9,863M</code>, S-1/A2 pp. 141, 164, 166&ndash;167) as <code>$5.0B</code> of short-term capacity repriced marginal power/compute (e.g., SpaceX Colossus spot leases rising <code>$3.50 &rarr; $5.50/kWh</code>, Letter 5 pp. 100&ndash;103). Post-compute margin therefore compressed by <strong>&minus;10.1 pp</strong> (<code>+51.9% &rarr; +41.8%</code>) despite higher <code>Rev / GW</code>.
+    </div>
+  </section>
+
+  <!-- CHART 3 -->
+  <section class="panel" id="chart3">
+    <div class="panel-header">
+      <div>
+        <div class="panel-num">Chart 3 &bull; Interactive Deconstruction of SALP Figure 38 (Matched Sep 30, 2026)</div>
+        <h2>Deconstructing SALP Figure 38: How Accounting &amp; GW Assumptions Move the 2.13x Gap</h2>
+        <p class="panel-desc">
+          Direct vector extraction from Page 76 proves both bottom-panel <code>Rev / GW</code> series end on <strong>Sep 30, 2026</strong> (<code>$71.0B &divide; 3.00 GW = $23.7B/GW</code> for Anthropic; <code>$50.0B &divide; 4.50 GW = $11.1B/GW</code> for OpenAI). Adjust accounting basis, OpenAI active GW, and Anthropic partner-fee deductions below to stress-test the headline <code>2.13x</code> spread.
+        </p>
+      </div>
+    </div>
+
+    <!-- Basis Selector -->
+    <div class="controls-bar" style="margin-bottom:12px;">
+      <div class="btn-group" role="group" aria-label="Figure 38 Accounting Basis">
+        <span class="ctrl-label">Revenue Basis:</span>
+        <button type="button" class="seg-btn anth-active" data-c3-basis="mixed" aria-pressed="true">SALP Mixed (Anth Gross $71B vs OAI Net $50B)</button>
+        <button type="button" class="seg-btn anth-active" data-c3-basis="net" aria-pressed="false">Net-vs-Net</button>
+        <button type="button" class="seg-btn anth-active" data-c3-basis="gross" aria-pressed="false">Gross-vs-Gross (OAI $69B midpoint)</button>
+      </div>
+    </div>
+
+    <!-- Sliders -->
+    <div class="fig38-controls">
+      <div class="slider-card">
+        <div class="slider-head">
+          <label class="slider-title" for="slider-oai-gw">OpenAI Active GW at Sep 30, 2026</label>
+          <span class="slider-val" id="val-oai-gw">4.5 GW</span>
+        </div>
+        <input type="range" id="slider-oai-gw" min="2.4" max="4.5" step="0.1" value="4.5">
+        <div class="slider-scale">
+          <span>2.4 GW (NBF low)</span>
+          <span>3.0 GW</span>
+          <span>3.5 GW</span>
+          <span>4.5 GW (SALP)</span>
+        </div>
+        <div class="presets-row">
+          <span class="ctrl-label">Presets:</span>
+          <button type="button" class="chip-btn active" data-gw-preset="4.5">SALP 4.5 GW</button>
+          <button type="button" class="chip-btn" data-gw-preset="3.5">Mid 3.5 GW</button>
+          <button type="button" class="chip-btn" data-gw-preset="3.0">Spend-Implied 3.0 GW</button>
+        </div>
+      </div>
+
+      <div class="slider-card">
+        <div class="slider-head">
+          <label class="slider-title" for="slider-anth-fee">Anthropic Cloud Partner-Fee Deduction</label>
+          <span class="slider-val anth" id="val-anth-fee">0.0%</span>
+        </div>
+        <input type="range" class="anth-range" id="slider-anth-fee" min="0" max="15" step="0.1" value="0">
+        <div class="slider-scale">
+          <span>0% (GAAP Gross)</span>
+          <span>12.5% (Est. Low)</span>
+          <span>13.9% (3Q26 S&amp;M&amp;P)</span>
+          <span>15.0%</span>
+        </div>
+        <div class="presets-row">
+          <span class="ctrl-label">Presets:</span>
+          <button type="button" class="chip-btn anth-chip active" data-fee-preset="0">0% Gross</button>
+          <button type="button" class="chip-btn anth-chip" data-fee-preset="12.5">12.5%</button>
+          <button type="button" class="chip-btn anth-chip" data-fee-preset="13.9">13.9% (3Q26 S&amp;M&amp;P)</button>
+          <button type="button" class="chip-btn anth-chip" data-fee-preset="15.0">15.0%</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Readout Strip -->
+    <div class="readout-strip" aria-live="polite">
+      <div class="readout-box">
+        <div class="readout-label">Anthropic Rev / GW</div>
+        <div class="readout-num anth" id="ro-anth-rgw">$23.7B</div>
+        <div class="readout-detail" id="ro-anth-sub">$71.0B ARR &divide; 3.00 GW</div>
+      </div>
+      <div class="readout-box">
+        <div class="readout-label">OpenAI Rev / GW</div>
+        <div class="readout-num oai" id="ro-oai-rgw">$11.1B</div>
+        <div class="readout-detail" id="ro-oai-sub">$50.0B ARR &divide; 4.50 GW</div>
+      </div>
+      <div class="readout-box highlight">
+        <div class="readout-label">Ratio (Anthropic &divide; OpenAI)</div>
+        <div class="readout-num anth" id="ro-ratio">2.13x</div>
+        <div class="readout-detail" id="ro-ratio-sub">SALP Fig 38 baseline</div>
+      </div>
+      <div class="readout-box">
+        <div class="readout-label">Matched Sep 30 ARR Ratio</div>
+        <div class="readout-num" id="ro-arr-ratio">1.42x</div>
+        <div class="readout-detail" id="ro-arr-sub">$71.0B vs $50.0B</div>
+      </div>
+    </div>
+
+    <div id="plot-chart3" class="chart-box compact"></div>
+
+    <!-- Verified 5-Scenario Clickable Table -->
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Verified Sep 30, 2026 Scenario <span style="font-weight:400;color:var(--subtle)">(click any row to load)</span></th>
+            <th class="num">Anth ARR</th>
+            <th class="num">Anth GW</th>
+            <th class="num">Anth Rev/GW</th>
+            <th class="num">OAI ARR</th>
+            <th class="num">OAI GW</th>
+            <th class="num">OAI Rev/GW</th>
+            <th class="num">Ratio</th>
+          </tr>
+        </thead>
+        <tbody id="fig38-table-body">
+          <tr class="clickable-row selected-row" data-scenario="0">
+            <td>1. SALP Figure 38 Headline <span class="badge badge-amber">Mixed</span></td>
+            <td class="num">$71.0B</td><td class="num">3.00 GW</td><td class="num"><strong>$23.7B</strong></td>
+            <td class="num">$50.0B</td><td class="num">4.50 GW</td><td class="num"><strong>$11.1B</strong></td>
+            <td class="num"><strong>2.13x</strong></td>
+          </tr>
+          <tr class="clickable-row" data-scenario="1">
+            <td>2. Net-vs-Net <span class="badge badge-anth">&minus;13.9% 3Q26 S&amp;M&amp;P</span></td>
+            <td class="num">$61.1B</td><td class="num">3.00 GW</td><td class="num"><strong>$20.4B</strong></td>
+            <td class="num">$50.0B</td><td class="num">4.50 GW</td><td class="num"><strong>$11.1B</strong></td>
+            <td class="num"><strong>1.83x</strong></td>
+          </tr>
+          <tr class="clickable-row" data-scenario="2">
+            <td>3. Gross-vs-Gross <span class="badge badge-oai">OAI $69B mid, 4.5 GW</span></td>
+            <td class="num">$71.0B</td><td class="num">3.00 GW</td><td class="num"><strong>$23.7B</strong></td>
+            <td class="num">$69.0B</td><td class="num">4.50 GW</td><td class="num"><strong>$15.3B</strong></td>
+            <td class="num"><strong>1.54x</strong></td>
+          </tr>
+          <tr class="clickable-row" data-scenario="3">
+            <td>4. Gross-vs-Gross + OpenAI 3.5 GW <span class="badge badge-oai">Mid active</span></td>
+            <td class="num">$71.0B</td><td class="num">3.00 GW</td><td class="num"><strong>$23.7B</strong></td>
+            <td class="num">$69.0B</td><td class="num">3.50 GW</td><td class="num"><strong>$19.7B</strong></td>
+            <td class="num"><strong>1.20x</strong></td>
+          </tr>
+          <tr class="clickable-row" data-scenario="4">
+            <td>5. Gross-vs-Gross + OpenAI 3.0 GW <span class="badge badge-sage">Spend-implied</span></td>
+            <td class="num">$71.0B</td><td class="num">3.00 GW</td><td class="num"><strong>$23.7B</strong></td>
+            <td class="num">$69.0B</td><td class="num">3.00 GW</td><td class="num"><strong>$23.0B</strong></td>
+            <td class="num"><strong>1.03x</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="footnote-box">
+      <strong>Vector-Verified Cutoff Discovery (Page 76):</strong> Inspecting PDF vector coordinates with <code>pdfplumber</code> proves both bottom-panel <code>Rev / GW</code> series end at the exact same x-coordinate (<code>x = 266.53 pt</code> = <strong>Sep 30, 2026</strong>), whereas only Anthropic&rsquo;s top-panel ARR extends to Oct 31 (<code>x = 269.92 pt</code>, <code>$81B</code>). Thus SALP&rsquo;s <code>$23.7B/GW</code> equals <strong><code>$71.0B &divide; 3.00 GW</code></strong> (not <code>$81B &divide; 3.42 GW</code>). Top-panel ARR also embeds a 1-month timing mismatch (<code>+$10B</code> / <code>+14.1%</code> MoM in Oct for Anthropic alone) and gross-vs-net accounting asymmetry: Anthropic books CSP marketplace revenue (44% of 9M26 rev) <em>gross</em> as principal (S-1/A2 p. F-16), whereas OpenAI&rsquo;s <code>$50B</code> is <em>net</em> of Microsoft&rsquo;s Azure share (<code>$68B&ndash;$70B</code> grossed up per FT Oct 8 &amp; Axios Sep 29, 2026). OpenAI&rsquo;s <code>4.50 GW</code> by Sep 30 assumes a 2.37x jump in 9 months from <code>1.90 GW</code> at YE25 (vs ~2.4&ndash;3.0 GW Q3 active estimates).
+    </div>
+  </section>
+
+  <!-- CHART 4 (TWO TABS) -->
+  <section class="panel" id="chart4">
+    <div class="panel-header">
+      <div>
+        <div class="panel-num">Chart 4 &bull; Owner-Economics Deep Dive (Two Interactive Views)</div>
+        <h2>Full Margin Ladder &amp; Figure 39 Training-Compute Payback Audit</h2>
+        <p class="panel-desc">
+          Separating inference gross margins, post-compute margins, and operating margins shows why <code>Rev / GW</code> cannot stand in for profitability&mdash;while auditing SALP Figure 39 reveals undisclosed H1 COGS interpolation, 1-quarter lag bias, and a looming 4Q26 payback drop.
+        </p>
+      </div>
+    </div>
+
+    <div class="tabs-bar" role="tablist" aria-label="Chart 4 Views">
+      <button type="button" class="tab-btn" role="tab" id="tab-btn-a" aria-controls="tab-panel-a" aria-selected="true">Tab A &mdash; Full Margin Ladder (FY24&ndash;3Q26)</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-btn-b" aria-controls="tab-panel-b" aria-selected="false">Tab B &mdash; Figure 39 Payback Sensitivity (2Q25&ndash;4Q26E)</button>
+    </div>
+
+    <!-- TAB A -->
+    <div class="tab-panel active" id="tab-panel-a" role="tabpanel" aria-labelledby="tab-btn-a">
+      <div class="controls-bar">
+        <div class="btn-group" role="group" aria-label="Margin Ladder Period">
+          <span class="ctrl-label">Period View:</span>
+          <button type="button" class="seg-btn anth-active" data-c4a="latest26" aria-pressed="true">3Q26 &amp; 9M26 / FY26E</button>
+          <button type="button" class="seg-btn anth-active" data-c4a="q2_26" aria-pressed="false">2Q26</button>
+          <button type="button" class="seg-btn anth-active" data-c4a="fy25" aria-pressed="false">FY2025 Audited</button>
+          <button type="button" class="seg-btn anth-active" data-c4a="fy24" aria-pressed="false">FY2024 Audited</button>
+        </div>
+        <div class="live-pill" id="c4a-badge">3Q26 Op Margin: Anthropic &minus;3.3% GAAP (+14.5% Adj.) vs OpenAI &minus;109.0%</div>
+      </div>
+
+      <div id="plot-chart4a" class="chart-box"></div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Margin Metric (Anthropic vs. OpenAI)</th>
+              <th class="num">FY2024</th>
+              <th class="num">FY2025</th>
+              <th class="num">2Q26</th>
+              <th class="num">3Q26</th>
+              <th class="num">9M26 / FY26E</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge badge-anth">Anthropic</span> GAAP Gross Margin (Note 8 COGS)</td>
+              <td class="num neg">&minus;94.8%</td>
+              <td class="num pos">+39.5%</td>
+              <td class="num"><em>+87.2%*</em></td>
+              <td class="num pos"><strong>+85.7%</strong></td>
+              <td class="num pos"><strong>+85.5%</strong> <span style="color:var(--subtle)">(9M26)</span></td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-oai">OpenAI</span> Audited GAAP Gross Margin (COR)</td>
+              <td class="num pos">+28.4%</td>
+              <td class="num pos">+42.6%<sup>&dagger;</sup></td>
+              <td class="num" style="color:var(--subtle)">N/D</td>
+              <td class="num" style="color:var(--subtle)">N/D</td>
+              <td class="num pos">+59.7% <span style="color:var(--subtle)">(FY26E inf)</span></td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-anth">Anthropic</span> Post-Compute Margin <code>(Rev&minus;Comp)/Rev</code></td>
+              <td class="num neg">&minus;553.4%</td>
+              <td class="num neg">&minus;59.8%</td>
+              <td class="num pos"><strong>+51.9%</strong></td>
+              <td class="num pos"><strong>+41.8%</strong></td>
+              <td class="num pos"><strong>+43.4%</strong> <span style="color:var(--subtle)">(9M26)</span></td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-oai">OpenAI</span> Post-Compute Margin <code>(Rev&minus;Comp)/Rev</code></td>
+              <td class="num neg">&minus;56.8%</td>
+              <td class="num neg">&minus;24.7%</td>
+              <td class="num" style="color:var(--subtle)">N/D</td>
+              <td class="num" style="color:var(--subtle)">N/D</td>
+              <td class="num neg"><strong>&minus;42.9%</strong> <span style="color:var(--subtle)">(FY26E)</span></td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-anth">Anthropic</span> Adjusted Operating Margin (ex-SBC/don./Bartz)</td>
+              <td class="num neg">&minus;722.3%</td>
+              <td class="num neg">&minus;105.9%</td>
+              <td class="num pos"><strong>+19.3%</strong></td>
+              <td class="num pos"><strong>+14.5%</strong></td>
+              <td class="num pos"><strong>+12.3%</strong> <span style="color:var(--subtle)">(9M26)</span></td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-anth">Anthropic</span> GAAP Operating Margin</td>
+              <td class="num neg">&minus;772.0%</td>
+              <td class="num neg">&minus;175.8%</td>
+              <td class="num pos"><strong>+8.4%</strong></td>
+              <td class="num neg"><strong>&minus;3.3%</strong></td>
+              <td class="num neg"><strong>&minus;3.8%</strong> <span style="color:var(--subtle)">(9M26)</span></td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-oai">OpenAI</span> Operating Margin (Audited FY24&ndash;25; WSJ Adj. 2Q&ndash;3Q26)</td>
+              <td class="num neg">&minus;237.3%</td>
+              <td class="num neg">&minus;160.1%</td>
+              <td class="num neg"><strong>&minus;150.7%</strong></td>
+              <td class="num neg"><strong>&minus;109.0%</strong></td>
+              <td class="num" style="color:var(--subtle)">N/D</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="insight-grid">
+        <div class="insight-card">
+          <h4>Non-Compute OpEx Breaks &ldquo;Rev/GW &rArr; Margins&rdquo;</h4>
+          On 3Q26 annualized actuals at <code>3.00 GW</code>: Revenue = <code>$22.61B/GW</code>, Compute = <code>&minus;$13.15B/GW</code> (<code>$9.46B/GW</code> post-compute), but Non-Compute OpEx = <strong><code>&minus;$10.21B/GW</code></strong> (Personnel <code>$2.28B</code>, S&amp;M&amp;P <code>$3.15B</code>, Other/Donation <code>$4.78B</code>) &rarr; <strong>GAAP OpInc = <code>&minus;$0.76B/GW</code> (&minus;3.3%)</strong> and <strong>Adj. OpInc = <code>+$3.28B/GW</code> (+14.5%)</strong>&mdash;far below SALP&rsquo;s <code>$10B/GW</code> (42%) post-compute framing.
+        </div>
+        <div class="insight-card">
+          <h4>9M26 Positive FCF &mdash; Owner-Earnings Audit</h4>
+          Standard FCF (<code>CFO &minus; CapEx</code>) is genuinely positive: <strong><code>+$5,644M</code></strong> in 9M26 (<code>+$2,197M</code> in 3Q26). Yet subtracting lease prepayments (<code>&minus;$1,955M</code>), finance-lease principal (<code>&minus;$88M</code>), and SBC (<code>&minus;$3,255M</code>) leaves <strong><code>+$346M</code></strong>&mdash;and stripping <code>$2,359M</code> of interest income on raised equity cash turns core ex-SBC FCF to <strong><code>&minus;$2,013M</code></strong>.
+        </div>
+      </div>
+      <div class="footnote-box" style="margin-top:12px;">
+        *Anthropic 2Q26 GAAP GM (<code>87.2%</code>) relies on SALP&rsquo;s undisclosed OpEx-allocated H1 COGS split (3Q26 <code>85.7%</code> and 9M26 <code>85.5%</code> are exact Note 8 derivations). &dagger;OpenAI FY25 audited GAAP GM is <code>42.6%</code> (<em>The Information</em> reported <code>33%</code> total / <code>70%</code> paid-user compute). OpenAI 2Q26 (<code>&minus;$10.1B / $6.7B</code>) and 3Q26 (<code>&minus;$10.9B / $10.0B</code>) operating margins from WSJ (Nov 10, 2026).
+      </div>
+    </div>
+
+    <!-- TAB B -->
+    <div class="tab-panel" id="tab-panel-b" role="tabpanel" aria-labelledby="tab-btn-b">
+      <div class="controls-bar">
+        <div class="series-toggles" id="c4b-toggles" aria-label="Chart 4B series visibility">
+          <span class="ctrl-label">Payback Series:</span>
+          <button type="button" class="toggle-pill" data-c4b-series="0" aria-pressed="true"><span class="dot" style="background:#c2591a"></span>SALP Lagged (OpEx-Alloc)</button>
+          <button type="button" class="toggle-pill" data-c4b-series="1" aria-pressed="true"><span class="dot" style="background:#1e5aa8"></span>Lagged (Rev-Alloc &mdash; No Peak)</button>
+          <button type="button" class="toggle-pill" data-c4b-series="2" aria-pressed="true"><span class="dot" style="background:#2b6e58"></span>Lagged Ex-S&amp;M&amp;P</button>
+          <button type="button" class="toggle-pill" data-c4b-series="3" aria-pressed="true"><span class="dot" style="background:#6b655e"></span>Same-Quarter (Zero Lag)</button>
+          <button type="button" class="toggle-pill" data-c4b-series="4" aria-pressed="true"><span class="dot" style="background:#b42318"></span>4Q26E Cliff (2.33x&ndash;2.59x)</button>
+        </div>
+      </div>
+
+      <div id="plot-chart4b" class="chart-box tall"></div>
+
+      <div class="insight-grid">
+        <div class="insight-card">
+          <h4>1. Undisclosed H1 COGS Interpolation</h4>
+          Anthropic reports <strong>zero standalone quarterly COGS</strong> (only H1, 9M, FY in Note 8). SALP split H1 2025 &amp; H1 2026 COGS by <strong>quarterly Total OpEx share</strong> (reproduced to <code>&plusmn;0.0004x</code> across all 6 points). Only <code>4Q25 (0.84x)</code> is 100% exact. Allocating H1 COGS by <em>revenue share</em> eliminates the 2Q26 peak altogether (<code>3.66x &rarr; 3.75x</code>)!
+        </div>
+        <div class="insight-card">
+          <h4>2. Hypergrowth Lag &amp; S&amp;M&amp;P Exclusion</h4>
+          Dividing 2.4x hypergrowth GP by prior-quarter training compute mechanically inflates payback (3Q26: <strong><code>3.56x</code> lagged vs <code>1.95x</code> same-quarter</strong>). Deducting S&amp;M&amp;P partner fees lowers lagged payback to <code>3.19x</code> (2Q26) and <code>2.98x</code> (3Q26). Zero-interpolation 9M26 same-period payback = <code>2.03x</code> (cumulative 2Q model-life payback = <code>2.21x</code> in 3Q26).
+        </div>
+        <div class="insight-card">
+          <h4>3. Looming 4Q26E Cliff &amp; Denominator Mix</h4>
+          3Q26&rsquo;s <code>$5.0B</code> short-term compute surge pushed implied training compute up +82% QoQ (<code>$4,075M &rarr; $7,431M</code>). That spike hits the lagged denominator in <strong>4Q26</strong>, compressing payback to <strong><code>2.33x&ndash;2.59x</code></strong> (at <code>$20.25B&ndash;$22.5B</code> Q4 rev &amp; 85.7% GM). Offsetting bias: <code>Compute &minus; COGS</code> bundles internal Claude usage (<code>13%</code> of 3Q26 compute = <code>$420M/mo</code>) and free-tier inference.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: SOURCES & DATA AVAILABILITY TABLE -->
+  <section class="panel" id="sources">
+    <div class="panel-header">
+      <div>
+        <div class="panel-num">Section 5 &bull; Data-Availability Audit &amp; Primary Source Registry</div>
+        <h2>OpenAI <code>$ Compute</code> vs. <code>GW</code> Data Availability (As of Nov 24, 2026)</h2>
+        <p class="panel-desc">
+          Testing the hypothesis that SALP had no choice but to use <code>Rev / GW</code>: across 2024&ndash;2025, OpenAI dollar compute was actually better documented and audited than GW; in 2026, neither lab discloses GW while dollar anchors exist for both.
+        </p>
+      </div>
+    </div>
+
+    <div class="table-wrap" style="margin-top:6px;">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:130px;">Period</th>
+            <th>OpenAI <code>$ Compute</code> Availability</th>
+            <th>OpenAI <code>GW</code> Availability</th>
+            <th style="width:175px;">Better Documented?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>2023</strong></td>
+            <td>No leaked 2023 OpenAI dollar compute spend figure (<code>N/D</code>).</td>
+            <td><strong><code>0.20 GW</code></strong> year-end IT power explicitly disclosed by CFO Sarah Friar (Jan 18, 2026 blog).</td>
+            <td><span class="badge badge-oai">GW Better</span></td>
+          </tr>
+          <tr>
+            <td><strong>2024&ndash;2025</strong></td>
+            <td><strong>Audited GAAP financials leaked</strong> (FT / Zitron, Jun 2026): Revenue (<code>$3.70B</code> / <code>$13.07B</code>), Cost of Revenue (<code>$2.65B</code> / <code>$7.50B</code>), R&amp;D (<code>$7.81B</code> / <code>$19.18B</code>), Operating Loss (<code>&minus;$8.78B</code> / <code>&minus;$20.92B</code>), and <code>$17.2B</code> paid to Microsoft; plus <em>The Information</em> compute splits (<code>$5.8B</code> FY24 / <code>$16.3B</code> FY25) &amp; Epoch AI CSV.</td>
+            <td>Year-end IT power only (<code>0.60 GW</code> YE24; <code>1.90 GW</code> YE25 per Friar blog &amp; Epoch AI). Zero quarterly GW figures, zero utilization disclosure, and zero facility-vs-IT PUE breakdown in SALP Letter 5.</td>
+            <td><span class="badge badge-sage">$ Compute Better &amp; Audited</span></td>
+          </tr>
+          <tr>
+            <td><strong>2026<br>(Q1&ndash;Q3 &amp; FY26E)</strong></td>
+            <td>No quarterly GAAP compute filing, <strong>but strong dollar anchors exist</strong>: booked quarterly revenue (<code>$5.7B</code> Q1, <code>$6.7B</code> Q2, <code>$10.0B</code> Q3; <code>$22.4B</code> 9M26), Q2/Q3 operating losses (<code>&minus;$10.1B</code> / <code>&minus;$10.9B</code>, WSJ Nov 10), Microsoft <code>$10.0B</code> Q3 OpenAI billing (10-Q Oct 28), and Greg Brockman&rsquo;s sworn <strong><code>$50B</code> FY26 compute forecast</strong> (Reuters May 5, 2026).</td>
+            <td><strong>Undisclosed for BOTH labs.</strong> OpenAI stopped disclosing GW after YE25 (<code>1.9 GW</code>); Anthropic S-1/A contains <strong>0 mentions</strong> of GW or MW. SALP&rsquo;s <code>4.50 GW</code> OpenAI Sep 30 denominator is an unverified upper-extreme guess (vs <code>~2.4&ndash;3.0 GW</code> spend-implied active Q3 estimates).</td>
+            <td><span class="badge badge-amber">Both Est.; GW More Opaque</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sources-grid">
+      <div class="source-group">
+        <h3>Anthropic SEC EDGAR Filings (CIK 0002130357)</h3>
+        <ul class="source-list">
+          <li>
+            <a href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm" target="_blank" rel="noopener noreferrer">Form S-1/A No. 2 (Nov 10, 2026)</a>
+            <span class="source-note">Cited by SALP Fig 44. Quarterly P&amp;L (pp. 164, 167), Rev/Compute chart (p. 141), Oct 31 $81B &amp; Sep 30 $71B ARR (p. 203), Gross CSP accounting (pp. F-16, F-21), Note 8 COGS 9M25/FY25/9M26 (p. F-40), Cash flows (p. F-13).</span>
+          </li>
+          <li>
+            <a href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026067168/anthropicpbc-sx1.htm" target="_blank" rel="noopener noreferrer">Original Form S-1 (Oct 26, 2026)</a>
+            <span class="source-note">6M25 ($1,019M) &amp; 6M26 ($2,380M) Note 8 Cost of Revenue (p. F-39) and 6M cash flows (p. F-13).</span>
+          </li>
+          <li>
+            <a href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074338/anthropicpbc-sx1ax3.htm" target="_blank" rel="noopener noreferrer">Form S-1/A No. 3 (Nov 17, 2026)</a> &amp;
+            <a href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm" target="_blank" rel="noopener noreferrer">Final Prospectus 424B4 (Nov 19, 2026)</a>
+            <span class="source-note">100% identical historical financials across all amendments; zero GW/MW disclosures.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="source-group">
+        <h3>OpenAI Primary Disclosures &amp; Financial Reporting</h3>
+        <ul class="source-list">
+          <li>
+            <a href="https://openai.com/index/a-business-that-scales-with-the-value-of-intelligence/" target="_blank" rel="noopener noreferrer">OpenAI CFO Sarah Friar Blog (Jan 18, 2026)</a>
+            <span class="source-note">Official IT-power capacity (0.2 GW FY23, 0.6 GW FY24, 1.9 GW FY25) and ARR milestones.</span>
+          </li>
+          <li>
+            <a href="https://openai.com/index/next-phase-of-microsoft-partnership/" target="_blank" rel="noopener noreferrer">OpenAI&ndash;Microsoft Amended Partnership (Apr 27, 2026)</a>
+            <span class="source-note">Documents cloud revenue-share structure driving OpenAI&rsquo;s net revenue reporting.</span>
+          </li>
+          <li>
+            <a href="https://www.reuters.com/technology/openai-projects-50-billion-spending-computing-power-this-year-brockman-says-2026-05-05/" target="_blank" rel="noopener noreferrer">Reuters &mdash; Greg Brockman $50B FY26 Compute Testimony (May 5, 2026)</a>
+            <span class="source-note">Sworn projection of $50B FY2026 compute spend (paired with Bloomberg $35B FY26E rev).</span>
+          </li>
+          <li>
+            <a href="https://www.ft.com/content/b66a9858-f8fb-46cb-b506-44bfe26fca2a" target="_blank" rel="noopener noreferrer">Financial Times (Oct 8, 2026)</a> &amp;
+            <a href="https://www.axios.com/2026/09/29/scoop-openais-annual-recurring-revenue-nears-70b" target="_blank" rel="noopener noreferrer">Axios (Sep 29, 2026)</a>
+            <span class="source-note">OpenAI ~$50B Sep 30 net ARR vs ~$68B&ndash;$70B grossed-up for unshared cloud revenue.</span>
+          </li>
+          <li>
+            <a href="https://www.wheresyoured.at/exclusive-openai-financials/" target="_blank" rel="noopener noreferrer">Audited FY24&ndash;FY25 OpenAI Financials (FT / Zitron, Jun 2026)</a>
+            <span class="source-note">Plus WSJ Q2&ndash;Q3 2026 rev &amp; op losses (Nov 10, 2026), Microsoft Q3 10-Q ($10.0B billing, Oct 28), and <em>The Information</em> (Oct 9, 2024 &amp; Feb 20, 2026).</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="source-group">
+        <h3>SALP Letter 5, Epoch AI &amp; Independent Audits</h3>
+        <ul class="source-list">
+          <li>
+            <strong>Situational Awareness LP Letter 5 (Nov 24, 2026)</strong>
+            <span class="source-note">Pages 10 (fn 4), 20, 41&ndash;42, 49, 75&ndash;78 (Figs 38&ndash;41), 92 (Fig 49), 98&ndash;104 (Fig 51 &amp; $/kWh), 151. PDF vector coordinates verified via <code>pdfplumber</code>.</span>
+          </li>
+          <li>
+            <a href="https://epoch.ai/data/ai_companies_revenue_reports.csv" target="_blank" rel="noopener noreferrer">Epoch AI Revenue CSV</a> &bull;
+            <a href="https://epoch.ai/data/ai_companies_compute_spend.csv" target="_blank" rel="noopener noreferrer">Compute Spend CSV</a> &bull;
+            <a href="https://epoch.ai/latest/introducing-the-ai-chip-users-explorer" target="_blank" rel="noopener noreferrer">Chip Users Explorer</a>
+            <span class="source-note"><a href="https://github.com/epoch-research/ai-compute-users/blob/main/docs/frontier-lab-compute-modeling-summary.md" target="_blank" rel="noopener noreferrer">Frontier Lab Compute Modeling Summary</a> (IT vs facility PUE 30&ndash;40% swing; FY24 $6.8B amort.-adj.).</span>
+          </li>
+          <li>
+            <a href="https://www.finrep.ai/blog/anthropic-s-1-revenue-recognition-gross-vs-net-cloud-partners" target="_blank" rel="noopener noreferrer">Finrep (Gross vs. Net Cloud Partners)</a> &bull;
+            <a href="https://www.refine.ink/blog/situational-awareness-lp-q3-2026-letter" target="_blank" rel="noopener noreferrer">Refine (SALP L5 Critique)</a> &bull;
+            <a href="https://nextbigfuture.substack.com/p/weekly-tracking-ai-gigawatts-revenue" target="_blank" rel="noopener noreferrer">NextBigFuture / SemiAnalysis GW Tracking</a>
+            <span class="source-note">Independent accounting &amp; active Q3 GW cross-checks (~2.4&ndash;3.0 GW OpenAI active Q3).</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Built from verified primary-filing datasets (zero invented figures). All booked GAAP revenue, exit ARR, gross/net bases, and actual/forecast series are explicitly separated.</span>
+    <span class="mono">slug: salp-l5-openai-anthropic-compute</span>
+  </footer>
+
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  const COLORS = {
+    anth: '#c2591a',
+    anthLight: '#e08a52',
+    oai: '#1e5aa8',
+    oaiLight: '#5a8fd4',
+    sage: '#2b6e58',
+    crimson: '#b42318',
+    gray: '#6b655e',
+    grid: '#ece8e1',
+    text: '#1c1917',
+    muted: '#57534e',
+    bg: '#ffffff'
+  };
+
+  const PLOT_CONFIG = {
+    responsive: true,
+    displayModeBar: true,
+    displaylogo: false,
+    modeBarButtonsToRemove: ['lasso2d', 'select2d', 'autoScale2d', 'toggleSpikelines']
+  };
+
+  const BASE_FONT = { family: 'Inter, -apple-system, sans-serif', size: 12, color: COLORS.text };
+
+  /* =========================================================================
+   * CHART 1: Revenue per $ of Compute (FY23-2026)
+   * ========================================================================= */
+  const C1_X = ['FY2023', 'FY2024', 'FY2025', '2026<br>(Anth 9M26 Act. | OAI FY26E)'];
+
+  const C1_MODES = {
+    net_est: {
+      anthName: 'Anthropic (Net of Est. Partner Fees)',
+      anthY: [0.09, 0.15, 0.58, 1.50],
+      anthText: ['~0.09x', '~0.15x', '~0.58x', '~1.50x'],
+      anthHover: [
+        'FY2023 Anthropic (Est. Net)<br>Rev / $ Compute: ~0.09x<br>GAAP Rev: $41M | Compute: $433M<br>Source: S-1/A2 p. F-7',
+        'FY2024 Anthropic (Est. Net)<br>Rev / $ Compute: ~0.15x<br>GAAP Rev: $386M | Compute: $2,522M<br>Source: S-1/A2 p. F-7',
+        'FY2025 Anthropic (Est. Net)<br>Rev / $ Compute: ~0.58x<br>Est. Net Rev / $7,326M Compute<br>Source: S-1/A2 p. F-7',
+        '9M26 Actual Anthropic (Est. Net)<br>Rev / $ Compute: ~1.50x<br>Less ~$5.0B est. partner fees / $18.81B Compute<br>Implied Net Post-Compute Margin: +33.3%'
+      ],
+      summary: '2026 Ratio: Anthropic ~1.50x vs OpenAI ~0.70x (E) \u2192 2.14x Lead',
+      note: '<strong>Apples-to-Apples Net Basis (Default):</strong> Deducts estimated cloud-partner revenue-share fees from Anthropic (<code>~$5.0B</code> in 9M26, ~90% of S&amp;M&amp;P, yielding <code>~1.50x</code>) so both labs are compared net of unshared CSP marketplace fees. OpenAI FY2023 dollar compute is undisclosed (<code>N/D</code>). OpenAI FY24 (<code>0.64x</code>; <code>0.54x</code> at Epoch\u2019s <code>$6.8B</code> amort.-adj. compute) and FY25 (<code>0.80x</code>; <code>0.76x</code> vs <code>$17.2B</code> paid to Microsoft) pair audited GAAP revenue (FT/Zitron) with <em>The Information</em> compute spend. OpenAI <strong>FY26E (hatched)</strong> pairs Bloomberg\u2019s <code>$35.0B</code> revenue estimate with President Greg Brockman\u2019s sworn <code>$50.0B</code> compute forecast (Reuters, May 5, 2026).'
+    },
+    gross: {
+      anthName: 'Anthropic (Reported GAAP Gross)',
+      anthY: [0.09, 0.15, 0.63, 1.77],
+      anthText: ['0.09x', '0.15x', '0.63x', '1.77x'],
+      anthHover: [
+        'FY2023 Anthropic (GAAP Gross)<br>Rev / $ Compute: 0.09x<br>$41M / $433M<br>Source: S-1/A2 p. F-7',
+        'FY2024 Anthropic (GAAP Gross)<br>Rev / $ Compute: 0.15x<br>$386M / $2,522M<br>Post-Compute Margin: -553.4%',
+        'FY2025 Anthropic (GAAP Gross)<br>Rev / $ Compute: 0.63x<br>$4,585M / $7,326M<br>Post-Compute Margin: -59.8%',
+        '9M26 Actual Anthropic (GAAP Gross)<br>Rev / $ Compute: 1.77x<br>$33.24B / $18.81B<br>Post-Compute Margin: +43.4%'
+      ],
+      summary: '2026 Ratio: Anthropic 1.77x Gross vs OpenAI ~0.70x Net (E) \u2192 2.53x (Mixed Basis)',
+      note: '<strong>Reported Gross vs. Net Basis:</strong> Shows Anthropic\u2019s unadjusted GAAP revenue (which recognizes 44% CSP marketplace sales <em>gross</em> as principal under ASC 606, S-1/A2 p. F-16) against OpenAI\u2019s <em>net</em> revenue (after unshared Azure partner revenue). This mixed basis widens Anthropic\u2019s 2026 ratio from <code>~1.50x</code> to <code>1.77x</code> (<code>+43.4%</code> gross post-compute margin).'
+    },
+    net_smp: {
+      anthName: 'Anthropic (Exact Net of All S&M&P)',
+      anthY: [0.09, 0.14, 0.55, 1.47],
+      anthText: ['0.09x', '0.14x', '0.55x', '1.47x'],
+      anthHover: [
+        'FY2023 Anthropic (Exact Net of S&M&P)<br>Rev / $ Compute: 0.09x<br>Source: S-1/A2 p. F-7',
+        'FY2024 Anthropic (Exact Net of S&M&P)<br>Rev / $ Compute: 0.14x<br>Source: S-1/A2 p. F-7',
+        'FY2025 Anthropic (Exact Net of S&M&P)<br>Rev / $ Compute: 0.55x<br>Source: S-1/A2 p. F-7',
+        '9M26 Actual Anthropic (Exact Net of All S&M&P)<br>Rev / $ Compute: 1.47x<br>$27.71B ($33.24B \u2212 $5.53B S&M&P) / $18.81B Compute<br>Conservative lower bound (strips 100% of S&M&P)'
+      ],
+      summary: '2026 Ratio: Anthropic 1.47x Exact Net-of-S&M&P vs OpenAI ~0.70x (E) \u2192 2.10x Lead',
+      note: '<strong>Exact Net of All S&amp;M&amp;P (Conservative Floor):</strong> Subtracts 100% of Anthropic\u2019s GAAP <code>Sales, marketing, and partnerships</code> expense (<code>$5,529M</code> in 9M26 = 16.6% of rev) directly from revenue&mdash;an exact, zero-assumption floor. Even under this harshest treatment, Anthropic earns <code>1.47x</code> (<code>$27.71B &divide; $18.81B</code>), more than double OpenAI\u2019s <code>~0.70x</code> FY26E forecast.'
+    }
+  };
+
+  let currentC1Mode = 'net_est';
+  let currentC4AMode = 'latest26';
+
+  function isNarrowScreen() {
+    return window.innerWidth < 600;
+  }
+
+  function getPlotConfig() {
+    return Object.assign({}, PLOT_CONFIG, { displayModeBar: !isNarrowScreen() });
+  }
+
+  function renderChart1(modeKey) {
+    currentC1Mode = modeKey;
+    const m = C1_MODES[modeKey];
+    const narrow = isNarrowScreen();
+    const xCats = narrow ? ['FY23', 'FY24', 'FY25', '2026<br>(9M26 | FY26E)'] : C1_X;
+
+    document.getElementById('c1-summary').textContent = m.summary;
+    document.getElementById('c1-note').innerHTML = m.note;
+
+    const traceAnth = {
+      type: 'bar',
+      name: narrow ? m.anthName.replace('Anthropic ', 'Anth ') : m.anthName,
+      x: xCats,
+      y: m.anthY,
+      text: m.anthText,
+      textposition: 'outside',
+      textfont: { family: 'JetBrains Mono, monospace', size: narrow ? 10 : 12, color: COLORS.anth },
+      hovertext: m.anthHover,
+      hoverinfo: 'text',
+      marker: {
+        color: COLORS.anth,
+        line: { color: '#9a4310', width: 1 }
+      }
+    };
+
+    const traceOai = {
+      type: 'bar',
+      name: narrow ? 'OpenAI (Net)' : 'OpenAI (Net of Unshared Cloud Rev)',
+      x: xCats,
+      y: [null, 0.64, 0.80, 0.70],
+      text: ['', '0.64x', '0.80x', narrow ? '~0.70x' : '~0.70x (E)'],
+      textposition: 'outside',
+      textfont: { family: 'JetBrains Mono, monospace', size: narrow ? 10 : 12, color: COLORS.oai },
+      hovertext: [
+        'FY2023 OpenAI: N/D (no leaked 2023 $ compute)',
+        'FY2024 OpenAI (Audited Net)<br>Rev / $ Compute: 0.64x ($3.70B / $5.80B)<br>Post-Compute Margin: \u221256.8%<br>Note: 0.54x at $6.8B Epoch amort.-adj.',
+        'FY2025 OpenAI (Audited Net)<br>Rev / $ Compute: 0.80x ($13.07B / $16.30B)<br>Post-Compute Margin: \u221224.7%<br>Note: 0.76x vs $17.2B paid to Microsoft',
+        'FY2026E OpenAI FORECAST (Hatched)<br>Rev / $ Compute: ~0.70x (E)<br>$35.0B Bloomberg Rev E \u00f7 $50.0B Brockman Compute E<br>Implied Post-Compute Margin: \u221242.9%'
+      ],
+      hoverinfo: 'text',
+      marker: {
+        color: [COLORS.oai, COLORS.oai, COLORS.oai, '#3b73bd'],
+        line: { color: '#15427d', width: 1.2 },
+        pattern: {
+          shape: ['', '', '', '/'],
+          fgcolor: '#ffffff',
+          bgcolor: COLORS.oai,
+          size: 8,
+          solidity: 0.45
+        }
+      }
+    };
+
+    const layout = {
+      font: BASE_FONT,
+      barmode: 'group',
+      bargap: 0.28,
+      bargroupgap: 0.10,
+      paper_bgcolor: COLORS.bg,
+      plot_bgcolor: COLORS.bg,
+      margin: narrow ? { t: 54, r: 12, b: 64, l: 44 } : { t: 54, r: 24, b: 64, l: 58 },
+      yaxis: {
+        title: { text: narrow ? 'Rev \u00f7 Compute (x)' : 'Booked Revenue \u00f7 Total Compute Spend (x)', standoff: 8 },
+        range: [0, 2.15],
+        dtick: 0.5,
+        ticksuffix: 'x',
+        gridcolor: COLORS.grid,
+        zeroline: true,
+        zerolinecolor: '#d4cfc5'
+      },
+      xaxis: {
+        tickfont: { size: narrow ? 10.5 : 12, color: COLORS.text }
+      },
+      legend: {
+        orientation: 'h',
+        x: 0,
+        y: 1.16,
+        font: { size: narrow ? 10.5 : 12 }
+      },
+      shapes: [
+        {
+          type: 'line',
+          xref: 'paper',
+          x0: 0,
+          x1: 1,
+          yref: 'y',
+          y0: 1.0,
+          y1: 1.0,
+          line: { color: COLORS.sage, width: 2, dash: 'dash' }
+        }
+      ],
+      annotations: [
+        {
+          xref: 'paper',
+          x: 0.01,
+          yref: 'y',
+          y: 1.04,
+          xanchor: 'left',
+          yanchor: 'bottom',
+          text: narrow ? '<b>1.0x Breakeven</b>' : '<b>1.0x Compute Breakeven</b> (Post-Compute Margin = 0%)',
+          showarrow: false,
+          font: { family: 'JetBrains Mono, monospace', size: narrow ? 10 : 11, color: COLORS.sage },
+          bgcolor: 'rgba(255,255,255,0.88)',
+          borderpad: 3
+        },
+        {
+          x: xCats[0],
+          y: 0.16,
+          xshift: narrow ? 18 : 28,
+          text: 'OAI: N/D',
+          showarrow: false,
+          font: { family: 'JetBrains Mono, monospace', size: narrow ? 9.5 : 10.5, color: '#8a837a' }
+        },
+        {
+          x: xCats[3],
+          y: narrow ? 0.86 : 0.90,
+          xshift: narrow ? 16 : 36,
+          text: narrow ? '<b>FY26E</b>' : '<b>FORECAST</b><br>($35B / $50B)',
+          showarrow: true,
+          arrowhead: 2,
+          arrowsize: 0.8,
+          arrowwidth: 1.2,
+          arrowcolor: COLORS.oai,
+          ax: 0,
+          ay: narrow ? -26 : -34,
+          font: { family: 'JetBrains Mono, monospace', size: narrow ? 9.5 : 10.5, color: COLORS.oai },
+          bgcolor: '#edf4fc',
+          bordercolor: '#b8d1ee',
+          borderwidth: 1,
+          borderpad: 4
+        }
+      ],
+      hoverlabel: { bgcolor: '#1c1917', font: { color: '#faf9f6', size: 12 } }
+    };
+
+    Plotly.react('plot-chart1', [traceAnth, traceOai], layout, getPlotConfig());
+  }
+
+  /* =========================================================================
+   * CHART 2: Q3 2026 Divergence (Anthropic 1Q25-3Q26)
+   * ========================================================================= */
+  const C2_Q = ['1Q25', '2Q25', '3Q25', '4Q25', '1Q26', '2Q26', '3Q26'];
+  const C2_REV = [376, 787, 1382, 2040, 4731, 11555, 16956];
+  const C2_COMP = [944, 1390, 2047, 2945, 3387, 5558, 9863];
+  const C2_PCM = ['\u2212151.1%', '\u221276.6%', '\u221248.1%', '\u221244.4%', '+28.4%', '+51.9%', '+41.8%'];
+
+  const C2_DATA = [
+    {
+      name: 'Gross Rev/$ Compute (L)',
+      x: C2_Q,
+      y: [0.40, 0.57, 0.68, 0.69, 1.40, 2.08, 1.72],
+      yaxis: 'y',
+      mode: 'lines+markers+text',
+      text: ['0.40x', '', '', '', '1.40x', '2.08x', '1.72x'],
+      textposition: ['top center', 'top center', 'top center', 'top center', 'top left', 'top center', 'top right'],
+      textfont: { family: 'JetBrains Mono, monospace', size: 11, color: COLORS.anth },
+      line: { color: COLORS.anth, width: 3 },
+      marker: { size: 8, color: COLORS.anth, line: { color: '#ffffff', width: 1.5 } },
+      customdata: C2_Q.map((q, i) => [C2_REV[i], C2_COMP[i], C2_PCM[i]]),
+      hovertemplate: '<b>%{x} Gross Rev / $ Compute</b><br>Ratio: <b>%{y:.2f}x</b><br>GAAP Rev: $%{customdata[0]:,}M | Compute: $%{customdata[1]:,}M<br>Post-Compute Margin: %{customdata[2]}<extra></extra>'
+    },
+    {
+      name: 'Net-of-S&M&P Rev/$ (L)',
+      x: C2_Q,
+      y: [0.37, 0.50, 0.58, 0.61, 1.09, 1.69, 1.48],
+      yaxis: 'y',
+      mode: 'lines+markers+text',
+      text: ['', '', '', '', '', '1.69x', '1.48x'],
+      textposition: ['bottom center', 'bottom center', 'bottom center', 'bottom center', 'bottom center', 'bottom center', 'bottom right'],
+      textfont: { family: 'JetBrains Mono, monospace', size: 10.5, color: '#b86228' },
+      line: { color: COLORS.anthLight, width: 2.2, dash: 'dot' },
+      marker: { size: 6.5, color: COLORS.anthLight, symbol: 'diamond' },
+      hovertemplate: '<b>%{x} Net-of-S&M&P Rev / $ Compute</b><br>Ratio: <b>%{y:.2f}x</b><extra></extra>'
+    },
+    {
+      name: 'SALP Rev/GW ($B, R)',
+      x: C2_Q,
+      y: [4.35, 5.38, 5.36, 6.00, 14.57, 21.57, 23.67],
+      yaxis: 'y2',
+      mode: 'lines+markers+text',
+      text: ['', '', '', '$6.0B', '', '', '$23.7B'],
+      textposition: ['top center', 'top center', 'top center', 'bottom center', 'bottom right', 'bottom right', 'top center'],
+      textfont: { family: 'JetBrains Mono, monospace', size: 11, color: COLORS.oai },
+      line: { color: COLORS.oai, width: 3 },
+      marker: { size: 8, color: COLORS.oai, symbol: 'square', line: { color: '#ffffff', width: 1.5 } },
+      hovertemplate: '<b>%{x} SALP Rev / GW</b><br><b>$%{y:.2f}B / GW</b> (Fig 40 vector)<extra></extra>'
+    },
+    {
+      name: 'SALP Cost/GW ($B, R)',
+      x: C2_Q,
+      y: [10.92, 9.50, 7.94, 8.66, 10.43, 10.37, 13.76],
+      yaxis: 'y2',
+      mode: 'lines+markers+text',
+      text: ['$10.9B', '', '$7.9B', '', '', '$10.4B', ''],
+      textposition: ['bottom right', 'top center', 'top center', 'top center', 'top center', 'bottom center', 'bottom left'],
+      textfont: { family: 'JetBrains Mono, monospace', size: 10.5, color: COLORS.crimson },
+      line: { color: COLORS.crimson, width: 2.3, dash: 'dash' },
+      marker: { size: 7, color: COLORS.crimson, symbol: 'triangle-up' },
+      hovertemplate: '<b>%{x} SALP Implied Compute Cost / GW</b><br><b>$%{y:.2f}B / GW</b><extra></extra>'
+    }
+  ];
+
+  const c2Visible = [true, true, true, true];
+
+  function renderChart2() {
+    const narrow = isNarrowScreen();
+    const traces = C2_DATA.map((t, idx) => Object.assign({}, t, { visible: c2Visible[idx] ? true : 'legendonly' }));
+
+    const layout = {
+      font: BASE_FONT,
+      paper_bgcolor: COLORS.bg,
+      plot_bgcolor: COLORS.bg,
+      margin: narrow ? { t: 74, r: 50, b: 46, l: 46 } : { t: 64, r: 76, b: 48, l: 64 },
+      hovermode: 'x unified',
+      xaxis: {
+        gridcolor: '#f2efe9',
+        tickfont: { family: 'JetBrains Mono, monospace', size: narrow ? 10.5 : 12 }
+      },
+      yaxis: {
+        title: { text: narrow ? 'Rev/$ (x)' : 'Anthropic Rev / $ Compute (x)', font: { color: COLORS.anth } },
+        range: [0, 2.65],
+        dtick: 0.5,
+        ticksuffix: 'x',
+        gridcolor: COLORS.grid,
+        tickfont: { color: COLORS.anth }
+      },
+      yaxis2: {
+        title: { text: narrow ? '$B/GW' : 'SALP Rev/GW & Cost/GW ($B / GW)', font: { color: COLORS.oai } },
+        overlaying: 'y',
+        side: 'right',
+        range: [0, 30],
+        dtick: 5,
+        tickprefix: '$',
+        ticksuffix: 'B',
+        showgrid: false,
+        tickfont: { color: COLORS.oai }
+      },
+      legend: {
+        orientation: 'h',
+        x: 0,
+        y: 1.15,
+        font: { size: narrow ? 10.2 : 11.8 },
+        itemwidth: 34
+      },
+      shapes: [
+        {
+          type: 'rect',
+          xref: 'x',
+          x0: '2Q26',
+          x1: '3Q26',
+          yref: 'paper',
+          y0: 0,
+          y1: 1,
+          fillcolor: 'rgba(194, 89, 26, 0.06)',
+          line: { width: 1, color: 'rgba(194, 89, 26, 0.25)', dash: 'dot' },
+          layer: 'below'
+        },
+        {
+          type: 'line',
+          xref: 'paper',
+          x0: 0,
+          x1: 1,
+          yref: 'y',
+          y0: 1.0,
+          y1: 1.0,
+          line: { color: COLORS.sage, width: 1.8, dash: 'dash' }
+        }
+      ],
+      annotations: [
+        {
+          xref: 'paper',
+          x: 0.01,
+          yref: 'y',
+          y: 1.06,
+          xanchor: 'left',
+          yanchor: 'bottom',
+          text: '1.0x Breakeven',
+          showarrow: false,
+          font: { family: 'JetBrains Mono, monospace', size: 10.5, color: COLORS.sage },
+          bgcolor: 'rgba(255,255,255,0.88)'
+        },
+        {
+          xref: 'x',
+          x: '3Q26',
+          yref: 'y2',
+          y: 23.67,
+          xanchor: 'right',
+          text: '<b>Rev/GW +9.7% QoQ</b>',
+          showarrow: true,
+          arrowhead: 2,
+          arrowcolor: COLORS.oai,
+          ax: narrow ? -42 : -78,
+          ay: -28,
+          font: { family: 'JetBrains Mono, monospace', size: narrow ? 9.5 : 10.5, color: COLORS.oai },
+          bgcolor: '#edf4fc',
+          bordercolor: '#b8d1ee',
+          borderwidth: 1,
+          borderpad: 3
+        },
+        {
+          xref: 'x',
+          x: '3Q26',
+          yref: 'y',
+          y: 1.72,
+          xanchor: 'right',
+          text: '<b>Rev/$ \u221217.3% QoQ</b>',
+          showarrow: true,
+          arrowhead: 2,
+          arrowcolor: COLORS.anth,
+          ax: narrow ? -44 : -92,
+          ay: -4,
+          font: { family: 'JetBrains Mono, monospace', size: narrow ? 9.5 : 10.5, color: COLORS.anth },
+          bgcolor: '#fdf2eb',
+          bordercolor: '#efc4a7',
+          borderwidth: 1,
+          borderpad: 3
+        },
+        {
+          xref: 'x',
+          x: '3Q26',
+          yref: 'y2',
+          y: 13.76,
+          xanchor: 'right',
+          text: '<b>Cost/GW +32.7% ($13.8B)</b><br>$5.0B ST compute leases',
+          showarrow: true,
+          arrowhead: 2,
+          arrowcolor: COLORS.crimson,
+          ax: narrow ? -40 : -88,
+          ay: 46,
+          font: { family: 'JetBrains Mono, monospace', size: narrow ? 9.5 : 10.5, color: COLORS.crimson },
+          bgcolor: '#fef2f2',
+          bordercolor: '#f3c4c0',
+          borderwidth: 1,
+          borderpad: 3
+        }
+      ],
+      hoverlabel: { bgcolor: '#1c1917', font: { color: '#faf9f6', size: 12 } }
+    };
+
+    Plotly.react('plot-chart2', traces, layout, getPlotConfig());
+  }
+
+  /* =========================================================================
+   * CHART 3: Deconstructing SALP Figure 38 (Matched Sep 30, 2026)
+   * ========================================================================= */
+  const c3State = {
+    basis: 'mixed', // 'mixed' | 'net' | 'gross'
+    oaiGw: 4.5,
+    anthFeePct: 0.0
+  };
+
+  const C3_SCENARIOS = [
+    { basis: 'mixed', oaiGw: 4.5, anthFeePct: 0.0 },
+    { basis: 'net',   oaiGw: 4.5, anthFeePct: 13.9 },
+    { basis: 'gross', oaiGw: 4.5, anthFeePct: 0.0 },
+    { basis: 'gross', oaiGw: 3.5, anthFeePct: 0.0 },
+    { basis: 'gross', oaiGw: 3.0, anthFeePct: 0.0 }
+  ];
+
+  function updateChart3UIAndPlot() {
+    const anthGw = 3.00;
+    const anthArr = 71.0 * (1 - c3State.anthFeePct / 100);
+    const oaiArr = c3State.basis === 'gross' ? 69.0 : 50.0;
+    const anthRgw = anthArr / anthGw;
+    const oaiRgw = oaiArr / c3State.oaiGw;
+    const ratio = anthRgw / oaiRgw;
+    const arrRatio = anthArr / oaiArr;
+
+    // Sync sliders & labels
+    document.getElementById('slider-oai-gw').value = c3State.oaiGw.toFixed(1);
+    document.getElementById('val-oai-gw').textContent = c3State.oaiGw.toFixed(1) + ' GW';
+    document.getElementById('slider-anth-fee').value = c3State.anthFeePct.toFixed(1);
+    document.getElementById('val-anth-fee').textContent = c3State.anthFeePct.toFixed(1) + '%';
+
+    // Sync basis buttons
+    document.querySelectorAll('[data-c3-basis]').forEach(btn => {
+      btn.setAttribute('aria-pressed', btn.dataset.c3Basis === c3State.basis ? 'true' : 'false');
+    });
+
+    // Sync GW presets
+    document.querySelectorAll('[data-gw-preset]').forEach(btn => {
+      btn.classList.toggle('active', Math.abs(parseFloat(btn.dataset.gwPreset) - c3State.oaiGw) < 0.01);
+    });
+
+    // Sync fee presets
+    document.querySelectorAll('[data-fee-preset]').forEach(btn => {
+      btn.classList.toggle('active', Math.abs(parseFloat(btn.dataset.feePreset) - c3State.anthFeePct) < 0.01);
+    });
+
+    // Sync scenario table row highlight
+    document.querySelectorAll('#fig38-table-body tr').forEach((tr, idx) => {
+      const sc = C3_SCENARIOS[idx];
+      const match = sc.basis === c3State.basis &&
+        Math.abs(sc.oaiGw - c3State.oaiGw) < 0.01 &&
+        Math.abs(sc.anthFeePct - c3State.anthFeePct) < 0.05;
+      tr.classList.toggle('selected-row', match);
+    });
+
+    // Live readout strip
+    const anthLabelBasis = c3State.anthFeePct > 0.01 ? ('Net &minus;' + c3State.anthFeePct.toFixed(1) + '%') : 'GAAP Gross';
+    const oaiLabelBasis = c3State.basis === 'gross' ? 'Grossed-Up Mid' : 'Net';
+
+    document.getElementById('ro-anth-rgw').textContent = '$' + anthRgw.toFixed(1) + 'B';
+    document.getElementById('ro-anth-sub').innerHTML = '$' + anthArr.toFixed(1) + 'B (' + anthLabelBasis + ') &divide; 3.00 GW';
+
+    document.getElementById('ro-oai-rgw').textContent = '$' + oaiRgw.toFixed(1) + 'B';
+    document.getElementById('ro-oai-sub').textContent = '$' + oaiArr.toFixed(1) + 'B (' + oaiLabelBasis + ') \u00f7 ' + c3State.oaiGw.toFixed(2) + ' GW';
+
+    document.getElementById('ro-ratio').textContent = ratio.toFixed(2) + 'x';
+    const diffFromSalp = ((ratio / 2.13 - 1) * 100);
+    if (Math.abs(ratio - 2.13) < 0.015) {
+      document.getElementById('ro-ratio-sub').textContent = 'Matches SALP Fig 38 headline';
+    } else {
+      document.getElementById('ro-ratio-sub').textContent = (diffFromSalp >= 0 ? '+' : '') + diffFromSalp.toFixed(0) + '% vs SALP 2.13x';
+    }
+
+    document.getElementById('ro-arr-ratio').textContent = arrRatio.toFixed(2) + 'x';
+    document.getElementById('ro-arr-sub').textContent = '$' + anthArr.toFixed(1) + 'B vs $' + oaiArr.toFixed(1) + 'B';
+
+    // Build Plotly grouped comparison: Current Scenario vs SALP Headline Reference
+    const traces = [
+      {
+        type: 'bar',
+        name: 'Active Scenario (Your Settings)',
+        x: ['Anthropic<br>(3.00 GW Sep 30)', 'OpenAI<br>(' + c3State.oaiGw.toFixed(1) + ' GW Sep 30)'],
+        y: [anthRgw, oaiRgw],
+        width: 0.42,
+        text: ['<b>$' + anthRgw.toFixed(1) + 'B / GW</b>', '<b>$' + oaiRgw.toFixed(1) + 'B / GW</b>'],
+        textposition: 'outside',
+        textfont: { family: 'JetBrains Mono, monospace', size: 13.5, color: [COLORS.anth, COLORS.oai] },
+        marker: {
+          color: [COLORS.anth, COLORS.oai],
+          line: { color: ['#9a4310', '#15427d'], width: 1.2 }
+        },
+        hovertemplate: '<b>%{x}</b><br>Active Scenario: <b>$%{y:.2f}B / GW</b><extra></extra>'
+      },
+      {
+        type: 'bar',
+        name: 'SALP Fig 38 Headline ($23.7B vs $11.1B)',
+        x: ['Anthropic<br>(3.00 GW Sep 30)', 'OpenAI<br>(' + c3State.oaiGw.toFixed(1) + ' GW Sep 30)'],
+        y: [23.67, 11.11],
+        width: 0.24,
+        text: ['$23.7B (SALP)', '$11.1B (SALP)'],
+        textposition: 'outside',
+        textfont: { family: 'JetBrains Mono, monospace', size: 11, color: '#78716c' },
+        marker: {
+          color: 'rgba(120, 113, 108, 0.22)',
+          line: { color: '#78716c', width: 1, dash: 'dot' }
+        },
+        hovertemplate: '<b>SALP Fig 38 Headline</b><br>$%{y:.2f}B / GW (Mixed Sep 30: $71B/3.0GW vs $50B/4.5GW)<extra></extra>'
+      }
+    ];
+
+    const maxBar = Math.max(anthRgw, oaiRgw, 23.67);
+    const yMax = Math.ceil((maxBar + 6.5) / 5) * 5;
+
+    const layout = {
+      font: BASE_FONT,
+      barmode: 'group',
+      bargap: 0.26,
+      paper_bgcolor: COLORS.bg,
+      plot_bgcolor: COLORS.bg,
+      margin: { t: 48, r: 24, b: 54, l: 64 },
+      yaxis: {
+        title: { text: 'Annualized Revenue Run Rate per GW ($B / GW)', standoff: 10 },
+        range: [0, yMax],
+        tickprefix: '$',
+        ticksuffix: 'B',
+        gridcolor: COLORS.grid
+      },
+      xaxis: {
+        tickfont: { size: 12.5, color: COLORS.text }
+      },
+      legend: {
+        orientation: 'h',
+        x: 0,
+        y: 1.15,
+        font: { size: 12 }
+      },
+      annotations: [
+        {
+          xref: 'paper',
+          x: 0.5,
+          yref: 'paper',
+          y: 0.96,
+          xanchor: 'center',
+          yanchor: 'top',
+          text: '<b>Active Ratio: ' + ratio.toFixed(2) + 'x</b> &nbsp;(Anthropic $' + anthRgw.toFixed(1) + 'B vs OpenAI $' + oaiRgw.toFixed(1) + 'B/GW)',
+          showarrow: false,
+          font: { family: 'JetBrains Mono, monospace', size: 12, color: COLORS.text },
+          bgcolor: '#faf9f6',
+          bordercolor: '#d4cfc5',
+          borderwidth: 1,
+          borderpad: 6
+        }
+      ],
+      hoverlabel: { bgcolor: '#1c1917', font: { color: '#faf9f6', size: 12 } }
+    };
+
+    Plotly.react('plot-chart3', traces, layout, getPlotConfig());
+  }
+
+  /* =========================================================================
+   * CHART 4 TAB A: Full Margin Ladder (FY24, FY25, 2Q26, 3Q26 & 9M26/FY26E)
+   * ========================================================================= */
+  const C4A_VIEWS = {
+    latest26: {
+      badge: '3Q26 Op Margin: Anthropic \u22123.3% GAAP (+14.5% Adj.) vs OpenAI \u2212109.0%',
+      x: ['Inference / GAAP<br>Gross Margin', 'Post-Compute Margin<br>(Rev \u2212 Compute) / Rev', 'Adjusted Operating<br>Margin', 'GAAP Operating<br>Margin'],
+      anthY: [85.7, 41.8, 14.5, -3.3],
+      anthText: ['+85.7% (3Q26)', '+41.8% (3Q26)', '+14.5% (3Q26)', '\u22123.3% (3Q26)'],
+      anthHover: [
+        'Anthropic 3Q26 Exact GAAP GM: +85.7%<br>(9M26 exact: +85.5%; Note 8 COGS)',
+        'Anthropic 3Q26 Post-Compute Margin: +41.8%<br>(9M26: +43.4%; down from +51.9% in 2Q26)',
+        'Anthropic 3Q26 Adjusted Op Margin: +14.5%<br>(+$2,463M ex-SBC/don./Bartz; 9M26: +12.3%)',
+        'Anthropic 3Q26 GAAP Op Margin: \u22123.3%<br>(\u2212$567M; 9M26: \u22123.8%)'
+      ],
+      oaiY: [59.7, -42.9, -109.0, null],
+      oaiText: ['+59.7% (FY26E inf)', '\u221242.9% (FY26E)', '\u2212109.0% (3Q26 WSJ)', ''],
+      oaiPattern: ['/', '/', '', ''],
+      oaiHover: [
+        'OpenAI FY26E Inference-Only GM: +59.7% (Forecast)<br>3Q26 GAAP GM: N/D',
+        'OpenAI FY26E Post-Compute Margin: \u221242.9% (Forecast)<br>($35B rev E \u2212 $50B Brockman compute E) / $35B',
+        'OpenAI 3Q26 Operating Margin: \u2212109.0%<br>(\u2212$10.9B op loss / $10.0B rev; WSJ Nov 10, 2026)',
+        'OpenAI 3Q26 GAAP Operating Margin: N/D'
+      ],
+      yRange: [-148, 114],
+      extraAnn: [{
+        x: 'GAAP Operating<br>Margin',
+        y: 12,
+        xshift: 36,
+        text: 'OAI 3Q26<br>GAAP: N/D',
+        showarrow: false,
+        font: { family: 'JetBrains Mono, monospace', size: 10, color: '#8a837a' }
+      }]
+    },
+    q2_26: {
+      badge: '2Q26 Peak: Anthropic +51.9% Post-Compute, +8.4% GAAP Op vs OpenAI \u2212150.7%',
+      x: ['Inference / GAAP<br>Gross Margin', 'Post-Compute Margin<br>(Rev \u2212 Compute) / Rev', 'Adjusted Operating<br>Margin', 'GAAP Operating<br>Margin'],
+      anthY: [87.2, 51.9, 19.3, 8.4],
+      anthText: ['+87.2%*', '+51.9%', '+19.3%', '+8.4%'],
+      anthHover: [
+        'Anthropic 2Q26 GM: +87.2% (SALP OpEx-allocated H1 COGS)',
+        'Anthropic 2Q26 Post-Compute Margin: +51.9% (Peak)',
+        'Anthropic 2Q26 Adjusted Op Margin: +19.3%',
+        'Anthropic 2Q26 GAAP Op Margin: +8.4%'
+      ],
+      oaiY: [null, null, -150.7, null],
+      oaiText: ['', '', '\u2212150.7% (WSJ)', ''],
+      oaiPattern: ['', '', '', ''],
+      oaiHover: [
+        'OpenAI 2Q26 GAAP GM: N/D',
+        'OpenAI 2Q26 Post-Compute Margin: N/D',
+        'OpenAI 2Q26 Operating Margin: \u2212150.7% (\u2212$10.1B / $6.7B; WSJ Nov 10)',
+        'OpenAI 2Q26 GAAP Operating Margin: N/D'
+      ],
+      yRange: [-180, 115],
+      extraAnn: [
+        { x: 'Inference / GAAP<br>Gross Margin', y: 12, xshift: 34, text: 'OAI: N/D', showarrow: false, font: { family: 'JetBrains Mono, monospace', size: 10, color: '#8a837a' } },
+        { x: 'Post-Compute Margin<br>(Rev \u2212 Compute) / Rev', y: 12, xshift: 34, text: 'OAI: N/D', showarrow: false, font: { family: 'JetBrains Mono, monospace', size: 10, color: '#8a837a' } },
+        { x: 'GAAP Operating<br>Margin', y: 12, xshift: 34, text: 'OAI: N/D', showarrow: false, font: { family: 'JetBrains Mono, monospace', size: 10, color: '#8a837a' } }
+      ]
+    },
+    fy25: {
+      badge: 'FY2025 Audited: Both Labs Still Deeply Negative Post-Compute & Operating Margins',
+      x: ['Inference / GAAP<br>Gross Margin', 'Post-Compute Margin<br>(Rev \u2212 Compute) / Rev', 'Adjusted Operating<br>Margin', 'GAAP Operating<br>Margin'],
+      anthY: [39.5, -59.8, -105.9, -175.8],
+      anthText: ['+39.5%', '\u221259.8%', '\u2212105.9%', '\u2212175.8%'],
+      anthHover: [
+        'Anthropic FY25 GAAP GM: +39.5% (Note 8 exact)',
+        'Anthropic FY25 Post-Compute Margin: \u221259.8% ($4,585M rev, $7,326M compute)',
+        'Anthropic FY25 Adjusted Op Margin: \u2212105.9%',
+        'Anthropic FY25 GAAP Op Margin: \u2212175.8%'
+      ],
+      oaiY: [42.6, -24.7, null, -160.1],
+      oaiText: ['+42.6%', '\u221224.7%', '', '\u2212160.1%'],
+      oaiPattern: ['', '', '', ''],
+      oaiHover: [
+        'OpenAI FY25 Audited GAAP GM: +42.6% ($13.07B rev, $7.50B COR)<br>(The Info: 33% total / 70% paid-user compute)',
+        'OpenAI FY25 Post-Compute Margin: \u221224.7% ($13.07B rev, $16.30B compute)',
+        'OpenAI FY25 Adjusted Op Margin: N/D (Audited GAAP shown at right)',
+        'OpenAI FY25 Audited GAAP Op Margin: \u2212160.1% (\u2212$20.92B / $13.07B)'
+      ],
+      yRange: [-215, 78],
+      extraAnn: [{
+        x: 'Adjusted Operating<br>Margin',
+        y: 12,
+        xshift: 34,
+        text: 'OAI: N/D<br>(see GAAP)',
+        showarrow: false,
+        font: { family: 'JetBrains Mono, monospace', size: 10, color: '#8a837a' }
+      }]
+    },
+    fy24: {
+      badge: 'FY2024 Audited: Early-Scale Anthropic (\u2212772% Op) Trailed OpenAI (\u2212237% Op)',
+      x: ['Inference / GAAP<br>Gross Margin', 'Post-Compute Margin<br>(Rev \u2212 Compute) / Rev', 'Adjusted Operating<br>Margin', 'GAAP Operating<br>Margin'],
+      anthY: [-94.8, -553.4, -722.3, -772.0],
+      anthText: ['\u221294.8%', '\u2212553.4%', '\u2212722.3%', '\u2212772.0%'],
+      anthHover: [
+        'Anthropic FY24 GAAP GM: \u221294.8%',
+        'Anthropic FY24 Post-Compute Margin: \u2212553.4% ($386M rev, $2,522M compute)',
+        'Anthropic FY24 Adjusted Op Margin: \u2212722.3%',
+        'Anthropic FY24 GAAP Op Margin: \u2212772.0%'
+      ],
+      oaiY: [28.4, -56.8, null, -237.3],
+      oaiText: ['+28.4%', '\u221256.8%', '', '\u2212237.3%'],
+      oaiPattern: ['', '', '', ''],
+      oaiHover: [
+        'OpenAI FY24 Audited GAAP GM: +28.4% ($3.70B rev, $2.65B COR)',
+        'OpenAI FY24 Post-Compute Margin: \u221256.8% ($3.70B rev, $5.80B compute)',
+        'OpenAI FY24 Adjusted Op Margin: N/D (Audited GAAP shown at right)',
+        'OpenAI FY24 Audited GAAP Op Margin: \u2212237.3% (\u2212$8.78B / $3.70B)'
+      ],
+      yRange: [-880, 120],
+      extraAnn: [{
+        x: 'Adjusted Operating<br>Margin',
+        y: 35,
+        xshift: 34,
+        text: 'OAI: N/D',
+        showarrow: false,
+        font: { family: 'JetBrains Mono, monospace', size: 10, color: '#8a837a' }
+      }]
+    }
+  };
+
+  function renderChart4A(periodKey) {
+    currentC4AMode = periodKey;
+    const v = C4A_VIEWS[periodKey];
+    document.getElementById('c4a-badge').textContent = v.badge;
+
+    const traceAnth = {
+      type: 'bar',
+      name: 'Anthropic',
+      x: v.x,
+      y: v.anthY,
+      text: v.anthText,
+      textposition: 'outside',
+      textfont: { family: 'JetBrains Mono, monospace', size: 11.5, color: COLORS.anth },
+      hovertext: v.anthHover,
+      hoverinfo: 'text',
+      marker: { color: COLORS.anth, line: { color: '#9a4310', width: 1 } }
+    };
+
+    const traceOai = {
+      type: 'bar',
+      name: 'OpenAI (Hatched = FY26E Forecast)',
+      x: v.x,
+      y: v.oaiY,
+      text: v.oaiText,
+      textposition: 'outside',
+      textfont: { family: 'JetBrains Mono, monospace', size: 11.5, color: COLORS.oai },
+      hovertext: v.oaiHover,
+      hoverinfo: 'text',
+      marker: {
+        color: COLORS.oai,
+        line: { color: '#15427d', width: 1.1 },
+        pattern: {
+          shape: v.oaiPattern,
+          fgcolor: '#ffffff',
+          bgcolor: COLORS.oai,
+          size: 8,
+          solidity: 0.45
+        }
+      }
+    };
+
+    const layout = {
+      font: BASE_FONT,
+      barmode: 'group',
+      bargap: 0.28,
+      bargroupgap: 0.12,
+      paper_bgcolor: COLORS.bg,
+      plot_bgcolor: COLORS.bg,
+      margin: { t: 48, r: 24, b: 56, l: 64 },
+      yaxis: {
+        title: { text: 'Margin (% of Revenue)', standoff: 10 },
+        range: v.yRange,
+        ticksuffix: '%',
+        gridcolor: COLORS.grid,
+        zeroline: true,
+        zerolinecolor: '#1c1917',
+        zerolinewidth: 1.5
+      },
+      xaxis: { tickfont: { size: 12, color: COLORS.text } },
+      legend: { orientation: 'h', x: 0, y: 1.14, font: { size: 12 } },
+      annotations: v.extraAnn || [],
+      hoverlabel: { bgcolor: '#1c1917', font: { color: '#faf9f6', size: 12 } }
+    };
+
+    Plotly.react('plot-chart4a', [traceAnth, traceOai], layout, getPlotConfig());
+  }
+
+  /* =========================================================================
+   * CHART 4 TAB B: Figure 39 Payback Sensitivity (2Q25-3Q26 + 4Q26E Cliff)
+   * ========================================================================= */
+  const C4B_Q = ['2Q25', '3Q25', '4Q25', '1Q26', '2Q26', '3Q26', '4Q26E'];
+  const c4bVisible = [true, true, true, true, true];
+
+  function renderChart4B() {
+    const narrow = isNarrowScreen();
+    const traces = [
+      {
+        name: 'SALP Lagged (OpEx-Alloc H1 COGS)',
+        x: C4B_Q.slice(0, 6),
+        y: [0.32, 0.78, 0.84, 1.95, 4.04, 3.56],
+        mode: 'lines+markers+text',
+        text: ['0.32x', '0.78x', '', '1.95x', '4.04x', '3.56x'],
+        textposition: ['top center', 'bottom right', 'bottom center', 'top left', 'top center', 'middle left'],
+        textfont: { family: 'JetBrains Mono, monospace', size: 11, color: COLORS.anth },
+        line: { color: COLORS.anth, width: 3.2 },
+        marker: { size: 8.5, color: COLORS.anth, line: { color: '#ffffff', width: 1.5 } },
+        hovertemplate: '<b>%{x} SALP Lagged (OpEx-Alloc)</b><br>Payback: <b>%{y:.2f}x</b><br>(Reproduces Fig 39 to \u00b10.0004x)<extra></extra>',
+        visible: c4bVisible[0] ? true : 'legendonly'
+      },
+      {
+        name: 'Lagged (Rev-Alloc \u2014 No Peak)',
+        x: C4B_Q.slice(0, 6),
+        y: [0.16, 0.86, 0.84, 2.05, 3.66, 3.75],
+        mode: 'lines+markers+text',
+        text: ['', '', '', '', '3.66x', '3.75x'],
+        textposition: ['top center', 'top center', 'top center', 'top center', 'bottom right', 'top center'],
+        textfont: { family: 'JetBrains Mono, monospace', size: 11, color: COLORS.oai },
+        line: { color: COLORS.oai, width: 2.6, dash: 'dash' },
+        marker: { size: 7.5, color: COLORS.oai, symbol: 'square' },
+        hovertemplate: '<b>%{x} Lagged (Revenue-Allocated H1 COGS)</b><br>Payback: <b>%{y:.2f}x</b><br>Constant H1 GM \u2014 rises 3.66x \u2192 3.75x (no 2Q26 peak!)<extra></extra>',
+        visible: c4bVisible[1] ? true : 'legendonly'
+      },
+      {
+        name: 'Lagged Ex-S&M&P',
+        x: C4B_Q.slice(0, 6),
+        y: [0.14, 0.52, 0.64, 1.42, 3.19, 2.98],
+        mode: 'lines+markers+text',
+        text: ['', '', '', '', '3.19x', '2.98x'],
+        textposition: ['bottom center', 'bottom center', 'bottom center', 'bottom center', 'bottom left', 'bottom left'],
+        textfont: { family: 'JetBrains Mono, monospace', size: 10.5, color: COLORS.sage },
+        line: { color: COLORS.sage, width: 2.3, dash: 'dashdot' },
+        marker: { size: 7, color: COLORS.sage, symbol: 'diamond' },
+        hovertemplate: '<b>%{x} Lagged Ex-S&M&P</b><br>Payback: <b>%{y:.2f}x</b><br>Deducts channel partner &amp; S&amp;M&amp;P fees<extra></extra>',
+        visible: c4bVisible[2] ? true : 'legendonly'
+      },
+      {
+        name: 'Same-Quarter GP(t)/TC(t)',
+        x: C4B_Q.slice(0, 6),
+        y: [0.22, 0.48, 0.54, 1.54, 2.47, 1.95],
+        mode: 'lines+markers+text',
+        text: ['', '', '', '', '2.47x', '1.95x'],
+        textposition: ['bottom center', 'bottom center', 'bottom center', 'bottom center', 'bottom center', 'bottom center'],
+        textfont: { family: 'JetBrains Mono, monospace', size: 10.5, color: COLORS.gray },
+        line: { color: COLORS.gray, width: 2.2, dash: 'dot' },
+        marker: { size: 7, color: COLORS.gray, symbol: 'circle-open', line: { width: 2, color: COLORS.gray } },
+        hovertemplate: '<b>%{x} Same-Quarter Payback</b><br>Payback: <b>%{y:.2f}x</b><br>No 1-quarter hypergrowth lag bias<extra></extra>',
+        visible: c4bVisible[3] ? true : 'legendonly'
+      },
+      {
+        name: '4Q26E Cliff Range (2.33x\u20132.59x)',
+        x: ['3Q26', '4Q26E'],
+        y: [3.56, 2.46],
+        mode: 'lines+markers',
+        line: { color: COLORS.crimson, width: 2.5, dash: 'dot' },
+        marker: { size: [0.1, 10], color: COLORS.crimson, symbol: 'diamond' },
+        error_y: {
+          type: 'data',
+          symmetric: false,
+          array: [0, 0.13],
+          arrayminus: [0, 0.13],
+          color: COLORS.crimson,
+          thickness: 3,
+          width: 10
+        },
+        hovertemplate: '<b>4Q26E Projected Lagged Payback</b><br>Range: <b>2.33x \u2013 2.59x</b> (midpoint 2.46x)<br>Hits $7,431M 3Q26 training compute (+82% QoQ)<br>at $20.25B\u2013$22.5B 4Q26 rev &amp; 85.7% GM<extra></extra>',
+        visible: c4bVisible[4] ? true : 'legendonly'
+      }
+    ];
+
+    const layout = {
+      font: BASE_FONT,
+      paper_bgcolor: COLORS.bg,
+      plot_bgcolor: COLORS.bg,
+      margin: narrow ? { t: 74, r: 16, b: 46, l: 46 } : { t: 62, r: 30, b: 48, l: 58 },
+      hovermode: 'closest',
+      xaxis: {
+        categoryorder: 'array',
+        categoryarray: C4B_Q,
+        range: [-0.35, 6.55],
+        gridcolor: '#f2efe9',
+        tickfont: { family: 'JetBrains Mono, monospace', size: narrow ? 10.5 : 12 }
+      },
+      yaxis: {
+        title: { text: narrow ? 'Payback (x)' : 'Training-Compute Payback Multiple (x)', standoff: 10 },
+        range: [0, 4.75],
+        dtick: 0.5,
+        ticksuffix: 'x',
+        gridcolor: COLORS.grid
+      },
+      legend: {
+        orientation: 'h',
+        x: 0,
+        y: 1.16,
+        font: { size: narrow ? 10.2 : 11.4 }
+      },
+      shapes: [
+        {
+          type: 'line',
+          xref: 'paper',
+          x0: 0,
+          x1: 1,
+          yref: 'y',
+          y0: 1.0,
+          y1: 1.0,
+          line: { color: COLORS.sage, width: 1.6, dash: 'dash' }
+        },
+        {
+          type: 'rect',
+          xref: 'x',
+          x0: '3Q26',
+          x1: '4Q26E',
+          yref: 'paper',
+          y0: 0,
+          y1: 1,
+          fillcolor: 'rgba(180, 35, 24, 0.05)',
+          line: { width: 1, color: 'rgba(180, 35, 24, 0.22)', dash: 'dot' },
+          layer: 'below'
+        }
+      ],
+      annotations: [
+        {
+          xref: 'paper',
+          x: 0.01,
+          yref: 'y',
+          y: 1.05,
+          xanchor: 'left',
+          yanchor: 'bottom',
+          text: '1.0x Payback Threshold',
+          showarrow: false,
+          font: { family: 'JetBrains Mono, monospace', size: 10.5, color: COLORS.sage },
+          bgcolor: 'rgba(255,255,255,0.88)'
+        },
+        {
+          x: '4Q25',
+          y: 0.84,
+          text: 'Only 100% exact<br>quarter (0.84x)',
+          showarrow: true,
+          arrowhead: 2,
+          arrowcolor: COLORS.muted,
+          ax: 0,
+          ay: -50,
+          font: { family: 'JetBrains Mono, monospace', size: 10, color: COLORS.muted },
+          bgcolor: '#faf9f6',
+          bordercolor: '#d4cfc5',
+          borderwidth: 1,
+          borderpad: 3
+        },
+        {
+          x: '4Q26E',
+          y: 2.30,
+          xanchor: 'right',
+          text: '<b>4Q26E: 2.33x\u20132.59x</b><br>$7.43B 3Q26 TC hits denom.',
+          showarrow: true,
+          arrowhead: 2,
+          arrowcolor: COLORS.crimson,
+          ax: 20,
+          ay: 58,
+          font: { family: 'JetBrains Mono, monospace', size: narrow ? 9.5 : 10.5, color: COLORS.crimson },
+          bgcolor: '#fef2f2',
+          bordercolor: '#f3c4c0',
+          borderwidth: 1,
+          borderpad: 4
+        }
+      ],
+      hoverlabel: { bgcolor: '#1c1917', font: { color: '#faf9f6', size: 12 } }
+    };
+
+    Plotly.react('plot-chart4b', traces, layout, getPlotConfig());
+  }
+
+  /* =========================================================================
+   * EVENT WIRING
+   * ========================================================================= */
+  // Chart 1 basis buttons
+  document.querySelectorAll('[data-c1]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-c1]').forEach(b => b.setAttribute('aria-pressed', 'false'));
+      btn.setAttribute('aria-pressed', 'true');
+      renderChart1(btn.dataset.c1);
+    });
+  });
+
+  // Chart 2 series toggles
+  document.querySelectorAll('[data-c2-series]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const idx = parseInt(btn.dataset.c2Series, 10);
+      c2Visible[idx] = !c2Visible[idx];
+      btn.setAttribute('aria-pressed', c2Visible[idx] ? 'true' : 'false');
+      renderChart2();
+    });
+  });
+
+  // Chart 3 basis buttons
+  document.querySelectorAll('[data-c3-basis]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const basis = btn.dataset.c3Basis;
+      c3State.basis = basis;
+      if (basis === 'mixed') {
+        c3State.anthFeePct = 0.0;
+      } else if (basis === 'net') {
+        c3State.anthFeePct = 13.9;
+      } else if (basis === 'gross') {
+        c3State.anthFeePct = 0.0;
+      }
+      updateChart3UIAndPlot();
+    });
+  });
+
+  // Chart 3 OpenAI GW slider & presets
+  document.getElementById('slider-oai-gw').addEventListener('input', e => {
+    c3State.oaiGw = parseFloat(e.target.value);
+    updateChart3UIAndPlot();
+  });
+  document.querySelectorAll('[data-gw-preset]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      c3State.oaiGw = parseFloat(btn.dataset.gwPreset);
+      updateChart3UIAndPlot();
+    });
+  });
+
+  // Chart 3 Anthropic partner-fee slider & presets
+  document.getElementById('slider-anth-fee').addEventListener('input', e => {
+    c3State.anthFeePct = parseFloat(e.target.value);
+    if (c3State.anthFeePct > 0.05 && c3State.basis === 'mixed') {
+      c3State.basis = 'net';
+    } else if (c3State.anthFeePct < 0.05 && c3State.basis === 'net') {
+      c3State.basis = 'mixed';
+    }
+    updateChart3UIAndPlot();
+  });
+  document.querySelectorAll('[data-fee-preset]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      c3State.anthFeePct = parseFloat(btn.dataset.feePreset);
+      if (c3State.anthFeePct > 0.05 && c3State.basis === 'mixed') {
+        c3State.basis = 'net';
+      } else if (c3State.anthFeePct < 0.05 && c3State.basis === 'net') {
+        c3State.basis = 'mixed';
+      }
+      updateChart3UIAndPlot();
+    });
+  });
+
+  // Chart 3 clickable scenario table rows
+  document.querySelectorAll('#fig38-table-body tr').forEach(tr => {
+    tr.addEventListener('click', () => {
+      const idx = parseInt(tr.dataset.scenario, 10);
+      const sc = C3_SCENARIOS[idx];
+      c3State.basis = sc.basis;
+      c3State.oaiGw = sc.oaiGw;
+      c3State.anthFeePct = sc.anthFeePct;
+      updateChart3UIAndPlot();
+    });
+  });
+
+  // Chart 4 tabs
+  let chart4bRendered = false;
+  function activateTab(tabName) {
+    const isA = tabName === 'a';
+    document.getElementById('tab-btn-a').setAttribute('aria-selected', isA ? 'true' : 'false');
+    document.getElementById('tab-btn-b').setAttribute('aria-selected', isA ? 'false' : 'true');
+    document.getElementById('tab-panel-a').classList.toggle('active', isA);
+    document.getElementById('tab-panel-b').classList.toggle('active', !isA);
+
+    if (isA) {
+      Plotly.Plots.resize(document.getElementById('plot-chart4a'));
+    } else {
+      if (!chart4bRendered) {
+        renderChart4B();
+        chart4bRendered = true;
+      } else {
+        Plotly.Plots.resize(document.getElementById('plot-chart4b'));
+      }
+    }
+  }
+  document.getElementById('tab-btn-a').addEventListener('click', () => activateTab('a'));
+  document.getElementById('tab-btn-b').addEventListener('click', () => activateTab('b'));
+
+  // Chart 4A period buttons
+  document.querySelectorAll('[data-c4a]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-c4a]').forEach(b => b.setAttribute('aria-pressed', 'false'));
+      btn.setAttribute('aria-pressed', 'true');
+      renderChart4A(btn.dataset.c4a);
+    });
+  });
+
+  // Chart 4B series toggles
+  document.querySelectorAll('[data-c4b-series]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const idx = parseInt(btn.dataset.c4bSeries, 10);
+      c4bVisible[idx] = !c4bVisible[idx];
+      btn.setAttribute('aria-pressed', c4bVisible[idx] ? 'true' : 'false');
+      renderChart4B();
+    });
+  });
+
+  // Initial render
+  renderChart1('net_est');
+  renderChart2();
+  updateChart3UIAndPlot();
+  renderChart4A('latest26');
+
+  // Responsive resize (re-render if crossing mobile breakpoint)
+  let lastNarrow = isNarrowScreen();
+  let resizeTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      const nowNarrow = isNarrowScreen();
+      if (nowNarrow !== lastNarrow) {
+        lastNarrow = nowNarrow;
+        renderChart1(currentC1Mode);
+        renderChart2();
+        updateChart3UIAndPlot();
+        renderChart4A(currentC4AMode);
+        if (chart4bRendered) renderChart4B();
+        return;
+      }
+      ['plot-chart1', 'plot-chart2', 'plot-chart3', 'plot-chart4a', 'plot-chart4b'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el && el.offsetParent !== null && el.data) {
+          Plotly.Plots.resize(el);
+        }
+      });
+    }, 120);
+  });
+})();
+</script>
+</body>
+</html>
