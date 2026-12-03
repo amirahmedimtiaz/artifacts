@@ -2390,6 +2390,74 @@ a:hover {
   color: var(--ink-secondary);
 }
 
+/* Dossier Annual Financial Table & Data Basis Badges */
+.window-pill {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--indigo-bg);
+  color: var(--indigo);
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+.peak-yr-tag {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  background: var(--amber-bg);
+  color: var(--amber);
+  vertical-align: middle;
+}
+
+.peak-year-row {
+  background: color-mix(in srgb, var(--amber-bg) 42%, transparent);
+}
+
+.neg-ni {
+  color: var(--crimson);
+  font-weight: 500;
+}
+
+.basis-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.basis-audited {
+  background: var(--emerald-bg);
+  color: var(--emerald);
+}
+
+.basis-archive {
+  background: var(--indigo-bg);
+  color: var(--indigo);
+}
+
+.basis-estimate {
+  background: var(--amber-bg);
+  color: var(--amber);
+}
+
+.basis-bankrupt {
+  background: var(--crimson-bg);
+  color: var(--crimson);
+}
+
 /* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */

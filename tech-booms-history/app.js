@@ -34,7 +34,8 @@
     archiveEra: 'all',
     archiveSearch: '',
     activeDossierId: null,
-    dossierChartMode: 'usd'
+    dossierChartMode: 'usd',
+    dossierRangeMode: 'window'
   };
 
   const ERA_SHORT_NAMES = {
@@ -201,6 +202,25 @@
     if (t.includes('high') || t.includes('leveraged')) return p.amber;
     if (t.includes('moderate')) return p.emerald;
     return p.slate;
+  }
+
+  function parseFinancialWindow(winStr) {
+    if (!winStr || typeof winStr !== 'string') return null;
+    const parts = winStr.split(/[-–]/).map((s) => Number(s.trim()));
+    if (parts.length === 2 && Number.isFinite(parts[0]) && Number.isFinite(parts[1])) {
+      return [parts[0], parts[1]];
+    }
+    return null;
+  }
+
+  function dataBasisBadge(basis) {
+    switch (basis) {
+      case 'audited_filing': return { cls: 'basis-audited', label: 'Audited' };
+      case 'historical_archive': return { cls: 'basis-archive', label: 'Archive' };
+      case 'estimate': return { cls: 'basis-estimate', label: 'Estimate' };
+      case 'bankrupt_or_liquidated': return { cls: 'basis-bankrupt', label: 'Bankrupt' };
+      default: return { cls: 'basis-archive', label: safeStr(basis, 'Archive') };
+    }
   }
 
   function plotlyConfig() {
@@ -1565,9 +1585,13 @@
     const km = c.key_metrics || {};
     const wl = c.why_won_or_lost || {};
     const fh = c.financial_history || [];
+    const winBounds = parseFinancialWindow(c.financial_window);
+    const hasOutsideWindow = Boolean(winBounds && fh.some((r) => r.year < winBounds[0] || r.year > winBounds[1]));
+    STATE.dossierRangeMode = hasOutsideWindow ? 'window' : 'all';
 
-    const hasUsdSeries = fh.some((r) => isFiniteNum(r.revenue_usd_mn) || isFiniteNum(r.market_cap_usd_mn));
+    const hasUsdSeries = fh.some((r) => isFiniteNum(r.revenue_usd_mn) || isFiniteNum(r.net_income_usd_mn) || isFiniteNum(r.market_cap_usd_mn));
     const hasGdpPctSeries = fh.some((r) => isFiniteNum(r.revenue_pct_gdp) || isFiniteNum(r.market_cap_pct_gdp));
+    const winLabel = safeStr(c.financial_window, fh.length ? `${fh[0].year}–${fh[fh.length - 1].year}` : '—');
 
     const bodyEl = document.getElementById('dossier-body');
     bodyEl.innerHTML = `
@@ -1600,8 +1624,8 @@
         </div>
         <div class="dossier-kpi">
           <div class="dossier-kpi-lbl">Financial Snapshots</div>
-          <div class="dossier-kpi-val">${fh.length} Years</div>
-          <div class="dossier-kpi-sub">${fh.length ? `${fh[0].year} – ${fh[fh.length - 1].year}` : '—'}</div>
+          <div class="dossier-kpi-val">${fh.length} Annual Rows</div>
+          <div class="dossier-kpi-sub">Peak ±5 Yr Window: ${escapeHtml(winLabel)}</div>
         </div>
       </div>
 
@@ -1627,28 +1651,39 @@
         </div>
       </section>
 
-      <!-- Chart #5: Company Revenue & Market Cap vs Country GDP -->
+      <!-- Chart #5: Company Revenue, Net Income & Market Cap vs Country GDP -->
       <section class="dossier-section">
-        <h4>
-          <span>Revenue &amp; Market Cap vs. Country GDP</span>
-          ${(hasUsdSeries && hasGdpPctSeries) ? `
-            <div class="segmented-control" id="dossier-chart-toggle">
-              <button type="button" class="seg-btn active" data-dmode="usd">$ USD Millions</button>
-              <button type="button" class="seg-btn" data-dmode="pct">% of Home GDP</button>
-            </div>
-          ` : ''}
+        <h4 style="flex-wrap:wrap;gap:8px;">
+          <span>Revenue, Net Income &amp; Market Cap vs. GDP <span class="window-pill">Peak ±5 Yr: ${escapeHtml(winLabel)}</span></span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            ${hasOutsideWindow ? `
+              <div class="segmented-control" id="dossier-range-toggle">
+                <button type="button" class="seg-btn active" data-drange="window">Peak ±5 Yr</button>
+                <button type="button" class="seg-btn" data-drange="all">All Years (${fh.length})</button>
+              </div>
+            ` : ''}
+            ${(hasUsdSeries && hasGdpPctSeries) ? `
+              <div class="segmented-control" id="dossier-chart-toggle">
+                <button type="button" class="seg-btn active" data-dmode="usd">$ USD Millions</button>
+                <button type="button" class="seg-btn" data-dmode="pct">% of Home GDP</button>
+              </div>
+            ` : ''}
+          </div>
         </h4>
         <div id="chart-company-dossier" class="plotly-container plotly-company"></div>
       </section>
 
       <!-- Full Financial History Table -->
       <section class="dossier-section">
-        <h4>Historical Financial &amp; GDP Ledger (${fh.length} Snapshots)</h4>
+        <h4>
+          <span>Historical Financial &amp; GDP Ledger (${fh.length} Annual Rows) <span class="window-pill">Peak ±5 Yr: ${escapeHtml(winLabel)}</span></span>
+        </h4>
         <div class="table-scroll">
           <table class="data-table compact-table">
             <thead>
               <tr>
                 <th>Year</th>
+                <th>Basis</th>
                 <th>Revenue</th>
                 <th>Net Income</th>
                 <th>Capex / Assets</th>
@@ -1661,20 +1696,26 @@
               </tr>
             </thead>
             <tbody>
-              ${fh.map((r) => `
-                <tr>
-                  <td class="mono"><strong>${escapeHtml(r.year)}</strong></td>
-                  <td>${escapeHtml(safeStr(r.revenue_nominal))}</td>
-                  <td>${escapeHtml(safeStr(r.net_income_nominal))}</td>
-                  <td>${escapeHtml(safeStr(r.capex_or_assets_nominal))}</td>
-                  <td>${escapeHtml(safeStr(r.debt_nominal))}</td>
-                  <td>${escapeHtml(safeStr(r.market_cap_nominal))}</td>
-                  <td>${escapeHtml(safeStr(r.country_gdp_nominal))}</td>
-                  <td class="num">${isFiniteNum(r.revenue_pct_gdp) ? fmtPct(r.revenue_pct_gdp, 3) : '—'}</td>
-                  <td class="num">${isFiniteNum(r.market_cap_pct_gdp) ? fmtPct(r.market_cap_pct_gdp, 2) : '—'}</td>
-                  <td><span class="muted-xs">${escapeHtml(safeStr(r.notes, ''))}</span></td>
-                </tr>
-              `).join('')}
+              ${fh.map((r) => {
+                const isPeak = isFiniteNum(c.peak_market_cap_year) && r.year === c.peak_market_cap_year;
+                const basis = dataBasisBadge(r.data_basis);
+                const niNeg = isFiniteNum(r.net_income_usd_mn) && r.net_income_usd_mn < 0;
+                return `
+                  <tr class="${isPeak ? 'peak-year-row' : ''}">
+                    <td class="mono"><strong>${escapeHtml(r.year)}</strong>${isPeak ? '<span class="peak-yr-tag">PEAK</span>' : ''}</td>
+                    <td><span class="basis-badge ${basis.cls}">${escapeHtml(basis.label)}</span></td>
+                    <td>${escapeHtml(safeStr(r.revenue_nominal))}</td>
+                    <td class="${niNeg ? 'neg-ni' : ''}">${escapeHtml(safeStr(r.net_income_nominal))}</td>
+                    <td>${escapeHtml(safeStr(r.capex_or_assets_nominal))}</td>
+                    <td>${escapeHtml(safeStr(r.debt_nominal))}</td>
+                    <td>${escapeHtml(safeStr(r.market_cap_nominal))}</td>
+                    <td>${escapeHtml(safeStr(r.country_gdp_nominal))}</td>
+                    <td class="num">${isFiniteNum(r.revenue_pct_gdp) ? fmtPct(r.revenue_pct_gdp, 3) : '—'}</td>
+                    <td class="num">${isFiniteNum(r.market_cap_pct_gdp) ? fmtPct(r.market_cap_pct_gdp, 2) : '—'}</td>
+                    <td><span class="muted-xs">${escapeHtml(safeStr(r.notes, ''))}</span></td>
+                  </tr>
+                `;
+              }).join('')}
             </tbody>
           </table>
         </div>
@@ -1718,6 +1759,17 @@
     document.body.classList.add('modal-open');
     bodyEl.scrollTop = 0;
 
+    const rangeToggleWrap = document.getElementById('dossier-range-toggle');
+    if (rangeToggleWrap) {
+      rangeToggleWrap.querySelectorAll('.seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          STATE.dossierRangeMode = btn.dataset.drange;
+          rangeToggleWrap.querySelectorAll('.seg-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          renderDossierCompanyChart(c);
+        });
+      });
+    }
+
     const toggleWrap = document.getElementById('dossier-chart-toggle');
     if (toggleWrap) {
       toggleWrap.querySelectorAll('.seg-btn').forEach((btn) => {
@@ -1737,15 +1789,21 @@
     const chartDiv = document.getElementById('chart-company-dossier');
     if (!chartDiv) return;
     const p = getPalette();
-    const fh = c.financial_history || [];
+    const allFh = c.financial_history || [];
+    const winBounds = parseFinancialWindow(c.financial_window);
+    const fh = (STATE.dossierRangeMode === 'window' && winBounds)
+      ? allFh.filter((r) => r.year >= winBounds[0] && r.year <= winBounds[1])
+      : allFh;
     const years = fh.map((r) => String(r.year));
 
     const isPct = STATE.dossierChartMode === 'pct';
     const revVals = fh.map((r) => isPct ? r.revenue_pct_gdp : r.revenue_usd_mn);
+    const niVals = fh.map((r) => isPct ? null : r.net_income_usd_mn);
     const mcVals = fh.map((r) => isPct ? r.market_cap_pct_gdp : r.market_cap_usd_mn);
     const gdpVals = fh.map((r) => r.country_gdp_usd_bn);
 
     const hasRev = revVals.some(isFiniteNum);
+    const hasNi = !isPct && niVals.some(isFiniteNum);
     const hasMc = mcVals.some(isFiniteNum);
 
     const traces = [];
@@ -1756,8 +1814,23 @@
         type: 'bar',
         x: years,
         y: revVals,
-        marker: { color: p.emerald, opacity: 0.85 },
-        customdata: fh.map((r) => `<b>${r.year}</b><br>Revenue: <b>${escapeHtml(safeStr(r.revenue_nominal))}</b><br>Rev % GDP: ${isFiniteNum(r.revenue_pct_gdp) ? fmtPct(r.revenue_pct_gdp, 3) : '—'}<br>Country GDP: ${escapeHtml(safeStr(r.country_gdp_nominal))}`),
+        marker: { color: p.emerald, opacity: 0.84 },
+        customdata: fh.map((r) => `<b>${r.year}</b> · ${escapeHtml(dataBasisBadge(r.data_basis).label)}<br>Revenue: <b>${escapeHtml(safeStr(r.revenue_nominal))}</b><br>Net Income: ${escapeHtml(safeStr(r.net_income_nominal))}<br>Rev % GDP: ${isFiniteNum(r.revenue_pct_gdp) ? fmtPct(r.revenue_pct_gdp, 3) : '—'}<br>Country GDP: ${escapeHtml(safeStr(r.country_gdp_nominal))}`),
+        hovertemplate: '%{customdata}<extra></extra>'
+      });
+    }
+
+    if (hasNi) {
+      traces.push({
+        name: 'Net Income ($M USD)',
+        type: 'bar',
+        x: years,
+        y: niVals,
+        marker: {
+          color: niVals.map((v) => (isFiniteNum(v) && v < 0 ? p.crimson : p.amber)),
+          opacity: 0.88
+        },
+        customdata: fh.map((r) => `<b>${r.year}</b> · ${escapeHtml(dataBasisBadge(r.data_basis).label)}<br>Net Income: <b>${escapeHtml(safeStr(r.net_income_nominal))}</b><br>Revenue: ${escapeHtml(safeStr(r.revenue_nominal))}<br>Country GDP: ${escapeHtml(safeStr(r.country_gdp_nominal))}`),
         hovertemplate: '%{customdata}<extra></extra>'
       });
     }
@@ -1769,50 +1842,105 @@
         mode: 'lines+markers',
         x: years,
         y: mcVals,
-        yaxis: (hasRev && !isPct) ? 'y2' : 'y',
+        yaxis: ((hasRev || hasNi) && !isPct) ? 'y2' : 'y',
         line: { color: p.indigo, width: 2.6 },
-        marker: { size: 9, color: p.indigo },
-        connectgaps: true,
-        customdata: fh.map((r) => `<b>${r.year}</b><br>Market Cap: <b>${escapeHtml(safeStr(r.market_cap_nominal))}</b><br>Mkt Cap % GDP: ${isFiniteNum(r.market_cap_pct_gdp) ? fmtPct(r.market_cap_pct_gdp, 2) : '—'}<br>Country GDP: ${escapeHtml(safeStr(r.country_gdp_nominal))}`),
+        marker: { size: 8.5, color: p.indigo, line: { width: 1.2, color: p.paperBg } },
+        connectgaps: false,
+        customdata: fh.map((r) => `<b>${r.year}</b> · ${escapeHtml(dataBasisBadge(r.data_basis).label)}<br>Market Cap: <b>${escapeHtml(safeStr(r.market_cap_nominal))}</b><br>Mkt Cap % GDP: ${isFiniteNum(r.market_cap_pct_gdp) ? fmtPct(r.market_cap_pct_gdp, 2) : '—'}<br>Country GDP: ${escapeHtml(safeStr(r.country_gdp_nominal))}`),
         hovertemplate: '%{customdata}<extra></extra>'
       });
     }
 
     // Fallback for companies with only qualitative financials (e.g., Farnsworth)
-    if (!hasRev && !hasMc) {
+    if (!hasRev && !hasNi && !hasMc) {
       traces.push({
         name: 'Contemporaneous Country GDP ($B)',
         type: 'bar',
         x: years,
         y: gdpVals,
         marker: { color: p.amber, opacity: 0.78 },
-        customdata: fh.map((r) => `<b>${r.year}</b><br>Country GDP: <b>${escapeHtml(safeStr(r.country_gdp_nominal))}</b><br>Company Status: ${escapeHtml(safeStr(r.revenue_nominal))}<br>${escapeHtml(safeStr(r.notes, ''))}`),
+        customdata: fh.map((r) => `<b>${r.year}</b> · ${escapeHtml(dataBasisBadge(r.data_basis).label)}<br>Country GDP: <b>${escapeHtml(safeStr(r.country_gdp_nominal))}</b><br>Company Status: ${escapeHtml(safeStr(r.revenue_nominal))}<br>${escapeHtml(safeStr(r.notes, ''))}`),
         hovertemplate: '%{customdata}<extra></extra>'
       });
     }
 
-    const useDualAxis = hasRev && hasMc && !isPct;
+    const useDualAxis = (hasRev || hasNi) && hasMc && !isPct;
+
+    // Peak ±5 Yr window shading (in All Years mode) + Peak Year vertical dashed line
+    const shapes = [];
+    const annotations = [];
+
+    if (winBounds && fh.length > 1) {
+      const inWinIndices = fh
+        .map((r, idx) => (r.year >= winBounds[0] && r.year <= winBounds[1] ? idx : -1))
+        .filter((idx) => idx >= 0);
+      if (inWinIndices.length >= 2) {
+        shapes.push({
+          type: 'rect',
+          xref: 'x',
+          yref: 'paper',
+          x0: inWinIndices[0] - 0.45,
+          x1: inWinIndices[inWinIndices.length - 1] + 0.45,
+          y0: 0,
+          y1: 1,
+          fillcolor: STATE.theme === 'dark' ? 'rgba(129,140,248,0.08)' : 'rgba(55,48,163,0.055)',
+          line: { width: 0 },
+          layer: 'below'
+        });
+      }
+    }
+
+    if (isFiniteNum(c.peak_market_cap_year)) {
+      const peakIdx = fh.findIndex((r) => r.year === c.peak_market_cap_year);
+      if (peakIdx >= 0) {
+        shapes.push({
+          type: 'line',
+          xref: 'x',
+          yref: 'paper',
+          x0: peakIdx,
+          x1: peakIdx,
+          y0: 0,
+          y1: 1,
+          line: { color: p.amber, width: 1.6, dash: 'dash' }
+        });
+        annotations.push({
+          xref: 'x',
+          yref: 'paper',
+          x: peakIdx,
+          y: 1.02,
+          text: `<b>Peak (${c.peak_market_cap_year})</b>`,
+          showarrow: false,
+          yanchor: 'bottom',
+          font: { size: 10, color: p.amber, family: 'JetBrains Mono, monospace' }
+        });
+      }
+    }
 
     const layout = {
-      height: 290,
+      height: 325,
+      barmode: 'group',
       paper_bgcolor: p.paperBg,
       plot_bgcolor: p.paperBg,
       font: { family: 'Inter, sans-serif', color: p.ink, size: 11.5 },
-      margin: { t: 24, r: useDualAxis ? 68 : 20, b: 40, l: 64 },
-      legend: { orientation: 'h', y: 1.15, x: 0, font: { size: 11 } },
-      xaxis: { type: 'category', gridcolor: 'transparent', linecolor: p.zeroLine },
+      margin: { t: 36, r: useDualAxis ? 68 : 20, b: 44, l: 64 },
+      legend: { orientation: 'h', y: 1.16, x: 0, font: { size: 11 } },
+      xaxis: { type: 'category', gridcolor: 'transparent', linecolor: p.zeroLine, tickfont: { size: 10.5 } },
       yaxis: {
         title: {
-          text: (!hasRev && !hasMc)
+          text: (!hasRev && !hasNi && !hasMc)
             ? 'Country GDP ($B)'
-            : (isPct ? '% of Home Country GDP' : (hasRev ? 'Revenue ($M USD)' : 'Market Cap ($M USD)')),
+            : (isPct ? '% of Home Country GDP' : (hasRev || hasNi ? 'Revenue / Net Income ($M USD)' : 'Market Cap ($M USD)')),
           font: { size: 11, color: p.muted }
         },
         ticksuffix: isPct ? '%' : '',
         tickprefix: isPct ? '' : '$',
         gridcolor: p.grid,
-        zerolinecolor: p.zeroLine
+        zeroline: true,
+        zerolinecolor: p.zeroLine,
+        zerolinewidth: 1.4
       },
+      shapes,
+      annotations,
       hoverlabel: { bgcolor: '#1A1917', bordercolor: '#444', font: { color: '#FAF7F2', size: 12 } }
     };
 
@@ -1822,7 +1950,8 @@
         overlaying: 'y',
         side: 'right',
         tickprefix: '$',
-        showgrid: false
+        showgrid: false,
+        zeroline: false
       };
     }
 
