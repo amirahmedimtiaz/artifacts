@@ -205,7 +205,17 @@
       "drawdown_note": "UK railway equity index fell -57.5% to -66.7% (1845–1850); >100 US railroads failed in 1873 and >150 in 1893.",
       "recovery_years": 15.0,
       "recovery_note": "UK railway equities took ~15+ years to heal after 1850; US transcontinentals cycled through 1873 and 1893 wipeouts.",
-      "key_takeaway": "History's highest macro capex intensity (6.7% GDP): steam rail transformed commerce, yet bond-financed routes built ahead of traffic wiped out speculators while low-debt trunk operators (Vanderbilt, James J. Hill) compounded."
+      "key_takeaway": "History's highest macro capex intensity (6.7% GDP): steam rail transformed commerce, yet bond-financed routes built ahead of traffic wiped out speculators while low-debt trunk operators (Vanderbilt, James J. Hill) compounded.",
+      "public_participation_score": 65,
+      "public_participation_tier": "High Retail Mania (Narrow Base)",
+      "public_participation_breakdown": {
+        "household_breadth": 7,
+        "leverage_and_access": 19,
+        "cultural_media_mania": 18,
+        "direct_retail_funding_exposure": 21
+      },
+      "household_equity_ownership_note": "~1–3% of UK population (~tens of thousands of railway subscribers; mostly upper/middle class, merchants, clergy, and widows)",
+      "retail_participation_summary": "Middle-class professionals, merchants, clergy, and 'stag' speculators bought unincorporated railway scrip with just 5%–10% initial cash deposits—creating 10x–20x derivative-like leverage—fueled by swollen broadsheets and dedicated papers like Herapath's Railway Journal and The Railway Times. When Parliamentary deposits came due and share calls escalated in 1846–1847, leveraged retail subscribers suffered -66% to -85% wipeouts while low-debt trunk operators survived."
     },
     {
       "era_id": "era_2",
@@ -226,7 +236,17 @@
       "drawdown_note": "GE fell -85%, AT&T -77% (1929–32), while Insull's 9:1 leveraged utility holding pyramid collapsed -99.9%.",
       "recovery_years": 25.0,
       "recovery_note": "Broader US industrial/utility equities took ~25 years (until 1954) to reclaim 1929 nominal highs; PUHCA 1935 dismantled holding pyramids.",
-      "key_takeaway": "Identical underlying grid technology yielded opposite outcomes purely via capital structure and governance: fortress-balance-sheet consolidators (GE, AT&T) compounded for a century, while debt-leveraged pioneers (Westinghouse 1907) and holding-company pyramids (Insull 1932) imploded."
+      "key_takeaway": "Identical underlying grid technology yielded opposite outcomes purely via capital structure and governance: fortress-balance-sheet consolidators (GE, AT&T) compounded for a century, while debt-leveraged pioneers (Westinghouse 1907) and holding-company pyramids (Insull 1932) imploded.",
+      "public_participation_score": 67,
+      "public_participation_tier": "Leveraged Retail Mania",
+      "public_participation_breakdown": {
+        "household_breadth": 8,
+        "leverage_and_access": 21,
+        "cultural_media_mania": 19,
+        "direct_retail_funding_exposure": 19
+      },
+      "household_equity_ownership_note": "~2.5–10% of US households (~1.5M brokerage accounts, ~600k margin traders out of ~120M population; plus 600k+ Insull utility customer-owners)",
+      "retail_participation_summary": "Although direct stock ownership remained confined to ~2.5%–10% of US households (Galbraith), retail speculators used 10% margin call loans at ticker-tape parlors while Samuel Insull aggressively sold utility holding-company shares directly to hundreds of thousands of Midwestern utility customers. When the 1929 crash and 1932 Insull pyramid collapse hit, stacked retail margin and holding-company debt wiped out ordinary savers by 89%–99%."
     },
     {
       "era_id": "era_3",
@@ -247,7 +267,17 @@
       "drawdown_note": "GM (-89%) and Chrysler (-88%) survived 1929–32 while >250 of 300+ US automakers (incl. Durant, Auburn/Cord, later Packard/Studebaker) vanished.",
       "recovery_years": 25.0,
       "recovery_note": "Chrysler surged ~24x from 1932 to 1936; GM reclaimed 1929 peak by 1954 while Big Three consolidated ~90%+ US share.",
-      "key_takeaway": "Brutal scale Darwinism: 250–300+ automakers launched, yet moving assembly-line amortization, dealer networks, and consumer credit (GMAC) compressed survival down to three firms—proving visionary founders like Billy Durant can build the right industry and still die broke."
+      "key_takeaway": "Brutal scale Darwinism: 250–300+ automakers launched, yet moving assembly-line amortization, dealer networks, and consumer credit (GMAC) compressed survival down to three firms—proving visionary founders like Billy Durant can build the right industry and still die broke.",
+      "public_participation_score": 59,
+      "public_participation_tier": "Moderate / Leveraged Boom",
+      "public_participation_breakdown": {
+        "household_breadth": 8,
+        "leverage_and_access": 20,
+        "cultural_media_mania": 17,
+        "direct_retail_funding_exposure": 14
+      },
+      "household_equity_ownership_note": "~2.5–10% of US households (~1.5M brokerage accounts in 1929); Ford Motor Co. remained private until 1956",
+      "retail_participation_summary": "Retail participation in the auto boom centered on General Motors, Durant Motors, and Auburn/Cord via 10% margin accounts and radio/ticker-tape pools, while industry leader Ford remained privately held and self-funded from retained earnings. In the 1929–1932 crash, margin calls and brutal industry consolidation wiped out public shareholders in secondary automakers (and later post-war Tucker dealer/investor pre-sales) while GM and Chrysler survived."
     },
     {
       "era_id": "era_4",
@@ -268,7 +298,17 @@
       "drawdown_note": "RCA crashed -97.7% in 1929–32; Boeing plunged -85% in the 1968–71 'Boeing Bust'; Pan Am fell -100% into 1991 liquidation.",
       "recovery_years": 35.0,
       "recovery_note": "1929 RCA peak buyers waited ~35 years (until 1964) to break even; Boeing recovered by late 1970s; IBM suffered only ~-25% cyclical drawdowns.",
-      "key_takeaway": "Two timeless laws crystallized here: valuation gravity (RCA's 35-year recovery from 72x P/E) and architectural lock-in (IBM's bet-the-company System/360 crushing first-mover UNIVAC and patent pioneer Farnsworth)."
+      "key_takeaway": "Two timeless laws crystallized here: valuation gravity (RCA's 35-year recovery from 72x P/E) and architectural lock-in (IBM's bet-the-company System/360 crushing first-mover UNIVAC and patent pioneer Farnsworth).",
+      "public_participation_score": 38,
+      "public_participation_tier": "Institutional-Led",
+      "public_participation_breakdown": {
+        "household_breadth": 11,
+        "leverage_and_access": 8,
+        "cultural_media_mania": 10,
+        "direct_retail_funding_exposure": 9
+      },
+      "household_equity_ownership_note": "~10–16% of US households (NYSE Shareownership Surveys: 12.5M individuals in 1959, 20.1M in 1965)",
+      "retail_participation_summary": "Despite the NYSE's 'People's Capitalism' campaign lifting individual shareowners from 6.5M (1952) to 20.1M (1965), high fixed commissions and strict Federal Reserve Regulation T margin requirements (70%–80% in 1960–1968) kept retail leverage low. Enterprise mainframes (IBM System/360) and commercial aviation (Boeing) were financed by retained corporate earnings and institutional/pension capital rather than retail IPO speculation."
     },
     {
       "era_id": "era_5",
@@ -289,7 +329,17 @@
       "drawdown_note": "Incumbent-specific wipeouts (DEC -90%, Wang -95%, Commodore -95%, Sun -97%) plus post-1999 drawdowns (Intel -82%, Microsoft -65%).",
       "recovery_years": 17.0,
       "recovery_note": "Microsoft took ~17 years (1999–2016) to surpass its 1999 peak; Intel still has not reclaimed its Aug 2000 ~$75 price peak after 25+ years.",
-      "key_takeaway": "Modular open standards (IBM PC + Wintel + TSMC's neutral foundry) shifted nearly all industry ROIC from vertically integrated hardware incumbents (DEC, Wang, Sun) to horizontal platform bottlenecks."
+      "key_takeaway": "Modular open standards (IBM PC + Wintel + TSMC's neutral foundry) shifted nearly all industry ROIC from vertically integrated hardware incumbents (DEC, Wang, Sun) to horizontal platform bottlenecks.",
+      "public_participation_score": 54,
+      "public_participation_tier": "Moderate / Emerging Retail",
+      "public_participation_breakdown": {
+        "household_breadth": 16,
+        "leverage_and_access": 14,
+        "cultural_media_mania": 13,
+        "direct_retail_funding_exposure": 11
+      },
+      "household_equity_ownership_note": "31.9% (1989) rising to 48.9% (1998) of US households via 401(k)s & mutual funds (Federal Reserve SCF)",
+      "retail_participation_summary": "Early semiconductor and minicomputer growth (1970s–1980s) was funded primarily by Silicon Valley venture capital and corporate cash flow, with limited retail hype until 401(k) plans, discount brokers (Schwab after 1975 May Day), and 1990s Wintel blue-chips broadened household exposure to ~49%. Retail investors who stayed in platform bottlenecks (Intel, Microsoft, TSMC) compounded massively, whereas legacy hardware laggards (DEC, Wang, Commodore) faded."
     },
     {
       "era_id": "era_6",
@@ -310,7 +360,17 @@
       "drawdown_note": "NASDAQ fell -78% (Mar 2000–Oct 2002); Amazon -94%, Cisco -89%, WorldCom/Global Crossing/Webvan/Pets.com -98% to -100%.",
       "recovery_years": 15.1,
       "recovery_note": "NASDAQ took 15.1 years (Mar 2000–Apr 2015) to reclaim 5,048; Cisco took 25.7 years (until Dec 2025) to beat its Mar 2000 split-adjusted peak.",
-      "key_takeaway": "Fiber overbuilders and vendor-financed telcos went bankrupt while laying the cheap dark fiber that enabled Amazon, Google, and YouTube to compound—proving infrastructure bursts subsidize the next decade's application winners."
+      "key_takeaway": "Fiber overbuilders and vendor-financed telcos went bankrupt while laying the cheap dark fiber that enabled Amazon, Google, and YouTube to compound—proving infrastructure bursts subsidize the next decade's application winners.",
+      "public_participation_score": 88,
+      "public_participation_tier": "Extreme Retail Mania",
+      "public_participation_breakdown": {
+        "household_breadth": 20,
+        "leverage_and_access": 22,
+        "cultural_media_mania": 24,
+        "direct_retail_funding_exposure": 22
+      },
+      "household_equity_ownership_note": "48.9% (1998) to 53.0% (2001) of US households (Fed SCF); ~10M+ US online brokerage accounts (18–22M globally by 2000)",
+      "retail_participation_summary": "Discount web brokers (E*Trade, Ameritrade, Datek), 50% margin, and day-trading storefronts combined with 401(k) inflows, CNBC hype, and Yahoo! Finance message boards to pull over half of US households into the equity market. Hundreds of unprofitable dot-com IPOs (Pets.com, Webvan) and telecom stories were sold directly to retail momentum buyers, resulting in a -78% Nasdaq drawdown that took 15 years to recover."
     },
     {
       "era_id": "era_7",
@@ -331,7 +391,17 @@
       "drawdown_note": "2021–22 ZIRP unwind hit Meta -77%, Tesla -65%, and wiped out WeWork/Fisker/FTX (-99.9% to -100%); earlier platform shift crushed Nokia & BlackBerry (-95%).",
       "recovery_years": 2.3,
       "recovery_note": "Cash-rich cloud/mobile monopolies (Apple, Alphabet, Meta) recovered 2022 drawdowns in ~1.5–2.5 years; speculative SPAC/crypto/cleantech busts never recovered.",
-      "key_takeaway": "Zero-rate liquidity bifurcated the era: mobile/cloud platform monopolies compounded on 25%–50%+ ROIC without heavy leverage, while ZIRP tech-washing (WeWork), subsidy-dependent hardware (Solyndra, Fisker), and outright fraud (FTX) collapsed to zero."
+      "key_takeaway": "Zero-rate liquidity bifurcated the era: mobile/cloud platform monopolies compounded on 25%–50%+ ROIC without heavy leverage, while ZIRP tech-washing (WeWork), subsidy-dependent hardware (Solyndra, Fisker), and outright fraud (FTX) collapsed to zero.",
+      "public_participation_score": 92,
+      "public_participation_tier": "Extreme Retail Mania",
+      "public_participation_breakdown": {
+        "household_breadth": 23,
+        "leverage_and_access": 25,
+        "cultural_media_mania": 24,
+        "direct_retail_funding_exposure": 20
+      },
+      "household_equity_ownership_note": "52.7% (2019) to 58.0% (2022) of US households (Fed SCF); Robinhood reached ~22M+ funded accounts in 2021",
+      "retail_participation_summary": "Zero-commission mobile apps, fractional shares, retail options (~43%–48% of daily US options volume), and 20x–100x crypto leverage combined with WallStreetBets, X, and TikTok to create history's highest retail access and leverage score. While mega-cap mobile/cloud platforms (Apple, Alphabet, Meta) compounded on high ROIC, retail buyers of 2021 SPACs, EV/CleanTech stories (Fisker), and FTX tokens suffered 80%–100% wipeouts in 2022."
     },
     {
       "era_id": "era_8",
@@ -352,7 +422,17 @@
       "drawdown_note": "Cycle still unfolding as of Dec 2026: NVIDIA survived a -66% 2021–22 pre-boom drawdown; undifferentiated AI startups (Stability -75%, Inflection -85%, Humane -86%) already failed within 2–3 years.",
       "recovery_years": null,
       "recovery_note": "Active boom as of Dec 3, 2026: hyperscaler FCF funding reduces 1873/1932/2002-style solvency risk, but capex reflexivity, circular financing, and $45B+ frontier-lab burn remain the central cycle test.",
-      "key_takeaway": "AI is the first US tech boom since 19th-century railroads to push capex above 2% of GDP—yet uniquely funded primarily by fortress hyperscaler FCF rather than junk debt. Picks-and-shovels (NVIDIA) and scaled frontier leaders (Anthropic, OpenAI) are generating unprecedented revenue, while the verdict on long-run capex ROIC and valuation gravity is still being written."
+      "key_takeaway": "AI is the first US tech boom since 19th-century railroads to push capex above 2% of GDP—yet uniquely funded primarily by fortress hyperscaler FCF rather than junk debt. Picks-and-shovels (NVIDIA) and scaled frontier leaders (Anthropic, OpenAI) are generating unprecedented revenue, while the verdict on long-run capex ROIC and valuation gravity is still being written.",
+      "public_participation_score": 78,
+      "public_participation_tier": "Broad / Indirect Mass Exposure",
+      "public_participation_breakdown": {
+        "household_breadth": 24,
+        "leverage_and_access": 23,
+        "cultural_media_mania": 21,
+        "direct_retail_funding_exposure": 10
+      },
+      "household_equity_ownership_note": "62% of US adults in 2024–2025, 58% in spring 2026 (Gallup); Robinhood hit 27.0M funded customers by end-2025",
+      "retail_participation_summary": "Roughly three in five US households hold massive indirect AI exposure through S&P 500/QQQ index ETFs and 401(k)s—where NVIDIA alone reached 17.5% of US GDP—alongside active retail trading in 0DTE index options (~59% of SPX options volume) and leveraged single-stock ETFs. Crucially, however, most of 2026's $720B–$750B AI capex is funded by Big-4 hyperscaler operating cash flows and private VC rather than unprofitable retail IPOs, even after Anthropic's late-2026 listing."
     }
   ],
   "founder_optimism_matrix": [
@@ -2925,7 +3005,19 @@
           "one_line_verdict": "Not technological optimism at all—Drew, Gould, and Fisk turned Erie into a stock-watering printing press, causing serial bankruptcies (1859, 1875, 1893)."
         }
       ],
-      "original_era_id": "era_1_railways"
+      "original_era_id": "era_1_railways",
+      "public_participation": {
+        "public_participation_score": 65,
+        "public_participation_tier": "High Retail Mania (Narrow Base)",
+        "public_participation_breakdown": {
+          "household_breadth": 7,
+          "leverage_and_access": 19,
+          "cultural_media_mania": 18,
+          "direct_retail_funding_exposure": 21
+        },
+        "household_equity_ownership_note": "~1–3% of UK population (~tens of thousands of railway subscribers; mostly upper/middle class, merchants, clergy, and widows)",
+        "retail_participation_summary": "Middle-class professionals, merchants, clergy, and 'stag' speculators bought unincorporated railway scrip with just 5%–10% initial cash deposits—creating 10x–20x derivative-like leverage—fueled by swollen broadsheets and dedicated papers like Herapath's Railway Journal and The Railway Times. When Parliamentary deposits came due and share calls escalated in 1846–1847, leveraged retail subscribers suffered -66% to -85% wipeouts while low-debt trunk operators survived."
+      }
     },
     {
       "id": "era_2",
@@ -3733,7 +3825,19 @@
           "one_line_verdict": "Classic incumbent complacency: rejected Bell's 1876 telephone patent for $100,000 as an 'electrical toy', surviving on dividends while AT&T grew 24x larger."
         }
       ],
-      "original_era_id": "era_2_electrification_telecom"
+      "original_era_id": "era_2_electrification_telecom",
+      "public_participation": {
+        "public_participation_score": 67,
+        "public_participation_tier": "Leveraged Retail Mania",
+        "public_participation_breakdown": {
+          "household_breadth": 8,
+          "leverage_and_access": 21,
+          "cultural_media_mania": 19,
+          "direct_retail_funding_exposure": 19
+        },
+        "household_equity_ownership_note": "~2.5–10% of US households (~1.5M brokerage accounts, ~600k margin traders out of ~120M population; plus 600k+ Insull utility customer-owners)",
+        "retail_participation_summary": "Although direct stock ownership remained confined to ~2.5%–10% of US households (Galbraith), retail speculators used 10% margin call loans at ticker-tape parlors while Samuel Insull aggressively sold utility holding-company shares directly to hundreds of thousands of Midwestern utility customers. When the 1929 crash and 1932 Insull pyramid collapse hit, stacked retail margin and holding-company debt wiped out ordinary savers by 89%–99%."
+      }
     },
     {
       "id": "era_3",
@@ -4688,7 +4792,19 @@
           "one_line_verdict": "Foresaw modern automotive safety (padded dash, pop-out glass, directional lights), yet $15M IPO capital vs >$100M tooling barriers wiped out 44,000 retail buyers after 51 cars."
         }
       ],
-      "original_era_id": "era_3"
+      "original_era_id": "era_3",
+      "public_participation": {
+        "public_participation_score": 59,
+        "public_participation_tier": "Moderate / Leveraged Boom",
+        "public_participation_breakdown": {
+          "household_breadth": 8,
+          "leverage_and_access": 20,
+          "cultural_media_mania": 17,
+          "direct_retail_funding_exposure": 14
+        },
+        "household_equity_ownership_note": "~2.5–10% of US households (~1.5M brokerage accounts in 1929); Ford Motor Co. remained private until 1956",
+        "retail_participation_summary": "Retail participation in the auto boom centered on General Motors, Durant Motors, and Auburn/Cord via 10% margin accounts and radio/ticker-tape pools, while industry leader Ford remained privately held and self-funded from retained earnings. In the 1929–1932 crash, margin calls and brutal industry consolidation wiped out public shareholders in secondary automakers (and later post-war Tucker dealer/investor pre-sales) while GM and Chrysler survived."
+      }
     },
     {
       "id": "era_4",
@@ -5569,7 +5685,19 @@
           "one_line_verdict": "Built America's first commercial computer (UNIVAC I, 1951), yet conglomerate infighting and weak enterprise sales handed ~70% of the mainframe market to IBM."
         }
       ],
-      "original_era_id": "era_4"
+      "original_era_id": "era_4",
+      "public_participation": {
+        "public_participation_score": 38,
+        "public_participation_tier": "Institutional-Led",
+        "public_participation_breakdown": {
+          "household_breadth": 11,
+          "leverage_and_access": 8,
+          "cultural_media_mania": 10,
+          "direct_retail_funding_exposure": 9
+        },
+        "household_equity_ownership_note": "~10–16% of US households (NYSE Shareownership Surveys: 12.5M individuals in 1959, 20.1M in 1965)",
+        "retail_participation_summary": "Despite the NYSE's 'People's Capitalism' campaign lifting individual shareowners from 6.5M (1952) to 20.1M (1965), high fixed commissions and strict Federal Reserve Regulation T margin requirements (70%–80% in 1960–1968) kept retail leverage low. Enterprise mainframes (IBM System/360) and commercial aviation (Boeing) were financed by retained corporate earnings and institutional/pension capital rather than retail IPO speculation."
+      }
     },
     {
       "id": "era_5",
@@ -6735,7 +6863,19 @@
           "one_line_verdict": "Was dead right that 'the network is the computer' and built Java, but proprietary SPARC/Solaris servers were commoditized by x86/Linux—falling -96% from $200B peak to Oracle's $7.4B buyout."
         }
       ],
-      "original_era_id": "era_5"
+      "original_era_id": "era_5",
+      "public_participation": {
+        "public_participation_score": 54,
+        "public_participation_tier": "Moderate / Emerging Retail",
+        "public_participation_breakdown": {
+          "household_breadth": 16,
+          "leverage_and_access": 14,
+          "cultural_media_mania": 13,
+          "direct_retail_funding_exposure": 11
+        },
+        "household_equity_ownership_note": "31.9% (1989) rising to 48.9% (1998) of US households via 401(k)s & mutual funds (Federal Reserve SCF)",
+        "retail_participation_summary": "Early semiconductor and minicomputer growth (1970s–1980s) was funded primarily by Silicon Valley venture capital and corporate cash flow, with limited retail hype until 401(k) plans, discount brokers (Schwab after 1975 May Day), and 1990s Wintel blue-chips broadened household exposure to ~49%. Retail investors who stayed in platform bottlenecks (Intel, Microsoft, TSMC) compounded massively, whereas legacy hardware laggards (DEC, Wang, Commodore) faded."
+      }
     },
     {
       "id": "era_6",
@@ -7819,7 +7959,19 @@
           "one_line_verdict": "Sparked the commercial web boom (Aug 1995 IPO) and foresaw browser-centric computing, but free IE bundling inside Windows crushed its standalone monetization before AOL's $4.2B stock buyout."
         }
       ],
-      "original_era_id": "era_6"
+      "original_era_id": "era_6",
+      "public_participation": {
+        "public_participation_score": 88,
+        "public_participation_tier": "Extreme Retail Mania",
+        "public_participation_breakdown": {
+          "household_breadth": 20,
+          "leverage_and_access": 22,
+          "cultural_media_mania": 24,
+          "direct_retail_funding_exposure": 22
+        },
+        "household_equity_ownership_note": "48.9% (1998) to 53.0% (2001) of US households (Fed SCF); ~10M+ US online brokerage accounts (18–22M globally by 2000)",
+        "retail_participation_summary": "Discount web brokers (E*Trade, Ameritrade, Datek), 50% margin, and day-trading storefronts combined with 401(k) inflows, CNBC hype, and Yahoo! Finance message boards to pull over half of US households into the equity market. Hundreds of unprofitable dot-com IPOs (Pets.com, Webvan) and telecom stories were sold directly to retail momentum buyers, resulting in a -78% Nasdaq drawdown that took 15 years to recover."
+      }
     },
     {
       "id": "era_7",
@@ -9162,7 +9314,19 @@
           "one_line_verdict": "Effective-altruism halo masked an $8B commingled customer-fund fraud routed into Alameda Research; collapsed from $32B to zero in days (Nov 2022) with a 25-year prison sentence for SBF."
         }
       ],
-      "original_era_id": "era_7"
+      "original_era_id": "era_7",
+      "public_participation": {
+        "public_participation_score": 92,
+        "public_participation_tier": "Extreme Retail Mania",
+        "public_participation_breakdown": {
+          "household_breadth": 23,
+          "leverage_and_access": 25,
+          "cultural_media_mania": 24,
+          "direct_retail_funding_exposure": 20
+        },
+        "household_equity_ownership_note": "52.7% (2019) to 58.0% (2022) of US households (Fed SCF); Robinhood reached ~22M+ funded accounts in 2021",
+        "retail_participation_summary": "Zero-commission mobile apps, fractional shares, retail options (~43%–48% of daily US options volume), and 20x–100x crypto leverage combined with WallStreetBets, X, and TikTok to create history's highest retail access and leverage score. While mega-cap mobile/cloud platforms (Apple, Alphabet, Meta) compounded on high ROIC, retail buyers of 2021 SPACs, EV/CleanTech stories (Fisker), and FTX tokens suffered 80%–100% wipeouts in 2022."
+      }
     },
     {
       "id": "era_8",
@@ -9917,7 +10081,19 @@
           "one_line_verdict": "Raised ~$230M at ~$850M promising a 'post-smartphone' AI Pin, shipped unfinished hardware where returns reportedly exceeded sales, and sold remaining assets to HP for $116M in Feb 2025."
         }
       ],
-      "original_era_id": "era_8"
+      "original_era_id": "era_8",
+      "public_participation": {
+        "public_participation_score": 78,
+        "public_participation_tier": "Broad / Indirect Mass Exposure",
+        "public_participation_breakdown": {
+          "household_breadth": 24,
+          "leverage_and_access": 23,
+          "cultural_media_mania": 21,
+          "direct_retail_funding_exposure": 10
+        },
+        "household_equity_ownership_note": "62% of US adults in 2024–2025, 58% in spring 2026 (Gallup); Robinhood hit 27.0M funded customers by end-2025",
+        "retail_participation_summary": "Roughly three in five US households hold massive indirect AI exposure through S&P 500/QQQ index ETFs and 401(k)s—where NVIDIA alone reached 17.5% of US GDP—alongside active retail trading in 0DTE index options (~59% of SPX options volume) and leveraged single-stock ETFs. Crucially, however, most of 2026's $720B–$750B AI capex is funded by Big-4 hyperscaler operating cash flows and private VC rather than unprofitable retail IPOs, even after Anthropic's late-2026 listing."
+      }
     }
   ],
   "verified_media": {
@@ -10955,6 +11131,46 @@
         "original_era_id": "generative_ai",
         "era_name": "Generative AI & Accelerated Compute Boom"
       }
+    ]
+  },
+  "public_participation_analysis": {
+    "methodology": "Each technological boom is scored on a transparent 0–100 Public Participation Score composed of four equally weighted pillars (0–25 points each): (1) Household Breadth, measuring the share of households or adult population holding boom equities, bonds, or funds; (2) Leverage & Access, measuring brokerage friction, minimums, and speculative leverage (from 10% railway scrip deposits and 1929 call loans to 1960s 70%–80% Reg T limits and 2020s zero-commission 0DTE options); (3) Cultural & Media Mania, capturing mainstream narrative saturation ('shoeshine boy' indicator); and (4) Direct Retail Funding Exposure, measuring how much of the boom's capital formation was financed directly by public retail subscriptions, IPOs, SPACs, or tokens versus retained corporate cash flows or private VC/banks.",
+    "headline_insight": "Across 180 years of technological booms, household equity breadth has expanded tenfold—from roughly 1%–3% of the British population buying 1845 railway scrip and 2.5%–10% of US households in 1929 to 58%–62% of US households participating through 401(k)s, index ETFs, and zero-commission apps in the 2020s. Yet breadth alone does not create a retail wipeout: the most violent household-level busts occurred when high speculative leverage collided with direct retail funding of unproven capital-intensive issuers (1847 railway scrip, 1932 Insull utility pyramids, 2000 unprofitable dot-com IPOs, and 2021–2022 SPACs/FTX).\n\nThe 2022–2026 Generative AI boom exhibits a historically unique split profile (score 78/100). It records the highest household breadth in history (24/25) because passive index funds and 401(k)s concentrate roughly 60% of US households into NVIDIA and the Big-4 hyperscalers, paired with high options/app access (23/25). Yet its direct retail funding exposure is unusually low (10/25): unlike 1845 scrip or 1999 dot-com IPOs, the bulk of 2026's $720B–$750B AI capex is self-funded by hyperscaler operating cash flows and private/institutional capital rather than retail balance sheets.",
+    "pillar_definitions": [
+      {
+        "key": "household_breadth",
+        "label": "Household Breadth",
+        "max_score": 25,
+        "description": "Share of households or general adult population holding boom equities, bonds, or retail funds (directly or via 401(k)s/ETFs)."
+      },
+      {
+        "key": "leverage_and_access",
+        "label": "Leverage & Access",
+        "max_score": 25,
+        "description": "Ease of retail entry (commissions, minimums, mobile/fractional access) and availability of speculative leverage (scrip deposits, margin loans, 0DTE options, crypto leverage)."
+      },
+      {
+        "key": "cultural_media_mania",
+        "label": "Cultural & Media Mania",
+        "max_score": 25,
+        "description": "Mainstream cultural and media saturation ('shoeshine boy' indicator): specialized periodicals, ticker-tape parlors, radio tips, CNBC/message boards, or social-media finfluencers."
+      },
+      {
+        "key": "direct_retail_funding_exposure",
+        "label": "Direct Retail Funding Exposure",
+        "max_score": 25,
+        "description": "Degree to which the boom's capital formation was financed directly by public retail investors (scrip, IPOs, SPACs, tokens) vs. retained corporate cash flows or private VC/banks."
+      }
+    ],
+    "sources": [
+      "Federal Reserve Board, Survey of Consumer Finances (SCF) triennial stock ownership series (1989: 31.9%, 1998: 48.9%, 2001: 53.0%, 2019: 52.7%, 2022: 58.0%).",
+      "Federal Reserve Board, Regulation T Initial Margin Requirements historical table (1960–1968: 50%–80%; 1974–present: 50%).",
+      "Gallup Economy and Personal Finance Survey (US adults owning stock: 62% in 2024–2025; 58% in spring 2026).",
+      "New York Stock Exchange (NYSE) Shareownership Surveys / Brookings Institution (1952: 6.49M, 1959: 12.5M, 1965: 20.1M, 1970: 30.8M individual shareholders).",
+      "John Kenneth Galbraith, The Great Crash, 1929 (~1.5M active brokerage accounts, ~600k margin speculators, ~2.5%–10% US household stock ownership).",
+      "William Quinn & John D. Turner, Boom and Bust: A Global History of Financial Bubbles; Gareth Campbell & John D. Turner on 1845 UK Railway Mania 5%–10% scrip deposits.",
+      "Andrew Odlyzko, 'The Great Railway Mania' & Herapath's Railway Journal / The Railway Times historical press studies.",
+      "SEC / FINRA retail trading analyses, Robinhood Markets annual filings (27.0M funded customers end-2025), and Cboe Global Markets 2025 options volume data (15.2B contracts; 0DTE ~59% of SPX volume)."
     ]
   }
 }

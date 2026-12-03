@@ -22,6 +22,7 @@
       <nav class="site-nav" aria-label="Primary sections">
         <a href="#verdict">Verdict</a>
         <a href="#macro-gdp">GDP Scale</a>
+        <a href="#public-participation">Public Index</a>
         <a href="#optimism-matrix">Optimism Matrix</a>
         <a href="#drawdowns">Drawdowns</a>
         <a href="#era-explorer">8 Eras</a>
@@ -122,6 +123,7 @@
             <button type="button" class="seg-btn active" data-gdp-mode="capex" role="tab" aria-selected="true">Peak Boom Capex % GDP</button>
             <button type="button" class="seg-btn" data-gdp-mode="sector_mktcap" role="tab" aria-selected="false">Peak Sector Market Cap % GDP</button>
             <button type="button" class="seg-btn" data-gdp-mode="largest_company" role="tab" aria-selected="false">Largest Single Company % GDP</button>
+            <button type="button" class="seg-btn" data-gdp-mode="public_participation" role="tab" aria-selected="false">Public Participation (0–100)</button>
           </div>
           <label class="toggle-chip hidden" id="small-econ-wrapper">
             <input type="checkbox" id="toggle-small-econ" />
@@ -136,22 +138,66 @@
       <!-- Compact Cross-Era Comparison Strip -->
       <div class="era-strip-wrapper">
         <div class="table-scroll">
-          <table class="data-table compact-table" id="cross-era-table">
+          <table class="data-table compact-table interactive-table sortable-table" id="cross-era-table">
             <thead>
               <tr>
-                <th>Era</th>
-                <th>Peak Year</th>
-                <th>Country GDP at Peak</th>
-                <th class="num">Boom Capex % GDP</th>
-                <th class="num">Sector Mkt Cap % GDP</th>
+                <th data-cross-sort="era_id" class="sortable">Era <span class="sort-ind"></span></th>
+                <th data-cross-sort="peak_year" class="sortable">Peak Year <span class="sort-ind"></span></th>
+                <th data-cross-sort="country_gdp_at_peak_usd_bn" class="sortable">Country GDP at Peak <span class="sort-ind"></span></th>
+                <th data-cross-sort="peak_boom_capex_pct_gdp" class="sortable num">Boom Capex % GDP <span class="sort-ind"></span></th>
+                <th data-cross-sort="peak_sector_mktcap_pct_gdp" class="sortable num">Sector Mkt Cap % GDP <span class="sort-ind"></span></th>
                 <th>Largest Benchmark Company</th>
-                <th class="num">Boom Drawdown</th>
-                <th class="num">Recovery (Yrs)</th>
+                <th data-cross-sort="public_participation_score" class="sortable">Public Participation <span class="sort-ind"></span></th>
+                <th data-cross-sort="boom_drawdown_pct" class="sortable num">Boom Drawdown <span class="sort-ind"></span></th>
+                <th data-cross-sort="recovery_years" class="sortable num">Recovery (Yrs) <span class="sort-ind"></span></th>
               </tr>
             </thead>
             <tbody id="cross-era-tbody"></tbody>
           </table>
         </div>
+      </div>
+    </section>
+
+    <hr class="section-rule" />
+
+    <!-- SUBSECTION: PUBLIC PARTICIPATION & RETAIL MANIA INDEX -->
+    <section id="public-participation" class="section">
+      <div class="section-header">
+        <div>
+          <span class="section-num mono">01B / RETAIL MANIA &amp; HOUSEHOLD EXPOSURE</span>
+          <h2 class="section-title">Public Participation &amp; Retail Mania Index</h2>
+          <p class="section-desc">How broadly did ordinary households participate—and how directly did retail balance sheets finance each boom? Each revolution is scored 0–100 across four equally weighted pillars (0–25 pts each).</p>
+        </div>
+      </div>
+
+      <div class="pp-overview-grid">
+        <article class="editorial-card pp-insight-card">
+          <div class="card-kicker">CROSS-CENTURY VERDICT · 1845–2026</div>
+          <div id="pp-headline-insight" class="pp-insight-body"></div>
+        </article>
+        <div class="pp-pillars-panel">
+          <div class="card-kicker">FOUR-PILLAR SCORING METHODOLOGY (25 PTS EACH)</div>
+          <div class="pp-pillar-grid" id="pp-pillar-badges"></div>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-toolbar">
+          <div>
+            <h3 class="sub-card-title">Public Participation Score vs. Peak-to-Trough Boom Drawdown</h3>
+            <div class="chart-subtitle" id="pp-scatter-subtitle">X-axis: Public Participation Score (0–100) · Y-axis: Peak-to-Trough Boom Drawdown (%) · Bubble area: Peak Boom Capex % GDP. Click any bubble to jump to that Era's Deep Dive.</div>
+          </div>
+        </div>
+        <div class="archetype-legend" id="pp-scatter-legend"></div>
+        <div id="chart-pp-scatter" class="plotly-container plotly-pp-scatter"></div>
+        <div class="chart-footnote">
+          <strong>Key Divergence:</strong> High retail participation paired with direct retail funding (1847 railway scrip 21/25, 1929 utilities/margin 19/25, 2000 dot-com IPOs 22/25, 2021 SPACs/crypto 20/25) produced severe household wipeouts. By contrast, 2026 GenAI (78/100) combines record indirect household breadth (24/25 via 401(k)s/ETFs) with low direct retail capex funding (10/25).
+        </div>
+        <details class="pp-methodology-details" id="pp-methodology-details">
+          <summary>View Scoring Methodology &amp; Primary Sources (Fed SCF, Gallup, NYSE, Galbraith, Quinn &amp; Turner)</summary>
+          <p id="pp-methodology-text" class="pp-meth-text"></p>
+          <ul id="pp-sources-list" class="pp-sources-list"></ul>
+        </details>
       </div>
     </section>
 
@@ -255,6 +301,9 @@
 
         <!-- Era Macro & GDP KPI Strip -->
         <div class="era-kpi-strip" id="era-kpi-strip"></div>
+
+        <!-- Era Public Participation Scorecard -->
+        <div class="pp-scorecard" id="era-pp-scorecard"></div>
 
         <!-- Chart #4: Era Macro Timeseries -->
         <div class="chart-card era-chart-card">

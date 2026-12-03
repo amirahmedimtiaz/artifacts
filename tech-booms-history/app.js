@@ -15,6 +15,8 @@
     theme: 'light',
     gdpMode: 'capex',
     includeSmallEcon: false,
+    crossEraSortKey: 'era_id',
+    crossEraSortDir: 'asc',
     matrixY: 'shareholder_return_score',
     matrixEra: 'all',
     ddEra: 'all',
@@ -175,6 +177,32 @@
     return 'mild-dd';
   }
 
+  const PP_PILLARS = [
+    { key: 'household_breadth', label: 'Household Breadth', shortLabel: 'Breadth', colorKey: 'emerald' },
+    { key: 'leverage_and_access', label: 'Leverage & Access', shortLabel: 'Leverage & Access', colorKey: 'amber' },
+    { key: 'cultural_media_mania', label: 'Media Mania', shortLabel: 'Media Mania', colorKey: 'indigo' },
+    { key: 'direct_retail_funding_exposure', label: 'Direct Retail Funding', shortLabel: 'Direct Retail Funding', colorKey: 'crimson' }
+  ];
+
+  function ppTierBadgeClass(tier, score) {
+    const t = String(tier || '').toLowerCase();
+    if (t.includes('extreme') || (isFiniteNum(score) && score >= 85)) return 'badge-crimson';
+    if (t.includes('broad') || t.includes('indirect')) return 'badge-indigo';
+    if (t.includes('high') || t.includes('leveraged')) return 'badge-amber';
+    if (t.includes('moderate')) return 'badge-emerald';
+    return 'badge-neutral';
+  }
+
+  function ppTierColor(tier, score) {
+    const p = getPalette();
+    const t = String(tier || '').toLowerCase();
+    if (t.includes('extreme') || (isFiniteNum(score) && score >= 85)) return p.crimson;
+    if (t.includes('broad') || t.includes('indirect')) return p.indigo;
+    if (t.includes('high') || t.includes('leveraged')) return p.amber;
+    if (t.includes('moderate')) return p.emerald;
+    return p.slate;
+  }
+
   function plotlyConfig() {
     return {
       responsive: true,
@@ -218,6 +246,7 @@
     renderMastheadAndThesis();
     renderCrossEraTable();
     renderMacroGdpChart();
+    renderPublicParticipationSection();
     renderMatrixLegend();
     renderOptimismMatrixChart();
     renderArchetypeCards();
@@ -271,10 +300,12 @@
     applyThemeDom();
     if (!STATE.data) return;
     renderMacroGdpChart();
+    renderPublicParticipationSection();
     renderMatrixLegend();
     renderOptimismMatrixChart();
     renderArchetypeCards();
     renderDrawdownChart();
+    renderEraPublicParticipationCard(STATE.erasById.get(STATE.activeEraId));
     renderEraTimeseriesChart(STATE.erasById.get(STATE.activeEraId));
     if (STATE.activeDossierId) {
       renderDossierCompanyChart(STATE.companiesById.get(STATE.activeDossierId));
@@ -410,6 +441,91 @@
       };
 
       Plotly.newPlot(chartDiv, [trace], layout, plotlyConfig());
+    } else if (STATE.gdpMode === 'public_participation') {
+      smallEconWrap.classList.add('hidden');
+      subtitleEl.textContent =
+        'Public Participation Score (0–100) decomposed into four 25-point pillars: Household Breadth, Leverage & Access, Media Mania, and Direct Retail Funding Exposure.';
+      footnoteEl.textContent =
+        'Click any stacked bar to jump to that Era’s Deep Dive. Notice how 2000 Dot-Com (88) and 2021 Mobile/EV (92) combined broad retail access with heavy direct retail funding (20–22/25), whereas 2026 GenAI (78) pairs record indirect household breadth (24/25) with unusually low direct retail capex funding (10/25).';
+
+      const xLabels = eras.map((e) => `${ERA_SHORT_NAMES[e.era_id] || e.era_name}<br>(${e.peak_year})`);
+
+      const traces = PP_PILLARS.map((pillar) => {
+        const yVals = eras.map((e) => e.public_participation_breakdown?.[pillar.key] ?? 0);
+        const customdata = eras.map((e) => {
+          const b = e.public_participation_breakdown || {};
+          return {
+            eraId: e.era_id,
+            hover: (
+              `<b>${escapeHtml(e.era_name)} (${e.peak_year})</b><br>` +
+              `Total Score: <b>${e.public_participation_score} / 100</b> · ${escapeHtml(e.public_participation_tier)}<br>` +
+              `${escapeHtml(pillar.label)}: <b>${b[pillar.key] ?? 0} / 25</b><br>` +
+              `Breakdown: Breadth ${b.household_breadth ?? 0} · Leverage ${b.leverage_and_access ?? 0} · Media ${b.cultural_media_mania ?? 0} · Direct Funding ${b.direct_retail_funding_exposure ?? 0}<br>` +
+              `Household Ownership: <span style="color:#ccc">${escapeHtml(safeStr(e.household_equity_ownership_note))}</span><br>` +
+              `<i>Click bar to open Era Deep Dive</i>`
+            )
+          };
+        });
+        return {
+          name: pillar.label,
+          type: 'bar',
+          x: xLabels,
+          y: yVals,
+          marker: { color: p[pillar.colorKey], line: { width: 0 } },
+          customdata,
+          hovertemplate: '%{customdata.hover}<extra></extra>'
+        };
+      });
+
+      // Total score labels cleanly placed above each stacked bar
+      traces.push({
+        type: 'scatter',
+        mode: 'text',
+        x: xLabels,
+        y: eras.map((e) => (e.public_participation_score ?? 0) + 3.2),
+        text: eras.map((e) => `<b>${e.public_participation_score ?? 0}</b>`),
+        textfont: { family: 'JetBrains Mono, monospace', size: 12, color: p.ink },
+        showlegend: false,
+        hoverinfo: 'skip'
+      });
+
+      const layout = {
+        barmode: 'stack',
+        paper_bgcolor: p.paperBg,
+        plot_bgcolor: p.plotBg,
+        font: { family: 'Inter, sans-serif', color: p.ink, size: 12 },
+        margin: { t: 42, r: 24, b: 64, l: 58 },
+        legend: {
+          orientation: 'h',
+          y: 1.13,
+          x: 0,
+          font: { size: 11.5, color: p.ink }
+        },
+        xaxis: {
+          tickfont: { size: 11, color: p.muted },
+          gridcolor: 'transparent',
+          linecolor: p.zeroLine
+        },
+        yaxis: {
+          title: { text: 'Public Participation Score (0–100)', font: { size: 12, color: p.muted } },
+          range: [0, 108],
+          dtick: 20,
+          gridcolor: p.grid,
+          zerolinecolor: p.zeroLine
+        },
+        hoverlabel: { bgcolor: '#1A1917', bordercolor: '#444', font: { color: '#FAF7F2', size: 12 } }
+      };
+
+      Plotly.newPlot(chartDiv, traces, layout, plotlyConfig()).then(() => {
+        chartDiv.removeAllListeners && chartDiv.removeAllListeners('plotly_click');
+        chartDiv.on('plotly_click', (ev) => {
+          const cd = ev?.points?.[0]?.customdata;
+          if (cd && cd.eraId) {
+            selectEra(cd.eraId);
+            document.getElementById('era-explorer').scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      });
     } else {
       smallEconWrap.classList.remove('hidden');
       subtitleEl.textContent = STATE.includeSmallEcon
@@ -486,25 +602,61 @@
 
   function renderCrossEraTable() {
     const tbody = document.getElementById('cross-era-tbody');
-    const rows = STATE.data.cross_era_gdp_comparison || [];
-    tbody.innerHTML = rows.map((r) => `
-      <tr class="era-jump-row" data-era-jump="${escapeHtml(r.era_id)}" title="Jump to ${escapeHtml(r.era_name)} Deep Dive">
-        <td>
-          <span class="company-cell-name">${escapeHtml(r.era_name)}</span>
-          <span class="company-cell-sub">${escapeHtml(r.period)} · ${escapeHtml(r.country)}</span>
-        </td>
-        <td class="mono">${escapeHtml(r.peak_year)}</td>
-        <td>${fmtUsdBn(r.country_gdp_at_peak_usd_bn)}</td>
-        <td class="num">${fmtPct(r.peak_boom_capex_pct_gdp, 2)}</td>
-        <td class="num">${fmtPct(r.peak_sector_mktcap_pct_gdp, 1)}</td>
-        <td>
-          <span class="company-cell-name">${escapeHtml(r.largest_company_name)}</span>
-          <span class="company-cell-sub mono">${fmtPct(r.largest_company_mktcap_pct_gdp, 2)} of GDP</span>
-        </td>
-        <td class="num ${drawdownClass(r.boom_drawdown_pct)}">${fmtDrawdown(r.boom_drawdown_pct)}</td>
-        <td class="num">${isFiniteNum(r.recovery_years) ? `${r.recovery_years} yrs` : 'Ongoing'}</td>
-      </tr>
-    `).join('');
+    const rows = [...(STATE.data.cross_era_gdp_comparison || [])];
+
+    const key = STATE.crossEraSortKey;
+    const dir = STATE.crossEraSortDir === 'asc' ? 1 : -1;
+    rows.sort((a, b) => {
+      const va = a[key];
+      const vb = b[key];
+      const aNull = va === null || va === undefined;
+      const bNull = vb === null || vb === undefined;
+      if (aNull && bNull) return 0;
+      if (aNull) return 1;
+      if (bNull) return -1;
+      if (typeof va === 'number' && typeof vb === 'number') return (va - vb) * dir;
+      return String(va).localeCompare(String(vb)) * dir;
+    });
+
+    document.querySelectorAll('#cross-era-table th.sortable').forEach((th) => {
+      const ind = th.querySelector('.sort-ind');
+      if (!ind) return;
+      if (th.dataset.crossSort === key) {
+        ind.textContent = dir === 1 ? '▲' : '▼';
+      } else {
+        ind.textContent = '';
+      }
+    });
+
+    tbody.innerHTML = rows.map((r) => {
+      const score = r.public_participation_score;
+      const tier = safeStr(r.public_participation_tier, '—');
+      const tierCls = ppTierBadgeClass(tier, score);
+      return `
+        <tr class="era-jump-row" data-era-jump="${escapeHtml(r.era_id)}" title="Jump to ${escapeHtml(r.era_name)} Deep Dive">
+          <td>
+            <span class="company-cell-name">${escapeHtml(r.era_name)}</span>
+            <span class="company-cell-sub">${escapeHtml(r.period)} · ${escapeHtml(r.country)}</span>
+          </td>
+          <td class="mono">${escapeHtml(r.peak_year)}</td>
+          <td>${fmtUsdBn(r.country_gdp_at_peak_usd_bn)}</td>
+          <td class="num">${fmtPct(r.peak_boom_capex_pct_gdp, 2)}</td>
+          <td class="num">${fmtPct(r.peak_sector_mktcap_pct_gdp, 1)}</td>
+          <td>
+            <span class="company-cell-name">${escapeHtml(r.largest_company_name)}</span>
+            <span class="company-cell-sub mono">${fmtPct(r.largest_company_mktcap_pct_gdp, 2)} of GDP</span>
+          </td>
+          <td>
+            <div class="pp-table-cell">
+              <span class="pp-score-line"><span class="pp-score-num">${isFiniteNum(score) ? score : '—'}</span><span class="pp-score-denom">/ 100</span></span>
+              <span class="badge ${tierCls}">${escapeHtml(tier)}</span>
+            </div>
+          </td>
+          <td class="num ${drawdownClass(r.boom_drawdown_pct)}">${fmtDrawdown(r.boom_drawdown_pct)}</td>
+          <td class="num">${isFiniteNum(r.recovery_years) ? `${r.recovery_years} yrs` : 'Ongoing'}</td>
+        </tr>
+      `;
+    }).join('');
 
     tbody.querySelectorAll('.era-jump-row').forEach((tr) => {
       tr.style.cursor = 'pointer';
@@ -512,6 +664,200 @@
         const eraId = tr.dataset.eraJump;
         selectEra(eraId);
         document.getElementById('era-explorer').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Subsection 2B: Public Participation & Retail Mania Index + Scatter Chart
+     ------------------------------------------------------------------------ */
+  function renderPublicParticipationSection() {
+    const analysis = STATE.data.public_participation_analysis || {};
+    const p = getPalette();
+
+    const insightEl = document.getElementById('pp-headline-insight');
+    if (insightEl) {
+      const paras = safeStr(analysis.headline_insight, '')
+        .split(/\n\n+/)
+        .map((t) => t.trim())
+        .filter(Boolean);
+      insightEl.innerHTML = paras.map((txt) => `<p>${escapeHtml(txt)}</p>`).join('');
+    }
+
+    const badgesEl = document.getElementById('pp-pillar-badges');
+    if (badgesEl) {
+      const defs = analysis.pillar_definitions || [];
+      const pillarColorMap = {};
+      PP_PILLARS.forEach((pl) => { pillarColorMap[pl.key] = p[pl.colorKey]; });
+      badgesEl.innerHTML = defs.map((d) => {
+        const accent = pillarColorMap[d.key] || p.indigo;
+        return `
+          <div class="pp-pillar-badge" style="border-left-color:${accent}">
+            <div class="pp-pillar-head">
+              <span class="pp-pillar-name">${escapeHtml(d.label)}</span>
+              <span class="pp-pillar-pts">0–${d.max_score ?? 25} pts</span>
+            </div>
+            <p class="pp-pillar-desc">${escapeHtml(d.description)}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    const methEl = document.getElementById('pp-methodology-text');
+    if (methEl) methEl.textContent = safeStr(analysis.methodology, '');
+
+    const srcEl = document.getElementById('pp-sources-list');
+    if (srcEl) {
+      srcEl.innerHTML = (analysis.sources || [])
+        .map((s) => `<li>${escapeHtml(s)}</li>`)
+        .join('');
+    }
+
+    renderPublicParticipationScatter();
+  }
+
+  function renderPublicParticipationScatter() {
+    const p = getPalette();
+    const chartDiv = document.getElementById('chart-pp-scatter');
+    if (!chartDiv) return;
+    const eras = STATE.data.cross_era_gdp_comparison || [];
+
+    // Render clean tier legend + bubble size cue
+    const legendEl = document.getElementById('pp-scatter-legend');
+    if (legendEl) {
+      const legendItems = [
+        { label: 'Extreme Retail Mania (88–92)', color: p.crimson },
+        { label: 'Broad / Indirect Mass Exposure (78)', color: p.indigo },
+        { label: 'High / Leveraged Retail Mania (65–67)', color: p.amber },
+        { label: 'Moderate Retail (54–59)', color: p.emerald },
+        { label: 'Institutional-Led (38)', color: p.slate }
+      ];
+      legendEl.innerHTML =
+        legendItems.map((it) => `
+          <span class="legend-pill">
+            <span class="legend-dot" style="background:${it.color}"></span>
+            ${escapeHtml(it.label)}
+          </span>
+        `).join('') +
+        `<span class="legend-pill" style="margin-left:auto;font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted)">● Bubble area = Peak Boom Capex % GDP</span>`;
+    }
+
+    const textPosByEra = {
+      era_1: 'top center',
+      era_2: 'middle right',
+      era_3: 'bottom left',
+      era_4: 'top center',
+      era_5: 'top left',
+      era_6: 'bottom left',
+      era_7: 'top center',
+      era_8: 'top center'
+    };
+
+    const xVals = eras.map((e) => e.public_participation_score);
+    const yVals = eras.map((e) => e.boom_drawdown_pct);
+    const sizes = eras.map((e) => {
+      const capex = isFiniteNum(e.peak_boom_capex_pct_gdp) ? e.peak_boom_capex_pct_gdp : 1.0;
+      return Math.round(16 + Math.sqrt(capex) * 12);
+    });
+    const colors = eras.map((e) => ppTierColor(e.public_participation_tier, e.public_participation_score));
+    const labels = eras.map((e) => `${e.peak_year} ${ERA_SHORT_NAMES[e.era_id] || e.era_name} (${e.public_participation_score})`);
+    const textPositions = eras.map((e) => textPosByEra[e.era_id] || 'top center');
+
+    const customdata = eras.map((e) => {
+      const b = e.public_participation_breakdown || {};
+      return {
+        eraId: e.era_id,
+        hover: (
+          `<b>${escapeHtml(e.era_name)} (${e.peak_year})</b><br>` +
+          `Public Participation Score: <b>${e.public_participation_score} / 100</b> (${escapeHtml(e.public_participation_tier)})<br>` +
+          `Peak-to-Trough Boom Drawdown: <b>${fmtDrawdown(e.boom_drawdown_pct)}</b><br>` +
+          `Peak Boom Capex: <b>${fmtPct(e.peak_boom_capex_pct_gdp, 2)} of GDP</b><br>` +
+          `Pillars (0–25): Breadth <b>${b.household_breadth ?? 0}</b> · Leverage <b>${b.leverage_and_access ?? 0}</b> · Media <b>${b.cultural_media_mania ?? 0}</b> · Direct Funding <b>${b.direct_retail_funding_exposure ?? 0}</b><br>` +
+          `Ownership: <span style="color:#ccc">${escapeHtml(safeStr(e.household_equity_ownership_note))}</span><br>` +
+          `<i>Click bubble to open Era Deep Dive</i>`
+        )
+      };
+    });
+
+    const trace = {
+      type: 'scatter',
+      mode: 'markers+text',
+      x: xVals,
+      y: yVals,
+      text: labels,
+      textposition: textPositions,
+      textfont: { family: 'Inter, sans-serif', size: 11, color: p.ink },
+      marker: {
+        size: sizes,
+        color: colors,
+        opacity: 0.86,
+        line: { width: 2, color: p.paperBg }
+      },
+      customdata,
+      hovertemplate: '%{customdata.hover}<extra></extra>',
+      showlegend: false
+    };
+
+    const layout = {
+      paper_bgcolor: p.paperBg,
+      plot_bgcolor: p.plotBg,
+      font: { family: 'Inter, sans-serif', color: p.ink, size: 12 },
+      margin: { t: 28, r: 36, b: 56, l: 64 },
+      xaxis: {
+        title: { text: 'Public Participation Score (0 = Institutional · 100 = Peak Retail Mania)', font: { size: 12, color: p.muted } },
+        range: [26, 104],
+        dtick: 10,
+        gridcolor: p.grid,
+        zeroline: false
+      },
+      yaxis: {
+        title: { text: 'Peak-to-Trough Boom Drawdown (%)', font: { size: 12, color: p.muted } },
+        range: [-106, -54],
+        ticksuffix: '%',
+        gridcolor: p.grid,
+        zeroline: false
+      },
+      shapes: [
+        { type: 'line', x0: 65, x1: 65, y0: -106, y1: -54, line: { color: p.zeroLine, width: 1.2, dash: 'dot' } }
+      ],
+      annotations: [
+        {
+          x: 78,
+          y: -66.0,
+          ax: 50,
+          ay: 52,
+          text: '<b>2026 GenAI Split Profile</b><br>24/25 Breadth · 10/25 Direct Funding',
+          showarrow: true,
+          arrowhead: 2,
+          arrowsize: 0.9,
+          arrowwidth: 1.4,
+          arrowcolor: p.indigo,
+          bgcolor: p.subPlotBg,
+          bordercolor: p.indigo,
+          borderwidth: 1,
+          borderpad: 6,
+          font: { size: 10.5, color: p.ink, family: 'Inter, sans-serif' }
+        },
+        {
+          x: 66.5,
+          y: -55.8,
+          xanchor: 'left',
+          text: 'HIGH RETAIL PARTICIPATION ZONE (≥65) →',
+          showarrow: false,
+          font: { size: 10, color: p.muted, family: 'JetBrains Mono, monospace' }
+        }
+      ],
+      hoverlabel: { bgcolor: '#1A1917', bordercolor: '#444', font: { color: '#FAF7F2', size: 12 } }
+    };
+
+    Plotly.newPlot(chartDiv, [trace], layout, plotlyConfig()).then(() => {
+      chartDiv.removeAllListeners && chartDiv.removeAllListeners('plotly_click');
+      chartDiv.on('plotly_click', (ev) => {
+        const cd = ev?.points?.[0]?.customdata;
+        if (cd && cd.eraId) {
+          selectEra(cd.eraId);
+          document.getElementById('era-explorer').scrollIntoView({ behavior: 'smooth' });
+        }
       });
     });
   }
@@ -883,6 +1229,8 @@
       </div>
     `).join('');
 
+    renderEraPublicParticipationCard(era);
+
     document.getElementById('era-gdp-source').textContent = `Source: ${safeStr(ctx.gdp_source, 'Historical GDP accounts')}`;
     renderEraTimeseriesChart(era);
 
@@ -937,6 +1285,57 @@
     const eraNews = (STATE.data.verified_media?.news_archive || []).filter((n) => n.era_id === eraId);
     const newsGrid = document.getElementById('era-news-grid');
     newsGrid.innerHTML = eraNews.map((n) => renderNewsCardHtml(n)).join('');
+  }
+
+  function renderEraPublicParticipationCard(era) {
+    const el = document.getElementById('era-pp-scorecard');
+    if (!el || !era) return;
+    const cross = STATE.crossEraById.get(era.id) || {};
+    const pp = era.public_participation || cross;
+    const p = getPalette();
+
+    const score = pp.public_participation_score;
+    const tier = safeStr(pp.public_participation_tier, '—');
+    const breakdown = pp.public_participation_breakdown || {};
+    const ownership = safeStr(pp.household_equity_ownership_note, '—');
+    const summary = safeStr(pp.retail_participation_summary, '');
+    const tierCls = ppTierBadgeClass(tier, score);
+    const accentColor = ppTierColor(tier, score);
+
+    el.style.borderLeftColor = accentColor;
+
+    const barsHtml = PP_PILLARS.map((pillar) => {
+      const val = isFiniteNum(breakdown[pillar.key]) ? breakdown[pillar.key] : 0;
+      const pct = Math.max(0, Math.min(100, (val / 25) * 100));
+      return `
+        <div class="pp-bar-row">
+          <div class="pp-bar-meta">
+            <span class="pp-bar-label">${escapeHtml(pillar.shortLabel)}</span>
+            <span class="pp-bar-val">${val} / 25</span>
+          </div>
+          <div class="pp-bar-track" role="progressbar" aria-valuenow="${val}" aria-valuemin="0" aria-valuemax="25" aria-label="${escapeHtml(pillar.label)}">
+            <div class="pp-bar-fill" style="width:${pct}%;background:${p[pillar.colorKey]}"></div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    el.innerHTML = `
+      <div class="pp-scorecard-top">
+        <div class="pp-scorecard-title-group">
+          <div class="pp-scorecard-kicker">PUBLIC PARTICIPATION SCORECARD</div>
+          <div class="pp-scorecard-ownership"><strong>Household Equity Ownership:</strong> ${escapeHtml(ownership)}</div>
+        </div>
+        <div class="pp-scorecard-score-box">
+          <div class="pp-big-score">${isFiniteNum(score) ? score : '—'}<span> / 100</span></div>
+          <span class="badge ${tierCls}">${escapeHtml(tier)}</span>
+        </div>
+      </div>
+      <div class="pp-scorecard-grid">
+        <div class="pp-bars-list">${barsHtml}</div>
+        <p class="pp-scorecard-summary">${escapeHtml(summary)}</p>
+      </div>
+    `;
   }
 
   function renderEraTimeseriesChart(era) {
@@ -1708,6 +2107,20 @@
       renderMacroGdpChart();
     });
 
+    // Cross-Era Comparison Table sorting
+    document.querySelectorAll('#cross-era-table th.sortable').forEach((th) => {
+      th.addEventListener('click', () => {
+        const key = th.dataset.crossSort;
+        if (STATE.crossEraSortKey === key) {
+          STATE.crossEraSortDir = STATE.crossEraSortDir === 'asc' ? 'desc' : 'asc';
+        } else {
+          STATE.crossEraSortKey = key;
+          STATE.crossEraSortDir = (key === 'era_id' || key === 'peak_year') ? 'asc' : 'desc';
+        }
+        renderCrossEraTable();
+      });
+    });
+
     // Chart #2 toggles
     document.querySelectorAll('[data-matrix-y]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -1840,7 +2253,7 @@
     window.addEventListener('resize', () => {
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => {
-        ['chart-macro-gdp', 'chart-optimism-matrix', 'chart-drawdowns', 'chart-era-timeseries', 'chart-company-dossier']
+        ['chart-macro-gdp', 'chart-pp-scatter', 'chart-optimism-matrix', 'chart-drawdowns', 'chart-era-timeseries', 'chart-company-dossier']
           .forEach((id) => {
             const el = document.getElementById(id);
             if (el && el.data) Plotly.Plots.resize(el);
