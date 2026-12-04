@@ -218,22 +218,8 @@
               <button class="seg-btn" data-val="wafer">Wafer Trade Ratio</button>
             </div>
           </div>
-          <div id="hbmPricingChart" class="chart-box-short"></div>
-          <div class="table-wrap" style="margin-top:12px;">
-            <table id="hbmPricingTable">
-              <thead>
-                <tr>
-                  <th>Generation</th>
-                  <th>Capacity</th>
-                  <th class="num">$/Stack</th>
-                  <th class="num">$/GB</th>
-                  <th class="num">vs DDR5</th>
-                  <th>Status / Key Tech</th>
-                </tr>
-              </thead>
-              <tbody></tbody>
-            </table>
-          </div>
+          <div id="hbmPricingChart" class="chart-box"></div>
+          <div class="chart-footnote" id="hbmPricingFootnote"></div>
         </div>
 
         <!-- HBM Market Share & Market Size -->
@@ -251,6 +237,32 @@
           </div>
           <div id="hbmShareChart" class="chart-box"></div>
           <div class="chart-footnote" id="hbmShareFootnote"></div>
+        </div>
+      </div>
+
+      <!-- Full-width HBM Generation Pricing Comparison Table -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title">HBM Generation Pricing &amp; Technical Comparison</h3>
+            <p class="card-desc">Factory-gate baselines, negotiated contract stack prints, $/GB ranges, and DDR5 / HBM3E premiums.</p>
+          </div>
+          <span class="pill pill-purple">Sources: TrendForce &middot; Silicon Analysts &middot; Korean Press &middot; SK hynix IR</span>
+        </div>
+        <div class="table-wrap">
+          <table id="hbmPricingTable">
+            <thead>
+              <tr>
+                <th>Generation</th>
+                <th class="num">Capacity</th>
+                <th class="num">$/Stack</th>
+                <th class="num">$/GB</th>
+                <th class="num">Premium / Margin Note</th>
+                <th>Status &amp; Key Architecture</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
         </div>
       </div>
 

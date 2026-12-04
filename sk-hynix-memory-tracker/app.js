@@ -302,7 +302,12 @@
           : 'DDR5 16Gb led the 1Q26 (+93–98% conv.) surge; 2025–2026 monthly DDR5 contract USD sheets are paywalled, so quarterly QoQ % and live spot benchmarks are shown.';
         foot.textContent = noteText;
       }
-      layout = baseLayout({ barmode: 'relative', yaxis: { title: 'QoQ Change (%)', ticksuffix: '%', gridcolor: c.grid, zerolinecolor: c.zero } });
+      layout = baseLayout({
+        barmode: 'relative',
+        margin: { t: 44, r: 30, b: 56, l: 56 },
+        xaxis: { automargin: true, gridcolor: c.grid, linecolor: c.grid, tickfont: { family: "'JetBrains Mono', monospace", size: 10.5, color: c.muted } },
+        yaxis: { title: 'QoQ Change (%)', ticksuffix: '%', gridcolor: c.grid, zerolinecolor: c.zero }
+      });
     } else if (metric === 'usd') {
       const ddr4C = filterByZoom(dn.dram_series.ddr4_8gb_contract_monthly_usd, 'date', zoom);
       const ddr5C = filterByZoom(dn.dram_series.ddr5_16gb_contract_checkpoints_usd, 'date', zoom);
@@ -391,9 +396,11 @@
     const traces = [];
     let layout;
 
+    const fmtNandQ = (q) => String(q).replace('2027-Q2E_to_Q4E', '2027-Q2–Q4E');
+
     if (metric === 'qoq') {
       const rows = filterByZoom(dn.nand_series.quarterly_contract_qoq, 'quarter', zoom);
-      const x = rows.map(r => r.quarter);
+      const x = rows.map(r => fmtNandQ(r.quarter));
       const ovY = rows.map(r => r.overall_nand_qoq_mid);
 
       if (series === 'all') {
@@ -443,7 +450,12 @@
         });
         foot.textContent = 'Numeric midpoints plotted only where TrendForce published explicit % ranges; qualitative-only quarters remain gaps (never interpolated). Hover for verbatim notes.';
       }
-      layout = baseLayout({ barmode: 'relative', yaxis: { title: 'QoQ Change (%)', ticksuffix: '%', gridcolor: c.grid, zerolinecolor: c.zero } });
+      layout = baseLayout({
+        barmode: 'relative',
+        margin: { t: 44, r: 30, b: 56, l: 56 },
+        xaxis: { automargin: true, gridcolor: c.grid, linecolor: c.grid, tickfont: { family: "'JetBrains Mono', monospace", size: 10.5, color: c.muted } },
+        yaxis: { title: 'QoQ Change (%)', ticksuffix: '%', gridcolor: c.grid, zerolinecolor: c.zero }
+      });
     } else if (metric === 'usd') {
       const mlc = filterByZoom(dn.nand_series.mlc_128gb_contract_monthly_usd, 'date', zoom);
       const tlc = filterByZoom(dn.nand_series.wafer_spot_and_contract_snapshots.tlc_512gb_spot_milestones_usd, 'date', zoom);
@@ -644,21 +656,52 @@
     const c = themeColors();
     const hbm = STATE.data.hbm;
     const mode = STATE.hbmPricing;
+    const foot = document.getElementById('hbmPricingFootnote');
     const traces = [];
     let layout;
 
     if (mode === 'gb') {
       const series = hbm.pricing_by_generation.dated_contract_pricing_series;
-      const byBasis = {
-        per_stack_contract_print: { name: 'Per-Stack Contract Print ($/GB)', color: c.brand, items: [] },
-        trendforce_per_gb: { name: 'TrendForce $/Gb×8 Quote ($/GB)', color: c.purple, items: [] },
-        revenue_implied_contract: { name: 'Revenue-Implied Contract ($/GB)', color: c.blue, items: [] }
+      // Assign explicit chronological sort rank + unique clean short labels so Plotly renders strictly left-to-right in time
+      const labelAndOrder = (d) => {
+        const p = d.period;
+        if (p.startsWith('H1 2024')) return [1, 'H1 24 · HBM3'];
+        if (p.startsWith('H2 2024')) return [2, 'H2 24 · HBM3'];
+        if (p === '2024') return [3, '2024 · HBM3E'];
+        if (p.startsWith('2025 (mid-year')) return [4, 'Mid-25 · 3E 12H'];
+        if (p.startsWith('2025 (annual')) return [5, '2025 · 3E Blnd'];
+        if (p.startsWith('Aug 2025')) return [6, 'Aug 25 · HBM4 Init'];
+        if (p.includes('Q4 2025 (SK')) return [7, 'Q4 25 · 3E (SKH)'];
+        if (p.includes('Q4 2025 (Samsung')) return [8, 'Q4 25 · 3E (SEC)'];
+        if (p.includes('Nov 2025 (SK')) return [9, 'Nov 25 · HBM4 SKH'];
+        if (p.includes('Nov 2025 (Samsung')) return [10, 'Nov 25 · HBM4 SEC'];
+        if (p.includes('2026 (HBM3E renewals')) return [11, '2026 · 3E Renew'];
+        if (p.includes('2026 (model')) return [12, '2026 · 3E Model'];
+        if (p.startsWith('Jan 2026')) return [13, 'Jan 26 · HBM4'];
+        if (p.includes('2026 (TrendForce')) return [14, '2026 · HBM4 (TF)'];
+        if (p.startsWith('Oct 2026')) return [15, 'CY27E · HBM4 Press'];
+        if (p.startsWith('2027E')) return [16, '2027E · HBM4 (TF)'];
+        if (p.startsWith('2H 2027E')) return [17, '2H27–28E · HBM4E'];
+        return [99, `${p.slice(0, 12)} · ${d.generation.slice(0, 6)}`];
       };
-      series.forEach(d => {
+
+      const enriched = series.map(d => {
+        const [rank, label] = labelAndOrder(d);
+        return Object.assign({}, d, { _rank: rank, _label: label });
+      }).sort((a, b) => a._rank - b._rank);
+
+      const orderedCategories = enriched.map(d => d._label);
+
+      const byBasis = {
+        per_stack_contract_print: { name: 'Per-Stack Contract ($/GB)', color: c.brand, items: [] },
+        trendforce_per_gb: { name: 'TrendForce $/Gb×8 ($/GB)', color: c.purple, items: [] },
+        revenue_implied_contract: { name: 'Revenue-Implied ($/GB)', color: c.blue, items: [] }
+      };
+      enriched.forEach(d => {
         if (byBasis[d.basis]) byBasis[d.basis].items.push(d);
       });
       Object.values(byBasis).forEach(g => {
-        const x = g.items.map(d => `${d.period.replace(/\s*\(.*?\)/g, '')} · ${d.generation.replace(/\s*\(.*?\)/g, '')}`);
+        const x = g.items.map(d => d._label);
         const y = g.items.map(d => d.mid_usd_gb != null ? d.mid_usd_gb : d.low_usd_gb);
         const errPlus = g.items.map((d, i) => d.high_usd_gb != null ? Math.max(0, d.high_usd_gb - y[i]) : 0);
         const errMinus = g.items.map((d, i) => d.low_usd_gb != null ? Math.max(0, y[i] - d.low_usd_gb) : 0);
@@ -674,10 +717,19 @@
         });
       });
       layout = baseLayout({
-        margin: { t: 22, r: 18, b: 85, l: 50 },
-        xaxis: { tickangle: -28, gridcolor: c.grid, tickfont: { size: 9.5, color: c.muted } },
+        margin: { t: 44, r: 22, b: 96, l: 52 },
+        xaxis: {
+          type: 'category',
+          categoryorder: 'array',
+          categoryarray: orderedCategories,
+          tickangle: -35,
+          automargin: true,
+          gridcolor: c.grid,
+          tickfont: { family: "'JetBrains Mono', monospace", size: 9.5, color: c.muted }
+        },
         yaxis: { title: 'Price ($/GB)', tickprefix: '$', gridcolor: c.grid }
       });
+      if (foot) foot.textContent = 'Strict chronological timeline (H1 2024 → 2H 2027E–2028E) separating 3 non-interchangeable bases: per-stack contract prints, TrendForce $/Gb×8 quotes, and revenue-implied contract ASPs.';
     } else if (mode === 'stack') {
       const cats = ['HBM3 12-Hi (24GB)', 'HBM3E 8-Hi (24GB)', 'HBM3E 12-Hi (36GB)', 'HBM4 12-Hi (2026)', 'HBM4 12-Hi (2027E)'];
       const fg = [200, 200, 300, 550, null];
@@ -697,9 +749,10 @@
       });
       layout = baseLayout({
         barmode: 'group',
-        margin: { t: 22, r: 18, b: 60, l: 54 },
+        margin: { t: 44, r: 22, b: 64, l: 54 },
         yaxis: { title: 'USD per Stack', tickprefix: '$', gridcolor: c.grid }
       });
+      if (foot) foot.textContent = 'Factory-gate component baselines (Silicon Analysts) vs negotiated contract prints (SK hynix/Samsung/Korean press & TrendForce). 16-Hi 48GB standalone $/stack prints are undisclosed.';
     } else {
       const ue = hbm.pricing_by_generation.unit_economics_and_margins.wafer_trade_ratio;
       const yrs = ['2025', '2026 (Nov Est.)', '2027E'];
@@ -717,9 +770,10 @@
       });
       layout = baseLayout({
         barmode: 'group',
-        margin: { t: 22, r: 18, b: 44, l: 50 },
+        margin: { t: 44, r: 22, b: 48, l: 52 },
         yaxis: { title: 'Share of Total DRAM (%)', ticksuffix: '%', gridcolor: c.grid }
       });
+      if (foot) foot.textContent = '3x–4x raw DRAM wafer trade ratio: HBM absorbs 30% of Top-3 DRAM wafer input by end-2027E while outputting only 13% of total DRAM bits (TrendForce Nov 2026).';
     }
 
     Plotly.react('hbmPricingChart', traces, layout, PLOT_CFG);
@@ -1002,7 +1056,7 @@
     };
 
     const layout = baseLayout({
-      margin: { t: 28, r: 24, b: 44, l: 138 },
+      margin: { t: 46, r: 24, b: 44, l: 138 },
       hovermode: 'closest',
       showlegend: false,
       xaxis: { title: 'Target Price (₩ Millions)', tickprefix: '₩', ticksuffix: 'M', gridcolor: c.grid },
@@ -1012,8 +1066,8 @@
         { type: 'line', x0: meanTp / 1e6, x1: meanTp / 1e6, y0: -0.5, y1: y.length - 0.5, line: { color: c.purple, width: 2, dash: 'dot' } }
       ],
       annotations: [
-        { x: spot / 1e6, y: 1.03, yref: 'paper', text: `Spot ${fmtKrwM(spot)}`, showarrow: false, font: { size: 10.5, color: c.brand, family: "'JetBrains Mono', monospace" } },
-        { x: meanTp / 1e6, y: 1.03, yref: 'paper', text: `FnGuide Mean ${fmtKrwM(meanTp)}`, showarrow: false, font: { size: 10.5, color: c.purple, family: "'JetBrains Mono', monospace" } }
+        { x: spot / 1e6, y: 1.04, yref: 'paper', yanchor: 'bottom', text: `Spot ${fmtKrwM(spot)}`, showarrow: false, font: { size: 10.5, color: c.brand, family: "'JetBrains Mono', monospace" } },
+        { x: meanTp / 1e6, y: 1.04, yref: 'paper', yanchor: 'bottom', text: `FnGuide Mean ${fmtKrwM(meanTp)}`, showarrow: false, font: { size: 10.5, color: c.purple, family: "'JetBrains Mono', monospace" } }
       ]
     });
 
