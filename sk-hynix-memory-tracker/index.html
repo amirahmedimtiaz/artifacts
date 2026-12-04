@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SK hynix &amp; Memory Cycle Tracker — DRAM, NAND, HBM &amp; FY2026E–2029E Estimates</title>
+  <meta name="description" content="Institutional tracker for DRAM &amp; NAND contract/spot pricing, HBM3E/HBM4 pricing &amp; market share, and SK hynix (000660.KS) multi-broker FY2026E–FY2029E analyst estimates with interactive valuation sandbox.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23c83e18'/><text x='50%25' y='66%25' text-anchor='middle' font-family='Georgia,serif' font-size='54' font-weight='700' fill='%23ffffff'>H</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a class="back-link" href="../">&larr; All Artifacts</a>
+        <span class="ticker-chip">KRX: 000660 &middot; NASDAQ: SKHY</span>
+      </div>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#overview">Overview</a>
+        <a href="#dram-nand">1. DRAM &amp; NAND</a>
+        <a href="#hbm">2. HBM Hub</a>
+        <a href="#estimates">3. Analyst Estimates</a>
+        <a href="#sandbox">Valuation Sandbox</a>
+        <a href="#sources">4. Sources</a>
+      </nav>
+      <div class="topbar-actions">
+        <button id="exportJsonBtn" class="icon-btn" type="button" title="Download full verified dataset as JSON">
+          &darr; Export JSON
+        </button>
+        <button id="themeToggleBtn" class="icon-btn" type="button" aria-label="Toggle dark mode">
+          &#9790; Dark
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TOP OVERVIEW STRIP -->
+    <section id="overview" class="hero" style="margin-top:0;">
+      <div class="eyebrow">
+        <span class="pill pill-brand">Memory Cycle &amp; Equity Research Tracker</span>
+        <span class="pill pill-green" id="freshnessBadge"><span class="live-dot"></span> As of Dec 5, 2026</span>
+        <span class="pill pill-muted">Units: &#8361;T (Financials) &middot; &#8361; (Per-Share) &middot; USD (Memory Pricing)</span>
+      </div>
+      <div class="hero-top">
+        <div>
+          <h1>SK hynix &amp; Memory Cycle Tracker</h1>
+          <p class="lead" id="heroLead">
+            Verified DRAM &amp; NAND contract/spot pricing, HBM3E/HBM4 unit economics &amp; market share, and multi-broker FY2026E&ndash;FY2029E consensus and target-price dispersion for SK hynix (000660.KS).
+          </p>
+        </div>
+      </div>
+
+      <div class="live-bar" id="liveFeedBar">
+        <span class="live-bar-label">Live Market Feeds:</span>
+        <!-- Populated dynamically from verified live_tracker_links -->
+      </div>
+
+      <div class="kpi-grid" id="overviewKpis">
+        <!-- 6 Top KPI cards populated dynamically -->
+      </div>
+    </section>
+
+    <!-- SECTION 1: DRAM & NAND PRICE TRACKER -->
+    <section id="dram-nand">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <span class="sec-num">01</span>
+          <h2>DRAM &amp; NAND Price Tracker</h2>
+        </div>
+        <span class="sec-sub" id="dramNandCoverage">2023 Q1 &ndash; 2026 Q4 &amp; 2027 Outlook</span>
+      </div>
+
+      <div class="two-col">
+        <!-- DRAM Interactive Chart -->
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">DRAM Pricing &amp; Contract Momentum</h3>
+              <p class="card-desc">Toggle product benchmark, metric mode (USD vs QoQ %), and timeframe.</p>
+            </div>
+          </div>
+          <div class="controls">
+            <div class="seg-group" id="dramSeriesToggle" role="group" aria-label="DRAM Series">
+              <button class="seg-btn active" data-val="all">All Benchmarks</button>
+              <button class="seg-btn" data-val="ddr5">DDR5 16Gb</button>
+              <button class="seg-btn" data-val="ddr4">DDR4 8/16Gb</button>
+              <button class="seg-btn" data-val="server">Server RDIMM</button>
+              <button class="seg-btn" data-val="mobile">LPDDR5X</button>
+            </div>
+            <div class="seg-group" id="dramMetricToggle" role="group" aria-label="DRAM Metric">
+              <button class="seg-btn active" data-val="qoq">QoQ %</button>
+              <button class="seg-btn" data-val="usd">USD Price</button>
+              <button class="seg-btn" data-val="rev">Industry Rev ($B)</button>
+            </div>
+            <div class="seg-group" id="dramZoomToggle" role="group" aria-label="DRAM Timeframe">
+              <button class="seg-btn active" data-val="all">All</button>
+              <button class="seg-btn" data-val="2024">2024+</button>
+              <button class="seg-btn" data-val="2025">2025+</button>
+            </div>
+          </div>
+          <div id="dramChart" class="chart-box"></div>
+          <div class="chart-footnote" id="dramFootnote"></div>
+        </div>
+
+        <!-- NAND Interactive Chart -->
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">NAND Flash &amp; Enterprise SSD Trends</h3>
+              <p class="card-desc">Wafer contract/spot prices vs AI data-center eSSD &amp; client/mobile NAND.</p>
+            </div>
+          </div>
+          <div class="controls">
+            <div class="seg-group" id="nandSeriesToggle" role="group" aria-label="NAND Series">
+              <button class="seg-btn active" data-val="all">All Benchmarks</button>
+              <button class="seg-btn" data-val="wafer">Wafer TLC/QLC</button>
+              <button class="seg-btn" data-val="essd">Enterprise SSD</button>
+              <button class="seg-btn" data-val="client">Client / UFS</button>
+            </div>
+            <div class="seg-group" id="nandMetricToggle" role="group" aria-label="NAND Metric">
+              <button class="seg-btn active" data-val="qoq">QoQ %</button>
+              <button class="seg-btn" data-val="usd">USD Price</button>
+              <button class="seg-btn" data-val="rev">Industry Rev ($B)</button>
+            </div>
+            <div class="seg-group" id="nandZoomToggle" role="group" aria-label="NAND Timeframe">
+              <button class="seg-btn active" data-val="all">All</button>
+              <button class="seg-btn" data-val="2024">2024+</button>
+              <button class="seg-btn" data-val="2025">2025+</button>
+            </div>
+          </div>
+          <div id="nandChart" class="chart-box"></div>
+          <div class="chart-footnote" id="nandFootnote"></div>
+        </div>
+      </div>
+
+      <!-- SK hynix Quarterly Bit Growth & ASP Overlay + Cycle Indicators -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title">Live DRAMeXchange Spot &amp; Nov 2026 Contract Tape</h3>
+            <p class="card-desc">Verified DRAMeXchange daily chip spot (Dec 4, 2026), module &amp; wafer spot (Nov 23), and Nov 2026 contract prints.</p>
+          </div>
+          <span class="pill pill-blue">Source: TrendForce / DRAMeXchange</span>
+        </div>
+        <div class="table-wrap">
+          <table id="liveSpotTable">
+            <thead>
+              <tr>
+                <th>Benchmark Item</th>
+                <th>Category</th>
+                <th class="num">Session / Contract Avg</th>
+                <th class="num">Range (Low&ndash;High)</th>
+                <th class="num">Change</th>
+                <th>Timestamp</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">SK hynix Quarterly Bit Growth &amp; ASP Overlay</h3>
+              <p class="card-desc">Company-reported quarterly DRAM &amp; NAND shipment (bit) growth and blended ASP QoQ %.</p>
+            </div>
+            <div class="seg-group" id="skhBitAspToggle">
+              <button class="seg-btn active" data-val="dram">DRAM</button>
+              <button class="seg-btn" data-val="nand">NAND</button>
+              <button class="seg-btn" data-val="both">Compare ASP</button>
+            </div>
+          </div>
+          <div id="skhBitAspChart" class="chart-box-short"></div>
+          <div class="chart-footnote" id="skhBitAspFootnote"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">Memory Cycle &amp; Supply Indicators</h3>
+              <p class="card-desc">Inventory weeks, wafer starts/utilization, and verified 2027 cycle outlook.</p>
+            </div>
+          </div>
+          <div class="two-col" id="cycleIndicatorsGrid" style="gap:10px;"></div>
+          <div class="callout callout-blue" id="outlook2027Box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: HBM INTELLIGENCE HUB -->
+    <section id="hbm">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <span class="sec-num">02</span>
+          <h2>HBM Intelligence Hub</h2>
+        </div>
+        <span class="sec-sub">HBM3 / HBM3E / HBM4 Pricing, Market Share &amp; AI Accelerator Roadmap</span>
+      </div>
+
+      <div class="two-col">
+        <!-- HBM Generation Pricing -->
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">HBM Pricing &amp; Economics by Generation</h3>
+              <p class="card-desc">Reported / estimated stack price, $/GB, and premium vs conventional DDR5.</p>
+            </div>
+            <div class="seg-group" id="hbmPricingMetricToggle">
+              <button class="seg-btn active" data-val="gb">$/GB Timeline</button>
+              <button class="seg-btn" data-val="stack">$/Stack by Gen</button>
+              <button class="seg-btn" data-val="wafer">Wafer Trade Ratio</button>
+            </div>
+          </div>
+          <div id="hbmPricingChart" class="chart-box-short"></div>
+          <div class="table-wrap" style="margin-top:12px;">
+            <table id="hbmPricingTable">
+              <thead>
+                <tr>
+                  <th>Generation</th>
+                  <th>Capacity</th>
+                  <th class="num">$/Stack</th>
+                  <th class="num">$/GB</th>
+                  <th class="num">vs DDR5</th>
+                  <th>Status / Key Tech</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- HBM Market Share & Market Size -->
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">HBM Market Share &amp; Revenue Trajectory (2024&ndash;2028E)</h3>
+              <p class="card-desc">SK hynix vs Samsung vs Micron share (%) with global HBM revenue ($B) overlay.</p>
+            </div>
+            <div class="seg-group" id="hbmShareViewToggle">
+              <button class="seg-btn active" data-val="quarterly">Quarterly Share</button>
+              <button class="seg-btn" data-val="annual">Annual (IDC)</button>
+              <button class="seg-btn" data-val="rev">Global TAM ($B)</button>
+            </div>
+          </div>
+          <div id="hbmShareChart" class="chart-box"></div>
+          <div class="chart-footnote" id="hbmShareFootnote"></div>
+        </div>
+      </div>
+
+      <!-- SK hynix HBM Mix + AI Accelerator Roadmap -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title">SK hynix HBM Revenue Mix, Capacity &amp; Supply Agreements</h3>
+            <p class="card-desc">HBM share of SK hynix DRAM revenue, fab ramp (M15X / Yongin / Indiana), and TSMC HBM4 foundry alliance.</p>
+          </div>
+        </div>
+        <div class="four-col" id="hbmMixGrid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title">AI Accelerator Memory Roadmap (2025&ndash;2028E)</h3>
+            <p class="card-desc">NVIDIA Blackwell / Rubin, AMD Instinct, and hyperscaler custom ASIC memory configurations.</p>
+          </div>
+        </div>
+        <div class="three-col" id="acceleratorRoadmapGrid"></div>
+      </div>
+
+      <div class="two-col" id="hbmDebatesGrid"></div>
+    </section>
+
+    <!-- SECTION 3: SK HYNIX 2-3 YEAR ANALYST ESTIMATES -->
+    <section id="estimates">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <span class="sec-num">03</span>
+          <h2>SK hynix Analyst Estimates (FY2026E&ndash;FY2029E)</h2>
+        </div>
+        <span class="sec-sub">Consolidated K-IFRS &middot; Actuals FY2020&ndash;9M2026 + Multi-Broker Consensus &amp; Local Bear Case</span>
+      </div>
+
+      <!-- Multi-year Historical + Consensus Chart -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title">Multi-Year Revenue, Operating Profit &amp; Margin Trajectory (FY2020&ndash;FY2029E)</h3>
+            <p class="card-desc">Audited actuals (FY2020&ndash;FY2025, 9M2026) connected to consensus and scenario overlays.</p>
+          </div>
+          <div class="controls" style="margin-bottom:0;">
+            <div class="seg-group" id="finMetricToggle">
+              <button class="seg-btn active" data-val="rev_op">Revenue &amp; OP + OPM%</button>
+              <button class="seg-btn" data-val="op_scenarios">OP Scenarios Comparison</button>
+              <button class="seg-btn" data-val="eps">EPS (&#8361;)</button>
+            </div>
+            <button class="toggle-chip active" id="toggleLocalBear" type="button">Local Bear Case</button>
+            <button class="toggle-chip active" id="toggleBullBearRange" type="button">Broker Bull / Bear</button>
+          </div>
+        </div>
+        <div id="financialTrajectoryChart" class="chart-box-tall"></div>
+        <div class="chart-footnote" id="financialTrajectoryFootnote"></div>
+      </div>
+
+      <!-- Target Price Dispersion & Consensus Summary -->
+      <div class="two-col">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">Target Price Dispersion vs Current Price</h3>
+              <p class="card-desc">Individual broker targets sorted from Bear to Bull against current KRW share price.</p>
+            </div>
+          </div>
+          <div id="tpDispersionChart" class="chart-box"></div>
+          <div class="chart-footnote" id="tpDispersionFootnote"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">Consensus Summary &amp; Bull vs Bear Case</h3>
+              <p class="card-desc">Street consensus vs Local Internal Bear Case (explicitly separated from sell-side).</p>
+            </div>
+          </div>
+          <div class="table-wrap" style="margin-bottom:14px;">
+            <table id="consensusSummaryTable">
+              <thead>
+                <tr>
+                  <th>Period</th>
+                  <th class="num">Rev (&#8361;T)</th>
+                  <th class="num">OP (&#8361;T)</th>
+                  <th class="num">OPM %</th>
+                  <th class="num">Net Inc (&#8361;T)</th>
+                  <th class="num">EPS (&#8361;)</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div id="bullBearSummaryBoxes" style="display:grid; gap:10px;"></div>
+        </div>
+      </div>
+
+      <!-- Interactive Filterable & Sortable Broker Estimates Table -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title">Broker-by-Broker Estimates &amp; Target Prices</h3>
+            <p class="card-desc">Click any column header to sort. Undisclosed cells display <code>&mdash;</code>; every row links to its verified source.</p>
+          </div>
+          <span class="pill pill-muted" id="brokerCountBadge">0 records</span>
+        </div>
+        <div class="table-toolbar">
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <input type="search" id="brokerSearch" class="search-input" placeholder="Search firm, analyst, or thesis...">
+            <div class="seg-group" id="brokerRegionFilter">
+              <button class="seg-btn active" data-val="all">All Firms</button>
+              <button class="seg-btn" data-val="global">Global</button>
+              <button class="seg-btn" data-val="korean">Korean</button>
+              <button class="seg-btn" data-val="local">Local Model</button>
+            </div>
+            <select id="brokerRatingFilter" class="select-input" aria-label="Filter by rating">
+              <option value="all">All Ratings</option>
+              <option value="buy">Buy / Outperform / OW</option>
+              <option value="hold">Hold / Neutral / EW</option>
+              <option value="sell">Sell / Underperform / UW</option>
+            </select>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <label for="brokerSortSelect" style="font-size:12px; color:var(--muted);">Sort:</label>
+            <select id="brokerSortSelect" class="select-input">
+              <option value="tp_desc">Target Price (High &rarr; Low)</option>
+              <option value="tp_asc">Target Price (Low &rarr; High)</option>
+              <option value="op27_desc">FY2027E OP (High &rarr; Low)</option>
+              <option value="op28_desc">FY2028E OP (High &rarr; Low)</option>
+              <option value="date_desc">Report Date (Newest)</option>
+              <option value="firm_asc">Firm Name (A &rarr; Z)</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="brokerTable">
+            <thead>
+              <tr>
+                <th class="sortable" data-sort="firm">Broker / Analyst</th>
+                <th>Type</th>
+                <th class="sortable" data-sort="date">Date</th>
+                <th>Rating</th>
+                <th class="num sortable" data-sort="tp">Target (&#8361;)</th>
+                <th class="num">vs Spot</th>
+                <th class="num sortable" data-sort="op26">FY26E OP</th>
+                <th class="num sortable" data-sort="op27">FY27E OP</th>
+                <th class="num sortable" data-sort="op28">FY28E OP</th>
+                <th>Key Thesis</th>
+                <th>Source</th>
+              </tr>
+            </thead>
+            <tbody id="brokerTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE VALUATION & SENSITIVITY SANDBOX -->
+      <div class="card" id="sandbox">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title">Interactive Valuation &amp; Sensitivity Sandbox</h3>
+            <p class="card-desc">Stress-test SK hynix FY2027E / FY2028E Operating Profit, DRAM/HBM ASP shock, and valuation multiples against spot price.</p>
+          </div>
+          <div class="seg-group" id="sandboxPresetGroup">
+            <button class="seg-btn active" data-preset="consensus27">FY27E Consensus</button>
+            <button class="seg-btn" data-preset="consensus28">FY28E Consensus</button>
+            <button class="seg-btn" data-preset="localBear27">Local Bear 2027</button>
+            <button class="seg-btn" data-preset="localBear28">Local Bear 2028</button>
+          </div>
+        </div>
+
+        <div class="sandbox-grid">
+          <!-- Controls Column -->
+          <div>
+            <div class="controls">
+              <span style="font-size:12px; font-weight:600; color:var(--muted);">Valuation Method:</span>
+              <div class="seg-group" id="sandboxMethodToggle">
+                <button class="seg-btn active" data-method="pe">Forward P/E</button>
+                <button class="seg-btn" data-method="evebitda">EV / EBITDA</button>
+              </div>
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-head">
+                <label for="sbOpSlider">Base Operating Profit (&#8361; Trillion)</label>
+                <span class="slider-val" id="sbOpVal">&mdash;</span>
+              </div>
+              <input type="range" id="sbOpSlider" min="20" max="700" step="2" value="460">
+              <div class="slider-hint"><span>&#8361;20T (Trough)</span><span>&#8361;360T</span><span>&#8361;700T (Bull Peak)</span></div>
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-head">
+                <label for="sbAspSlider">DRAM / HBM ASP Shock (% OP Sensitivity)</label>
+                <span class="slider-val" id="sbAspVal">0%</span>
+              </div>
+              <input type="range" id="sbAspSlider" min="-60" max="40" step="2.5" value="0">
+              <div class="slider-hint"><span>&minus;60% (Crash)</span><span>0% (Base)</span><span>+40% (Supercycle)</span></div>
+            </div>
+
+            <div class="slider-row" id="sbPeRow">
+              <div class="slider-head">
+                <label for="sbPeSlider">Target Forward P/E Multiple (x)</label>
+                <span class="slider-val" id="sbPeVal">5.5x</span>
+              </div>
+              <input type="range" id="sbPeSlider" min="1.5" max="15" step="0.25" value="5.5">
+              <div class="slider-hint"><span>1.5x (Peak Cycle)</span><span>5.5x (Consensus)</span><span>15.0x (AI Re-rate)</span></div>
+            </div>
+
+            <div class="slider-row" id="sbEvRow" style="display:none;">
+              <div class="slider-head">
+                <label for="sbEvSlider">Target EV / EBITDA Multiple (x)</label>
+                <span class="slider-val" id="sbEvVal">4.0x</span>
+              </div>
+              <input type="range" id="sbEvSlider" min="1" max="10" step="0.25" value="4">
+              <div class="slider-hint"><span>1.0x</span><span>4.0x</span><span>10.0x</span></div>
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-head">
+                <label for="sbTaxSlider">Effective Tax Rate (%)</label>
+                <span class="slider-val" id="sbTaxVal">22%</span>
+              </div>
+              <input type="range" id="sbTaxSlider" min="15" max="28" step="1" value="22">
+              <div class="slider-hint"><span>15%</span><span>22% (Spine Base)</span><span>28%</span></div>
+            </div>
+
+            <div class="callout" id="sandboxAssumptionsNote"></div>
+          </div>
+
+          <!-- Outputs & Matrix Column -->
+          <div>
+            <div class="sandbox-outputs">
+              <div class="out-box primary">
+                <div class="out-label">Implied Share Price</div>
+                <div class="out-val" id="sbImpliedPrice">&mdash;</div>
+                <div class="out-sub" id="sbImpliedUpside">&mdash;</div>
+              </div>
+              <div class="out-box">
+                <div class="out-label">Implied Market Cap</div>
+                <div class="out-val" id="sbImpliedMcap">&mdash;</div>
+                <div class="out-sub" id="sbVsConsensus">&mdash;</div>
+              </div>
+              <div class="out-box">
+                <div class="out-label">Shocked OP / Net Income</div>
+                <div class="out-val" id="sbShockedOp">&mdash;</div>
+                <div class="out-sub" id="sbImpliedEps">&mdash;</div>
+              </div>
+              <div class="out-box">
+                <div class="out-label">Spot Implied Multiples</div>
+                <div class="out-val" id="sbSpotPe">&mdash;</div>
+                <div class="out-sub" id="sbSpotEvEbitda">&mdash;</div>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="matrix-table" id="sandboxMatrix">
+                <thead><tr id="sandboxMatrixHead"></tr></thead>
+                <tbody id="sandboxMatrixBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: SOURCES, METHODOLOGY & LIVE FEED DIRECTORY -->
+    <section id="sources">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <span class="sec-num">04</span>
+          <h2>Sources, Methodology &amp; Live Feed Directory</h2>
+        </div>
+        <span class="sec-sub" id="sourcesCountLabel">Verified Primary &amp; Industry Sources</span>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title">Methodology &amp; Data Integrity Rules</h3>
+            <p class="card-desc">How numbers are sourced, reconciled, and separated across datasets.</p>
+          </div>
+          <a href="./data.json" target="_blank" rel="noopener" class="icon-btn">View Raw data.json &nearr;</a>
+        </div>
+        <div class="three-col" id="methodologyGrid">
+          <div class="mini-card">
+            <div class="mini-card-k">Primary Financial Spine</div>
+            <p class="mini-card-d">Historical SK hynix consolidated K-IFRS actuals (FY2020&ndash;FY2025, 9M2026, 3Q2026) match audited annual reports and the Nov 16, 2026 SEC Form 6-K Business Report, using post-cancellation share count (706.80M).</p>
+          </div>
+          <div class="mini-card">
+            <div class="mini-card-k">No Fabricated Filler Data</div>
+            <p class="mini-card-d">Missing quarterly USD prices or undisclosed broker years are stored as <code>null</code> and rendered as <code>&mdash;</code>. Reported figures, industry research estimates (TrendForce/Omdia/SemiAnalysis), and sell-side projections are clearly distinguished.</p>
+          </div>
+          <div class="mini-card">
+            <div class="mini-card-k">Local Bear Case Separation</div>
+            <p class="mini-card-d">The owner&rsquo;s internal 2027&ndash;2029N bear-case stress test is explicitly tagged as <em>Local Internal Bear Case Model</em> and never blended into Wall Street or Korean brokerage consensus averages.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title">Live External Price &amp; Consensus Trackers</h3>
+            <p class="card-desc">Bookmarkable primary market feeds for ongoing spot/contract and consensus checks.</p>
+          </div>
+        </div>
+        <div class="three-col" id="liveDirectoryGrid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title">Verified Source Bibliography</h3>
+            <p class="card-desc">Filter all cited reports, filings, market trackers, and broker notes.</p>
+          </div>
+          <div class="seg-group" id="sourceFilterGroup">
+            <button class="seg-btn active" data-cat="all">All Sources</button>
+            <button class="seg-btn" data-cat="dram_nand">DRAM &amp; NAND</button>
+            <button class="seg-btn" data-cat="hbm">HBM</button>
+            <button class="seg-btn" data-cat="analyst">Analyst &amp; Filings</button>
+          </div>
+        </div>
+        <div class="source-list" id="sourceBibliography"></div>
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        <strong>SK hynix &amp; Memory Cycle Tracker</strong> &middot; Data snapshot as of <span id="footerDate">December 5, 2026</span> &middot; For research and informational purposes only; not investment advice.
+      </div>
+      <div>
+        <a href="../">&larr; Artifacts Index</a> &middot; <a href="./data.json" target="_blank" rel="noopener">data.json</a>
+      </div>
+    </footer>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
