@@ -316,6 +316,10 @@
     width: 100%;
     height: 440px;
   }
+  .chart-xtall {
+    width: 100%;
+    height: 500px;
+  }
   .fig-source {
     font-size: 0.78rem;
     color: var(--ink-muted);
@@ -603,6 +607,7 @@
     <a href="#sec-dark">Dark GPUs &amp; Power Wall</a>
     <a href="#sec-util">Fleet Utilization</a>
     <a href="#sec-table">Double-Counting Ledger</a>
+    <a href="#sec-ownership">Ownership &amp; 2028E Forecast</a>
     <a href="#sec-stocks">Fab &amp; WFE Scorecard</a>
     <a href="#sec-audit">Verification Audit</a>
     <a href="#sec-sources">Source Registry</a>
@@ -742,6 +747,182 @@
     </div>
   </section>
 
+  <!-- Section 5B: Compute Ownership, Consumption & 2027E-2028E Forecast -->
+  <section id="sec-ownership" class="section">
+    <h2>Who Owns vs. Who Uses AI Compute (Dec 2026 &amp; 2027E&ndash;2028E Forecast)</h2>
+    <p class="prose">
+      All figures below measure <strong>silicon &amp; operating AI IT power in GW</strong> (excluding cooling/PUE overhead and unenergized pipelines). Per <a href="https://www.srgresearch.com/articles/hyperscale-operators-to-account-for-67-of-all-data-center-capacity-by-2031" target="_blank" rel="noopener">Synergy Research</a>, hyperscale operators self-build ~60% of capacity and lease ~40% of physical shells from third-party developers; here, compute is attributed to the primary cloud/silicon operator, with <strong>Crusoe Abilene Phase 1 sitting inside Oracle OCI</strong> to avoid double-counting.
+    </p>
+
+    <figure class="figure">
+      <div class="fig-header">
+        <div class="fig-title">Who Owns AI Compute Today (Dec 2026) &mdash; Internal vs. Leased to Labs vs. Enterprise Cloud (GW IT Power)</div>
+        <div class="fig-sub">Top 13 named owners total ~26.75 GW + ~4.75 GW rest-of-world &amp; dark/ramping buffer = ~31.5 GW global total; OpenAI &amp; Anthropic directly own ~0 GW</div>
+      </div>
+      <div id="chart-owned-leased" class="chart-xtall"></div>
+      <div class="fig-source">Sources: Synergy Research, Epoch AI, SemiAnalysis, CoreWeave &amp; Nebius Q3 2026 filings, Anthropic S-1/A, Oracle OCI, Meta Engineering.</div>
+    </figure>
+
+    <figure class="figure">
+      <div class="fig-header">
+        <div class="fig-title">Who Uses the Most AI Compute Right Now (Dec 2026) &mdash; Owned vs. Leased-In (GW IT Power)</div>
+        <div class="fig-sub">Net operating footprint by end-consumer; OpenAI (3.50 GW) and Anthropic (2.50 GW) operate almost entirely on leased hyperscaler &amp; neocloud silicon</div>
+      </div>
+      <div id="chart-top-consumers" class="chart-xtall"></div>
+      <div class="fig-source">Sources: Epoch AI, Anthropic S-1/A, OpenAI Stargate disclosures, Meta Crux/CoreWeave/Nebius filings, Apple PCC on GCP.</div>
+    </figure>
+
+    <figure class="figure">
+      <div class="fig-header">
+        <div class="fig-title">Projected Owned Live Energized AI IT Power &mdash; 2026 vs. 2027E vs. 2028E (GW IT Power)</div>
+        <div class="fig-sub">Discounted from announced multi-GW pipelines for grid, transformer, and permitting slippage</div>
+      </div>
+      <div id="chart-owned-forecast" class="chart-tall"></div>
+      <div class="fig-source">Sources: SemiAnalysis, Goldman Sachs, Morgan Stanley, TrendForce, company CapEx &amp; power-contract filings.</div>
+    </figure>
+
+    <aside class="editorial-note">
+      <span class="note-kicker teal">Grid-Slippage &amp; Ownership Forecast Note</span>
+      Global AI IT power scales <strong>~31.5 GW (2026) &rarr; ~56 GW (2027E) &rarr; ~87 GW (2028E)</strong> after discounting announced pipelines for <a href="https://www.tikr.com/blog/morgan-stanley-midterms-push-20-of-the-2028-pipeline-to-2029-microsoft-and-amazon-keep-spending" target="_blank" rel="noopener">Morgan Stanley&rsquo;s ~20%&ndash;34% grid and permitting slippage</a>. <strong>OpenAI &amp; Anthropic remain ~0 GW directly owned through 2028E</strong> under 10&ndash;20 year Stargate and cloud leases, while their leased-in consumption grows toward <strong>~7&ndash;10+ GW</strong> and <strong>~6&ndash;9+ GW</strong> respectively.
+    </aside>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Company / Group</th>
+            <th class="num">2026 Owned</th>
+            <th class="num">2026 Leased-Out</th>
+            <th class="num">2026 Net Used</th>
+            <th class="num">2027E Owned</th>
+            <th class="num">2028E Owned</th>
+            <th>Primary Canonical Sources</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Google (Alphabet / GCP)</strong></td>
+            <td class="num">5.50 GW</td>
+            <td class="num">2.00 GW</td>
+            <td class="num">3.70 GW</td>
+            <td class="num">9.00 GW</td>
+            <td class="num">13.50 GW</td>
+            <td><a href="https://w.media/ai-infrastructure-demand-pushes-alphabets-2026-capex-guidance-to-us-205-billion/" target="_blank" rel="noopener">Alphabet $205B CapEx</a> &bull; <a href="https://www.anthropic.com/news/google-broadcom-partnership-compute" target="_blank" rel="noopener">Anthropic 3.5 GW TPU</a> &bull; <a href="https://techcrunch.com/2026/06/05/google-will-pay-spacex-920m-per-month-for-compute/" target="_blank" rel="noopener">xAI C2 Lease</a></td>
+          </tr>
+          <tr>
+            <td><strong>Amazon (AWS)</strong></td>
+            <td class="num">4.50 GW</td>
+            <td class="num">3.60 GW</td>
+            <td class="num">0.90 GW</td>
+            <td class="num">8.50 GW</td>
+            <td class="num">13.50 GW</td>
+            <td><a href="https://mlq.ai/news/amazon-raises-2026-ai-capex-to-220b-says-capacity-wont-meet-demand-through-2027/" target="_blank" rel="noopener">AWS $220B CapEx</a> &bull; <a href="https://www.distilled.earth/p/amazon-is-building-44-gw-of-data" target="_blank" rel="noopener">44 GW Pipeline</a> &bull; <a href="https://epoch.ai/graphs/largest-ai-data-centers-by-power-capacity" target="_blank" rel="noopener">Rainier 1.04&rarr;1.93 GW</a></td>
+          </tr>
+          <tr>
+            <td><strong>Microsoft (Azure)</strong></td>
+            <td class="num">4.20 GW</td>
+            <td class="num">2.70 GW</td>
+            <td class="num">2.30 GW</td>
+            <td class="num">7.50 GW</td>
+            <td class="num">11.50 GW</td>
+            <td><a href="https://www.metirai.com/blog/microsoft-38-gigawatt-data-center-expansion-2026" target="_blank" rel="noopener">12&rarr;38 GW Plan</a> &bull; <a href="https://news.microsoft.com/source/features/ai/from-wisconsin-to-atlanta-microsoft-connects-datacenters-to-build-its-first-ai-superfactory/" target="_blank" rel="noopener">Fairwater</a> &bull; <a href="https://explainx.ai/blog/microsoft-170-billion-calendar-2027-capex-guidance-azure-48-percent-what-it-means-2026" target="_blank" rel="noopener">CY27 $170B+ CapEx</a></td>
+          </tr>
+          <tr>
+            <td><strong>Meta</strong></td>
+            <td class="num">2.00 GW</td>
+            <td class="num">0.00 GW</td>
+            <td class="num">2.70 GW</td>
+            <td class="num">3.00 GW</td>
+            <td class="num">5.20 GW</td>
+            <td><a href="https://engineering.fb.com/2026/10/19/data-center-engineering/inside-prometheus-meta-gigawatt-scale-supercluster/" target="_blank" rel="noopener">Prometheus</a> &bull; <a href="https://epoch.ai/data/ai-data-centers/directory/meta-hyperion" target="_blank" rel="noopener">Hyperion</a> &bull; <a href="https://investors.coreweave.com/news/news-details/2026/CoreWeave-and-Meta-Announce-21-Billion-Expanded-AI-Infrastructure-Agreement/default.aspx" target="_blank" rel="noopener">CRWV $21B</a> &bull; <a href="https://aiweekly.co/alerts/meta-nears-five-year-lease-for-375mw-of-google-tpus-via-crux-ai" target="_blank" rel="noopener">Crux 375 MW</a></td>
+          </tr>
+          <tr>
+            <td><strong>ByteDance</strong></td>
+            <td class="num">2.00 GW</td>
+            <td class="num">0.10 GW</td>
+            <td class="num">2.00 GW</td>
+            <td class="num">2.80 GW</td>
+            <td class="num">3.80 GW</td>
+            <td><a href="https://www.trendforce.com/news/2026/12/02/news-tencent-alibaba-bytedance-reportedly-shift-2027-nvidia-budgets-toward-domestic-ai-chips-as-u-s-curbs-tighten/" target="_blank" rel="noopener">TrendForce 2027 Domestic Pivot</a></td>
+          </tr>
+          <tr>
+            <td><strong>CoreWeave (<code>CRWV</code>)</strong></td>
+            <td class="num">1.85 GW</td>
+            <td class="num">1.85 GW</td>
+            <td class="num">0.00 GW</td>
+            <td class="num">3.20 GW</td>
+            <td class="num">4.50 GW</td>
+            <td><a href="https://investors.coreweave.com/news/news-details/2026/CoreWeave-Reports-Strong-Third-Quarter-2026-Results/default.aspx" target="_blank" rel="noopener">Q3 2026 Release</a> &bull; <a href="https://sec-api.io/insights/coreweave-crwv-q3-2026-earnings-132-5bn-backlog-4-6-gw-contracted-power-and-46-9bn-of-debt-sec-filing-analysis" target="_blank" rel="noopener">10-Q ($132.5B Backlog / 4.6 GW)</a></td>
+          </tr>
+          <tr>
+            <td><strong>Alibaba / Tencent / Huawei</strong></td>
+            <td class="num">3.20 GW</td>
+            <td class="num">1.60 GW</td>
+            <td class="num">1.60 GW*</td>
+            <td class="num">4.50 GW</td>
+            <td class="num">6.20 GW</td>
+            <td><a href="https://kr-asia.com/alibaba-scales-ai-compute-with-new-chip-and-20-gw-data-center-target" target="_blank" rel="noopener">Alibaba 20 GW</a> &bull; <a href="https://newsletter.semianalysis.com/p/huawei-ai-cloudmatrix-384-chinas-answer-to-nvidia-gb200-nvl72" target="_blank" rel="noopener">Huawei CloudMatrix 384</a></td>
+          </tr>
+          <tr>
+            <td><strong>Oracle (OCI / Stargate)</strong></td>
+            <td class="num">1.25 GW</td>
+            <td class="num">1.20 GW</td>
+            <td class="num">0.05 GW</td>
+            <td class="num">2.30 GW</td>
+            <td class="num">4.00 GW</td>
+            <td><a href="https://www.vlsi.kr/en/openai-stargate-abilene-datacenter-en/" target="_blank" rel="noopener">Abilene 618 MW</a> &bull; <a href="https://epoch.ai/data/ai-data-centers/directory/openai-stargate-abilene" target="_blank" rel="noopener">Epoch AI</a> &bull; <a href="https://capacityglobal.com/news/165bn-project-jupiter-what-oracles-force-majeure-notice-means-for-ai-data-centre-risk/" target="_blank" rel="noopener">Jupiter Force Majeure</a></td>
+          </tr>
+          <tr>
+            <td><strong>xAI / SpaceX (<code>SPCX</code>)</strong></td>
+            <td class="num">1.10 GW</td>
+            <td class="num">0.48 GW</td>
+            <td class="num">0.65 GW</td>
+            <td class="num">2.40 GW</td>
+            <td class="num">4.20 GW</td>
+            <td><a href="https://cryptobriefing.com/colossus-2-tva-grid-500kv-1gw/" target="_blank" rel="noopener">Colossus 2 TVA 500kV</a> &bull; <a href="https://www.anthropic.com/news/higher-limits-spacex" target="_blank" rel="noopener">Anthropic C1</a> &bull; <a href="https://newsletter.semianalysis.com/p/elon-is-doing-it-again-spacex-will" target="_blank" rel="noopener">SemiAnalysis 10&ndash;13 GW</a></td>
+          </tr>
+          <tr>
+            <td><strong>Nebius (<code>NBIS</code>)</strong></td>
+            <td class="num">0.90 GW</td>
+            <td class="num">0.87 GW</td>
+            <td class="num">0.03 GW</td>
+            <td class="num">2.00 GW</td>
+            <td class="num">3.20 GW</td>
+            <td><a href="https://sec-api.io/insights/nebius-group-nbis-q3-2026-earnings-980-8m-revenue-38-7bn-rpo-and-a-12bn-to-13bn-2027-outlook-sec-filing-analysis" target="_blank" rel="noopener">Q3 10-Q ($38.7B RPO)</a> &bull; <a href="https://nebius.com/newsroom/nebius-signs-new-ai-infrastructure-agreement-with-meta" target="_blank" rel="noopener">Meta Deal</a> &bull; <a href="https://www.valuaize.com/research/nebius/q3-2026" target="_blank" rel="noopener">NJ Delay</a></td>
+          </tr>
+          <tr>
+            <td><strong>Tesla (Cortex 1 &amp; 2)</strong></td>
+            <td class="num">0.25 GW</td>
+            <td class="num">0.00 GW</td>
+            <td class="num">0.25 GW</td>
+            <td class="num">0.40 GW</td>
+            <td class="num">0.60 GW</td>
+            <td><a href="https://datacentersx.com/deployment-tesla-dojo.html" target="_blank" rel="noopener">Cortex 1/2 (225&ndash;265 MW &rarr; 400 MW)</a></td>
+          </tr>
+          <tr>
+            <td><strong>Sovereign AI (G42 / HUMAIN / SB)</strong></td>
+            <td class="num">0.40 GW</td>
+            <td class="num">&mdash;</td>
+            <td class="num">&mdash;</td>
+            <td class="num">1.50 GW</td>
+            <td class="num">3.50 GW</td>
+            <td><a href="https://group.softbank/en/news/press/20250522" target="_blank" rel="noopener">Stargate UAE</a> &bull; <a href="https://www.softbank.jp/en/corp/set/data/ir/documents/integrated_reports/pdf/sbkk_integrated_report_2025_02_en.pdf" target="_blank" rel="noopener">SoftBank Japan IR PDF</a></td>
+          </tr>
+          <tr>
+            <td><strong>OpenAI &amp; Anthropic (Direct Owned)</strong></td>
+            <td class="num">~0.00 GW</td>
+            <td class="num">0.00 GW</td>
+            <td class="num">6.00 GW</td>
+            <td class="num">~0.00 GW</td>
+            <td class="num">~0.00 GW</td>
+            <td><a href="https://openai.com/index/five-new-stargate-sites/" target="_blank" rel="noopener">OpenAI 5 Stargate Sites</a> &bull; <a href="https://dealroom.co/news/161790-anthropic-has-signed-about-530b-of-data-centre-leases-and-the-inference-/" target="_blank" rel="noopener">Anthropic $530B+ Leases</a> &bull; <a href="https://mlq.ai/news/anthropic-agrees-to-reported-six-year-45-billion-compute-deal-with-nscale/" target="_blank" rel="noopener">Nscale Deal</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fig-source">*Alibaba (0.85 GW) + Tencent (0.75 GW) = 1.60 GW 1P net used; Huawei Cloud (~0.30 GW 1P, 0.30 GW China Labs, 0.30 GW Enterprise) &amp; Apple (0.20 GW net used: 0.10 owned + 0.10 leased <a href="https://www.infoq.com/news/2026/07/apple-pcc-google-cloud/" target="_blank" rel="noopener">GCP Blackwell PCC</a>) detailed in charts above. Other neocloud anchors: <a href="https://newmarketpitch.com/blogs/news/ai-data-center-who-is-ahead" target="_blank" rel="noopener">Crusoe (~1.0 GW)</a>, <a href="https://iren.gcs-web.com/news-releases/news-release-details/iren-reports-fy26-results" target="_blank" rel="noopener">IREN (0.30&ndash;0.48 GW)</a>.</p>
+  </section>
+
   <!-- Section 6: Elon's Fab & Machine Companies Stock Scorecard -->
   <section id="sec-stocks" class="section">
     <h2>Elon Musk&rsquo;s Fab &amp; Machine Companies &mdash; Stock Returns Since the Video</h2>
@@ -832,6 +1013,9 @@
       <li><strong>xAI / SpaceX (<code>SPCX</code>):</strong> <a href="https://www.businessinsider.com/spacex-ipo-anthropic-paying-ai-compute-2026-5" target="_blank" rel="noopener">Business Insider (Colossus 1 Lease to Anthropic, May 2026)</a> &bull; <a href="https://www.businessinsider.com/elon-musk-colossus-2-campus-spam-gun-range-2026-11" target="_blank" rel="noopener">Business Insider (Colossus 2 Gun Range &amp; Spam, Nov 2026)</a> &bull; <a href="https://newsletter.semianalysis.com/p/xais-colossus-2-first-gigawatt-datacenter" target="_blank" rel="noopener">SemiAnalysis Colossus 2</a></li>
       <li><strong>Dark GPUs &amp; Cloud Filings:</strong> <a href="https://www.businessinsider.com/amazon-nvidia-ai-gpu-data-centers-power-shortages-2026-10" target="_blank" rel="noopener">Business Insider (AWS Early Rack Receipt GB300s, Oct 2026)</a> &bull; <a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/microsoft-ceo-says-the-company-doesnt-have-enough-electricity-to-install-all-the-ai-gpus-in-its-inventory-you-may-actually-have-a-bunch-of-chips-sitting-in-inventory-that-i-cant-plug-in" target="_blank" rel="noopener">Tom&rsquo;s Hardware (Nadella Warm Shells)</a> &bull; <a href="https://investors.coreweave.com/news/news-details/2026/CoreWeave-Reports-Strong-Third-Quarter-2026-Results/default.aspx" target="_blank" rel="noopener">CoreWeave Q3 2026</a> &bull; <a href="https://assets.nebius.com/assets/5bc733ff-bed7-415c-af10-74ce7881a764/Nebius-SHL-2026-Q3.pdf" target="_blank" rel="noopener">Nebius Q3 2026 PDF</a> &bull; <a href="https://cast.ai/press-release/2026-state-of-kubernetes-optimization-report/" target="_blank" rel="noopener">Cast AI Utilization (Apr 2026)</a></li>
       <li><strong>Macro Compute &amp; Power Studies:</strong> <a href="https://epoch.ai/graphs/ai-chip-market-share-by-designer" target="_blank" rel="noopener">Epoch AI Chip Share</a> &bull; <a href="https://epoch.ai/data-insights/ai-computing-capacity-additions-doubling" target="_blank" rel="noopener">Epoch AI Capacity Doubling</a> &bull; <a href="https://www.gartner.com/en/newsroom/press-releases/2026-06-10-gartner-says-data-center-electricity-demand-to-grow-26-percent-in-2026" target="_blank" rel="noopener">Gartner DC Power (Jun 2026)</a> &bull; <a href="https://newsletter.semianalysis.com/p/ai-datacenter-energy-dilemma-race" target="_blank" rel="noopener">SemiAnalysis Energy Dilemma</a> &bull; <a href="https://www.spglobal.com/energy/en/news-research/latest-news/electric-power/111926-ai-boom-set-to-double-data-center-power-demand-by-2030-iea" target="_blank" rel="noopener">IEA / S&amp;P Global (Nov 2026)</a> &bull; <a href="https://www.goldmansachs.com/insights/articles/us-data-center-power-demand-projected-to-double-by-2027" target="_blank" rel="noopener">Goldman Sachs</a> &bull; <a href="https://eta.lbl.gov/publications/united-states-data-center-energy-2025" target="_blank" rel="noopener">LBNL / DOE</a> &bull; <a href="https://cryptobriefing.com/morgan-stanley-70-gw-data-center-power-shortfall/" target="_blank" rel="noopener">Morgan Stanley 2028 Shortfall</a></li>
+      <li><strong>US Big-3 Hyperscalers (AWS / GCP / Azure):</strong> <a href="https://www.srgresearch.com/articles/hyperscale-operators-to-account-for-67-of-all-data-center-capacity-by-2031" target="_blank" rel="noopener">Synergy Research (60/40 Owned/Leased)</a> &bull; <a href="https://newsletter.semianalysis.com/p/datacenters-2027-the-year-of-acceleration" target="_blank" rel="noopener">SemiAnalysis DC Model</a> &bull; <a href="https://www.distilled.earth/p/amazon-is-building-44-gw-of-data" target="_blank" rel="noopener">Distilled (AWS 44 GW Pipeline)</a> &bull; <a href="https://epoch.ai/graphs/largest-ai-data-centers-by-power-capacity" target="_blank" rel="noopener">Epoch AI (Fairwater / Rainier)</a> &bull; <a href="https://www.anthropic.com/news/google-broadcom-partnership-compute" target="_blank" rel="noopener">Anthropic&ndash;Google&ndash;Broadcom 3.5 GW TPU</a> &bull; <a href="https://www.metirai.com/blog/microsoft-38-gigawatt-data-center-expansion-2026" target="_blank" rel="noopener">Microsoft 12&rarr;38 GW</a> &bull; <a href="https://news.microsoft.com/source/features/ai/from-wisconsin-to-atlanta-microsoft-connects-datacenters-to-build-its-first-ai-superfactory/" target="_blank" rel="noopener">Microsoft Fairwater</a> &bull; <a href="https://mlq.ai/news/amazon-raises-2026-ai-capex-to-220b-says-capacity-wont-meet-demand-through-2027/" target="_blank" rel="noopener">Amazon $220B CapEx</a> &bull; <a href="https://www.oanda.com/bvi-en/skills-and-insights/education/trading-asset-classes/shares/22102026-alphabet-q3-2026-earnings-preview-google-cloud-ai-capex-outlook/" target="_blank" rel="noopener">Alphabet $195B&ndash;$205B CapEx</a> &bull; <a href="https://w.media/ai-infrastructure-demand-pushes-alphabets-2026-capex-guidance-to-us-205-billion/" target="_blank" rel="noopener">Alphabet $205B CapEx Breakdown</a> &bull; <a href="https://explainx.ai/blog/microsoft-170-billion-calendar-2027-capex-guidance-azure-48-percent-what-it-means-2026" target="_blank" rel="noopener">Microsoft CY27 $170B+ CapEx</a> &bull; <a href="https://www.nvidia.com/en-us/data-center/technologies/rubin-architecture/" target="_blank" rel="noopener">Nvidia Vera Rubin / Rubin Ultra</a></li>
+      <li><strong>Meta, Oracle, xAI/SpaceX &amp; Neoclouds:</strong> <a href="https://aiweekly.co/alerts/meta-nears-five-year-lease-for-375mw-of-google-tpus-via-crux-ai" target="_blank" rel="noopener">Crux AI 375 MW Meta Lease</a> &bull; <a href="https://investors.coreweave.com/news/news-details/2026/CoreWeave-and-Meta-Announce-21-Billion-Expanded-AI-Infrastructure-Agreement/default.aspx" target="_blank" rel="noopener">CoreWeave&ndash;Meta $21B</a> &bull; <a href="https://nebius.com/newsroom/nebius-signs-new-ai-infrastructure-agreement-with-meta" target="_blank" rel="noopener">Nebius&ndash;Meta Deal</a> &bull; <a href="https://epoch.ai/data/ai-data-centers/directory/meta-hyperion" target="_blank" rel="noopener">Epoch AI Hyperion</a> &bull; <a href="https://www.vlsi.kr/en/openai-stargate-abilene-datacenter-en/" target="_blank" rel="noopener">Oracle Abilene 618 MW</a> &bull; <a href="https://epoch.ai/data/ai-data-centers/directory/openai-stargate-abilene" target="_blank" rel="noopener">Epoch AI Abilene</a> &bull; <a href="https://capacityglobal.com/news/165bn-project-jupiter-what-oracles-force-majeure-notice-means-for-ai-data-centre-risk/" target="_blank" rel="noopener">Oracle Project Jupiter Force Majeure</a> &bull; <a href="https://cryptobriefing.com/colossus-2-tva-grid-500kv-1gw/" target="_blank" rel="noopener">xAI Colossus 2 TVA 500kV</a> &bull; <a href="https://www.anthropic.com/news/higher-limits-spacex" target="_blank" rel="noopener">Anthropic&ndash;SpaceX C1</a> &bull; <a href="https://techcrunch.com/2026/06/05/google-will-pay-spacex-920m-per-month-for-compute/" target="_blank" rel="noopener">Google&ndash;SpaceX $920M/mo</a> &bull; <a href="https://newsletter.semianalysis.com/p/elon-is-doing-it-again-spacex-will" target="_blank" rel="noopener">SemiAnalysis SpaceX 10&ndash;13 GW</a> &bull; <a href="https://sec-api.io/insights/coreweave-crwv-q3-2026-earnings-132-5bn-backlog-4-6-gw-contracted-power-and-46-9bn-of-debt-sec-filing-analysis" target="_blank" rel="noopener">CoreWeave Q3 10-Q</a> &bull; <a href="https://sec-api.io/insights/nebius-group-nbis-q3-2026-earnings-980-8m-revenue-38-7bn-rpo-and-a-12bn-to-13bn-2027-outlook-sec-filing-analysis" target="_blank" rel="noopener">Nebius Q3 10-Q</a> &bull; <a href="https://www.valuaize.com/research/nebius/q3-2026" target="_blank" rel="noopener">Nebius Vineland NJ Delay</a> &bull; <a href="https://newmarketpitch.com/blogs/news/ai-data-center-who-is-ahead" target="_blank" rel="noopener">Crusoe vs. Peers</a> &bull; <a href="https://iren.gcs-web.com/news-releases/news-release-details/iren-reports-fy26-results" target="_blank" rel="noopener">IREN FY26 Results</a></li>
+      <li><strong>Frontier Labs, China, Sovereign &amp; Grid Anchors:</strong> <a href="https://openai.com/index/stargate-sb-energy-partnership/" target="_blank" rel="noopener">OpenAI SB Energy Milam TX</a> &bull; <a href="https://openai.com/index/five-new-stargate-sites/" target="_blank" rel="noopener">OpenAI 5 Stargate Sites</a> &bull; <a href="https://stargate.how/location" target="_blank" rel="noopener">Stargate PORTS-Pike OH</a> &bull; <a href="https://dealroom.co/news/161790-anthropic-has-signed-about-530b-of-data-centre-leases-and-the-inference-/" target="_blank" rel="noopener">Anthropic $530B+ Leases</a> &bull; <a href="https://www.thelec.net/news/articleView.html?idxno=14968" target="_blank" rel="noopener">TheElec Anthropic S-1</a> &bull; <a href="https://mlq.ai/news/anthropic-agrees-to-reported-six-year-45-billion-compute-deal-with-nscale/" target="_blank" rel="noopener">Anthropic&ndash;Nscale 460 MW</a> &bull; <a href="https://www.trendforce.com/news/2026/12/02/news-tencent-alibaba-bytedance-reportedly-shift-2027-nvidia-budgets-toward-domestic-ai-chips-as-u-s-curbs-tighten/" target="_blank" rel="noopener">China 2027 Domestic Pivot</a> &bull; <a href="https://kr-asia.com/alibaba-scales-ai-compute-with-new-chip-and-20-gw-data-center-target" target="_blank" rel="noopener">Alibaba 20 GW Target</a> &bull; <a href="https://newsletter.semianalysis.com/p/huawei-ai-cloudmatrix-384-chinas-answer-to-nvidia-gb200-nvl72" target="_blank" rel="noopener">Huawei CloudMatrix 384</a> &bull; <a href="https://datacentersx.com/deployment-tesla-dojo.html" target="_blank" rel="noopener">Tesla Cortex 1/2</a> &bull; <a href="https://www.infoq.com/news/2026/07/apple-pcc-google-cloud/" target="_blank" rel="noopener">Apple PCC on GCP</a> &bull; <a href="https://www.softbank.jp/en/corp/set/data/ir/documents/integrated_reports/pdf/sbkk_integrated_report_2025_02_en.pdf" target="_blank" rel="noopener">SoftBank Japan IR PDF</a> &bull; <a href="https://group.softbank/en/news/press/20250522" target="_blank" rel="noopener">Stargate UAE</a> &bull; <a href="https://www.tikr.com/blog/morgan-stanley-midterms-push-20-of-the-2028-pipeline-to-2029-microsoft-and-amazon-keep-spending" target="_blank" rel="noopener">Morgan Stanley 20% 2028 Slip</a> &bull; <a href="https://www.datacenterfrontier.com/hyperscale/article/55415349/the-50-gigawatt-test-semianalysis-sees-a-historic-data-center-surge-in-2027" target="_blank" rel="noopener">SemiAnalysis +51 GW 2027</a> &bull; <a href="https://newsletter.semianalysis.com/p/us-grid-constraints-towards-40gw" target="_blank" rel="noopener">SemiAnalysis US Grid</a> &bull; <a href="https://thedarksideoftheboom.substack.com/p/goldman-sachs-doubles-down-on-the" target="_blank" rel="noopener">Goldman Sachs US GW</a> &bull; <a href="https://www.goldmansachs.com/insights/articles/how-ai-is-transforming-data-centers-and-ramping-up-power-demand" target="_blank" rel="noopener">Goldman Global AI Power</a> &bull; <a href="https://www.tokenpost.com/news/technology/46254" target="_blank" rel="noopener">Morgan Stanley 136&rarr;316 GW</a> &bull; <a href="https://insights.trendforce.com/p/data-center-tracker-003" target="_blank" rel="noopener">TrendForce 69 GW Pipeline</a> &bull; <a href="https://enkiai.com/save-hours-spot-risks-move-with-confidence/" target="_blank" rel="noopener">Gartner 565 TWh</a></li>
     </ul>
   </section>
 
@@ -1059,6 +1243,205 @@ Plotly.newPlot('chart-stocks', [{
     tickfont: { color: INK }
   },
   margin: { t: 14, r: 58, b: 48, l: 195 }
+}, plotCfg);
+
+// Chart 6 (Chart A): Who Owns AI Compute Today (Dec 2026)
+const owners = [
+  { name: 'Tesla (Cortex 1 & 2)', internal: 0.25, labs: 0.00, ent: 0.00 },
+  { name: 'Nebius (NBIS)', internal: 0.03, labs: 0.64, ent: 0.23 },
+  { name: 'Huawei Cloud', internal: 0.30, labs: 0.30, ent: 0.30 },
+  { name: 'Tencent', internal: 0.75, labs: 0.00, ent: 0.25 },
+  { name: 'xAI / SpaceX (SPCX)', internal: 0.62, labs: 0.45, ent: 0.03 },
+  { name: 'Oracle (OCI / Stargate)', internal: 0.05, labs: 0.90, ent: 0.30 },
+  { name: 'Alibaba', internal: 0.85, labs: 0.00, ent: 0.45 },
+  { name: 'CoreWeave (CRWV)', internal: 0.00, labs: 1.50, ent: 0.35 },
+  { name: 'ByteDance', internal: 1.90, labs: 0.00, ent: 0.10 },
+  { name: 'Meta', internal: 2.00, labs: 0.00, ent: 0.00 },
+  { name: 'Microsoft (Azure)', internal: 1.50, labs: 1.80, ent: 0.90 },
+  { name: 'Amazon (AWS)', internal: 0.90, labs: 1.70, ent: 1.90 },
+  { name: 'Google (Alphabet / GCP)', internal: 3.50, labs: 1.40, ent: 0.60 }
+];
+const ownerTotals = owners.map(d => +(d.internal + d.labs + d.ent).toFixed(2));
+Plotly.newPlot('chart-owned-leased', [
+  {
+    name: '1P Internal',
+    type: 'bar',
+    orientation: 'h',
+    y: owners.map(d => d.name),
+    x: owners.map(d => d.internal),
+    marker: { color: TEAL },
+    hovertemplate: '%{y}<br>1P Internal: %{x:.2f} GW<extra></extra>'
+  },
+  {
+    name: 'Leased to Frontier Labs / Hyperscalers',
+    type: 'bar',
+    orientation: 'h',
+    y: owners.map(d => d.name),
+    x: owners.map(d => d.labs),
+    marker: { color: INDIGO },
+    hovertemplate: '%{y}<br>Leased to Labs/Hyperscalers: %{x:.2f} GW<extra></extra>'
+  },
+  {
+    name: 'Enterprise Cloud',
+    type: 'bar',
+    orientation: 'h',
+    y: owners.map(d => d.name),
+    x: owners.map(d => d.ent),
+    marker: { color: OCHRE },
+    hovertemplate: '%{y}<br>Enterprise Cloud: %{x:.2f} GW<extra></extra>'
+  },
+  {
+    name: 'Total Owned',
+    type: 'scatter',
+    mode: 'text',
+    y: owners.map(d => d.name),
+    x: ownerTotals.map(t => t + 0.1),
+    text: ownerTotals.map(t => t.toFixed(2) + ' GW'),
+    textposition: 'middle right',
+    textfont: { color: INK, size: 11, family: 'IBM Plex Sans, sans-serif' },
+    showlegend: false,
+    hoverinfo: 'skip'
+  }
+], {
+  ...baseLayout,
+  barmode: 'stack',
+  xaxis: {
+    title: { text: 'Live Energized AI IT Power (GW)', font: { size: 11.5, color: INK_SEC } },
+    range: [0, 6.4],
+    gridcolor: GRID,
+    zerolinecolor: ZERO,
+    tickfont: { color: INK_SEC }
+  },
+  yaxis: {
+    gridcolor: 'rgba(0,0,0,0)',
+    tickfont: { color: INK }
+  },
+  margin: { t: 16, r: 42, b: 56, l: 175 },
+  legend: { orientation: 'h', y: -0.18, x: 0, font: { size: 11.5, color: INK } }
+}, plotCfg);
+
+// Chart 7 (Chart B): Who Uses the Most AI Compute Right Now (Dec 2026)
+const consumers = [
+  { name: 'Apple (PCC + GCP)', owned: 0.10, leased: 0.10 },
+  { name: 'Tesla (FSD / Optimus)', owned: 0.25, leased: 0.00 },
+  { name: 'xAI / Grok (1P Net)', owned: 0.65, leased: 0.00 },
+  { name: 'Tencent (1P Hunyuan)', owned: 0.75, leased: 0.00 },
+  { name: 'Alibaba (1P Qwen)', owned: 0.85, leased: 0.00 },
+  { name: 'Amazon (1P Retail/Nova)', owned: 0.90, leased: 0.00 },
+  { name: 'ByteDance', owned: 1.90, leased: 0.10 },
+  { name: 'Microsoft (1P Copilot/MAI)', owned: 1.50, leased: 0.80 },
+  { name: 'Anthropic', owned: 0.00, leased: 2.50 },
+  { name: 'Meta (AI + Ads/Reels)', owned: 2.00, leased: 0.70 },
+  { name: 'OpenAI', owned: 0.00, leased: 3.50 },
+  { name: 'Google (DeepMind + Search)', owned: 3.50, leased: 0.20 }
+];
+const consumerTotals = consumers.map(d => +(d.owned + d.leased).toFixed(2));
+Plotly.newPlot('chart-top-consumers', [
+  {
+    name: 'Owned & Used 1P',
+    type: 'bar',
+    orientation: 'h',
+    y: consumers.map(d => d.name),
+    x: consumers.map(d => d.owned),
+    marker: { color: TEAL },
+    hovertemplate: '%{y}<br>Owned: %{x:.2f} GW<extra></extra>'
+  },
+  {
+    name: 'Leased-In (Clouds / Neoclouds)',
+    type: 'bar',
+    orientation: 'h',
+    y: consumers.map(d => d.name),
+    x: consumers.map(d => d.leased),
+    marker: { color: VERMILION },
+    hovertemplate: '%{y}<br>Leased-In: %{x:.2f} GW<extra></extra>'
+  },
+  {
+    name: 'Total Used',
+    type: 'scatter',
+    mode: 'text',
+    y: consumers.map(d => d.name),
+    x: consumerTotals.map(t => t + 0.08),
+    text: consumerTotals.map(t => t.toFixed(2) + ' GW'),
+    textposition: 'middle right',
+    textfont: { color: INK, size: 11, family: 'IBM Plex Sans, sans-serif' },
+    showlegend: false,
+    hoverinfo: 'skip'
+  }
+], {
+  ...baseLayout,
+  barmode: 'stack',
+  xaxis: {
+    title: { text: 'Net Operating AI IT Power Used (GW)', font: { size: 11.5, color: INK_SEC } },
+    range: [0, 4.4],
+    gridcolor: GRID,
+    zerolinecolor: ZERO,
+    tickfont: { color: INK_SEC }
+  },
+  yaxis: {
+    gridcolor: 'rgba(0,0,0,0)',
+    tickfont: { color: INK }
+  },
+  margin: { t: 16, r: 42, b: 56, l: 175 },
+  legend: { orientation: 'h', y: -0.18, x: 0, font: { size: 11.5, color: INK } }
+}, plotCfg);
+
+// Chart 8 (Chart C): Projected Owned Live Energized AI IT Power (2026 vs 2027E vs 2028E)
+const forecast = [
+  { name: 'Google (GCP)', y26: 5.5, y27: 9.0, y28: 13.5 },
+  { name: 'Amazon (AWS)', y26: 4.5, y27: 8.5, y28: 13.5 },
+  { name: 'Microsoft (Azure)', y26: 4.2, y27: 7.5, y28: 11.5 },
+  { name: 'China Big-3', y26: 3.2, y27: 4.5, y28: 6.2 },
+  { name: 'Meta', y26: 2.0, y27: 3.0, y28: 5.2 },
+  { name: 'CoreWeave', y26: 1.85, y27: 3.2, y28: 4.5 },
+  { name: 'xAI / SpaceX', y26: 1.1, y27: 2.4, y28: 4.2 },
+  { name: 'Oracle (OCI)', y26: 1.25, y27: 2.3, y28: 4.0 },
+  { name: 'ByteDance', y26: 2.0, y27: 2.8, y28: 3.8 },
+  { name: 'Sovereign AI', y26: 0.4, y27: 1.5, y28: 3.5 },
+  { name: 'Nebius', y26: 0.9, y27: 2.0, y28: 3.2 },
+  { name: 'Tesla (Cortex)', y26: 0.25, y27: 0.4, y28: 0.6 }
+];
+Plotly.newPlot('chart-owned-forecast', [
+  {
+    name: '2026 Live',
+    type: 'bar',
+    x: forecast.map(d => d.name),
+    y: forecast.map(d => d.y26),
+    marker: { color: STONE },
+    hovertemplate: '%{x} (2026): %{y:.2f} GW<extra></extra>'
+  },
+  {
+    name: '2027E Owned',
+    type: 'bar',
+    x: forecast.map(d => d.name),
+    y: forecast.map(d => d.y27),
+    marker: { color: TEAL },
+    hovertemplate: '%{x} (2027E): %{y:.2f} GW<extra></extra>'
+  },
+  {
+    name: '2028E Owned',
+    type: 'bar',
+    x: forecast.map(d => d.name),
+    y: forecast.map(d => d.y28),
+    marker: { color: INDIGO },
+    hovertemplate: '%{x} (2028E): %{y:.2f} GW<extra></extra>'
+  }
+], {
+  ...baseLayout,
+  barmode: 'group',
+  yaxis: {
+    title: { text: 'Owned Live AI IT Power (GW)', font: { size: 11.5, color: INK_SEC } },
+    range: [0, 15.2],
+    gridcolor: GRID,
+    zerolinecolor: ZERO,
+    tickfont: { color: INK_SEC }
+  },
+  xaxis: {
+    gridcolor: 'rgba(0,0,0,0)',
+    tickfont: { color: INK, size: 11 },
+    tickangle: -22
+  },
+  margin: { t: 18, r: 18, b: 78, l: 52 },
+  legend: { orientation: 'h', y: -0.28, x: 0, font: { size: 11.5, color: INK } }
 }, plotCfg);
 </script>
 </body>
