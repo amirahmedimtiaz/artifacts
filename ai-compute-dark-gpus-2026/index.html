@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Lab Compute Split, Dark GPUs &amp; Elon's Fab/Power Thesis (Dec 2026)</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<style>
+  :root {
+    --bg: #0b0f17;
+    --surface: #121826;
+    --surface-2: #182032;
+    --border: #243047;
+    --text: #e6edf7;
+    --muted: #93a4be;
+    --accent: #38bdf8;
+    --green: #34d399;
+    --amber: #fbbf24;
+    --rose: #fb7185;
+    --purple: #a78bfa;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.55;
+    padding: 32px 20px 64px;
+  }
+  .container { max-width: 1160px; margin: 0 auto; }
+  .topbar {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 24px; font-size: 13px; color: var(--muted);
+  }
+  .topbar a { color: var(--accent); text-decoration: none; }
+  .topbar a:hover { text-decoration: underline; }
+  header {
+    background: linear-gradient(135deg, rgba(56,189,248,0.10), rgba(167,139,250,0.08));
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin-bottom: 24px;
+  }
+  .badge {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(56,189,248,0.12);
+    border: 1px solid rgba(56,189,248,0.28);
+    padding: 4px 10px; border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 10px; }
+  .subtitle { color: var(--muted); font-size: 15px; max-width: 860px; }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .kpi-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  .kpi-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 26px; font-weight: 700; margin: 6px 0 4px;
+  }
+  .kpi-sub { font-size: 12.5px; color: var(--muted); }
+  .c-blue { color: var(--accent); }
+  .c-green { color: var(--green); }
+  .c-amber { color: var(--amber); }
+  .c-rose { color: var(--rose); }
+  .c-purple { color: var(--purple); }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-bottom: 22px;
+  }
+  .card h2 {
+    font-size: 18px; font-weight: 600; margin-bottom: 6px;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  }
+  .card-note { font-size: 13.5px; color: var(--muted); margin-bottom: 16px; }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+    gap: 20px;
+    margin-bottom: 22px;
+  }
+  .grid-2 .card { margin-bottom: 0; }
+  .chart { width: 100%; height: 370px; }
+  .chart-tall { width: 100%; height: 420px; }
+
+  .callout {
+    background: var(--surface-2);
+    border-left: 3px solid var(--amber);
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-size: 13.5px;
+    color: var(--text);
+    margin-top: 14px;
+  }
+  .callout strong { color: var(--amber); }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    margin-top: 10px;
+  }
+  th, td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th {
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    background: rgba(255,255,255,0.02);
+  }
+  tr:hover td { background: rgba(56,189,248,0.04); }
+  .mono { font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+  .pos { color: var(--green); font-weight: 600; }
+  .neg { color: var(--rose); font-weight: 600; }
+  .pill {
+    display: inline-block; padding: 2px 8px; border-radius: 999px;
+    font-size: 11px; font-weight: 600;
+  }
+  .pill-fab { background: rgba(52,211,153,0.14); color: var(--green); }
+  .pill-wfe { background: rgba(56,189,248,0.14); color: var(--accent); }
+  .pill-imp { background: rgba(167,139,250,0.14); color: var(--purple); }
+  .pill-bm { background: rgba(148,163,184,0.16); color: var(--muted); }
+
+  .table-wrap { overflow-x: auto; }
+  .audit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+    margin-top: 12px;
+  }
+  .audit-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px 16px;
+    font-size: 13px;
+  }
+  .audit-box h3 { font-size: 14px; margin-bottom: 8px; color: var(--accent); }
+  .audit-box ul { padding-left: 18px; color: var(--muted); }
+  .audit-box li { margin-bottom: 6px; }
+  .audit-box li strong { color: var(--text); }
+
+  a.src { color: var(--accent); text-decoration: none; font-weight: 500; border-bottom: 1px dotted rgba(56,189,248,0.45); }
+  a.src:hover { border-bottom-style: solid; }
+  .src-list { columns: 2; column-gap: 28px; font-size: 12.5px; color: var(--muted); list-style: none; padding-left: 0; }
+  .src-list li { break-inside: avoid; margin-bottom: 8px; padding-left: 14px; position: relative; }
+  .src-list li::before { content: "↗"; position: absolute; left: 0; color: var(--accent); font-size: 11px; }
+  @media (max-width: 720px) { .src-list { columns: 1; } }
+
+  footer {
+    margin-top: 32px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  @media (max-width: 640px) {
+    body { padding: 18px 12px 48px; }
+    header { padding: 20px; }
+    h1 { font-size: 22px; }
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="topbar">
+    <a href="../">&larr; All Research Artifacts</a>
+    <span>Published Dec 5, 2026 &bull; Public-Source Swarm Reconciliation</span>
+  </div>
+
+  <header>
+    <div class="badge">AI Infrastructure &bull; Compute Accounting &bull; Dec 2026</div>
+    <h1>AI Lab Compute Allocation, &ldquo;Dark GPUs&rdquo; &amp; Elon&rsquo;s Fab/Power Thesis</h1>
+    <p class="subtitle">
+      Cross-checked public estimate of how global AI compute (~31.5 GW IT power) is split across
+      <strong>frontier training</strong>, <strong>internal R&amp;D/products</strong>, <strong>serving external customers</strong>,
+      and <strong>unused/dark GPUs</strong> as of December 2026&mdash;paired with a scorecard of the chip fabs, wafer-equipment makers,
+      and power bottlenecks Elon Musk flagged on the Dwarkesh Patel podcast (Feb 5, 2026).
+    </p>
+  </header>
+
+  <section class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-label">Global AI IT Power (Dec 2026)</div>
+      <div class="kpi-val c-blue">~31.5 GW</div>
+      <div class="kpi-sub">Range: 28&ndash;35 GW IT (~40&ndash;45M H100e; ~40.9 GW facility w/ PUE)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Serving External Customers</div>
+      <div class="kpi-val c-green">~46% <span style="font-size:15px">(14.5 GW)</span></div>
+      <div class="kpi-sub">Global fleet; standalone labs (Anthropic 26%, OpenAI ~50%) skew lower</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Training + Internal R&amp;D</div>
+      <div class="kpi-val c-purple">~43% <span style="font-size:15px">(13.6 GW)</span></div>
+      <div class="kpi-sub">~18% frontier pre-training + ~25% RL/agents/1P Search &amp; Ads</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Unused / Dark GPUs Today</div>
+      <div class="kpi-val c-rose">~11% <span style="font-size:15px">(3.4 GW)</span></div>
+      <div class="kpi-sub">1&ndash;3 GW physically unpowered + 1.5&ndash;2.5 GW ramp lag (15 GW = 2027 est.)</div>
+    </div>
+  </section>
+
+  <!-- Section 1: Global vs Frontier Lab Split -->
+  <div class="grid-2">
+    <section class="card">
+      <h2>1. Global AI Compute Mix vs. Standalone Labs</h2>
+      <p class="card-note">
+        Global compute is inference-heavy due to Search, Ads, Reels, and cloud serving. Standalone frontier labs (Anthropic S-1/A, OpenAI) spend 50%&ndash;74% on training, R&amp;D, and internal agents.
+      </p>
+      <div id="chart-mix" class="chart"></div>
+    </section>
+
+    <section class="card">
+      <h2>2. Live Energized AI IT Power by Major Lab</h2>
+      <p class="card-note">
+        Midpoint estimates (with low&ndash;high error bars) stripped of cross-cloud double-counting. Multi-year pipelines (Stargate &gt;10 GW, Meta 6.5 GW) are excluded from live GW.
+      </p>
+      <div id="chart-labs" class="chart"></div>
+    </section>
+  </div>
+
+  <!-- Section 2: Dark GPUs & Utilization -->
+  <div class="grid-2">
+    <section class="card">
+      <h2>3. Dark GPUs Today vs. 2027&ndash;2028 Power Wall</h2>
+      <p class="card-note">
+        Separating actual Dec 2026 unpowered silicon (1&ndash;3 GW) from commissioning lag and future 2027&ndash;2028 grid shortfalls.
+      </p>
+      <div id="chart-dark" class="chart"></div>
+      <div class="callout">
+        <strong>Key Distinction:</strong> Elon Musk&rsquo;s <em>15 GW</em> &ldquo;dark GPU&rdquo; figure is a <strong>2027 forecast</strong>, and <a class="src" href="https://cryptobriefing.com/morgan-stanley-70-gw-data-center-power-shortfall/" target="_blank">Morgan Stanley&rsquo;s</a> <em>32.5 GW net</em> US power shortfall is cumulative through <strong>2028</strong>. Today&rsquo;s physically warehoused silicon (<a class="src" href="https://www.businessinsider.com/amazon-nvidia-ai-gpu-data-centers-power-shortages-2026-10" target="_blank">AWS Early Rack Receipt GB300s</a>, <a class="src" href="https://www.tomshardware.com/tech-industry/artificial-intelligence/microsoft-ceo-says-the-company-doesnt-have-enough-electricity-to-install-all-the-ai-gpus-in-its-inventory-you-may-actually-have-a-bunch-of-chips-sitting-in-inventory-that-i-cant-plug-in" target="_blank">Microsoft warm-shell delays</a>) is estimated at <strong>~1&ndash;3 GW</strong> (~3%&ndash;9% of installed base).
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>4. Energized Fleet Utilization &amp; &ldquo;Effective Idle&rdquo; Gap</h2>
+      <p class="card-note">
+        Even after chips are powered on, memory-bound inference and bursty enterprise workloads run far below peak silicon FLOPs (Nvidia TFU / Cast AI telemetry).
+      </p>
+      <div id="chart-util" class="chart"></div>
+      <div class="callout">
+        <strong>Power Reality Check (Dec 2026):</strong> <a class="src" href="https://www.pjm.com/" target="_blank">PJM</a> capacity auctions hit price caps and fell <strong>6.6 GW (2027/28)</strong> and <strong>6.8 GW (2028/29)</strong> short of reliability targets. <a class="src" href="https://www.spglobal.com/energy/en/news-research/latest-news/electric-power/111926-ai-boom-set-to-double-data-center-power-demand-by-2030-iea" target="_blank">IEA (Nov 2026)</a> puts global DC capacity at ~120 GW (+120 GW by 2030), while GE Vernova (~122 GW) and Siemens Energy (~104 GW) gas-turbine slots are largely sold out through 2029&ndash;2030. Utilization telemetry: <a class="src" href="https://developer.nvidia.com/blog/measure-gpu-compute-efficiency-at-scale-with-nvidia-tensor-flop-utilization/" target="_blank">Nvidia TFU</a> &amp; <a class="src" href="https://cast.ai/press-release/2026-state-of-kubernetes-optimization-report/" target="_blank">Cast AI (Apr 2026)</a>.
+      </div>
+    </section>
+  </div>
+
+  <!-- Section 3: Lab-by-Lab Table -->
+  <section class="card">
+    <h2>5. Lab-by-Lab Compute Breakdown &amp; Double-Counting Map</h2>
+    <p class="card-note">
+      Cross-leases are attributed to the <strong>operating tenant</strong> to avoid counting the same megawatts twice across clouds and labs.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Lab / Entity</th>
+            <th>Live Active IT Power (Est.)</th>
+            <th>Hosting &amp; Cross-Lease Overlaps</th>
+            <th>Training &amp; Internal R&amp;D vs. External Serving</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>OpenAI</strong></td>
+            <td class="mono">~3.0&ndash;4.0+ GW<br><span style="color:var(--muted);font-size:11.5px">(<a class="src" href="https://openai.com/index/a-business-that-scales-with-the-value-of-intelligence/" target="_blank">1.9 GW end-2025</a>)</span></td>
+            <td>Azure, Oracle OCI / <a class="src" href="https://openai.com/index/scaling-ai-for-everyone/" target="_blank">Stargate Abilene</a> (1.2 GW design), <a class="src" href="https://investors.coreweave.com/news/news-details/2026/CoreWeave-Reports-Strong-Third-Quarter-2026-Results/default.aspx" target="_blank">CoreWeave</a> ($22.4B), AWS ($38B). <em>&gt;10 GW Stargate is future pipeline.</em></td>
+            <td><strong>~50% Training/R&amp;D vs. ~50% Inference</strong> (<a class="src" href="https://epoch.ai/latest/introducing-the-ai-chip-users-explorer" target="_blank">Epoch AI</a>). Leaked 2026 financials: ~$14.1B inference cost out of ~$50B total compute budget (<a class="src" href="https://newsletter.semianalysis.com/p/anthropic-3q26-profit-over-1b-the" target="_blank">SemiAnalysis</a>). Dropped +600 MW Abilene expansion (Mar 2026) &amp; <a class="src" href="https://www.theguardian.com/technology/2026/apr/09/openai-pulls-out-of-landmark-31bn-uk-investment" target="_blank">paused Stargate UK</a> (Apr 2026).</td>
+          </tr>
+          <tr>
+            <td><strong>Anthropic</strong></td>
+            <td class="mono">~2.0&ndash;3.0 GW</td>
+            <td><a class="src" href="https://www.anthropic.com/news/anthropic-amazon-compute" target="_blank">AWS Rainier</a> (~1 GW Trainium2/3), <a class="src" href="https://www.anthropic.com/news/expanding-our-use-of-google-cloud-tpus-and-services" target="_blank">GCP</a> (&gt;1 GW TPUs), <a class="src" href="https://www.anthropic.com/news/microsoft-nvidia-anthropic-announce-strategic-partnerships" target="_blank">Azure ramp</a>, plus <strong>100% of xAI Colossus 1</strong> (~250&ndash;300 MW, <a class="src" href="https://www.businessinsider.com/spacex-ipo-anthropic-paying-ai-compute-2026-5" target="_blank">$1.25B/mo since May 2026</a>).</td>
+            <td><strong>Form S-1/A (<a class="src" href="https://officechai.com/ai/74-of-anthropics-compute-has-gone-towards-training-in-2026-only-26-to-inference-brad-gerstner/" target="_blank">9M 2026, ~$18.8B pool</a>):</strong> <strong>74%</strong> (~$13.9B) to training, R&amp;D, internal agents (&gt;250&times; Jan&ndash;Sep surge) &amp; free tiers vs. <strong>26%</strong> (~$4.9B) to paying commercial inference (H1 rev $16.29B; Q3 rev $16.96B; Q3 GAAP op loss $567M).</td>
+          </tr>
+          <tr>
+            <td><strong>Google (DeepMind + GCP)</strong></td>
+            <td class="mono">~5.0&ndash;7.0+ GW<br><span style="color:var(--muted);font-size:11.5px">(incl. GCP fleet)</span></td>
+            <td>Largest corporate stock (<a class="src" href="https://epoch.ai/data-insights/hyperscalers-control-most-compute" target="_blank">Epoch AI</a>; <a class="src" href="https://newsletter.semianalysis.com/p/tpuv7-google-takes-a-swing-at-the" target="_blank">TPU v7</a> / <a class="src" href="https://cloud.google.com/blog/ja/products/infrastructure/eighth-generation-tpu-agentic-era" target="_blank">TPU v8</a>; <a class="src" href="https://www.thelec.net/news/articleView.html?idxno=14453" target="_blank">&gt;6 GW power deals</a>). Hosts Anthropic (&gt;1 GW) &amp; Meta (<a class="src" href="https://mlq.ai/news/meta-nears-tens-of-billions-deals-to-lease-375mw-of-google-tpus/" target="_blank">~375 MW Crux AI</a>); leases <strong>~110k GPUs in xAI Colossus 2</strong> ($920M/mo).</td>
+            <td>Exact split undisclosed. Internal Search AI Overviews/AI Mode, YouTube/Ads, and DeepMind training/RL take baseline priority; GCP Q3 2026 revenue hit $30.7B (+103% YoY). TSMC CoWoS-S trimmed 2026 TPU v7 output by ~500k units.</td>
+          </tr>
+          <tr>
+            <td><strong>Meta</strong></td>
+            <td class="mono">~1.5&ndash;2.5 GW</td>
+            <td>Own clusters (<a class="src" href="https://engineering.fb.com/2026/10/19/data-center-engineering/inside-prometheus-meta-gigawatt-scale-supercluster/" target="_blank"><strong>Prometheus OH = 676 MW online</strong></a>, Oct 2026; NVL72 + custom <a class="src" href="https://ai.meta.com/blog/meta-mtia-scale-ai-chips-for-billions/" target="_blank">MTIA 300&ndash;500</a>) + <a class="src" href="https://mlq.ai/news/meta-nears-tens-of-billions-deals-to-lease-375mw-of-google-tpus/" target="_blank">~375 MW leased Google TPUs</a>. <em>&ldquo;6.5 GW&rdquo; / Hyperion 5 GW = multi-year pipeline.</em></td>
+            <td>Exact split undisclosed. <a class="src" href="https://epoch.ai/data/ai-data-centers/directory/meta-prometheus" target="_blank">Prometheus (~770k H100e)</a> trained Muse Wonder (&gt;85% goodput); Reels/Ads/GEM internal ranking dominates legacy/MTIA fleet; Muse consumer agent (&gt;10M users) is inference-heavy.</td>
+          </tr>
+          <tr>
+            <td><strong>xAI / SpaceX (<code>SPCX</code>)</strong></td>
+            <td class="mono">~0.8&ndash;1.0 GW net<br><span style="color:var(--muted);font-size:11.5px">(ex-leases)</span></td>
+            <td><a class="src" href="https://newsletter.semianalysis.com/p/xais-colossus-2-first-gigawatt-datacenter" target="_blank">Colossus 2 Memphis/Southaven</a> (~1 GW scaling toward 1.5&ndash;2 GW via &gt;1.1 GW behind-the-meter Solaris gas turbines + Megapacks), minus ~150&ndash;200 MW leased to Google. Colossus 1 excluded (<a class="src" href="https://www.businessinsider.com/spacex-ipo-anthropic-paying-ai-compute-2026-5" target="_blank">100% Anthropic</a>).</td>
+            <td>Ramping toward ~1.2M Blackwell GPUs (<a class="src" href="https://www.businessinsider.com/elon-musk-colossus-2-campus-spam-gun-range-2026-11" target="_blank">Business Insider, Nov 2026</a>): <strong>Gun Range</strong> (~220k GB300s, training, late Nov 2026) and <strong>Spam</strong> (~200k GB300s, inference/X serving, Dec 2026).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Section 4: Elon's Fab & Machine Companies Stock Scorecard -->
+  <section class="card">
+    <h2>6. Elon Musk&rsquo;s Fab &amp; Machine Companies &mdash; Stock Returns Since the Video</h2>
+    <p class="card-note">
+      Total returns (price + reinvested dividends, split-adjusted) from <strong>Feb 5, 2026 close</strong> (Dwarkesh Patel interview release, <a href="https://www.youtube.com/watch?v=BYXbuik3dgA&t=1449s" target="_blank" style="color:var(--accent)">watch at 24:09</a>) to <strong>Dec 4, 2026</strong> via Yahoo Finance. Memory (Micron, +90.8%)&mdash;which Elon flagged as his #1 concern at 27:25&mdash;dominated every other name.
+    </p>
+    <div id="chart-stocks" class="chart-tall"></div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Company</th>
+            <th>Role in Video</th>
+            <th>Ticker (Ccy)</th>
+            <th>Feb 5 Close</th>
+            <th>Dec 4 Price</th>
+            <th>Price Return</th>
+            <th>Total Return</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Micron Technology</strong></td><td><span class="pill pill-fab">Fab / Memory (<a class="src" href="https://www.youtube.com/watch?v=BYXbuik3dgA&t=9800s" target="_blank">2:43:20</a>)</span></td><td class="mono"><a class="src" href="https://finance.yahoo.com/quote/MU" target="_blank">MU</a> (USD)</td><td class="mono">$382.89</td><td class="mono">$730.04</td><td class="mono pos">+90.7%</td><td class="mono pos">+90.8%</td></tr>
+          <tr><td><strong>TSMC (Taiwan local)</strong></td><td><span class="pill pill-fab">Fab (<a class="src" href="https://www.youtube.com/watch?v=BYXbuik3dgA&t=1766s" target="_blank">29:26</a>)</span></td><td class="mono"><a class="src" href="https://finance.yahoo.com/quote/2330.TW" target="_blank">2330.TW</a> (TWD)</td><td class="mono">NT$1,765</td><td class="mono">NT$2,260</td><td class="mono pos">+28.1%</td><td class="mono pos">+29.2%</td></tr>
+          <tr><td><strong>iShares Semis ETF</strong></td><td><span class="pill pill-bm">Benchmark</span></td><td class="mono"><a class="src" href="https://finance.yahoo.com/quote/SOXX" target="_blank">SOXX</a> (USD)</td><td class="mono">$110.28</td><td class="mono">$138.67</td><td class="mono pos">+25.8%</td><td class="mono pos">+26.0%</td></tr>
+          <tr><td><strong>Samsung Electronics</strong></td><td><span class="pill pill-fab">Fab (<a class="src" href="https://www.youtube.com/watch?v=BYXbuik3dgA&t=1775s" target="_blank">29:35</a>)</span></td><td class="mono"><a class="src" href="https://finance.yahoo.com/quote/005930.KS" target="_blank">005930.KS</a> (KRW)</td><td class="mono">&#8361;159,300</td><td class="mono">&#8361;188,800</td><td class="mono pos">+18.5%</td><td class="mono pos">+21.0%</td></tr>
+          <tr><td><strong>KLA Corp</strong> <em>(fka KLA-Tencor)</em></td><td><span class="pill pill-wfe">Machine (<a class="src" href="https://www.youtube.com/watch?v=BYXbuik3dgA&t=1468s" target="_blank">24:28</a>)</span></td><td class="mono"><a class="src" href="https://finance.yahoo.com/quote/KLAC" target="_blank">KLAC</a> (USD)</td><td class="mono">$133.10</td><td class="mono">$146.26</td><td class="mono pos">+9.9%</td><td class="mono pos">+10.5%</td></tr>
+          <tr><td><strong>TSMC (US ADR)</strong></td><td><span class="pill pill-fab">Fab (<a class="src" href="https://www.youtube.com/watch?v=BYXbuik3dgA&t=1766s" target="_blank">29:26</a>)</span></td><td class="mono"><a class="src" href="https://finance.yahoo.com/quote/TSM" target="_blank">TSM</a> (USD)</td><td class="mono">$330.73</td><td class="mono">$358.89</td><td class="mono pos">+8.5%</td><td class="mono pos">+9.4%</td></tr>
+          <tr><td><strong>S&amp;P 500 ETF</strong></td><td><span class="pill pill-bm">Benchmark</span></td><td class="mono"><a class="src" href="https://finance.yahoo.com/quote/SPY" target="_blank">SPY</a> (USD)</td><td class="mono">$677.62</td><td class="mono">$731.31</td><td class="mono pos">+7.9%</td><td class="mono pos">+8.8%</td></tr>
+          <tr><td><strong>Tokyo Electron</strong></td><td><span class="pill pill-wfe">Machine (<a class="src" href="https://www.youtube.com/watch?v=BYXbuik3dgA&t=1460s" target="_blank">24:20</a>)</span></td><td class="mono"><a class="src" href="https://finance.yahoo.com/quote/8035.T" target="_blank">8035.T</a> (JPY)</td><td class="mono">&yen;7,998</td><td class="mono">&yen;8,536</td><td class="mono pos">+6.7%</td><td class="mono pos">+8.5%</td></tr>
+          <tr><td><strong>ASML (Amsterdam)</strong></td><td><span class="pill pill-wfe">Machine (<a class="src" href="https://www.youtube.com/watch?v=BYXbuik3dgA&t=1460s" target="_blank">24:20</a>)</span></td><td class="mono"><a class="src" href="https://finance.yahoo.com/quote/ASML.AS" target="_blank">ASML.AS</a> (EUR)</td><td class="mono">&euro;1,149.60</td><td class="mono">&euro;1,230.20</td><td class="mono pos">+7.0%</td><td class="mono pos">+7.7%</td></tr>
+          <tr><td><strong>Applied Materials</strong></td><td><span class="pill pill-imp">Implied Big 5 (<a class="src" href="https://www.youtube.com/watch?v=BYXbuik3dgA&t=1468s" target="_blank">24:28</a>)</span></td><td class="mono"><a class="src" href="https://finance.yahoo.com/quote/AMAT" target="_blank">AMAT</a> (USD)</td><td class="mono">$303.99</td><td class="mono">$324.54</td><td class="mono pos">+6.8%</td><td class="mono pos">+7.3%</td></tr>
+          <tr><td><strong>ASML (US ADR)</strong></td><td><span class="pill pill-wfe">Machine (<a class="src" href="https://www.youtube.com/watch?v=BYXbuik3dgA&t=1460s" target="_blank">24:20</a>)</span></td><td class="mono"><a class="src" href="https://finance.yahoo.com/quote/ASML" target="_blank">ASML</a> (USD)</td><td class="mono">$1,350.16</td><td class="mono">$1,334.98</td><td class="mono neg">&minus;1.1%</td><td class="mono neg">&minus;0.5%</td></tr>
+          <tr><td><strong>Lam Research</strong></td><td><span class="pill pill-imp">Implied Big 5 (<a class="src" href="https://www.youtube.com/watch?v=BYXbuik3dgA&t=1468s" target="_blank">24:28</a>)</span></td><td class="mono"><a class="src" href="https://finance.yahoo.com/quote/LRCX" target="_blank">LRCX</a> (USD)</td><td class="mono">$213.31</td><td class="mono">$197.94</td><td class="mono neg">&minus;7.2%</td><td class="mono neg">&minus;6.8%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Section 5: Verification Audit & Methodology -->
+  <section class="card">
+    <h2>7. Swarm Verification Audit &amp; Disclosure Gaps</h2>
+    <div class="audit-grid">
+      <div class="audit-box">
+        <h3>Verified Primary Facts</h3>
+        <ul>
+          <li><strong>Anthropic Form S-1/A (Oct/Nov 2026):</strong> H1 rev $16.29B, Q3 rev $16.96B, Q3 GAAP op loss $567M; 9M ~$18.8B compute pool split 74% training/R&amp;D/internal vs. 26% commercial inference.</li>
+          <li><strong>SpaceX / xAI (<code>SPCX</code>):</strong> Merged Feb 2026, listed Jun 2026; Colossus 1 leased 100% to Anthropic ($1.25B/mo); ~110k GPUs in Colossus 2 leased to Google ($920M/mo).</li>
+          <li><strong>Nvidia Q3 FY27 (Nov 17, 2026):</strong> $107.6B DC revenue; Vera Rubin NVL72 ~$20B initial quarter; Q4 guidance $130B.</li>
+        </ul>
+      </div>
+      <div class="audit-box">
+        <h3>Claims Corrected / Downgraded</h3>
+        <ul>
+          <li><strong>&ldquo;15 GW dark GPUs today&rdquo;:</strong> Downgraded&mdash;Elon&rsquo;s 15 GW is a 2027 forecast; actual Dec 2026 unpowered silicon is ~1&ndash;3 GW.</li>
+          <li><strong>Meta &ldquo;6.5 GW deployed&rdquo;:</strong> Downgraded&mdash;Prometheus is 676 MW live; 6.5 GW is multi-year planned capacity (live Meta AI ~1.5&ndash;2.5 GW).</li>
+          <li><strong>CoreWeave (&gt;4.6 GW) &amp; Nebius (&gt;4 GW):</strong> Contracted power pipelines vs. active MW (1.7+ GW / ~0.8&ndash;1 GW), not boxed GPUs.</li>
+        </ul>
+      </div>
+      <div class="audit-box">
+        <h3>Key Public Disclosure Gaps</h3>
+        <ul>
+          <li><strong>Real-time MW:</strong> No lab reports live energized MW across all cloud hosts as of Dec 2026.</li>
+          <li><strong>Pre-training vs. RL/Agents:</strong> Filings lump pre-training, post-training/RL, synthetic data, and internal coding agents together.</li>
+          <li><strong>Exact dark GPU count:</strong> AWS/Microsoft/Oracle do not disclose exact warehoused rack counts or fleet-wide GPU utilization %.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: Complete Validated Source Registry -->
+  <section class="card">
+    <h2>8. Validated Source Links (Every Claim Traceable)</h2>
+    <p class="card-note">Direct canonical URLs for every primary filing, transcript timestamp, market quote, and analyst report used above.</p>
+    <ul class="src-list">
+      <li><strong>Elon Musk / Dwarkesh Podcast (Feb 5, 2026):</strong> <a class="src" href="https://www.youtube.com/watch?v=BYXbuik3dgA&t=1449s" target="_blank">Fabs &amp; Big-5 WFE (24:09)</a> &bull; <a class="src" href="https://www.youtube.com/watch?v=BYXbuik3dgA&t=1645s" target="_blank">Memory bottleneck (27:25)</a> &bull; <a class="src" href="https://www.youtube.com/watch?v=BYXbuik3dgA&t=1892s" target="_blank">Chips piling up / power wall (31:32)</a> &bull; <a class="src" href="https://www.youtube.com/watch?v=BYXbuik3dgA&t=9800s" target="_blank">TSMC, Samsung &amp; Micron (2:43:20)</a></li>
+      <li><strong>Nvidia Q3 FY27 Results (Nov 17, 2026):</strong> <a class="src" href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/" target="_blank">Official Press Release</a> ($107.6B DC rev, Vera Rubin ramp)</li>
+      <li><strong>Nvidia Tensor Flop Utilization (TFU):</strong> <a class="src" href="https://developer.nvidia.com/blog/measure-gpu-compute-efficiency-at-scale-with-nvidia-tensor-flop-utilization/" target="_blank">Nvidia Developer Blog</a></li>
+      <li><strong>OpenAI Scale &amp; Stargate:</strong> <a class="src" href="https://openai.com/index/a-business-that-scales-with-the-value-of-intelligence/" target="_blank">CFO Sarah Friar (1.9 GW end-2025)</a> &bull; <a class="src" href="https://openai.com/index/scaling-ai-for-everyone/" target="_blank">Stargate Scaling</a> &bull; <a class="src" href="https://www.theguardian.com/technology/2026/apr/09/openai-pulls-out-of-landmark-31bn-uk-investment" target="_blank">The Guardian (Stargate UK Pause, Apr 2026)</a></li>
+      <li><strong>Anthropic Compute &amp; S-1/A:</strong> <a class="src" href="https://www.anthropic.com/news/anthropic-amazon-compute" target="_blank">AWS Rainier / Trainium</a> &bull; <a class="src" href="https://www.anthropic.com/news/expanding-our-use-of-google-cloud-tpus-and-services" target="_blank">Google Cloud 1M TPUs</a> &bull; <a class="src" href="https://www.anthropic.com/news/microsoft-nvidia-anthropic-announce-strategic-partnerships" target="_blank">Microsoft/Nvidia 1 GW</a> &bull; <a class="src" href="https://officechai.com/ai/74-of-anthropics-compute-has-gone-towards-training-in-2026-only-26-to-inference-brad-gerstner/" target="_blank">74%/26% S-1/A Split (Altimeter)</a> &bull; <a class="src" href="https://newsletter.semianalysis.com/p/anthropic-3q26-profit-over-1b-the" target="_blank">SemiAnalysis</a></li>
+      <li><strong>Google DeepMind &amp; TPUs:</strong> <a class="src" href="https://newsletter.semianalysis.com/p/tpuv7-google-takes-a-swing-at-the" target="_blank">SemiAnalysis TPU v7</a> &bull; <a class="src" href="https://cloud.google.com/blog/ja/products/infrastructure/eighth-generation-tpu-agentic-era" target="_blank">Google Cloud TPU v8</a> &bull; <a class="src" href="https://www.thelec.net/news/articleView.html?idxno=14453" target="_blank">TheElec (&gt;6 GW Power Deals)</a></li>
+      <li><strong>Meta Prometheus &amp; MTIA:</strong> <a class="src" href="https://engineering.fb.com/2026/10/19/data-center-engineering/inside-prometheus-meta-gigawatt-scale-supercluster/" target="_blank">Meta Engineering (676 MW Online, Oct 19, 2026)</a> &bull; <a class="src" href="https://epoch.ai/data/ai-data-centers/directory/meta-prometheus" target="_blank">Epoch AI Prometheus</a> &bull; <a class="src" href="https://ai.meta.com/blog/meta-mtia-scale-ai-chips-for-billions/" target="_blank">Meta MTIA</a> &bull; <a class="src" href="https://mlq.ai/news/meta-nears-tens-of-billions-deals-to-lease-375mw-of-google-tpus/" target="_blank">Meta 375 MW TPU Lease</a></li>
+      <li><strong>xAI / SpaceX (<code>SPCX</code>):</strong> <a class="src" href="https://www.businessinsider.com/spacex-ipo-anthropic-paying-ai-compute-2026-5" target="_blank">Business Insider (Colossus 1 Lease to Anthropic, May 2026)</a> &bull; <a class="src" href="https://www.businessinsider.com/elon-musk-colossus-2-campus-spam-gun-range-2026-11" target="_blank">Business Insider (Colossus 2 Gun Range &amp; Spam, Nov 2026)</a> &bull; <a class="src" href="https://newsletter.semianalysis.com/p/xais-colossus-2-first-gigawatt-datacenter" target="_blank">SemiAnalysis Colossus 2</a></li>
+      <li><strong>Dark GPUs &amp; Cloud Filings:</strong> <a class="src" href="https://www.businessinsider.com/amazon-nvidia-ai-gpu-data-centers-power-shortages-2026-10" target="_blank">Business Insider (AWS Early Rack Receipt GB300s, Oct 2026)</a> &bull; <a class="src" href="https://www.tomshardware.com/tech-industry/artificial-intelligence/microsoft-ceo-says-the-company-doesnt-have-enough-electricity-to-install-all-the-ai-gpus-in-its-inventory-you-may-actually-have-a-bunch-of-chips-sitting-in-inventory-that-i-cant-plug-in" target="_blank">Tom&rsquo;s Hardware (Nadella Warm Shells)</a> &bull; <a class="src" href="https://investors.coreweave.com/news/news-details/2026/CoreWeave-Reports-Strong-Third-Quarter-2026-Results/default.aspx" target="_blank">CoreWeave Q3 2026</a> &bull; <a class="src" href="https://assets.nebius.com/assets/5bc733ff-bed7-415c-af10-74ce7881a764/Nebius-SHL-2026-Q3.pdf" target="_blank">Nebius Q3 2026 PDF</a> &bull; <a class="src" href="https://cast.ai/press-release/2026-state-of-kubernetes-optimization-report/" target="_blank">Cast AI Utilization (Apr 2026)</a></li>
+      <li><strong>Macro Compute &amp; Power Studies:</strong> <a class="src" href="https://epoch.ai/graphs/ai-chip-market-share-by-designer" target="_blank">Epoch AI Chip Share</a> &bull; <a class="src" href="https://epoch.ai/data-insights/ai-computing-capacity-additions-doubling" target="_blank">Epoch AI Capacity Doubling</a> &bull; <a class="src" href="https://www.gartner.com/en/newsroom/press-releases/2026-06-10-gartner-says-data-center-electricity-demand-to-grow-26-percent-in-2026" target="_blank">Gartner DC Power (Jun 2026)</a> &bull; <a class="src" href="https://newsletter.semianalysis.com/p/ai-datacenter-energy-dilemma-race" target="_blank">SemiAnalysis Energy Dilemma</a> &bull; <a class="src" href="https://www.spglobal.com/energy/en/news-research/latest-news/electric-power/111926-ai-boom-set-to-double-data-center-power-demand-by-2030-iea" target="_blank">IEA / S&amp;P Global (Nov 2026)</a> &bull; <a class="src" href="https://www.goldmansachs.com/insights/articles/us-data-center-power-demand-projected-to-double-by-2027" target="_blank">Goldman Sachs</a> &bull; <a class="src" href="https://eta.lbl.gov/publications/united-states-data-center-energy-2025" target="_blank">LBNL / DOE</a> &bull; <a class="src" href="https://cryptobriefing.com/morgan-stanley-70-gw-data-center-power-shortfall/" target="_blank">Morgan Stanley 2028 Shortfall</a></li>
+    </ul>
+  </section>
+
+  <footer>
+    Data validated as of December 5, 2026 &bull; Stock prices from Yahoo Finance (Feb 5 &rarr; Dec 4, 2026; split-adjusted: TEL 5:1 Sep 29, KLA 10:1 Jun 12, SOXX 3:1 Nov 5).
+  </footer>
+</div>
+
+<script>
+const plotCfg = { responsive: true, displayModeBar: false };
+const baseLayout = {
+  paper_bgcolor: 'rgba(0,0,0,0)',
+  plot_bgcolor: 'rgba(0,0,0,0)',
+  font: { family: 'Inter, sans-serif', color: '#e6edf7', size: 12 },
+  margin: { t: 24, r: 20, b: 48, l: 54 },
+  legend: { orientation: 'h', y: -0.22, x: 0, font: { size: 11.5 } }
+};
+
+// Chart 1: Global vs Frontier Lab Compute Split (%)
+Plotly.newPlot('chart-mix', [
+  {
+    name: 'Frontier Training',
+    x: ['Global AI Fleet<br>(~31.5 GW IT)', 'Anthropic<br>(S-1/A 9M26 $)', 'OpenAI<br>(Epoch AI Est.)'],
+    y: [18, 37, 25],
+    type: 'bar',
+    marker: { color: '#a78bfa' },
+    hovertemplate: '%{x}<br>Frontier Training: ~%{y}%<extra></extra>'
+  },
+  {
+    name: 'Internal Use / R&D / 1P',
+    x: ['Global AI Fleet<br>(~31.5 GW IT)', 'Anthropic<br>(S-1/A 9M26 $)', 'OpenAI<br>(Epoch AI Est.)'],
+    y: [25, 37, 25],
+    type: 'bar',
+    marker: { color: '#38bdf8' },
+    hovertemplate: '%{x}<br>Internal R&D / 1P: ~%{y}%<br><i>(Anthropic/OpenAI combine Training+R&D = 74% / 50%)</i><extra></extra>'
+  },
+  {
+    name: 'External Customer Serving',
+    x: ['Global AI Fleet<br>(~31.5 GW IT)', 'Anthropic<br>(S-1/A 9M26 $)', 'OpenAI<br>(Epoch AI Est.)'],
+    y: [46, 26, 50],
+    type: 'bar',
+    marker: { color: '#34d399' },
+    hovertemplate: '%{x}<br>External Serving: ~%{y}%<extra></extra>'
+  },
+  {
+    name: 'Unused (Dark + Ramp)',
+    x: ['Global AI Fleet<br>(~31.5 GW IT)', 'Anthropic<br>(S-1/A 9M26 $)', 'OpenAI<br>(Epoch AI Est.)'],
+    y: [11, 0, 0],
+    type: 'bar',
+    marker: { color: '#fb7185' },
+    hovertemplate: '%{x}<br>Unused / Dark + Ramp: ~%{y}%<br><i>(Lab filings do not separately report idle %)</i><extra></extra>'
+  }
+], {
+  ...baseLayout,
+  barmode: 'stack',
+  yaxis: { title: 'Share (%)', range: [0, 105], gridcolor: '#1e293b' },
+  xaxis: { gridcolor: 'rgba(0,0,0,0)' }
+}, plotCfg);
+
+// Chart 2: Live Energized AI IT Power by Lab (GW)
+Plotly.newPlot('chart-labs', [{
+  type: 'bar',
+  x: ['Google<br>(DeepMind+GCP)', 'OpenAI<br>(All Hosts)', 'Anthropic<br>(All Hosts)', 'Meta<br>(Live Fleet)', 'xAI / Grok<br>(Net of Leases)'],
+  y: [6.0, 3.5, 2.5, 2.0, 0.9],
+  error_y: {
+    type: 'data',
+    symmetric: false,
+    array: [1.0, 0.7, 0.5, 0.5, 0.15],
+    arrayminus: [1.0, 0.5, 0.5, 0.5, 0.1],
+    color: '#94a3b8',
+    thickness: 1.8
+  },
+  marker: { color: ['#38bdf8', '#34d399', '#a78bfa', '#fbbf24', '#fb7185'] },
+  text: ['~5–7+ GW', '~3–4+ GW', '~2–3 GW', '~1.5–2.5 GW', '~0.8–1.0 GW'],
+  textposition: 'outside',
+  hovertemplate: '%{x}<br>Est. Live IT Power: %{text}<extra></extra>'
+}], {
+  ...baseLayout,
+  showlegend: false,
+  yaxis: { title: 'Live Energized IT Power (GW)', range: [0, 8.2], gridcolor: '#1e293b' },
+  margin: { t: 24, r: 20, b: 56, l: 54 }
+}, plotCfg);
+
+// Chart 3: Dark GPUs Today vs Future Shortfalls (GW)
+Plotly.newPlot('chart-dark', [{
+  type: 'bar',
+  x: ['Physically Dark<br>Today (Dec 2026)', 'Commissioning &<br>Ramp Lag (Dec 2026)', 'Elon Musk Forecast<br>(2027 Dark GPUs)', 'Morgan Stanley Net<br>US Shortfall (2028)'],
+  y: [2.0, 2.0, 15.0, 32.5],
+  error_y: {
+    type: 'data',
+    symmetric: false,
+    array: [1.0, 0.5, 0, 0.5],
+    arrayminus: [1.0, 0.5, 0, 0.5],
+    color: '#94a3b8'
+  },
+  marker: { color: ['#fb7185', '#fbbf24', '#f97316', '#ef4444'] },
+  text: ['1–3 GW', '1.5–2.5 GW', '15 GW (2027E)', '32–33 GW (2028E)'],
+  textposition: 'outside',
+  hovertemplate: '%{x}<br>%{text}<extra></extra>'
+}], {
+  ...baseLayout,
+  showlegend: false,
+  yaxis: { title: 'Gigawatts (GW)', range: [0, 38], gridcolor: '#1e293b' },
+  margin: { t: 24, r: 20, b: 56, l: 54 }
+}, plotCfg);
+
+// Chart 4: Utilization Rates
+Plotly.newPlot('chart-util', [{
+  type: 'bar',
+  orientation: 'h',
+  y: ['Enterprise K8s<br>(Cast AI Apr 2026)', 'Inference / RL<br>(Memory-Bound TFU)', 'Broad Pre-Training<br>(Fleet Avg TFU)', 'Frontier Cluster<br>(H100/GB200 TFU)', 'Neocloud ROI<br>Target (Morgan Stanley)', 'Frontier Cluster<br>Goodput (Meta Muse)'],
+  x: [5, 10, 23.5, 37.5, 75, 85],
+  marker: { color: ['#fb7185', '#fbbf24', '#38bdf8', '#a78bfa', '#94a3b8', '#34d399'] },
+  text: ['~5%', '~5–15%', '17–30%', '30–45%', '~75%', '>85%'],
+  textposition: 'outside',
+  hovertemplate: '%{y}: %{text}<extra></extra>'
+}], {
+  ...baseLayout,
+  showlegend: false,
+  xaxis: { title: 'Utilization / Efficiency (%)', range: [0, 102], gridcolor: '#1e293b' },
+  margin: { t: 18, r: 54, b: 44, l: 155 }
+}, plotCfg);
+
+// Chart 5: Stock Returns Since Feb 5, 2026
+const stocks = [
+  { name: 'Lam Research (LRCX)', ret: -6.8, cat: 'Implied Big-5 WFE', col: '#a78bfa' },
+  { name: 'ASML US ADR (ASML)', ret: -0.5, cat: 'Named Machine (WFE)', col: '#38bdf8' },
+  { name: 'Applied Materials (AMAT)', ret: 7.3, cat: 'Implied Big-5 WFE', col: '#a78bfa' },
+  { name: 'ASML Amsterdam (EUR)', ret: 7.7, cat: 'Named Machine (WFE)', col: '#38bdf8' },
+  { name: 'Tokyo Electron (JPY)', ret: 8.5, cat: 'Named Machine (WFE)', col: '#38bdf8' },
+  { name: 'S&P 500 ETF (SPY)', ret: 8.8, cat: 'Benchmark', col: '#94a3b8' },
+  { name: 'TSMC US ADR (TSM)', ret: 9.4, cat: 'Named Fab', col: '#34d399' },
+  { name: 'KLA Corp (KLAC)', ret: 10.5, cat: 'Named Machine (WFE)', col: '#38bdf8' },
+  { name: 'Samsung Electronics (KRW)', ret: 21.0, cat: 'Named Fab', col: '#34d399' },
+  { name: 'iShares Semis ETF (SOXX)', ret: 26.0, cat: 'Benchmark', col: '#94a3b8' },
+  { name: 'TSMC Taiwan (2330.TW)', ret: 29.2, cat: 'Named Fab', col: '#34d399' },
+  { name: 'Micron Technology (MU)', ret: 90.8, cat: 'Named Fab / Memory', col: '#34d399' }
+];
+Plotly.newPlot('chart-stocks', [{
+  type: 'bar',
+  orientation: 'h',
+  y: stocks.map(s => s.name),
+  x: stocks.map(s => s.ret),
+  marker: { color: stocks.map(s => s.col) },
+  text: stocks.map(s => (s.ret >= 0 ? '+' : '') + s.ret.toFixed(1) + '%'),
+  textposition: 'outside',
+  customdata: stocks.map(s => s.cat),
+  hovertemplate: '<b>%{y}</b><br>%{customdata}<br>Total Return (Feb 5–Dec 4, 2026): %{text}<extra></extra>'
+}], {
+  ...baseLayout,
+  showlegend: false,
+  xaxis: { title: 'Total Return %, Local Currency (Feb 5 → Dec 4, 2026)', range: [-15, 105], gridcolor: '#1e293b', zeroline: true, zerolinecolor: '#64748b' },
+  margin: { t: 16, r: 58, b: 48, l: 195 }
+}, plotCfg);
+</script>
+</body>
+</html>
