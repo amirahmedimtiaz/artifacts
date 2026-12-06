@@ -38,6 +38,10 @@
     --right-bg: #ecfdf3;
     --right-border: #abefc6;
 
+    --newbet: #4338ca;
+    --newbet-bg: #eef2ff;
+    --newbet-border: #c7d2fe;
+
     /* Domain accents */
     --dom-ai: #3730a3;
     --dom-ai-bg: #eef2ff;
@@ -433,6 +437,20 @@
   .verdict-mixed { background: var(--mixed-bg); color: var(--mixed); border-color: var(--mixed-border); }
   .verdict-pending { background: var(--pending-bg); color: var(--pending); border-color: var(--pending-border); }
   .verdict-right { background: var(--right-bg); color: var(--right); border-color: var(--right-border); }
+  .verdict-newbet { background: var(--newbet-bg); color: var(--newbet); border-color: var(--newbet-border); }
+
+  .source-tag {
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink-secondary);
+  }
+  .source-tag.src-interview { border-color: #cbd5e1; color: #334155; background: #f8fafc; }
+  .source-tag.src-essay { border-color: #d6d3d1; color: #44403c; background: #fafaf9; }
+  .source-tag.src-letter5 { border-color: #c7d2fe; color: #3730a3; background: #eef2ff; }
 
   .domain-pill {
     font-size: 12px;
@@ -516,6 +534,11 @@
     background: #fefaf0;
     border-color: #f5dfb0;
   }
+  .gap-callout.gap-newbet {
+    background: #f5f7ff;
+    border-color: #c7d2fe;
+  }
+  .gap-callout.gap-newbet .gap-tag { color: var(--newbet); }
   .gap-tag {
     display: inline-block;
     font-size: 11px;
@@ -684,9 +707,133 @@
     padding-top: 16px;
   }
 
+  /* Thesis Shifts Section */
+  .shifts-section {
+    padding: 28px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .shifts-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .shifts-header h2 {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 22px;
+    font-weight: 600;
+    margin: 0;
+  }
+  .shifts-sub {
+    font-size: 13.5px;
+    color: var(--ink-muted);
+    margin: 0;
+  }
+  .shifts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .shift-card {
+    min-width: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow-sm);
+  }
+  .shift-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .shift-topic {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .shift-badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 9px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+  }
+  .shift-retreat { background: var(--wrong-bg); color: var(--wrong); border-color: var(--wrong-border); }
+  .shift-pivot { background: var(--mixed-bg); color: var(--mixed); border-color: var(--mixed-border); }
+  .shift-double { background: var(--newbet-bg); color: var(--newbet); border-color: var(--newbet-border); }
+  .shift-vindicated { background: var(--right-bg); color: var(--right); border-color: var(--right-border); }
+  .shift-compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    font-size: 13px;
+    line-height: 1.45;
+    margin-bottom: 10px;
+  }
+  .shift-col-lbl {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink-muted);
+    margin-bottom: 3px;
+  }
+  .shift-quote {
+    font-family: 'Newsreader', Georgia, serif;
+    font-style: italic;
+    font-size: 13.5px;
+    color: var(--ink-secondary);
+    margin: 0 0 8px;
+  }
+  .shift-link {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    color: var(--newbet);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .shift-link:hover { text-decoration: underline; }
+  .fund-context-box {
+    margin-top: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .fund-context-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .fund-context-title {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .fund-context-body {
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink-secondary);
+    margin: 0;
+  }
+
   @media (max-width: 960px) {
     .kpi-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .charts-grid { grid-template-columns: 1fr; }
+    .shifts-grid { grid-template-columns: 1fr; }
     .pred-columns { grid-template-columns: 1fr; }
     .method-grid { grid-template-columns: 1fr; }
   }
@@ -695,6 +842,7 @@
     .topbar-sep { display: none; }
     .topbar-left { gap: 8px; }
     .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .shift-compare { grid-template-columns: 1fr; }
     .pred-card { padding: 18px; }
     .controls-section { position: static; }
     .search-sort-group { justify-content: stretch; }
@@ -717,8 +865,10 @@
     <div class="topbar-links">
       <a class="topbar-link" href="https://www.youtube.com/watch?v=zdbVtZIn9IM" target="_blank" rel="noopener">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-        Dwarkesh Interview (June 2024)
+        Dwarkesh (Jun &rsquo;24)
       </a>
+      <a class="topbar-link" href="https://situational-awareness.ai/wp-content/uploads/2024/06/situationalawareness.pdf" target="_blank" rel="noopener">SA Essay (Jun &rsquo;24)</a>
+      <a class="topbar-link" href="https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalwareness-lpletter-5-q32026.pdf" target="_blank" rel="noopener">Letter 5 (Nov &rsquo;26)</a>
       <a class="topbar-link" href="#methodology">Methodology</a>
     </div>
   </div>
@@ -726,13 +876,15 @@
 
 <section class="hero">
   <div class="container">
-    <h1>Leopold Aschenbrenner&rsquo;s June 2024 Predictions: The Dec 2026 Audit</h1>
-    <p class="hero-sub">Auditing Leopold Aschenbrenner&rsquo;s June 2024 Dwarkesh Interview &mdash; Ranked Worst Overpromises First, as of Dec 2026. Every testable claim extracted with verified YouTube timestamps and graded strictly against public reality.</p>
+    <h1>Leopold Aschenbrenner&rsquo;s AI Predictions: The Dec 2026 Audit</h1>
+    <p class="hero-sub">Auditing Leopold Aschenbrenner&rsquo;s June 2024 Dwarkesh Interview, June 2024 <em>Situational Awareness</em> Essay, and November 2026 LP Letter 5 &mdash; Ranked Worst Overpromises First, as of Dec 6, 2026.</p>
     <div class="hero-actions">
       <a class="btn-primary" href="https://www.youtube.com/watch?v=zdbVtZIn9IM" target="_blank" rel="noopener">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-        Watch Source Interview
+        Watch Dwarkesh Interview
       </a>
+      <a class="btn-secondary" href="https://situational-awareness.ai/wp-content/uploads/2024/06/situationalawareness.pdf" target="_blank" rel="noopener">Read SA Essay PDF</a>
+      <a class="btn-secondary" href="https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalwareness-lpletter-5-q32026.pdf" target="_blank" rel="noopener">Read LP Letter 5 PDF</a>
       <a class="btn-secondary" href="#methodology">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
         Scoring Rubric &amp; Scope
@@ -741,9 +893,9 @@
 
     <div class="kpi-strip" id="kpi-strip">
       <div class="kpi-box">
-        <div class="kpi-label">Total Predictions</div>
+        <div class="kpi-label">Total Claims</div>
         <div class="kpi-val" id="kpi-total">&mdash;</div>
-        <div class="kpi-note">Across 3 domains</div>
+        <div class="kpi-note" id="kpi-total-note">Across 3 sources</div>
       </div>
       <div class="kpi-box">
         <div class="kpi-label">Wrong / Overpromised</div>
@@ -763,7 +915,7 @@
       <div class="kpi-box">
         <div class="kpi-label">Calibration Score</div>
         <div class="kpi-val" id="kpi-cal">&mdash;</div>
-        <div class="kpi-note">100 &minus; avg miss score</div>
+        <div class="kpi-note">100 &minus; avg scored miss</div>
       </div>
     </div>
   </div>
@@ -774,19 +926,30 @@
     <div class="charts-grid">
       <div class="chart-panel">
         <h2>Verdict Breakdown by Domain</h2>
-        <p class="chart-sub">Share of Wrong/Overpromised, Mixed/Behind, and Right/On Track claims per domain</p>
+        <p class="chart-sub">Retrospective scored claims (Jun &rsquo;24 + testable Letter 5 recaps; excludes brand-new Nov &rsquo;26 bets)</p>
         <div class="chart-wrap">
           <canvas id="domainChart"></canvas>
         </div>
       </div>
       <div class="chart-panel">
         <h2>Miss Score Distribution (0&ndash;100)</h2>
-        <p class="chart-sub">Higher score = larger gap between June 2024 promise and Dec 2026 reality</p>
+        <p class="chart-sub">Higher score = larger gap between promise and Dec 2026 reality (scored claims)</p>
         <div class="chart-wrap">
           <canvas id="distChart"></canvas>
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="shifts-section" id="thesis-shifts" style="display:none;">
+  <div class="container">
+    <div class="shifts-header">
+      <h2>How His Thesis Shifted: June 2024 &rarr; Nov 2026</h2>
+      <p class="shifts-sub">Direct comparison between June 2024 claims and November 2026 LP Letter 5</p>
+    </div>
+    <div class="shifts-grid" id="shifts-grid"></div>
+    <div class="fund-context-box" id="fund-context-box" style="display:none;"></div>
   </div>
 </section>
 
@@ -799,6 +962,7 @@
         <button class="filter-btn" data-verdict="wrong">Wrong / Overpromised</button>
         <button class="filter-btn" data-verdict="mixed">Mixed / Behind</button>
         <button class="filter-btn" data-verdict="right">Right / On Track</button>
+        <button class="filter-btn" data-verdict="newbet">New Bet (Nov &rsquo;26)</button>
       </div>
       <div class="search-sort-group">
         <div class="search-wrap">
@@ -808,8 +972,17 @@
         <select id="sort-select" class="sort-select" aria-label="Sort predictions">
           <option value="miss_desc">Sort: Worst Misses First</option>
           <option value="miss_asc">Sort: Most Accurate First</option>
-          <option value="chrono">Sort: Video Timestamp</option>
+          <option value="chrono">Sort: Chronological (Jun &rsquo;24 &rarr; Nov &rsquo;26)</option>
         </select>
+      </div>
+    </div>
+    <div class="controls-row">
+      <div class="pill-group" role="group" aria-label="Filter by source">
+        <span class="pill-label">Source</span>
+        <button class="filter-btn active" data-source="all">All Sources</button>
+        <button class="filter-btn" data-source="interview_2024">Dwarkesh Interview (Jun &rsquo;24)</button>
+        <button class="filter-btn" data-source="essay_2024">SA Essay (Jun &rsquo;24)</button>
+        <button class="filter-btn" data-source="letter5_2026">LP Letter 5 (Nov &rsquo;26)</button>
       </div>
     </div>
     <div class="controls-row">
@@ -847,16 +1020,16 @@
         </ul>
       </div>
       <div class="method-box">
-        <h3>Fairness for 2027+ Predictions</h3>
-        <p>Claims with target dates in 2027 or later are not marked wrong merely because 2027 has not arrived. They are graded as <strong>Pending (Behind)</strong> or <strong>Pending (On Track)</strong> unless prerequisite milestones required by December 2026 have already clearly failed.</p>
+        <h3>Fairness for 2027+ &amp; Nov 2026 Bets</h3>
+        <p>June 2024 claims targeting 2027+ are graded as <strong>Pending (Behind)</strong> or <strong>Pending (On Track)</strong> unless prerequisite milestones failed by Dec 2026. Brand-new Nov 24, 2026 bets from LP Letter 5 carry an <strong>Overpromise Risk</strong> score against the Dec 2026 baseline and are excluded from the retrospective Calibration Score.</p>
       </div>
       <div class="method-box">
         <h3>Scope &amp; Public Sources Only</h3>
-        <p>Evaluated strictly as of <strong>December 6, 2026</strong>. Every verbatim quote is linked to its exact YouTube timestamp in Dwarkesh Patel&rsquo;s June 2024 interview. All reality checks rely exclusively on verified public filings, earnings, research releases, and news reporting.</p>
+        <p>Evaluated as of <strong>December 6, 2026</strong> across three public sources: the June 2024 Dwarkesh Patel interview, the June 2024 <em>Situational Awareness</em> PDF, and the public Nov 24, 2026 LP Letter 5 mirror. All reality checks cite verified public filings, earnings, and reporting.</p>
       </div>
     </div>
     <div class="footer-note">
-      Source interview: <a href="https://www.youtube.com/watch?v=zdbVtZIn9IM" target="_blank" rel="noopener">Dwarkesh Patel &mdash; Leopold Aschenbrenner (June 2024)</a>. Cutoff date: December 6, 2026.
+      Primary sources: <a href="https://www.youtube.com/watch?v=zdbVtZIn9IM" target="_blank" rel="noopener">Dwarkesh Patel Interview (Jun 2024)</a> &middot; <a href="https://situational-awareness.ai/wp-content/uploads/2024/06/situationalawareness.pdf" target="_blank" rel="noopener">Situational Awareness Essay (Jun 2024)</a> &middot; <a href="https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalwareness-lpletter-5-q32026.pdf" target="_blank" rel="noopener">Situational Awareness LP Letter 5 (Nov 2026)</a>. Cutoff: December 6, 2026.
     </div>
   </div>
 </footer>
@@ -864,7 +1037,7 @@
 <script>
 // EMBEDDED_DATA_START
 const AUDIT_DATA = {
-  "as_of_date": "2026-12-06",
+  "as_of_date": "2026-12-07",
   "video": {
     "url": "https://www.youtube.com/watch?v=zdbVtZIn9IM",
     "title": "Leopold Aschenbrenner — 2027 AGI, China/US super-intelligence race, & the return of history",
@@ -872,6 +1045,84 @@ const AUDIT_DATA = {
     "published_date": "2024-06-04",
     "duration_seconds": 16326,
     "transcript_source": "YouTube auto-generated captions (zdbVtZIn9IM) cross-verified with official Dwarkesh Podcast transcript (https://www.dwarkeshpatel.com/p/leopold-aschenbrenner)"
+  },
+  "goalpost_shifts": [
+    {
+      "topic": "Single-Lab $100B AI Revenue by 2026",
+      "june_2024_claim": "Predicted AI revenue doubling every 6 months would reach $100B/year for a lab or Big Tech company around 2026 (P16).",
+      "nov_2026_update": "Admits single-lab $100B in 2026 was 'a bit too bullish in retrospect' (Anthropic at $81B ARR Oct 2026, OpenAI lost share), while raising the bar to >$1T combined lab ARR by EOY 2027.",
+      "shift_type": "Retreat / Walk-back",
+      "letter5_quote": "I hypothesized that a lab/big tech company might first hit $100B of AI revenue run rate in 2026 (a bit too bullish in retrospect...",
+      "pdf_page": 14,
+      "source_ref_url": "https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalwareness-lpletter-5-q32026.pdf#page=14"
+    },
+    {
+      "topic": "US Government Takeover ('The Project') vs. Private Labs & Pacing",
+      "june_2024_claim": "Predicted the US national security state would take over frontier AGI via a Manhattan/Warp-Speed-style 'Project' by 2026-2028 ('you really think it'll be a private company?', P22).",
+      "nov_2026_update": "Drops 'The Project' entirely (0 mentions in Letter 5). Anthropic is now a $1T public company, and government role is reframed as safety 'pacing', 'FINRA for AI', or state-level regulation.",
+      "shift_type": "Pivot / Reframe",
+      "letter5_quote": "From the almost-enacted \"FINRA for AI\" proposed this summer to a more stringent government regulatory regime.",
+      "pdf_page": 57,
+      "source_ref_url": "https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalwareness-lpletter-5-q32026.pdf#page=57"
+    },
+    {
+      "topic": "US-China All-Out Race vs. Joint Guardrails & Cyber Limits",
+      "june_2024_claim": "Framed US-China purely as an all-out existential race with CCP MSS infiltration and a 100 GW Chinese buildout (P23).",
+      "nov_2026_update": "Maintains Western labs hold a 'jet-engine' oligopoly moat (p. 79), but now highlights US-China 'guardrails' coordination (Trump-Xi) and China potentially limiting open-source cyber releases.",
+      "shift_type": "Pivot / Reframe",
+      "letter5_quote": "However, US and China coordination on pacing is plausible; for example, President Trump recently said he and Xi agreed on joint \"guardrails\".",
+      "pdf_page": 57,
+      "source_ref_url": "https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalwareness-lpletter-5-q32026.pdf#page=57"
+    },
+    {
+      "topic": "RL, Test-Time Compute & 'Virtual Coworker'",
+      "june_2024_claim": "Predicted RL and System 2 test-time compute (6 months to 3 years) would break the pre-training data wall and turn chatbots into 'virtual coworkers' by late 2025 (P04, P06).",
+      "nov_2026_update": "Vindicated on direction: RL became a majority of lab training compute in Q4 2025 (per SemiAnalysis), and Claude Code / Claude Cowork delivered the agent shift (a few months after his modal 2H25 call).",
+      "shift_type": "Vindicated",
+      "letter5_quote": "We believe Claude Code and Claude Cowork constituted that moment (a few months later than our modal prediction), and the revenue and opportunities came as we expected.",
+      "pdf_page": 14,
+      "source_ref_url": "https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalwareness-lpletter-5-q32026.pdf#page=14"
+    },
+    {
+      "topic": "Automated AI Researcher & Recursive Self-Improvement (RSI)",
+      "june_2024_claim": "Forecast a proto-automated AI researcher (2x speedup) by 2026-2027 and full research automation ~2028 (P07, P08).",
+      "nov_2026_update": "Doubles down with steeper curve: claims AI R&D is already 1.5-2x faster, predicts 3 years of progress in 2027, superhuman automated AI researchers by EOY 2027, and full superintelligence in 2028.",
+      "shift_type": "Double-down",
+      "letter5_quote": "it seems highly plausible to us that we will get superhuman automated AI researchers by the end of 2027—full-on RSI. ... We are headed to full-on superintelligence in 2028.",
+      "pdf_page": 29,
+      "source_ref_url": "https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalwareness-lpletter-5-q32026.pdf#page=29"
+    },
+    {
+      "topic": "Wrapper Obsolescence → Broad S&P 500 & Safe-Haven Obsolescence",
+      "june_2024_claim": "Predicted GPT-wrapper startups would be 'sonic boomed' by unhobbled agents while Big Tech leaders like Google would hit $5T-$10T (P05, P18).",
+      "nov_2026_update": "Expands obsolescence thesis from wrappers to almost all equities, real estate, long bonds, and gold (~$500T destroyed). Notably, Leopold characterizes Cursor as an 'acquihire exit' even though Cursor topped $4B ARR (Jun 2026) and closed a $60B all-stock acquisition by SpaceX (Aug 2026).",
+      "shift_type": "Double-down",
+      "letter5_quote": "Most companies will lose most of their value as superintelligence obsolesces most of their assets—their skilled employees, their IP, and their management. That includes many of today's AI winners.",
+      "pdf_page": 110,
+      "source_ref_url": "https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalwareness-lpletter-5-q32026.pdf#page=110"
+    }
+  ],
+  "fund_context": {
+    "title": "SALP Fund Context (Q3 2026): Peak ~$45B NAV & July 2026 -67% Drawdown",
+    "badge": "Fund Context · Excluded from Calibration Score",
+    "summary": "Situational Awareness LP peaked near ~$45B NAV in June 2026 before suffering a -67% net drawdown in July 2026 (-65% net / -67% gross for Q3 2026), involving ~$16B in forced block sales to Citadel while remaining +88.5% YTD through September 2026 (Letter 5, p. 3).",
+    "sources": [
+      {
+        "title": "LP Letter 5 · p. 3",
+        "url": "https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalwareness-lpletter-5-q32026.pdf#page=3",
+        "date": "2026-11"
+      },
+      {
+        "title": "Seeking Alpha: Situational Awareness Posts 65% Net Loss in Q3 2026",
+        "url": "https://seekingalpha.com/news/4677121-situational-awareness-posts-65-net-loss-q3",
+        "date": "2026-11"
+      },
+      {
+        "title": "36Kr: Inside Situational Awareness LP's $45B Peak & July 2026 Drawdown",
+        "url": "https://eu.36kr.com/en/p/4094289814225667",
+        "date": "2026-11"
+      }
+    ]
   },
   "predictions": [
     {
@@ -911,7 +1162,9 @@ const AUDIT_DATA = {
           "url": "https://fortune.com/2026/04/16/stanford-study-how-has-china-gained-on-us-ai-war/",
           "date": "2026-04"
         }
-      ]
+      ],
+      "source_doc": "interview_2024",
+      "source_label": "Dwarkesh Video (Jun 2024)"
     },
     {
       "id": "P26",
@@ -945,7 +1198,9 @@ const AUDIT_DATA = {
           "url": "https://openai.com/index/our-agreement-with-the-department-of-war/",
           "date": "2026-03"
         }
-      ]
+      ],
+      "source_doc": "interview_2024",
+      "source_label": "Dwarkesh Video (Jun 2024)"
     },
     {
       "id": "P05",
@@ -961,13 +1216,18 @@ const AUDIT_DATA = {
       "verdict": "MOSTLY_WRONG",
       "miss_rank_score": 78,
       "score_rationale": "While foundation labs did ship native agent products (Claude Code, OpenAI Codex) that squeezed thin UI wrappers, the application-layer startups Leopold dismissed as doomed 'wrappers' posted some of the fastest B2B revenue growth in software history through 2026, proving enterprise workflow integration and permissions graphs were a durable moat rather than temporary schlep.",
-      "what_actually_happened": "Through December 2026, vertical and workflow AI application startups built atop third-party frontier models scaled massively instead of getting 'sonic boomed.' Cursor (Anysphere) reached a $29.3B Series D valuation (and multi-billion ARR); enterprise search/agent platform Glean reached a $7.2B valuation (~$300M ARR); legal AI Harvey scaled across the Am Law 100 to an $8B+ valuation; and Perplexity topped $20B+. Meanwhile, a 2026 NBER survey of ~6,000 firms showed 80-90% saw no net productivity gain from raw AI tools alone, underscoring that workflow integration—not model capability—remained the enterprise bottleneck.",
-      "overpromise_gap": "Leopold predicted drop-in agents would make application-layer 'wrappers' irrelevant, but workflow-integrated startups like Cursor, Harvey, and Glean became multi-billion-dollar category leaders.",
+      "what_actually_happened": "Through December 2026, vertical and workflow AI application startups built atop third-party frontier models scaled massively instead of getting 'sonic boomed.' Cursor (Anysphere) reached a $29.3B Series D valuation in Nov 2025, topped $4B in annualized revenue by June 2026, and closed a $60B all-stock acquisition by SpaceX in August 2026 (later rebranding to Grok Build); enterprise search/agent platform Glean reached a $7.2B valuation (~$300M ARR); legal AI Harvey scaled across the Am Law 100 to an $8B+ valuation; and Perplexity topped $20B+. Meanwhile, a 2026 NBER survey of ~6,000 firms showed 80-90% saw no net productivity gain from raw AI tools alone, underscoring that workflow integration—not model capability—remained the enterprise bottleneck.",
+      "overpromise_gap": "Leopold predicted drop-in agents would make application-layer 'wrappers' irrelevant, but workflow-integrated startups like Cursor ($60B SpaceX exit at $4B ARR), Harvey, and Glean became multi-billion-dollar category leaders.",
       "sources": [
         {
           "title": "Cursor Series D Announcement ($29.3B Valuation)",
           "url": "https://cursor.com/blog/series-d",
           "date": "2025-11"
+        },
+        {
+          "title": "Dealroom: Cursor Tops $4B Annualized Revenue",
+          "url": "https://dealroom.co/news/134107-cursor-tops-4b-annualized-revenue-june-2026/",
+          "date": "2026-06"
         },
         {
           "title": "Glean Raises $150M Series F at $7.2B Valuation",
@@ -979,7 +1239,9 @@ const AUDIT_DATA = {
           "url": "https://www.nber.org/digest/202605/global-evidence-business-use-ai",
           "date": "2026-05"
         }
-      ]
+      ],
+      "source_doc": "interview_2024",
+      "source_label": "Dwarkesh Video (Jun 2024)"
     },
     {
       "id": "P25",
@@ -997,6 +1259,113 @@ const AUDIT_DATA = {
       "score_rationale": "Even with a Late 2020s–2030s horizon, there is zero sign of superintelligence-enabled anti-submarine breakthroughs or 'billions of mosquito-sized drones' neutralizing nuclear deterrence; military drone programs remain orders of magnitude smaller and constrained by physics and software integration.",
       "what_actually_happened": "By Dec 2026, AI has accelerated military ISR, logistics, and attritable unmanned systems, but no superintelligence exists and nuclear deterrence (including stealth SSBNs and mobile launchers) remains intact. The Pentagon's flagship Replicator initiative aimed at fielding thousands of attritable autonomous drones faced software-integration and scaling hurdles rather than approaching millions or billions of micro-drones capable of preempting nuclear arsenals.",
       "overpromise_gap": "Imagined billions of superintelligence-guided mosquito drones neutralizing nuclear submarines, while real-world Pentagon drone programs still struggle to scale into the thousands.",
+      "sources": [
+        {
+          "title": "Responsible Statecraft — Pentagon's Replicator Drone Initiative Analysis",
+          "url": "https://responsiblestatecraft.org/replicator/",
+          "date": "2025-10"
+        },
+        {
+          "title": "OpenAI — Our Agreement with the Department of War",
+          "url": "https://openai.com/index/our-agreement-with-the-department-of-war/",
+          "date": "2026-03"
+        }
+      ],
+      "source_doc": "interview_2024",
+      "source_label": "Dwarkesh Video (Jun 2024)"
+    },
+    {
+      "id": "E03",
+      "source_doc": "essay_2024",
+      "source_label": "SA Essay (Jun 2024)",
+      "entry_kind": "scored_2024",
+      "domain": "ai",
+      "short_title": "Frontier labs diverge sharply on data wall; some stall out",
+      "claim_summary": "Because key algorithmic breakthroughs are no longer published, frontier labs will diverge sharply—an incumbent frontier lab could stall on the data wall while others race ahead.",
+      "exact_quote": "I’d expect labs’ approaches to diverge much more, and some to make faster progress than others—even a lab that seems on the frontier now could get stuck on the data wall while others make a breakthrough that lets them race ahead. And open source will have a much harder time competing.",
+      "section": "I. From GPT-4 to AGI: Counting the OOMs",
+      "pdf_page": 29,
+      "printed_page": "29",
+      "source_ref_label": "SA Essay · p. 29",
+      "source_ref_url": "https://situational-awareness.ai/wp-content/uploads/2024/06/situationalawareness.pdf#page=29",
+      "target_timeframe": "2024-2027",
+      "claim_type": "directional_claim",
+      "verdict": "MOSTLY_WRONG",
+      "miss_rank_score": 76,
+      "overpromise_risk_score": null,
+      "score_rationale": "Instead of sharp divergence where incumbents stalled and open source fell far behind, 2025-2026 saw tight frontier convergence across all major labs and rapid open-weight catch-up.",
+      "what_actually_happened": "Per the 2026 Stanford AI Index, top frontier models from OpenAI, Anthropic, Google, and xAI converged within a narrow 2-3% band on major benchmarks rather than one lab running away with a secret breakthrough. Simultaneously, open-weight models led by DeepSeek-R1/V3/V4 and Qwen narrowed the US-China and open-vs-closed capability gap to under 3% on standard benchmarks and roughly 3-4 months of lag.",
+      "overpromise_gap": "Leopold predicted secrecy would cause sharp lab divergence and leave open source behind, but by 2026 frontier labs converged tightly and open-weight models caught up within months.",
+      "sources": [
+        {
+          "title": "Stanford HAI: AI Index Report 2026",
+          "url": "https://hai.stanford.edu/ai-index",
+          "date": "2026-04"
+        },
+        {
+          "title": "GPQA Diamond Benchmark Saturation (Vals AI)",
+          "url": "https://www.vals.ai/benchmarks/gpqa",
+          "date": "2026-11"
+        }
+      ]
+    },
+    {
+      "id": "E14",
+      "source_doc": "essay_2024",
+      "source_label": "SA Essay (Jun 2024)",
+      "entry_kind": "scored_2024",
+      "domain": "geopol",
+      "short_title": "Leading labs merge under USG; Congress appropriates trillions",
+      "claim_summary": "In the endgame, the US government will take the helm, leading AI labs will ('voluntarily') merge, and Congress will appropriate trillions for chips and power.",
+      "exact_quote": "While there’s a lot of flux in the exact mechanics, one way or another, the USG will be at the helm; the leading labs will (“voluntarily”) merge; Congress will appropriate trillions for chips and power; a coalition of democracies formed.",
+      "section": "IV. The Project",
+      "pdf_page": 142,
+      "printed_page": "142",
+      "source_ref_label": "SA Essay · p. 142",
+      "source_ref_url": "https://situational-awareness.ai/wp-content/uploads/2024/06/situationalawareness.pdf#page=142",
+      "target_timeframe": "Late 2026 - 2028",
+      "claim_type": "hard_prediction",
+      "verdict": "MOSTLY_WRONG",
+      "miss_rank_score": 76,
+      "overpromise_risk_score": null,
+      "score_rationale": "By Dec 2026—the start of his 'Late 2026–2028' window—no labs have merged under US government control and Congress has appropriated zero trillions for AI chips or power; instead, private capital and commercial competition dominate.",
+      "what_actually_happened": "Through Dec 2026, OpenAI, Anthropic (which went public at ~$1T), Google, and xAI remain fierce independent competitors rather than merging under Washington's helm. Rather than appropriating trillions in federal subsidies, Congress passed the Bipartisan American Affordability and Jobs Act (BAAJA) in 2026 requiring AI data centers to fund their own grid and infrastructure upgrades upfront, while private hyperscalers and Stargate drove ~$700B+ in annual AI capex.",
+      "overpromise_gap": "Forecast a federal takeover merging frontier labs with trillions in Congressional appropriations, whereas 2026 brought private-capital capex and legislation forcing data centers to pay their own way.",
+      "sources": [
+        {
+          "title": "CFR — America Just Passed the Most Important Energy Law in a Generation (BAAJA)",
+          "url": "https://www.cfr.org/articles/america-just-passed-the-most-important-energy-law-in-a-generation",
+          "date": "2026-10"
+        },
+        {
+          "title": "CFR — Trump Announces US Artificial Intelligence Plans",
+          "url": "https://www.cfr.org/articles/trump-announces-us-artificial-intelligence-plans",
+          "date": "2025-07"
+        }
+      ]
+    },
+    {
+      "id": "E15",
+      "source_doc": "essay_2024",
+      "source_label": "SA Essay (Jun 2024)",
+      "entry_kind": "scored_2024",
+      "domain": "geopol",
+      "short_title": "Entire US military arsenal obsolete and replaced by early 2030s",
+      "claim_summary": "Superintelligence will advance military technology so rapidly that by the early 2030s the entirety of the current US arsenal will be obsolete and require wholesale replacement.",
+      "exact_quote": "By the early 2030s, the entirety of the US arsenal (like it or not, the bedrock of global peace and security) will probably be obsolete. It will not just be a matter of modernization, but a wholesale replacement.",
+      "section": "IV. The Project",
+      "pdf_page": 146,
+      "printed_page": "146",
+      "source_ref_label": "SA Essay · p. 146",
+      "source_ref_url": "https://situational-awareness.ai/wp-content/uploads/2024/06/situationalawareness.pdf#page=146",
+      "target_timeframe": "by early 2030s",
+      "claim_type": "bold_extrapolation",
+      "verdict": "MOSTLY_WRONG",
+      "miss_rank_score": 74,
+      "overpromise_risk_score": null,
+      "score_rationale": "Even with an early-2030s horizon, predicting wholesale obsolescence and replacement of the entire US military arsenal within ~7 years is severely overstated; through Dec 2026, AI augments legacy platforms rather than rendering them obsolete.",
+      "what_actually_happened": "As of Dec 2026, no superintelligence exists, and US defense AI deployment focuses on augmenting existing command, ISR, and targeting workflows (e.g., Palantir's Maven Smart System and classified GenAI.mil deployments) plus thousands of attritable Replicator drones—which themselves faced scaling and integration hurdles—rather than replacing carriers, submarines, or strategic forces.",
+      "overpromise_gap": "Predicted the entire US military arsenal would require wholesale replacement by the early 2030s, while 2026 defense AI remains an overlay on legacy hardware.",
       "sources": [
         {
           "title": "Responsible Statecraft — Pentagon's Replicator Drone Initiative Analysis",
@@ -1047,7 +1416,9 @@ const AUDIT_DATA = {
           "url": "https://www.forbes.com/sites/jasonkirsch/2026/10/07/big-tech-will-spend-over-700-billion-on-ai-this-year-follow-the-money-not-the-hype/",
           "date": "2026-10"
         }
-      ]
+      ],
+      "source_doc": "interview_2024",
+      "source_label": "Dwarkesh Video (Jun 2024)"
     },
     {
       "id": "P03",
@@ -1086,6 +1457,43 @@ const AUDIT_DATA = {
           "url": "https://www.nber.org/digest/202605/global-evidence-business-use-ai",
           "date": "2026-05"
         }
+      ],
+      "source_doc": "interview_2024",
+      "source_label": "Dwarkesh Video (Jun 2024)"
+    },
+    {
+      "id": "E08",
+      "source_doc": "essay_2024",
+      "source_label": "SA Essay (Jun 2024)",
+      "entry_kind": "scored_2024",
+      "domain": "infra",
+      "short_title": "100 GW cluster fueled by ~1,200 new Marcellus gas wells in <1 year",
+      "claim_summary": "The US can power a 100 GW cluster domestically via ~1,200 new natural gas wells in the Marcellus/Utica shale, achievable by 40 rigs in under a year.",
+      "exact_quote": "It would take about ~1200 new wells for the 100GW cluster. Each rig can drill roughly 3 wells per month, so 40 rigs (the current rig count in the Marcellus) could build up the production base for 100GW in less than a year.",
+      "section": "IIIa. Racing to the Trillion-Dollar Cluster",
+      "pdf_page": 84,
+      "printed_page": "84",
+      "source_ref_label": "SA Essay · p. 84",
+      "source_ref_url": "https://situational-awareness.ai/wp-content/uploads/2024/06/situationalawareness.pdf#page=84",
+      "target_timeframe": "Late 2020s",
+      "claim_type": "bold_extrapolation",
+      "verdict": "PENDING_BEHIND",
+      "miss_rank_score": 66,
+      "overpromise_risk_score": null,
+      "score_rationale": "Focusing on rig-drilling math (~1,200 wells in <1 year) missed the actual binding physical bottlenecks in Appalachian natural gas power: FERC interstate pipeline permitting (30-54 months) and a global heavy-duty gas turbine manufacturing backlog stretching into 2030-2032.",
+      "what_actually_happened": "Through late 2026, while the Marcellus/Utica basin holds abundant gas, converting it into dedicated data-center electricity has hit severe non-drilling bottlenecks: interstate pipeline laterals in PJM/Appalachia face 30-54 month FERC permitting and local opposition, while heavy-duty H/J-class gas turbine order backlogs at GE Vernova (>122 GW) and peers have pushed delivery slots out to 2030-2032.",
+      "overpromise_gap": "Assumed 40 rigs could unlock 100 GW of Marcellus gas power in under a year; in reality, FERC pipeline permitting (30-54 months) and gas turbine backlogs to 2030-2032 are the binding walls.",
+      "sources": [
+        {
+          "title": "Energy Solutions: Data Center Gas Turbines — Machine Availability & Fuel Readiness",
+          "url": "https://energy-solutions.co/supply-chain/ai-data-centers/data-center-gas-turbines-machine-availability-fuel-readiness",
+          "date": "2026-10"
+        },
+        {
+          "title": "Natural Gas Intel: Natural Gas Engine Backlogs Swell on AI Boom",
+          "url": "https://naturalgasintel.com/news/150-year-old-technology-powers-ai-boom-as-natural-gas-engine-backlogs-swell/",
+          "date": "2026-09"
+        }
       ]
     },
     {
@@ -1120,7 +1528,9 @@ const AUDIT_DATA = {
           "url": "https://openai.com/index/our-agreement-with-the-department-of-war/",
           "date": "2026-03"
         }
-      ]
+      ],
+      "source_doc": "interview_2024",
+      "source_label": "Dwarkesh Video (Jun 2024)"
     },
     {
       "id": "P24",
@@ -1144,7 +1554,9 @@ const AUDIT_DATA = {
           "url": "https://www.cfr.org/articles/trump-announces-us-artificial-intelligence-plans",
           "date": "2025-07"
         }
-      ]
+      ],
+      "source_doc": "interview_2024",
+      "source_label": "Dwarkesh Video (Jun 2024)"
     },
     {
       "id": "P18",
@@ -1176,6 +1588,83 @@ const AUDIT_DATA = {
         {
           "title": "Understanding AI: 19 Charts That Explain the State of AI Capex & FCF",
           "url": "https://www.understandingai.org/p/19-charts-that-explain-the-state",
+          "date": "2026-10"
+        }
+      ],
+      "source_doc": "interview_2024",
+      "source_label": "Dwarkesh Video (Jun 2024)"
+    },
+    {
+      "id": "E09",
+      "source_doc": "essay_2024",
+      "source_label": "SA Essay (Jun 2024)",
+      "entry_kind": "scored_2024",
+      "domain": "infra",
+      "short_title": "2030 AI chip demand requires dozens of new TSMC Gigafabs",
+      "claim_summary": "Producing hundreds of millions of AI GPUs annually by 2030 will require TSMC to build dozens of $20B Gigafabs plus >$1T in memory, CoWoS packaging, and networking capex.",
+      "exact_quote": "For hundreds of millions of AI GPUs a year by the end of the decade, TSMC would need to build dozens of these—as well as a huge buildout for memory, advanced packaging, networking, etc., which will be a major fraction of capex. It could add up to over $1T of capex.",
+      "section": "IIIa. Racing to the Trillion-Dollar Cluster",
+      "pdf_page": 86,
+      "printed_page": "86",
+      "source_ref_label": "SA Essay · p. 86",
+      "source_ref_url": "https://situational-awareness.ai/wp-content/uploads/2024/06/situationalawareness.pdf#page=86",
+      "target_timeframe": "by 2030",
+      "claim_type": "bold_extrapolation",
+      "verdict": "PENDING_BEHIND",
+      "miss_rank_score": 62,
+      "overpromise_risk_score": null,
+      "score_rationale": "While TSMC capex and CoWoS packaging expanded dramatically (nearly 4x CoWoS capacity to ~120-140k wafers/month by EOY 2026), actual annual AI GPU/accelerator shipments sit at ~5.5-16M units/yr—an order of magnitude below 'hundreds of millions of AI GPUs a year' requiring dozens of new $20B Gigafabs.",
+      "what_actually_happened": "TSMC lifted annual capex from $29.8B (2024) to $40.9B (2025) and $60-64B (2026), scaling CoWoS packaging toward ~120,000-140,000 wafers/month by late 2026. Yet CoWoS-constrained data center GPU shipments sit around ~5.2-5.5M units/yr (or ~15-16M total AI accelerators including custom ASICs), far below hundreds of millions of GPUs annually.",
+      "overpromise_gap": "Extrapolated hundreds of millions of AI GPUs/year and dozens of new TSMC Gigafabs by 2030; in 2026 total AI accelerator shipments are ~15-16M/yr (~5.5M GPUs) despite $60B+ TSMC capex.",
+      "sources": [
+        {
+          "title": "ClusterBid: GPU Supply Chain 2026 — TSMC CoWoS & Allocation Lead Times",
+          "url": "https://clusterbid.com/blog/gpu-supply-chain-2026-tsmc-cowos-nvidia-allocation-lead-times",
+          "date": "2026-08"
+        },
+        {
+          "title": "TrendForce: TSMC Expands CoWoS Outsourcing Amid Nvidia & ASIC Demand",
+          "url": "https://www.trendforce.com/news/2026/08/05/news-tsmc-reportedly-expands-outsourcing-of-key-cowos-front-end-step-to-osats-amid-rising-nvidia-asic-demand/",
+          "date": "2026-08"
+        }
+      ]
+    },
+    {
+      "id": "E11",
+      "source_doc": "essay_2024",
+      "source_label": "SA Essay (Jun 2024)",
+      "entry_kind": "scored_2024",
+      "domain": "geopol",
+      "short_title": "Key AGI breakthroughs leak to the CCP within 12-24 months",
+      "claim_summary": "Because US labs treat security like startups, key AGI breakthroughs will leak to the CCP between mid-2025 and mid-2026, becoming a top national security regret.",
+      "exact_quote": "Our failure today will be irreversible soon: in the next 12-24 months, we will leak key AGI breakthroughs to the CCP. It will be the national security establishment’s single greatest regret before the decade is out.",
+      "section": "IIIb. Lock Down the Labs: Security for AGI",
+      "pdf_page": 91,
+      "printed_page": "91",
+      "source_ref_label": "SA Essay · p. 91",
+      "source_ref_url": "https://situational-awareness.ai/wp-content/uploads/2024/06/situationalawareness.pdf#page=91",
+      "target_timeframe": "Jun 2025 - Jun 2026",
+      "claim_type": "hard_prediction",
+      "verdict": "MIXED_OVERSTATED",
+      "miss_rank_score": 62,
+      "overpromise_risk_score": null,
+      "score_rationale": "The June 2025–June 2026 deadline passed without a confirmed nation-state theft of frontier US model weights or 'AGI breakthroughs,' and Chinese labs caught up largely via open algorithmic efficiency; however, his warning that US labs lacked nation-state security (still ≤RAND SL-3 in Dec 2026) proved accurate.",
+      "what_actually_happened": "By June 2026 (and Dec 2026), no catastrophic CCP exfiltration of US frontier model weights was confirmed, and Chinese labs (DeepSeek, Qwen) closed much of the gap via public architectural methods rather than stolen US weights. Still, a Dec 2026 FT report confirmed OpenAI and Anthropic remain at ≤RAND SL-3 security, ex-Google engineer Linwei Ding was convicted in Jan 2026 of AI trade-secret theft, and US labs alleged Chinese API distillation in 2026.",
+      "overpromise_gap": "Gave a hard 12–24 month deadline (by June 2026) for key AGI breakthroughs leaking to the CCP, which passed without confirmed weight theft even though labs remained at ≤SL-3.",
+      "sources": [
+        {
+          "title": "MLQ.ai (citing FT) — OpenAI and Anthropic Reportedly Vulnerable to Chinese State Hackers (SL-3)",
+          "url": "https://mlq.ai/news/openai-and-anthropic-reportedly-vulnerable-to-chinese-state-hackers/",
+          "date": "2026-12"
+        },
+        {
+          "title": "DOJ — Former Google Engineer Found Guilty of Theft of Confidential AI Technology",
+          "url": "https://www.justice.gov/opa/pr/former-google-engineer-found-guilty-economic-espionage-and-theft-confidential-ai-technology",
+          "date": "2026-01"
+        },
+        {
+          "title": "BuiltIn — OpenAI, Google, Anthropic Raise Alarms Over AI Model Distillation Theft",
+          "url": "https://builtin.com/articles/openai-google-anthropic-ai-model-theft-china",
           "date": "2026-10"
         }
       ]
@@ -1212,7 +1701,9 @@ const AUDIT_DATA = {
           "url": "https://www.neimagazine.com/news/ferc-clears-tmi-restart/",
           "date": "2026-07"
         }
-      ]
+      ],
+      "source_doc": "interview_2024",
+      "source_label": "Dwarkesh Video (Jun 2024)"
     },
     {
       "id": "P19",
@@ -1241,7 +1732,9 @@ const AUDIT_DATA = {
           "url": "https://www.bis.gov/press-release/department-commerce-revises-license-review-policy-semiconductors-exported-china",
           "date": "2026-01"
         }
-      ]
+      ],
+      "source_doc": "interview_2024",
+      "source_label": "Dwarkesh Video (Jun 2024)"
     },
     {
       "id": "P01",
@@ -1274,6 +1767,78 @@ const AUDIT_DATA = {
           "title": "ARC Prize Leaderboard (ARC-AGI-2)",
           "url": "https://arcprize.org/leaderboard",
           "date": "2026-11"
+        }
+      ],
+      "source_doc": "interview_2024",
+      "source_label": "Dwarkesh Video (Jun 2024)"
+    },
+    {
+      "id": "E10",
+      "source_doc": "essay_2024",
+      "source_label": "SA Essay (Jun 2024)",
+      "entry_kind": "scored_2024",
+      "domain": "infra",
+      "short_title": "Post-AGI economic growth hits 10s of %/yr, trouncing rivals' GDP",
+      "claim_summary": "Full automation of labor and robotics after superintelligence will push annual GDP growth rates into the tens of percent, trouncing lagging nations within a decade.",
+      "exact_quote": "As we solve robotics, labor will become fully automated, enabling a broader industrial and economic explosion, too. It is plausible growth rates could go into the 10s of percent a year; within at most a decade, the GDP of those with the lead would trounce those behind.",
+      "section": "IIId. The Free World Must Prevail",
+      "pdf_page": 129,
+      "printed_page": "129",
+      "source_ref_label": "SA Essay · p. 129",
+      "source_ref_url": "https://situational-awareness.ai/wp-content/uploads/2024/06/situationalawareness.pdf#page=129",
+      "target_timeframe": "2030s (post-AGI)",
+      "claim_type": "bold_extrapolation",
+      "verdict": "PENDING_BEHIND",
+      "miss_rank_score": 55,
+      "overpromise_risk_score": null,
+      "score_rationale": "Explicitly conditioned on post-AGI/robotics in the 2030s so not yet falsified, but as of December 2026 there is zero macro inflection toward double-digit GDP growth: US/global GDP growth remains ~2-3%/yr and physical robotics automation remains early.",
+      "what_actually_happened": "Through late 2026, despite ~$720-750B in annual Big Tech AI capex and rapid coding-agent adoption, US and global real GDP growth remain in standard ~2-3%/yr ranges, hyperscaler capex has compressed free cash flow, and physical robotics has not yet automated industrial labor at macro scale.",
+      "overpromise_gap": "Envisioned 10s of %/yr GDP growth from full robotics automation post-AGI; through Dec 2026 macro GDP remains ~2-3%/yr with robotics still pre-scale.",
+      "sources": [
+        {
+          "title": "Forbes: Big Tech Will Spend Over $700 Billion on AI This Year",
+          "url": "https://www.forbes.com/sites/jasonkirsch/2026/10/07/big-tech-will-spend-over-700-billion-on-ai-this-year-follow-the-money-not-the-hype/",
+          "date": "2026-10"
+        },
+        {
+          "title": "Understanding AI: 19 Charts That Explain the State of AI Capex & FCF",
+          "url": "https://www.understandingai.org/p/19-charts-that-explain-the-state",
+          "date": "2026-10"
+        }
+      ]
+    },
+    {
+      "id": "E05",
+      "source_doc": "essay_2024",
+      "source_label": "SA Essay (Jun 2024)",
+      "entry_kind": "scored_2024",
+      "domain": "ai",
+      "short_title": "Top-down interpretability delivers an 'AI lie detector'",
+      "claim_summary": "Top-down interpretability techniques will yield a practical 'AI lie detector' without requiring fundamental breakthroughs in reverse-engineering neural nets.",
+      "exact_quote": "I’m increasingly bullish that top-down interpretability techniques will be a powerful tool—i.e., we’ll be able to build something like an “AI lie detector”—and without requiring fundamental breakthroughs in understanding neural nets.",
+      "section": "IIIc. Superalignment",
+      "pdf_page": 119,
+      "printed_page": "119",
+      "source_ref_label": "SA Essay · p. 119",
+      "source_ref_url": "https://situational-awareness.ai/wp-content/uploads/2024/06/situationalawareness.pdf#page=119",
+      "target_timeframe": "2024-2028",
+      "claim_type": "directional_claim",
+      "verdict": "MIXED_OVERSTATED",
+      "miss_rank_score": 54,
+      "overpromise_risk_score": null,
+      "score_rationale": "Linear probes showed strong accuracy on controlled roleplay deception tests, but 2025-2026 research from both Apollo Research and Anthropic proved they remain brittle and fail to generalize out-of-distribution.",
+      "what_actually_happened": "In February 2025, Apollo Research demonstrated that linear probes on model activations achieved 0.96-0.999 AUROC on structured deception scenarios, but warned they were insufficient as a robust defense because they often fired on surface 'deception-related themes.' In August 2026, Anthropic's Alignment Science team further showed that fine-tuned lie detectors failed to generalize reliably to out-of-distribution lies or strategic omission.",
+      "overpromise_gap": "Activation probes work on synthetic lab tests, but both Apollo Research and Anthropic found by 2026 that they fail to generalize as reliable real-world AI lie detectors.",
+      "sources": [
+        {
+          "title": "Anthropic Alignment Science: Why Lie Detectors Fail to Generalize",
+          "url": "https://alignment.anthropic.com/2026/lie-detectors/",
+          "date": "2026-08"
+        },
+        {
+          "title": "Apollo Research: Detecting Strategic Deception Using Linear Probes",
+          "url": "https://www.apolloresearch.ai/science/detecting-strategic-deception-using-linear-probes",
+          "date": "2025-02"
         }
       ]
     },
@@ -1309,6 +1874,43 @@ const AUDIT_DATA = {
           "url": "https://www.bis.gov/press-release/department-commerce-revises-license-review-policy-semiconductors-exported-china",
           "date": "2026-01"
         }
+      ],
+      "source_doc": "interview_2024",
+      "source_label": "Dwarkesh Video (Jun 2024)"
+    },
+    {
+      "id": "E13",
+      "source_doc": "essay_2024",
+      "source_label": "SA Essay (Jun 2024)",
+      "entry_kind": "scored_2024",
+      "domain": "geopol",
+      "short_title": "China's 7nm DUV node is enough for $100B-$1T AI clusters",
+      "claim_summary": "Despite US EUV export controls, China's indigenous 7nm SMIC node is sufficient to build competitive AI chips and $100B+ to $1T clusters by spending slightly more.",
+      "exact_quote": "While going beyond 7nm will be difficult (requiring EUV), 7nm is enough! ... you can make very good AI chips on top of a 7nm process.",
+      "section": "IIId. The Free World Must Prevail",
+      "pdf_page": 131,
+      "printed_page": "131",
+      "source_ref_label": "SA Essay · p. 131",
+      "source_ref_url": "https://situational-awareness.ai/wp-content/uploads/2024/06/situationalawareness.pdf#page=131",
+      "target_timeframe": "2025-2030",
+      "claim_type": "directional_claim",
+      "verdict": "MIXED_OVERSTATED",
+      "miss_rank_score": 52,
+      "overpromise_risk_score": null,
+      "score_rationale": "Directionally right that SMIC 7nm DUV can produce viable AI accelerators (Huawei Ascend 910C/910D), but overstated how easily China can scale to $100B–$1T clusters without EUV, HBM3E, and high yields.",
+      "what_actually_happened": "SMIC 7nm DUV multi-patterning yields for Huawei's Ascend 910C improved from ~20% in late 2024 to ~30–40% in 2025–2026 (still far below TSMC's 80–90%), and Huawei compensated with system-level CloudMatrix 384 clustering. However, Epoch AI and SemiAnalysis document severe bottlenecks in large-die defect rates, domestic HBM supply, and advanced packaging that keep Huawei's total compute output a fraction of Nvidia's.",
+      "overpromise_gap": "Claimed 7nm DUV was 'enough' for $100B–$1T Chinese clusters with only modest extra cost, understating ~30–40% yields and HBM/packaging bottlenecks.",
+      "sources": [
+        {
+          "title": "Epoch AI — Huawei's Roadmap to 2031",
+          "url": "https://epoch.ai/publications/huaweis-roadmap-to-2031",
+          "date": "2026-08"
+        },
+        {
+          "title": "SemiAnalysis — Huawei Ascend Production Ramp",
+          "url": "https://newsletter.semianalysis.com/p/huawei-ascend-production-ramp",
+          "date": "2025-04"
+        }
       ]
     },
     {
@@ -1325,7 +1927,7 @@ const AUDIT_DATA = {
       "verdict": "MIXED_OVERSTATED",
       "miss_rank_score": 52,
       "score_rationale": "A tale of two halves: Leopold nailed the $100B+ AI revenue milestone by 2026 (OpenAI and Anthropic alone crossed >$100B combined ARR in 2026), but missed the market-reaction half—Big Tech stocks did NOT 'explode like Nvidia.' Instead, ~$720-750B in 2026 hyperscaler capex crushed free cash flow and triggered valuation pullbacks over the AI ROI gap.",
-      "what_actually_happened": "AI revenue scaled even faster than many skeptics expected: OpenAI exited 2025 at ~$20-21B ARR and reached ~$50B net ARR by late 2026, while Anthropic surged past $65B ARR by mid-2026 toward ~$75-81B gross ARR by late 2026—meaning frontier labs plus cloud AI easily exceeded $100B/year in 2026. However, Big Tech equities did not experience an Nvidia-style multiple expansion: Amazon, Alphabet, and Meta posted negative FCF quarters in 2026, turned to corporate bond markets, and saw stock volatility/pullbacks (e.g., Alphabet down ~27% from its May 2026 high).",
+      "what_actually_happened": "AI revenue scaled even faster than many skeptics expected: OpenAI exited 2025 at ~$20-21B ARR and reached ~$50B net ARR by late 2026, while Anthropic surged past $65B ARR by mid-2026 toward ~$75-81B gross ARR by late 2026—meaning frontier labs plus cloud AI easily exceeded $100B/year in 2026. However, Big Tech equities did not experience an Nvidia-style multiple expansion: Amazon, Alphabet, and Meta posted negative FCF quarters in 2026, turned to corporate bond markets, and saw stock volatility/pullbacks (e.g., Alphabet down ~27% from its May 2026 high). In LP Letter 5 (Nov 2026, p. 14), Leopold himself walked back the single-lab 2026 claim as \"a bit too bullish in retrospect.\"",
       "overpromise_gap": "Nailed $100B+ AI revenue by 2026 (OpenAI + Anthropic alone topped $120B ARR), but missed that ~$750B in hyperscaler capex squeezed Big Tech FCF instead of triggering an Nvidia-like stock boom.",
       "sources": [
         {
@@ -1342,8 +1944,15 @@ const AUDIT_DATA = {
           "title": "Understanding AI: 19 Charts That Explain the State of AI Capex & FCF",
           "url": "https://www.understandingai.org/p/19-charts-that-explain-the-state",
           "date": "2026-10"
+        },
+        {
+          "title": "LP Letter 5 · p. 14 (Self-Admission)",
+          "url": "https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalwareness-lpletter-5-q32026.pdf#page=14",
+          "date": "2026-11"
         }
-      ]
+      ],
+      "source_doc": "interview_2024",
+      "source_label": "Dwarkesh Video (Jun 2024)"
     },
     {
       "id": "P08",
@@ -1371,6 +1980,43 @@ const AUDIT_DATA = {
           "title": "Anthropic: Measuring the Pace of AI Development",
           "url": "https://www.anthropic.com/institute/measuring-pace-of-ai-development",
           "date": "2026-10"
+        },
+        {
+          "title": "Epoch AI: InnovationEval",
+          "url": "https://epoch.ai/publications/innovationeval",
+          "date": "2026-09"
+        }
+      ],
+      "source_doc": "interview_2024",
+      "source_label": "Dwarkesh Video (Jun 2024)"
+    },
+    {
+      "id": "E04",
+      "source_doc": "essay_2024",
+      "source_label": "SA Essay (Jun 2024)",
+      "entry_kind": "scored_2024",
+      "domain": "ai",
+      "short_title": "~5 OOM intelligence explosion from algorithmic gains alone",
+      "claim_summary": "Even if bounded by diminishing returns, automated AI research will plausibly drive a ~5 OOM intelligence explosion purely from algorithmic efficiency gains.",
+      "exact_quote": "On net, while obviously it won’t be unbounded and I have a lot of uncertainty over just how far it’ll go, I think something like a 5 OOM intelligence explosion purely from algorithmic gains / automated AI research seems highly plausible.",
+      "section": "II. From AGI to Superintelligence: the Intelligence Explosion",
+      "pdf_page": 66,
+      "printed_page": "66",
+      "source_ref_label": "SA Essay · p. 66",
+      "source_ref_url": "https://situational-awareness.ai/wp-content/uploads/2024/06/situationalawareness.pdf#page=66",
+      "target_timeframe": "Late 2020s",
+      "claim_type": "bold_extrapolation",
+      "verdict": "PENDING_BEHIND",
+      "miss_rank_score": 50,
+      "overpromise_risk_score": null,
+      "score_rationale": "The late-2020s window remains open, but 2026 telemetry shows ~2x R&D acceleration rather than an unbounded exponential, with Epoch AI highlighting persistent bottlenecks in novel algorithmic ideation.",
+      "what_actually_happened": "METR's November 2026 embedded audit at Anthropic concluded that AI-assisted R&D had roughly doubled (~2x) Anthropic's rate of capability progress compared to 2024-2025—meaningful acceleration, yet orders of magnitude short of a 5 OOM (100,000x) algorithmic explosion. Epoch AI's InnovationEval (2026) likewise found models excel at coding and experiment execution but struggle to generate paradigm-shifting ML breakthroughs autonomously.",
+      "overpromise_gap": "Early 2026 lab telemetry shows a ~2x AI R&D speedup, leaving a 5 OOM (100,000x) algorithmic intelligence explosion far from demonstrated.",
+      "sources": [
+        {
+          "title": "METR: Anthropic AI R&D Acceleration Assessment",
+          "url": "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/",
+          "date": "2026-11"
         },
         {
           "title": "Epoch AI: InnovationEval",
@@ -1406,7 +2052,9 @@ const AUDIT_DATA = {
           "url": "https://deepmind.google/models/gemini/",
           "date": "2026-06"
         }
-      ]
+      ],
+      "source_doc": "interview_2024",
+      "source_label": "Dwarkesh Video (Jun 2024)"
     },
     {
       "id": "P21",
@@ -1445,7 +2093,9 @@ const AUDIT_DATA = {
           "url": "https://www.justice.gov/opa/pr/former-google-engineer-found-guilty-economic-espionage-and-theft-confidential-ai-technology",
           "date": "2026-01"
         }
-      ]
+      ],
+      "source_doc": "interview_2024",
+      "source_label": "Dwarkesh Video (Jun 2024)"
     },
     {
       "id": "P07",
@@ -1477,6 +2127,113 @@ const AUDIT_DATA = {
         {
           "title": "Dwarkesh Patel: Recursive Self-Improvement Discussion",
           "url": "https://www.dwarkesh.com/p/rsi",
+          "date": "2026-08"
+        }
+      ],
+      "source_doc": "interview_2024",
+      "source_label": "Dwarkesh Video (Jun 2024)"
+    },
+    {
+      "id": "E02",
+      "source_doc": "essay_2024",
+      "source_label": "SA Essay (Jun 2024)",
+      "entry_kind": "scored_2024",
+      "domain": "ai",
+      "short_title": "Algorithmic efficiency adds ~2 OOMs over GPT-4 by 2027",
+      "claim_summary": "Algorithmic compute efficiency will continue improving at ~0.5 OOMs/year, delivering 1-3 OOMs (best guess ~2 OOMs) of gains over GPT-4 by end of 2027.",
+      "exact_quote": "Put together, this suggests we should expect something like 1-3 OOMs of algorithmic efficiency gains (compared to GPT-4) by the end of 2027, maybe with a best guess of ~2 OOMs.",
+      "section": "I. From GPT-4 to AGI: Counting the OOMs",
+      "pdf_page": 26,
+      "printed_page": "26",
+      "source_ref_label": "SA Essay · p. 26",
+      "source_ref_url": "https://situational-awareness.ai/wp-content/uploads/2024/06/situationalawareness.pdf#page=26",
+      "target_timeframe": "by end of 2027",
+      "claim_type": "hard_prediction",
+      "verdict": "PENDING_ON_TRACK",
+      "miss_rank_score": 24,
+      "overpromise_risk_score": null,
+      "score_rationale": "Epoch AI's ~0.4-0.5 OOM/year pretraining baseline combined with RL and test-time compute efficiency gains from 2024-2026 keeps the 1-3 OOM target by end-2027 well on track.",
+      "what_actually_happened": "Epoch AI's ongoing tracking of algorithmic progress in language models places long-run pretraining efficiency gains around ~0.4-0.5 OOMs per year (3-4x compute reduction annually). Adding post-training RL and test-time reasoning breakthroughs (o1/o3, DeepSeek-R1, GPT-5, Claude 4.5/4.6) from 2024 through 2026, effective capability-per-FLOP gains are tracking squarely inside the projected 1-3 OOMs range ahead of the end-2027 deadline.",
+      "overpromise_gap": "Pretraining efficiency (~0.5 OOMs/year) plus RL reasoning gains keep the 1-3 OOM target by end-2027 solidly on track.",
+      "sources": [
+        {
+          "title": "Epoch AI: Algorithmic Progress in Language Models",
+          "url": "https://epoch.ai/publications/algorithmic-progress-in-language-models",
+          "date": "2024-03"
+        },
+        {
+          "title": "METR: Anthropic AI R&D Acceleration Assessment",
+          "url": "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/",
+          "date": "2026-11"
+        }
+      ]
+    },
+    {
+      "id": "L04",
+      "source_doc": "letter5_2026",
+      "source_label": "LP Letter 5 (Nov 2026)",
+      "entry_kind": "testable_recap_or_claim",
+      "domain": "infra",
+      "short_title": "Siemens Energy gas turbine margins surging from mid-single-digits to 20%+",
+      "claim_summary": "Letter 5 recaps the Jan 2025 Siemens Energy thesis (€50 at end-2024 to €120 at end-2025), noting turbine undersupply expanded order books 3+ years and gas margins are on track to hit 20%+ from mid-single-digits.",
+      "exact_quote": "In the first letter we said gas margins would go from mid-single-digits to 20%+, which the company is on track to hit next year.",
+      "section": "Appendix A: Other investment case studies (Bloom Energy)",
+      "pdf_page": 154,
+      "printed_page": "154",
+      "source_ref_label": "Letter 5 · p. 154",
+      "source_ref_url": "https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalwareness-lpletter-5-q32026.pdf#page=154",
+      "target_timeframe": "2025-2027",
+      "claim_type": "hard_prediction",
+      "verdict": "MOSTLY_RIGHT",
+      "miss_rank_score": 22,
+      "overpromise_risk_score": null,
+      "score_rationale": "The core Siemens Energy turbine-shortage thesis was strongly validated—stock surged from ~€50 (end-2024) to €191 (Apr 2026) and ~€128-130 (Dec 2026), backlog hit €164B, and Gas Services margin reached 16.4% in FY26. Docked slightly because official FY27 Gas Services margin guidance is 15%-17%, with 20%-22% targeted only at the group level by FY30.",
+      "what_actually_happened": "Per Siemens Energy's Nov 2026 Q4 FY26 analyst presentation, Gas Services revenue grew +20.3% to €14.5B with a 16.4% profit margin before special items (beating 14-16% guidance) amid a €164B total order backlog. However, management's official FY27 Gas Services margin guidance is 15%-17%, while the 20%-22% group margin target is set for FY30. The stock trades at ~€128-130 in Dec 2026 (down from an April 2026 peak of €191).",
+      "overpromise_gap": "Nailed the gas turbine shortage and margin surge (16.4% in FY26), though Siemens Energy guides 15%-17% Gas Services margins for FY27 rather than 20%+.",
+      "sources": [
+        {
+          "title": "Siemens Energy: Q4 FY26 Analyst Presentation (Nov 11, 2026)",
+          "url": "https://assets.siemens-energy.com/dam/991522b0-f8bd-4c08-bc2a-b4ff00538589/2026-11-11_Q4_Analyst_presentation_final_-pdf_Original%20file.pdf",
+          "date": "2026-11"
+        },
+        {
+          "title": "Siemens Energy: FY27 Guidance & FY30 Targets Presentation",
+          "url": "https://assets.siemens-energy.com/dam/13b0d6f9-68af-4a11-9dd4-b4fe0159e4b5/Presentation-English-pdf_Original%20file.pdf",
+          "date": "2026-11"
+        }
+      ]
+    },
+    {
+      "id": "E06",
+      "source_doc": "essay_2024",
+      "source_label": "SA Essay (Jun 2024)",
+      "entry_kind": "scored_2024",
+      "domain": "infra",
+      "short_title": "+2 OOMs compute ($10B+) likely, +3 OOMs ($100B+) plausible by 2027",
+      "claim_summary": "Training compute will very likely add +2 OOMs ($10s of billions cluster) by end of 2027, with +3 OOMs ($100B+ cluster) plausible.",
+      "exact_quote": "based on that analysis, an additional 2 OOMs of compute (a cluster in the $10s of billions) seems very likely to happen by the end of 2027; even a cluster closer to +3 OOMs of compute ($100 billion+) seems plausible (and is rumored to be in the works at Microsoft/OpenAI).",
+      "section": "I. From GPT-4 to AGI: Counting the OOMs",
+      "pdf_page": 21,
+      "printed_page": "21",
+      "source_ref_label": "SA Essay · p. 21",
+      "source_ref_url": "https://situational-awareness.ai/wp-content/uploads/2024/06/situationalawareness.pdf#page=21",
+      "target_timeframe": "by end of 2027",
+      "claim_type": "hard_prediction",
+      "verdict": "MOSTLY_RIGHT",
+      "miss_rank_score": 20,
+      "overpromise_risk_score": null,
+      "score_rationale": "The primary '+2 OOMs / $10s of billions cluster by 2027' call is already validated in 2026 (xAI Colossus 2, Stargate Abilene, Meta Prometheus), though the stretch '+3 OOMs / $100B+ single cluster' looks unlikely by EOY 2027 after Stargate Abilene scrapped its 600 MW expansion.",
+      "what_actually_happened": "By late 2026, multiple $10B+ clusters (~1 GW class, >1M H100-eq FLOPs) are operational or ramping—including xAI Colossus 2 ($18B+ in silicon alone), Stargate Abilene, and Meta Prometheus—validating the +2 OOMs / tens-of-billions tier a year ahead of EOY 2027. No single $100B+ (+3 OOMs) cluster has materialized, and Oracle/OpenAI scrapped a planned 600 MW Abilene expansion.",
+      "overpromise_gap": "Nailed the +2 OOMs ($10B+) cluster tier ahead of 2027, while the stretch +3 OOMs ($100B+) single cluster remains unbuilt.",
+      "sources": [
+        {
+          "title": "Introl: xAI Colossus 2 Gigawatt Expansion & 555k+ GPUs",
+          "url": "https://introl.com/blog/xai-colossus-2-gigawatt-expansion-555k-gpus-january-2026",
+          "date": "2026-01"
+        },
+        {
+          "title": "Tom's Hardware: Oracle and OpenAI Scrap Planned 600 MW Abilene Expansion",
+          "url": "https://www.tomshardware.com/tech-industry/oracle-and-openai-scrap-planned-600mw-abilene-expansion",
           "date": "2026-08"
         }
       ]
@@ -1513,7 +2270,9 @@ const AUDIT_DATA = {
           "url": "https://blogs.microsoft.com/on-the-issues/2025/09/18/made-in-wisconsin-the-worlds-most-powerful-ai-datacenter/",
           "date": "2025-09"
         }
-      ]
+      ],
+      "source_doc": "interview_2024",
+      "source_label": "Dwarkesh Video (Jun 2024)"
     },
     {
       "id": "P09",
@@ -1541,6 +2300,43 @@ const AUDIT_DATA = {
           "title": "OpenAI: Introducing GPT-5",
           "url": "https://openai.com/index/introducing-gpt-5/",
           "date": "2025-08"
+        }
+      ],
+      "source_doc": "interview_2024",
+      "source_label": "Dwarkesh Video (Jun 2024)"
+    },
+    {
+      "id": "E12",
+      "source_doc": "essay_2024",
+      "source_label": "SA Essay (Jun 2024)",
+      "entry_kind": "scored_2024",
+      "domain": "geopol",
+      "short_title": "AI systems integrated into critical & military systems in a few years",
+      "claim_summary": "Within a small number of years, advanced AI systems will be integrated into critical infrastructure and military systems because failing to do so means adversary dominance.",
+      "exact_quote": "What’s more, I expect that within a small number of years, these AI systems will be integrated in many critical systems, including military systems (failure to do so would mean complete dominance by adversaries).",
+      "section": "IIIc. Superalignment",
+      "pdf_page": 111,
+      "printed_page": "111",
+      "source_ref_label": "SA Essay · p. 111",
+      "source_ref_url": "https://situational-awareness.ai/wp-content/uploads/2024/06/situationalawareness.pdf#page=111",
+      "target_timeframe": "2025-2028",
+      "claim_type": "timeline_forecast",
+      "verdict": "MOSTLY_RIGHT",
+      "miss_rank_score": 16,
+      "overpromise_risk_score": null,
+      "score_rationale": "Well-supported by 2026 reality: frontier AI models from OpenAI, Google, Microsoft, AWS, and others have been formally cleared and deployed onto Pentagon Secret/Top Secret networks.",
+      "what_actually_happened": "In 2026, the Pentagon finalized multi-vendor classified deployment agreements (Impact Level 6 Secret and IL7 Top Secret) via GenAI.mil with OpenAI, Google, Microsoft, AWS, NVIDIA, Oracle, SpaceX, and Reflection AI, while Palantir's Maven Smart System scaled to >100,000 defense users under a >$1B program of record.",
+      "overpromise_gap": "Predicted military and critical-system AI integration within a few years, and classified Pentagon deployments arrived right on schedule by 2026.",
+      "sources": [
+        {
+          "title": "OpenAI — Our Agreement with the Department of War",
+          "url": "https://openai.com/index/our-agreement-with-the-department-of-war/",
+          "date": "2026-03"
+        },
+        {
+          "title": "Transformer News — DeepMind Employees Made Their Opposition Known",
+          "url": "https://www.transformernews.ai/p/deepmind-employees-made-their-opposition",
+          "date": "2026-04"
         }
       ]
     },
@@ -1576,7 +2372,9 @@ const AUDIT_DATA = {
           "url": "https://hai.stanford.edu/ai-index",
           "date": "2026-04"
         }
-      ]
+      ],
+      "source_doc": "interview_2024",
+      "source_label": "Dwarkesh Video (Jun 2024)"
     },
     {
       "id": "P17",
@@ -1605,7 +2403,9 @@ const AUDIT_DATA = {
           "url": "https://www.ces-intelligence.com/analysis/ai-data-center-energy-crisis-2026-geopolitical-risk-assessment",
           "date": "2026-09"
         }
-      ]
+      ],
+      "source_doc": "interview_2024",
+      "source_label": "Dwarkesh Video (Jun 2024)"
     },
     {
       "id": "P13",
@@ -1634,7 +2434,9 @@ const AUDIT_DATA = {
           "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/",
           "date": "2026-11"
         }
-      ]
+      ],
+      "source_doc": "interview_2024",
+      "source_label": "Dwarkesh Video (Jun 2024)"
     },
     {
       "id": "P06",
@@ -1663,6 +2465,148 @@ const AUDIT_DATA = {
           "url": "https://www.anthropic.com/news/claude-sonnet-4-6",
           "date": "2026-02"
         }
+      ],
+      "source_doc": "interview_2024",
+      "source_label": "Dwarkesh Video (Jun 2024)"
+    },
+    {
+      "id": "L01",
+      "source_doc": "letter5_2026",
+      "source_label": "LP Letter 5 (Nov 2026)",
+      "entry_kind": "testable_recap_or_claim",
+      "domain": "ai",
+      "short_title": "RL became majority of lab training compute in Q4 2025",
+      "claim_summary": "Letter 5 recaps the Jan 2025 Letter 1 prediction that reinforcement learning would grow from a tiny fraction to a majority of lab training compute by end of 2025, citing SemiAnalysis that RL hit a majority in 4Q25.",
+      "exact_quote": "In our first letter, we argued that RL would go from a tiny fraction of training compute to a majority of training compute by the end of 2025. Per SemiAnalysis, RL came to become a majority of lab compute usage in 4Q25.",
+      "section": "Section Ia: The foothills of RSI",
+      "pdf_page": 13,
+      "printed_page": "13",
+      "source_ref_label": "Letter 5 · p. 13",
+      "source_ref_url": "https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalwareness-lpletter-5-q32026.pdf#page=13",
+      "target_timeframe": "by Q4 2025",
+      "claim_type": "directional_claim",
+      "verdict": "RIGHT",
+      "miss_rank_score": 6,
+      "overpromise_risk_score": null,
+      "score_rationale": "Confirmed by SemiAnalysis compute-allocation tracking: RL and post-training crossed 50%+ of frontier lab compute starting in Q4 2025.",
+      "what_actually_happened": "SemiAnalysis compute tracking confirmed that frontier labs inverted their compute budgets between 2024 and late 2025: pre-training dropped from ~67% of compute in early 2024 into the minority, while RL and post-training surged from ~5% to cross >50% of combined lab compute starting in Q4 2025, driven by reasoning and agentic models.",
+      "overpromise_gap": "Confirmed: SemiAnalysis data shows RL and post-training crossed 50%+ of frontier lab training compute right on schedule in Q4 2025.",
+      "sources": [
+        {
+          "title": "SemiAnalysis: RL Environments and RL for Science",
+          "url": "https://newsletter.semianalysis.com/p/rl-environments-and-rl-for-science",
+          "date": "2026-06"
+        }
+      ]
+    },
+    {
+      "id": "L03",
+      "source_doc": "letter5_2026",
+      "source_label": "LP Letter 5 (Nov 2026)",
+      "entry_kind": "testable_recap_or_claim",
+      "domain": "infra",
+      "short_title": "SK Hynix 'Nvidia of the RL era' rose 16x then crashed two-thirds",
+      "claim_summary": "Letter 5 discloses SALP's Jan 2025 largest position was SK Hynix (entered ~₩180K / ~$100B market cap) on the thesis that RL/inference is memory-bandwidth bound; it rose 16-fold before crashing by two-thirds in 2026.",
+      "exact_quote": "In our first letter in January of 2025, we wrote that \"There is a company that will be seen as the Nvidia of the RL era, and it's our largest position.\" That was SK Hynix.",
+      "section": "Section IIb: SK Hynix and the memory complex",
+      "pdf_page": 86,
+      "printed_page": "86",
+      "source_ref_label": "Letter 5 · p. 86",
+      "source_ref_url": "https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalwareness-lpletter-5-q32026.pdf#page=86",
+      "target_timeframe": "Jan 2025 - Nov 2026",
+      "claim_type": "fund_recap",
+      "verdict": "RIGHT",
+      "miss_rank_score": 6,
+      "overpromise_risk_score": null,
+      "score_rationale": "Confirmed by KRX market data: SK Hynix rose ~15-17x from ~₩174K-199K in Jan 2025 to an all-time high of ₩2,987,000 in June 2026 on ~50% HBM market share, before plunging ~62-64% to ~₩1,089,000-1,144,000 during the Nov 2026 AI rout.",
+      "what_actually_happened": "SK Hynix (KRX: 000660) opened Jan 2025 around ₩173,900-₩199,200, captured ~50% of the global HBM market, and surged ~15-17x to an all-time high of ₩2,987,000 on June 24, 2026. Following US midterm/regulatory fears and KOSPI tech panic, shares crashed ~62-64% to ₩1,089,000-₩1,144,000 in Nov 2026 before stabilizing near ₩1,250,000 in Dec 2026.",
+      "overpromise_gap": "Verified: SK Hynix surged ~16x from ~₩180K (Jan 2025) to ₩2.99M (Jun 2026) as the HBM leader before plunging nearly two-thirds in Nov 2026.",
+      "sources": [
+        {
+          "title": "TradingView: SK Hynix (KRX: 000660) Historical Highs",
+          "url": "https://www.tradingview.com/symbols/KRX-000660/",
+          "date": "2026-12"
+        },
+        {
+          "title": "Investing.com: Why Is SK Hynix Stock Crashing (Nov 2026 AI Rout)",
+          "url": "https://www.investing.com/news/stock-market-news/why-is-sk-hynix-stock-crashing-today-93CH-5006304",
+          "date": "2026-11"
+        },
+        {
+          "title": "Seeking Alpha: SK Hynix — HBM Market Share & 2026 Volatility",
+          "url": "https://seekingalpha.com/article/4972612-sk-hynix-the-market-is-pricing-in-an-earnings-crash-that-isnt-coming",
+          "date": "2026-11"
+        }
+      ]
+    },
+    {
+      "id": "E07",
+      "source_doc": "essay_2024",
+      "source_label": "SA Essay (Jun 2024)",
+      "entry_kind": "scored_2024",
+      "domain": "infra",
+      "short_title": "2024 AI capex hits $100B-$200B; inference becomes majority of GPUs",
+      "claim_summary": "Total 2024 AI investment will reach $100B-$200B, and as AI products scale across labs, inference will become a strong majority of all deployed GPUs.",
+      "exact_quote": "My rough estimate is that 2024 will already feature $100B-$200B of AI investment ... as everyone else’s AI products scale, I expect inference to become a strong majority of the GPUs.",
+      "section": "IIIa. Racing to the Trillion-Dollar Cluster",
+      "pdf_page": 78,
+      "printed_page": "78",
+      "source_ref_label": "SA Essay · p. 78",
+      "source_ref_url": "https://situational-awareness.ai/wp-content/uploads/2024/06/situationalawareness.pdf#page=78",
+      "target_timeframe": "2024-2028",
+      "claim_type": "hard_prediction",
+      "verdict": "RIGHT",
+      "miss_rank_score": 5,
+      "overpromise_risk_score": null,
+      "score_rationale": "Confirmed right on both counts: 2024 total AI investment landed squarely in the $100B-$200B band, and by 2025-2026 inference overtook training to account for ~60-65% of AI compute demand.",
+      "what_actually_happened": "2024 hyperscaler AI capex plus private AI investment landed in the $100B-$200B range before surging to ~$380-410B (2025) and ~$720-750B (2026). Driven by reasoning/test-time compute and agentic workflows, inference crossed ~60-65% of total AI compute usage by 2026, with Nvidia confirming inference represents more than half of its data-center compute revenue.",
+      "overpromise_gap": "Confirmed: 2024 AI investment hit $100B-$200B and inference overtook training to reach ~60-65% of AI compute by 2026.",
+      "sources": [
+        {
+          "title": "GMI Cloud: AI Training vs Inference Share (2026 Guide)",
+          "url": "https://www.gmicloud.ai/ja/blog/how-to-choose-the-right-gpu-for-ai-training-vs-inference-2026-guide",
+          "date": "2026-06"
+        },
+        {
+          "title": "Forbes: Big Tech Will Spend Over $700 Billion on AI This Year",
+          "url": "https://www.forbes.com/sites/jasonkirsch/2026/10/07/big-tech-will-spend-over-700-billion-on-ai-this-year-follow-the-money-not-the-hype/",
+          "date": "2026-10"
+        }
+      ]
+    },
+    {
+      "id": "E01",
+      "source_doc": "essay_2024",
+      "source_label": "SA Essay (Jun 2024)",
+      "entry_kind": "scored_2024",
+      "domain": "ai",
+      "short_title": "GPQA PhD-level science benchmark falls in 1-2 generations",
+      "claim_summary": "Frontier models will close the gap with in-domain PhDs (~80%) and saturate the PhD-level GPQA benchmark within one or two model generations.",
+      "exact_quote": "Now the hardest unsolved benchmarks are tests like GPQA, a set of PhD-level biology, chemistry, and physics questions. ... Claude 3 Opus currently gets ~60%, compared to in-domain PhDs who get ~80%—and I expect this benchmark to fall as well, in the next generation or two.",
+      "section": "I. From GPT-4 to AGI: Counting the OOMs",
+      "pdf_page": 17,
+      "printed_page": "17",
+      "source_ref_label": "SA Essay · p. 17",
+      "source_ref_url": "https://situational-awareness.ai/wp-content/uploads/2024/06/situationalawareness.pdf#page=17",
+      "target_timeframe": "2024-2026 (next 1-2 generations)",
+      "claim_type": "hard_prediction",
+      "verdict": "RIGHT",
+      "miss_rank_score": 4,
+      "overpromise_risk_score": null,
+      "score_rationale": "Exact hit: GPQA Diamond fell within one to two generations and is now formally saturated across frontier labs.",
+      "what_actually_happened": "GPQA Diamond fell rapidly in 2025-2026 as reasoning models (OpenAI o3, GPT-5, Claude Opus 4.5/5, and Gemini 3/3.1 Pro) surged past the ~69.7-80% human PhD baseline into the 87-96% range. By late 2026, benchmark tracker Vals AI formally archived active GPQA tracking due to saturation, noting the remaining ~4% of errors largely reflected ambiguous or flawed dataset items.",
+      "overpromise_gap": "Nailed it: GPQA Diamond surged from ~60% to 93-96% within two generations and was retired as saturated by late 2026.",
+      "sources": [
+        {
+          "title": "Vals AI: GPQA Diamond Benchmark Leaderboard",
+          "url": "https://www.vals.ai/benchmarks/gpqa",
+          "date": "2026-11"
+        },
+        {
+          "title": "Google Blog: Gemini 3 Deep Think",
+          "url": "https://blog.google/products-and-platforms/products/gemini/gemini-3-deep-think/",
+          "date": "2025-12"
+        }
       ]
     },
     {
@@ -1687,7 +2631,9 @@ const AUDIT_DATA = {
           "url": "https://en.wikipedia.org/wiki/Colossus_(data_center)",
           "date": "2024-09"
         }
-      ]
+      ],
+      "source_doc": "interview_2024",
+      "source_label": "Dwarkesh Video (Jun 2024)"
     },
     {
       "id": "P04",
@@ -1721,6 +2667,363 @@ const AUDIT_DATA = {
           "url": "https://www.anthropic.com/news/claude-opus-4-5",
           "date": "2025-11"
         }
+      ],
+      "source_doc": "interview_2024",
+      "source_label": "Dwarkesh Video (Jun 2024)"
+    },
+    {
+      "id": "L13",
+      "source_doc": "letter5_2026",
+      "source_label": "LP Letter 5 (Nov 2026)",
+      "entry_kind": "new_bet_nov_2026",
+      "domain": "infra",
+      "short_title": "Anthropic ($1T public) approaches $1T ARR and becomes world's most valuable",
+      "claim_summary": "Now a $1T public company after its IPO, Anthropic is SALP's largest position; Leopold predicts it will run-rate many hundreds of billions—plausibly approaching $1T ARR—by EOY 2027 and become the most valuable/profitable company in the world.",
+      "exact_quote": "As discussed in a prior section, by the end of 2027, we think Anthropic will be run-rating many hundreds of billions of revenue (with $1T+ of combined lab revenue), plausibly approaching $1T on its own.",
+      "section": "Section IIa: Anthropic from $60B to most valuable",
+      "pdf_page": 75,
+      "printed_page": "75",
+      "source_ref_label": "Letter 5 · p. 75",
+      "source_ref_url": "https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalwareness-lpletter-5-q32026.pdf#page=75",
+      "target_timeframe": "EOY 2027 - 2028",
+      "claim_type": "bold_extrapolation",
+      "verdict": "NEW_BET_NOV_2026",
+      "miss_rank_score": null,
+      "overpromise_risk_score": 90,
+      "score_rationale": "Extreme overpromise risk: Anthropic did complete a blockbuster $1.5T-$1.75T fully diluted Nasdaq IPO (ANT) on Nov 19, 2026 at ~$81B ARR, but jumping from $81B to ~$1T ARR by EOY 2027 requires ~12x revenue growth in ~13 months—more than double Walmart's annual revenue—while fending off OpenAI, Google, and open-weight rivals.",
+      "what_actually_happened": "Baseline as of Dec 2026: Anthropic listed on Nasdaq (ticker: ANT) on Nov 19, 2026, raising $93.55B and stabilizing around a ~$1.75T fully diluted (~$1.28T basic) market cap on ~$81B ARR. Reaching ~$1T ARR by EOY 2027 would require adding ~$920B in net new annualized revenue in ~13 months.",
+      "overpromise_gap": "Bets newly public Anthropic (~$81B ARR, ~$1.75T FDV) hits ~$1T ARR by EOY 2027 (~12x in 13 months) to become the world's most valuable company.",
+      "sources": [
+        {
+          "title": "The Guardian: Anthropic Makes Blockbuster Public Trading Debut (Nov 2026)",
+          "url": "https://www.theguardian.com/technology/2026/nov/19/anthropic-public-trading-ipo",
+          "date": "2026-11"
+        },
+        {
+          "title": "Forbes: Anthropic's $1.75 Trillion IPO",
+          "url": "https://www.forbes.com/sites/gabrielalinzainescu/2026/11/20/anthropics-175-trillion-ipo-holds-a-lesson-for-brand-builders/",
+          "date": "2026-11"
+        }
+      ]
+    },
+    {
+      "id": "L09",
+      "source_doc": "letter5_2026",
+      "source_label": "LP Letter 5 (Nov 2026)",
+      "entry_kind": "new_bet_nov_2026",
+      "domain": "infra",
+      "short_title": "Frontier AI labs exit 2027 north of $1T in combined revenue run rate",
+      "claim_summary": "Rejecting buyside estimates of $120B-$200B Anthropic ARR by EOY27, SALP predicts combined frontier labs (Anthropic + OpenAI) will exit 2027 north of $1T ARR—with Anthropic alone plausibly approaching $1T.",
+      "exact_quote": "We think lab internal use is a leading indicator (lab model usage is a majority of opex, vs. early-adopter enterprises at 1%, and the average Fortune 500 at <0.1%), and diffusion is overrated while intensification is underrated. We think the labs will exit 2027 north of $1T in revenue run rate.",
+      "section": "Section Ic: A trillion dollars of revenue",
+      "pdf_page": 40,
+      "printed_page": "40",
+      "source_ref_label": "Letter 5 · p. 40",
+      "source_ref_url": "https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalwareness-lpletter-5-q32026.pdf#page=40",
+      "target_timeframe": "EOY 2027",
+      "claim_type": "hard_prediction",
+      "verdict": "NEW_BET_NOV_2026",
+      "miss_rank_score": null,
+      "overpromise_risk_score": 88,
+      "score_rationale": "Very high overpromise risk: Combined Anthropic (~$81B ARR) + OpenAI (~$50B net ARR) sits at ~$131B ARR in late 2026. Exiting 2027 >$1T requires nearly an 8x jump in 12 months—roughly 5-8x higher than buyside consensus ($120B-$200B)—and implies enterprises suddenly shift massive IT/labor budgets to labs despite slow Fortune 500 diffusion (<0.1% opex).",
+      "what_actually_happened": "Baseline as of Dec 2026: Combined frontier lab ARR sits around ~$131B (Anthropic ~$81B gross ARR, OpenAI ~$50B net ARR), while Sequoia and Wall Street analysts continue to debate the >$600B AI capex-to-revenue gap and slow enterprise diffusion.",
+      "overpromise_gap": "Predicts >$1T combined lab ARR by EOY 2027 (~8x from late-2026's ~$131B), dwarfing buyside consensus ($120B-$200B) while Fortune 500 usage sits at <0.1% of opex.",
+      "sources": [
+        {
+          "title": "Dealroom: Anthropic vs OpenAI ARR Growth Trajectory",
+          "url": "https://dealroom.co/charts/anthropic-vs-openai-arr.html",
+          "date": "2026-10"
+        },
+        {
+          "title": "TechCrunch: Anthropic's Annualized Revenue Surges to $65B+",
+          "url": "https://techcrunch.com/2026/08/17/anthropics-annualized-revenue-surges-to-65b/",
+          "date": "2026-08"
+        }
+      ]
+    },
+    {
+      "id": "L15",
+      "source_doc": "letter5_2026",
+      "source_label": "LP Letter 5 (Nov 2026)",
+      "entry_kind": "new_bet_nov_2026",
+      "domain": "ai",
+      "short_title": "ASI destroys ~$500T of wealth (equities, bonds, gold) while robotics scales",
+      "claim_summary": "Predicting a 'ChatGPT moment for robotics' toward billions of robots, Leopold argues ASI will create >$500T and destroy ~$500T of wealth—obsolescing S&P 500 IP/human capital, real estate, long bonds, and even gold via early-2030s asteroid mining.",
+      "exact_quote": ">$500T of wealth will be created, and ~$500T of wealth will be destroyed. The assets to own are those that return their value in cash before ubiquitous obsolescence—or the Mona Lisa.",
+      "section": "Section IIe: Investing in ASI, rather than AGI",
+      "pdf_page": 110,
+      "printed_page": "110",
+      "source_ref_label": "Letter 5 · p. 110",
+      "source_ref_url": "https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalwareness-lpletter-5-q32026.pdf#page=110",
+      "target_timeframe": "2027-2030s",
+      "claim_type": "bold_extrapolation",
+      "verdict": "NEW_BET_NOV_2026",
+      "miss_rank_score": null,
+      "overpromise_risk_score": 88,
+      "score_rationale": "Extreme out-of-consensus tail bet made in Nov 2026: assumes rapid ASI obsolescence of virtually all global equities, real estate, bonds, and gold (via asteroid mining) while physical robotics still faces severe hardware-yield bottlenecks.",
+      "what_actually_happened": "Baseline as of December 2026: Broad equity, bond, and gold markets show zero sign of pricing in universal ASI obsolescence, and a 2026 NBER survey of ~6,000 firms found 80-90% reported no net productivity impact from AI yet. In robotics, Physical Intelligence's pi-series and Gemini Robotics improved controlled manipulation, but Tesla Optimus and industrial humanoids remain stuck in internal pilots due to hand-actuator yields and edge-case brittleness.",
+      "overpromise_gap": "Leopold bets ASI will destroy ~$500T in equities, bonds, and gold by the 2030s, whereas in Dec 2026 most firms still see zero net AI productivity and robotics remains in early pilots.",
+      "sources": [
+        {
+          "title": "NBER Digest: Global Evidence on Business Use of AI",
+          "url": "https://www.nber.org/digest/202605/global-evidence-business-use-ai",
+          "date": "2026-05"
+        },
+        {
+          "title": "Physical Intelligence: Foundation Models for Robotics",
+          "url": "https://www.pi.website/",
+          "date": "2026-06"
+        }
+      ]
+    },
+    {
+      "id": "L14",
+      "source_doc": "letter5_2026",
+      "source_label": "LP Letter 5 (Nov 2026)",
+      "entry_kind": "new_bet_nov_2026",
+      "domain": "infra",
+      "short_title": "Spot compute revenue surges from $5-10/kWh to $100s/kWh+ under RSI",
+      "claim_summary": "An H100 (~1 kW) rose from $1-2/hr in the chatbot era to $5-10/hr in the virtual-intern era; as RSI takes hold and approaches superintelligence, SALP predicts compute revenue will surge to hundreds of dollars per kWh-hour.",
+      "exact_quote": "An H100 draws about a kilowatt and has roughly the processing power of a human brain. In the past, it earned about $1-2/hour. As models have become a virtual intern, this has gone to $5-10/hour. As RSI takes hold and we approach superintelligence, we think this goes to $100s/hour+.",
+      "section": "Section IIc: Spot compute: microeconomic implications of RSI",
+      "pdf_page": 98,
+      "printed_page": "98",
+      "source_ref_label": "Letter 5 · p. 98",
+      "source_ref_url": "https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalwareness-lpletter-5-q32026.pdf#page=98",
+      "target_timeframe": "2027-2029",
+      "claim_type": "bold_extrapolation",
+      "verdict": "NEW_BET_NOV_2026",
+      "miss_rank_score": null,
+      "overpromise_risk_score": 82,
+      "score_rationale": "High overpromise risk: Actual late-2026 H100 spot/community rental sits at $1.50-$2.30/hr (specialized clouds $2.50-$4.50/hr, hyperscalers $6-$12/hr), meaning $100s/hr+ requires a 20x-100x price surge even as Blackwell, Vera Rubin, and custom ASIC supply rapidly expands.",
+      "what_actually_happened": "Baseline as of Dec 2026: Spot/community H100 GPU pricing sits at ~$1.50-$2.30/hr, specialized GPU clouds charge ~$2.50-$4.50/hr on-demand, and enterprise hyperscalers (AWS/Azure/GCP) charge ~$6-$12/hr—with Rubin and Blackwell pushing cost-per-token down rather than spot GPU prices up toward $100s/hr.",
+      "overpromise_gap": "Bets compute revenue jumps to $100s/kW-hr+ under RSI, a 20x-100x leap over Dec 2026 H100 spot ($1.50-$2.30/hr) and cloud ($2.50-$12/hr) pricing.",
+      "sources": [
+        {
+          "title": "Akash Network: H100 Rental Price 2026 Cost Per Hour",
+          "url": "https://akash.network/the-bid/h100-rental-price-2026-cost-per-hour/",
+          "date": "2026-09"
+        },
+        {
+          "title": "InferenceHub: H100 Cloud & Spot Rental Prices (2026)",
+          "url": "https://inferencehub.org/blog/h100-rental-prices-2026",
+          "date": "2026-09"
+        }
+      ]
+    },
+    {
+      "id": "L08",
+      "source_doc": "letter5_2026",
+      "source_label": "LP Letter 5 (Nov 2026)",
+      "entry_kind": "new_bet_nov_2026",
+      "domain": "ai",
+      "short_title": "HPMA 'virtual departments' bring drop-in remote knowledge workers in 2027",
+      "claim_summary": "AI will shift from single-threaded 'virtual interns' to Highly Persistent Multi-Agent (HPMA) 'virtual departments' running for weeks, making 2027 the year of the 'drop-in remote knowledge worker' across broad white-collar jobs.",
+      "exact_quote": "2026 featured the \"drop-in software engineer\", 2027 will feature the \"drop-in remote knowledge worker\".",
+      "section": "Section Ib: From the 'virtual intern' to 'virtual department'",
+      "pdf_page": 39,
+      "printed_page": "39",
+      "source_ref_label": "Letter 5 · p. 39",
+      "source_ref_url": "https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalwareness-lpletter-5-q32026.pdf#page=39",
+      "target_timeframe": "2027",
+      "claim_type": "hard_prediction",
+      "verdict": "NEW_BET_NOV_2026",
+      "miss_rank_score": null,
+      "overpromise_risk_score": 80,
+      "score_rationale": "Very high overpromise risk for a 2027 timeline: assumes 2026 already achieved the 'drop-in software engineer' and projects multi-week autonomous white-collar departments in 2027 despite steep enterprise reliability gaps.",
+      "what_actually_happened": "Baseline as of December 2026: Even in software engineering—AI's strongest domain—only ~10-15% of enterprises have scaled agents into core production; PR volume rose 35-40% while shipped features rose 10-15% and human review time jumped >50%. General OS/office automation (OSWorld ~75%) and 80%-reliability time horizons lag far behind autonomous multi-week 'virtual departments.'",
+      "overpromise_gap": "Leopold treats 'drop-in software engineers' as already solved in 2026 and predicts white-collar 'virtual departments' in 2027, despite >50% review-time bottlenecks and ~10-15% enterprise production scaling.",
+      "sources": [
+        {
+          "title": "Anthropic 2026 Agentic Coding Trends Report",
+          "url": "https://resources.anthropic.com/hubfs/2026%20Agentic%20Coding%20Trends%20Report.pdf",
+          "date": "2026-01"
+        },
+        {
+          "title": "NBER Digest: Global Evidence on Business Use of AI",
+          "url": "https://www.nber.org/digest/202605/global-evidence-business-use-ai",
+          "date": "2026-05"
+        }
+      ]
+    },
+    {
+      "id": "L06",
+      "source_doc": "letter5_2026",
+      "source_label": "LP Letter 5 (Nov 2026)",
+      "entry_kind": "new_bet_nov_2026",
+      "domain": "ai",
+      "short_title": "2027 brings 3x AI progress; superhuman AI researchers by EOY 2027",
+      "claim_summary": "SALP models 2027 delivering 2-6x (median 3x) 2024's annual AI progress—jumping to Opus 5.5 (summer associate / L5 engineer) and superhuman automated AI researchers by EOY 2027, followed by full superintelligence in 2028.",
+      "exact_quote": "We expect 2027 to bring three years of AI progress in one; a jump from GPT-4 (high schooler) to Opus 5.5 (summer associate and L5 engineer?) on top of current models by EOY 27.",
+      "section": "Section Ia: The foothills of RSI",
+      "pdf_page": 10,
+      "printed_page": "10",
+      "source_ref_label": "Letter 5 · p. 10",
+      "source_ref_url": "https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalwareness-lpletter-5-q32026.pdf#page=10",
+      "target_timeframe": "EOY 2027 - 2028",
+      "claim_type": "timeline_forecast",
+      "verdict": "NEW_BET_NOV_2026",
+      "miss_rank_score": null,
+      "overpromise_risk_score": 76,
+      "score_rationale": "Aggressive extrapolation: steps up from 2026's ~2x lab R&D speedup to 3x progress in 2027 and full superhuman AI researchers by EOY 2027, despite unresolved ideation and training-latency bottlenecks.",
+      "what_actually_happened": "Baseline as of December 2026: METR's November 2026 audit at Anthropic confirmed roughly a ~2x AI R&D speedup and Anthropic reported AI leading ~26% of internal R&D tasks (AL4). However, Epoch AI's InnovationEval shows models still struggle with novel algorithmic discovery, and multi-week training runs limit how fast automated researchers can compound within a single year.",
+      "overpromise_gap": "Leopold extrapolates 2026's ~2x R&D coding speedup into superhuman automated AI researchers by end-2027, while Epoch AI finds models still lack autonomous scientific ideation.",
+      "sources": [
+        {
+          "title": "METR: Anthropic AI R&D Acceleration Assessment",
+          "url": "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/",
+          "date": "2026-11"
+        },
+        {
+          "title": "Epoch AI: InnovationEval",
+          "url": "https://epoch.ai/publications/innovationeval",
+          "date": "2026-09"
+        }
+      ]
+    },
+    {
+      "id": "L07",
+      "source_doc": "letter5_2026",
+      "source_label": "LP Letter 5 (Nov 2026)",
+      "entry_kind": "new_bet_nov_2026",
+      "domain": "ai",
+      "short_title": "Physical RSI in 2028+: AI accelerates chip design and robot factories",
+      "claim_summary": "Following 2027's algorithmic RSI, 2028+ will bring 'physical RSI' where AI designs chips (building on OpenAI's 9-month Jalapeno tapeout), speeds up datacenter/fab construction, and robots build more robots by 2028/29.",
+      "exact_quote": "If the story of 2027 is \"algorithmic progress RSI\" (i.e., an acceleration in algorithmic progress due to AI automating AI R&D), we think the story of 2028+ is going to be \"physical RSI\"—i.e., the AI models contributing to an acceleration in compute scaling itself.",
+      "section": "Section Ia: The foothills of RSI (Physical RSI)",
+      "pdf_page": 30,
+      "printed_page": "30",
+      "source_ref_label": "Letter 5 · p. 30",
+      "source_ref_url": "https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalwareness-lpletter-5-q32026.pdf#page=30",
+      "target_timeframe": "2028-2029",
+      "claim_type": "timeline_forecast",
+      "verdict": "NEW_BET_NOV_2026",
+      "miss_rank_score": null,
+      "overpromise_risk_score": 64,
+      "score_rationale": "Grounded in real 2026 AI-assisted chip design (OpenAI's Jalapeno), but projecting self-accelerating fab/datacenter construction and self-replicating robot factories by 2028-2029 faces steep physical lead-time constraints.",
+      "what_actually_happened": "Baseline as of December 2026: OpenAI and Broadcom demonstrated genuine AI-assisted RTL optimization by taping out the custom Jalapeño inference chip in ~9 months in 2026. However, wafer fab construction, EUV lithography, power-grid interconnects, and industrial robotics still face multi-year physical bottlenecks that software intelligence alone cannot immediately compress.",
+      "overpromise_gap": "AI already helped OpenAI tape out its Jalapeño chip in 9 months, but expecting AI to accelerate physical fabs and robot factories by 2028-2029 runs into multi-year hardware bottlenecks.",
+      "sources": [
+        {
+          "title": "OpenAI: Introducing the Jalapeño Inference Chip",
+          "url": "https://openai.com/index/openai-broadcom-jalapeno-inference-chip/",
+          "date": "2026-06"
+        },
+        {
+          "title": "Physical Intelligence: Foundation Models for Robotics",
+          "url": "https://www.pi.website/",
+          "date": "2026-06"
+        }
+      ]
+    },
+    {
+      "id": "L11",
+      "source_doc": "letter5_2026",
+      "source_label": "LP Letter 5 (Nov 2026)",
+      "entry_kind": "new_bet_nov_2026",
+      "domain": "geopol",
+      "short_title": "Datacenter NIMBYism overcome via Coasean payouts, federal land, or offshore",
+      "claim_summary": "Local datacenter moratoria will not halt the AI buildout because huge economic surplus enables Coasean payments to communities, or shifting builds onto federal land ('offshore' from state jurisdiction) and allied countries like Australia and Canada.",
+      "exact_quote": "And in the worst case, datacenter builds could just move offshore to whatever jurisdiction is willing to accept the Coasean payments. (Federal land, \"offshore\" from any state jurisdiction, is another available option under this administration.)",
+      "section": "Section Id: Pacing: the flipside of RSI",
+      "pdf_page": 61,
+      "printed_page": "61",
+      "source_ref_label": "Letter 5 · p. 61",
+      "source_ref_url": "https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalwareness-lpletter-5-q32026.pdf#page=61",
+      "target_timeframe": "2027-2029",
+      "claim_type": "directional_claim",
+      "verdict": "NEW_BET_NOV_2026",
+      "miss_rank_score": null,
+      "overpromise_risk_score": 55,
+      "score_rationale": "Above-consensus forward bet: while BAAJA (2026) eased permitting and required data centers to self-fund grid costs, over 100 local moratoriums and bipartisan federal bills blocking public-land data centers show political friction is sharper than pure Coasean economics suggests.",
+      "what_actually_happened": "As of Dec 2026, over 100 US municipalities and states like New York have enacted data center moratoriums or permit pauses over grid/water strain. While Congress passed BAAJA (requiring data centers to pay their own grid upgrades), conservationists and lawmakers also introduced bills to ban data centers on federal/BLM lands and Sen. Sanders proposed a nationwide AI Data Center Moratorium Act.",
+      "overpromise_gap": "Assumes Coasean payouts or federal-land builds will easily bypass local data center moratoriums, despite >100 municipal bans and active Congressional bills against public-land siting.",
+      "sources": [
+        {
+          "title": "Brookings — Data Center Moratoriums Are Not a Substitute for Oversight",
+          "url": "https://www.brookings.edu/articles/data-center-moratoriums-are-not-a-substitute-for-oversight/",
+          "date": "2026-08"
+        },
+        {
+          "title": "CFR — America Just Passed the Most Important Energy Law in a Generation (BAAJA)",
+          "url": "https://www.cfr.org/articles/america-just-passed-the-most-important-energy-law-in-a-generation",
+          "date": "2026-10"
+        }
+      ]
+    },
+    {
+      "id": "L12",
+      "source_doc": "letter5_2026",
+      "source_label": "LP Letter 5 (Nov 2026)",
+      "entry_kind": "new_bet_nov_2026",
+      "domain": "infra",
+      "short_title": "Memory stocks priced for 2028 collapse at ~1x EOY27 P/B and ~1x earnings",
+      "claim_summary": "With SK Hynix, Samsung, and Kioxia down 45-80% from highs, SALP estimates they trade near ~1x EOY27 P/B and ~1x 2027 earnings, meaning any continuation of memory pricing beyond 2027 is a free call option.",
+      "exact_quote": "We think Samsung and Kioxia would be able to buy back ~three-quarters of their stock with free cash flow by the end of 2027. ... So effectively what the market is pricing in is a deep downturn in the AI buildout beginning in late 2027—a downturn so deep that memory pricing collapses as the industry enters oversupply and the memory companies effectively never make a profit again.",
+      "section": "Section Ie: The asymmetric market setup",
+      "pdf_page": 65,
+      "printed_page": "65",
+      "source_ref_label": "Letter 5 · p. 65",
+      "source_ref_url": "https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalwareness-lpletter-5-q32026.pdf#page=65",
+      "target_timeframe": "2027-2028",
+      "claim_type": "hard_prediction",
+      "verdict": "NEW_BET_NOV_2026",
+      "miss_rank_score": null,
+      "overpromise_risk_score": 48,
+      "score_rationale": "Moderate cyclical risk: Unlike his $1T ARR or $100s/hr compute extrapolations, this is a contrarian value call grounded in late-2026 fundamentals—critically tight HBM inventories, ~50% SK Hynix HBM share, and HBM4 ramps—though memory remains notoriously cyclical if hyperscaler capex slows in 2027-2028.",
+      "what_actually_happened": "Baseline as of Dec 2026: Following the Nov 2026 rout (SK Hynix down ~62% from its June ₩2.987M high to ~₩1.25M), sell-side analysts similarly note tight data-center HBM inventory (measured in days) and strong HBM4 demand, though geopolitical export risks and hyperscaler FCF squeezes keep cyclical oversupply fears alive.",
+      "overpromise_gap": "Contrarian bet that crashed memory stocks (SK Hynix, Samsung, Kioxia) are mispriced for a 2028 collapse while HBM4 supply remains critically tight.",
+      "sources": [
+        {
+          "title": "Seeking Alpha: SK Hynix — Market Pricing In an Earnings Crash That Isn't Coming",
+          "url": "https://seekingalpha.com/article/4972612-sk-hynix-the-market-is-pricing-in-an-earnings-crash-that-isnt-coming",
+          "date": "2026-11"
+        },
+        {
+          "title": "Maeil Business Newspaper (MK): SK Hynix & Memory Export Trends",
+          "url": "https://www.mk.co.kr/en/stock/12223599",
+          "date": "2026-11"
+        }
+      ]
+    },
+    {
+      "id": "L10",
+      "source_doc": "letter5_2026",
+      "source_label": "LP Letter 5 (Nov 2026)",
+      "entry_kind": "new_bet_nov_2026",
+      "domain": "geopol",
+      "short_title": "Safety pacing, federal regulation, or 'AI Three Mile Island' tail risk",
+      "claim_summary": "After the White House blocked Claude Mythos and cyber incidents spiked, Leopold predicts US/global pacing regimes (federal regulation, state laws, or US-China guardrails) will moderate AI progress—with tail risk of a catastrophic accident triggering a ban (-80% AI market crash).",
+      "exact_quote": "Labs may also restrain themselves to some extent based on the risk of provoking government action, e.g. the White House blocking the release of Claude Mythos earlier this year.",
+      "section": "Section Id: Pacing: the flipside of RSI",
+      "pdf_page": 57,
+      "printed_page": "57",
+      "source_ref_label": "Letter 5 · p. 57",
+      "source_ref_url": "https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalwareness-lpletter-5-q32026.pdf#page=57",
+      "target_timeframe": "2027-2028",
+      "claim_type": "directional_claim",
+      "verdict": "NEW_BET_NOV_2026",
+      "miss_rank_score": null,
+      "overpromise_risk_score": 44,
+      "score_rationale": "Moderate-risk forward bet grounded in real 2026 events: White House intervention over Claude Mythos Preview's offensive cyber capabilities, 'FINRA for AI' regulatory proposals, and Trump-Xi bilateral guardrail talks are active, though an -80% crash from an AI disaster remains a tail risk.",
+      "what_actually_happened": "As of Dec 2026, Anthropic's Claude Mythos Preview demonstrated autonomous offensive cyber capabilities that prompted White House/Commerce scrutiny; policymakers and industry figures (including Treasury Secretary Bessent and Demis Hassabis) debated a 'FINRA for AI' self-regulatory oversight body, and US-China talks explored bilateral AI risk guardrails.",
+      "overpromise_gap": "Bets that 2026's Claude Mythos shock and 'FINRA for AI' talks evolve into formal 2027–2028 pacing regimes—or risk an 'AI Three Mile Island' crash.",
+      "sources": [
+        {
+          "title": "Cloud Security Alliance — Post-Mythos AI Model Regulation Policy Landscape",
+          "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-post-mythos-ai-model-regulation-policy-lan/",
+          "date": "2026-06"
+        },
+        {
+          "title": "Lawfare — Designing a FINRA for Frontier AI",
+          "url": "https://www.lawfaremedia.org/article/designing-a-finra-for-frontier-ai",
+          "date": "2026-09"
+        },
+        {
+          "title": "TechPolicy.Press — Trump-Xi Summit Should Make Shared AI Risks a Priority",
+          "url": "https://www.techpolicy.press/trumpxi-summit-in-beijing-should-make-shared-ai-risks-a-priority/",
+          "date": "2026-04"
+        }
       ]
     }
   ]
@@ -1735,7 +3038,8 @@ const AUDIT_DATA = {
     PENDING_BEHIND:     { label: "Pending (Behind)",     cls: "verdict-mixed", group: "mixed", gapCls: "gap-mixed", tag: "Trajectory Check" },
     PENDING_ON_TRACK:   { label: "Pending (On Track)",   cls: "verdict-pending", group: "right", gapCls: "gap-right", tag: "Trajectory Check" },
     MOSTLY_RIGHT:       { label: "Mostly Right",         cls: "verdict-right", group: "right", gapCls: "gap-right", tag: "Reality Check" },
-    RIGHT:              { label: "Confirmed Right",      cls: "verdict-right", group: "right", gapCls: "gap-right", tag: "Reality Check" }
+    RIGHT:              { label: "Confirmed Right",      cls: "verdict-right", group: "right", gapCls: "gap-right", tag: "Reality Check" },
+    NEW_BET_NOV_2026:   { label: "New Bet (Nov '26)",    cls: "verdict-newbet", group: "newbet", gapCls: "gap-newbet", tag: "Baseline Risk vs Dec 2026" }
   };
 
   const DOMAIN_META = {
@@ -1744,16 +3048,33 @@ const AUDIT_DATA = {
     geopol: { label: "Geopolitics & Security",cls: "domain-geopol" }
   };
 
+  const SOURCE_META = {
+    interview_2024: { label: "Dwarkesh Video · Jun '24", cls: "src-interview", order: 1 },
+    essay_2024:     { label: "SA Essay · Jun '24",       cls: "src-essay",     order: 2 },
+    letter5_2026:   { label: "LP Letter 5 · Nov '26",    cls: "src-letter5",   order: 3 }
+  };
+
   const state = {
     verdict: "all",
     domain: "all",
+    source: "all",
     sort: "miss_desc",
     query: ""
   };
 
-  const rawList = (AUDIT_DATA.predictions || []).slice();
-  // Assign stable global miss rank (1 = highest miss_rank_score)
-  const globalSorted = rawList.slice().sort((a, b) => (b.miss_rank_score - a.miss_rank_score) || (a.timestamp_seconds - b.timestamp_seconds));
+  const rawList = (AUDIT_DATA.predictions || []).map(p => ({
+    ...p,
+    source_doc: p.source_doc || "interview_2024",
+    _score: p.verdict === "NEW_BET_NOV_2026"
+      ? Number(p.overpromise_risk_score ?? p.miss_rank_score ?? 50)
+      : Number(p.miss_rank_score ?? 0)
+  }));
+
+  const scoredList = rawList.filter(p => p.verdict !== "NEW_BET_NOV_2026");
+  const newBetList = rawList.filter(p => p.verdict === "NEW_BET_NOV_2026");
+
+  // Stable global miss rank across scored claims (1 = highest miss_rank_score)
+  const globalSorted = scoredList.slice().sort((a, b) => (b._score - a._score) || ((a.timestamp_seconds || a.pdf_page || 0) - (b.timestamp_seconds || b.pdf_page || 0)));
   const globalRankMap = new Map();
   globalSorted.forEach((p, idx) => globalRankMap.set(p.id, idx + 1));
 
@@ -1761,11 +3082,18 @@ const AUDIT_DATA = {
     return (VERDICT_META[verdict] && VERDICT_META[verdict].group) || "mixed";
   }
 
-  function scoreColor(score) {
+  function scoreColor(score, isNewBet) {
+    if (isNewBet) return "#4338ca";
     if (score >= 70) return "#b42318";
     if (score >= 50) return "#b54708";
     if (score >= 30) return "#1d4ed8";
     return "#067647";
+  }
+
+  function chronoKey(p) {
+    const srcOrd = (SOURCE_META[p.source_doc] && SOURCE_META[p.source_doc].order) || 1;
+    const subOrd = p.source_doc === "interview_2024" ? (p.timestamp_seconds || 0) : (p.pdf_page || 0);
+    return srcOrd * 100000 + subOrd;
   }
 
   function escapeHtml(str) {
@@ -1778,30 +3106,92 @@ const AUDIT_DATA = {
 
   function renderKPIs() {
     const total = rawList.length;
-    const wrongCount = rawList.filter(p => getGroup(p.verdict) === "wrong").length;
-    const mixedCount = rawList.filter(p => getGroup(p.verdict) === "mixed").length;
-    const rightCount = rawList.filter(p => getGroup(p.verdict) === "right").length;
-    const avgMiss = total ? rawList.reduce((acc, p) => acc + (Number(p.miss_rank_score) || 0), 0) / total : 0;
-    const calScore = total ? Math.round(100 - avgMiss) : 0;
+    const scoredCount = scoredList.length;
+    const newBetCount = newBetList.length;
+    const wrongCount = scoredList.filter(p => getGroup(p.verdict) === "wrong").length;
+    const mixedCount = scoredList.filter(p => getGroup(p.verdict) === "mixed").length;
+    const rightCount = scoredList.filter(p => getGroup(p.verdict) === "right").length;
+    const avgMiss = scoredCount ? scoredList.reduce((acc, p) => acc + p._score, 0) / scoredCount : 0;
+    const calScore = scoredCount ? Math.round(100 - avgMiss) : 0;
 
     document.getElementById("kpi-total").textContent = total;
+    document.getElementById("kpi-total-note").textContent = newBetCount
+      ? `${scoredCount} scored · ${newBetCount} Nov '26 bets`
+      : `Across 3 domains`;
     document.getElementById("kpi-wrong").textContent = wrongCount;
-    document.getElementById("kpi-wrong-pct").textContent = total ? `${Math.round((wrongCount / total) * 100)}% of all claims` : "Miss score 70–100";
+    document.getElementById("kpi-wrong-pct").textContent = scoredCount ? `${Math.round((wrongCount / scoredCount) * 100)}% of scored claims` : "Miss score 70–100";
     document.getElementById("kpi-mixed").textContent = mixedCount;
     document.getElementById("kpi-right").textContent = rightCount;
-    document.getElementById("kpi-cal").textContent = total ? `${calScore} / 100` : "—";
+    document.getElementById("kpi-cal").textContent = scoredCount ? `${calScore} / 100` : "—";
+  }
+
+  function renderShifts() {
+    const shifts = AUDIT_DATA.goalpost_shifts || [];
+    const section = document.getElementById("thesis-shifts");
+    const grid = document.getElementById("shifts-grid");
+    if (!shifts.length || !section || !grid) return;
+    section.style.display = "";
+
+    const badgeCls = (t) => {
+      const s = (t || "").toLowerCase();
+      if (s.includes("retreat") || s.includes("walk")) return "shift-retreat";
+      if (s.includes("pivot") || s.includes("reframe")) return "shift-pivot";
+      if (s.includes("vindicated")) return "shift-vindicated";
+      return "shift-double";
+    };
+
+    grid.innerHTML = shifts.map(sh => `
+      <div class="shift-card">
+        <div class="shift-top">
+          <div class="shift-topic">${escapeHtml(sh.topic)}</div>
+          <span class="shift-badge ${badgeCls(sh.shift_type)}">${escapeHtml(sh.shift_type)}</span>
+        </div>
+        <div class="shift-compare">
+          <div>
+            <div class="shift-col-lbl">June 2024 Position</div>
+            <div>${escapeHtml(sh.june_2024_claim)}</div>
+          </div>
+          <div>
+            <div class="shift-col-lbl">Nov 2026 (Letter 5)</div>
+            <div>${escapeHtml(sh.nov_2026_update)}</div>
+          </div>
+        </div>
+        ${sh.letter5_quote ? `<p class="shift-quote">&ldquo;${escapeHtml(sh.letter5_quote)}&rdquo;</p>` : ""}
+        ${sh.source_ref_url ? `<a class="shift-link" href="${escapeHtml(sh.source_ref_url)}" target="_blank" rel="noopener">Read Letter 5 p. ${escapeHtml(sh.pdf_page)} &nearr;</a>` : ""}
+      </div>
+    `).join("");
+
+    const fc = AUDIT_DATA.fund_context;
+    const fcBox = document.getElementById("fund-context-box");
+    if (fc && fcBox) {
+      fcBox.style.display = "";
+      const fcSources = (fc.sources || []).map(s => `
+        <a class="source-pill" href="${escapeHtml(s.url)}" target="_blank" rel="noopener">
+          <span>${escapeHtml(s.title)}</span>
+          ${s.date ? `<span class="source-date">${escapeHtml(s.date)}</span>` : ""}
+        </a>
+      `).join("");
+      fcBox.innerHTML = `
+        <div class="fund-context-head">
+          <div class="fund-context-title">${escapeHtml(fc.title)}</div>
+          <span class="source-tag src-letter5">${escapeHtml(fc.badge || "Fund Context (Excluded from Calibration Score)")}</span>
+        </div>
+        <p class="fund-context-body">${escapeHtml(fc.summary)}</p>
+        <div class="sources-row">${fcSources}</div>
+      `;
+    }
   }
 
   function renderCharts() {
-    if (typeof Chart === "undefined" || !rawList.length) return;
+    if (typeof Chart === "undefined" || !scoredList.length) return;
     Chart.defaults.font.family = "'Inter', sans-serif";
     Chart.defaults.color = "#4a505e";
 
     const domains = ["ai", "infra", "geopol"];
     const domainLabels = ["AI & AGI", "Compute & Power", ["Geopolitics &", "Security"]];
-    const wrongData = domains.map(d => rawList.filter(p => p.domain === d && getGroup(p.verdict) === "wrong").length);
-    const mixedData = domains.map(d => rawList.filter(p => p.domain === d && getGroup(p.verdict) === "mixed").length);
-    const rightData = domains.map(d => rawList.filter(p => p.domain === d && getGroup(p.verdict) === "right").length);
+    const wrongData = domains.map(d => scoredList.filter(p => p.domain === d && getGroup(p.verdict) === "wrong").length);
+    const mixedData = domains.map(d => scoredList.filter(p => p.domain === d && getGroup(p.verdict) === "mixed").length);
+    const rightData = domains.map(d => scoredList.filter(p => p.domain === d && getGroup(p.verdict) === "right").length);
 
     new Chart(document.getElementById("domainChart"), {
       type: "bar",
@@ -1835,14 +3225,14 @@ const AUDIT_DATA = {
       { label: ["20–39", "Track"],   min: 20, max: 39,  color: "#1d4ed8" },
       { label: ["0–19", "Right"],    min: 0,  max: 19,  color: "#067647" }
     ];
-    const bucketCounts = buckets.map(b => rawList.filter(p => p.miss_rank_score >= b.min && p.miss_rank_score <= b.max).length);
+    const bucketCounts = buckets.map(b => scoredList.filter(p => p._score >= b.min && p._score <= b.max).length);
 
     new Chart(document.getElementById("distChart"), {
       type: "bar",
       data: {
         labels: buckets.map(b => b.label),
         datasets: [{
-          label: "Predictions",
+          label: "Scored Claims",
           data: bucketCounts,
           backgroundColor: buckets.map(b => b.color),
           borderRadius: 4
@@ -1868,10 +3258,12 @@ const AUDIT_DATA = {
     let filtered = rawList.filter(p => {
       if (state.verdict !== "all" && getGroup(p.verdict) !== state.verdict) return false;
       if (state.domain !== "all" && p.domain !== state.domain) return false;
+      if (state.source !== "all" && p.source_doc !== state.source) return false;
       if (q) {
         const hay = [
           p.short_title, p.claim_summary, p.exact_quote,
-          p.overpromise_gap, p.what_actually_happened, p.target_timeframe
+          p.overpromise_gap, p.what_actually_happened, p.target_timeframe,
+          p.source_label, p.section
         ].join(" ").toLowerCase();
         if (!hay.includes(q)) return false;
       }
@@ -1879,14 +3271,24 @@ const AUDIT_DATA = {
     });
 
     if (state.sort === "miss_desc") {
-      filtered.sort((a, b) => (b.miss_rank_score - a.miss_rank_score) || (a.timestamp_seconds - b.timestamp_seconds));
+      filtered.sort((a, b) => {
+        const aNew = a.verdict === "NEW_BET_NOV_2026" ? 1 : 0;
+        const bNew = b.verdict === "NEW_BET_NOV_2026" ? 1 : 0;
+        if (aNew !== bNew) return aNew - bNew;
+        return (b._score - a._score) || (chronoKey(a) - chronoKey(b));
+      });
     } else if (state.sort === "miss_asc") {
-      filtered.sort((a, b) => (a.miss_rank_score - b.miss_rank_score) || (a.timestamp_seconds - b.timestamp_seconds));
+      filtered.sort((a, b) => {
+        const aNew = a.verdict === "NEW_BET_NOV_2026" ? 1 : 0;
+        const bNew = b.verdict === "NEW_BET_NOV_2026" ? 1 : 0;
+        if (aNew !== bNew) return aNew - bNew;
+        return (a._score - b._score) || (chronoKey(a) - chronoKey(b));
+      });
     } else {
-      filtered.sort((a, b) => a.timestamp_seconds - b.timestamp_seconds);
+      filtered.sort((a, b) => chronoKey(a) - chronoKey(b));
     }
 
-    document.getElementById("results-meta").textContent = `Showing ${filtered.length} of ${rawList.length} predictions`;
+    document.getElementById("results-meta").textContent = `Showing ${filtered.length} of ${rawList.length} claims`;
 
     const container = document.getElementById("prediction-list");
     if (!filtered.length) {
@@ -1895,13 +3297,38 @@ const AUDIT_DATA = {
     }
 
     container.innerHTML = filtered.map((p, idx) => {
+      const isNewBet = p.verdict === "NEW_BET_NOV_2026";
       const vm = VERDICT_META[p.verdict] || { label: p.verdict, cls: "verdict-mixed", gapCls: "gap-mixed", tag: "Gap" };
       const dm = DOMAIN_META[p.domain] || { label: p.domain, cls: "domain-ai" };
+      const sm = SOURCE_META[p.source_doc] || SOURCE_META.interview_2024;
       const gRank = globalRankMap.get(p.id);
-      const displayRank = state.sort === "miss_desc" && state.verdict === "all" && state.domain === "all" && !q
-        ? `#${gRank}`
-        : `#${idx + 1} (Miss Rank #${gRank})`;
-      const sColor = scoreColor(p.miss_rank_score);
+      const displayRank = isNewBet
+        ? `Nov '26 Bet`
+        : (state.sort === "miss_desc" && state.verdict === "all" && state.domain === "all" && state.source === "all" && !q
+            ? `#${gRank}`
+            : `#${idx + 1} (Miss Rank #${gRank})`);
+      const sColor = scoreColor(p._score, isNewBet);
+      const meterLabel = isNewBet ? "Overpromise Risk" : "Miss Score";
+
+      const quoteOriginLabel = p.source_doc === "letter5_2026"
+        ? "What Leopold Wrote (Nov 2026 · Letter 5)"
+        : (p.source_doc === "essay_2024" ? "What Leopold Wrote (June 2024 · SA Essay)" : "What Leopold Said (June 2024 · Dwarkesh)");
+
+      let ctaHtml = "";
+      if (p.source_doc === "interview_2024" || (!p.source_ref_url && p.timestamp_url)) {
+        ctaHtml = `<a class="ts-btn" href="${escapeHtml(p.timestamp_url)}" target="_blank" rel="noopener">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Watch at ${escapeHtml(p.timestamp_hms)} &nearr;
+        </a>`;
+      } else {
+        const btnText = p.source_doc === "letter5_2026"
+          ? `Read Letter 5 p. ${escapeHtml(p.pdf_page || p.printed_page)} &nearr;`
+          : `Read SA Essay p. ${escapeHtml(p.pdf_page || p.printed_page)} &nearr;`;
+        ctaHtml = `<a class="ts-btn" href="${escapeHtml(p.source_ref_url)}" target="_blank" rel="noopener">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          ${btnText}
+        </a>`;
+      }
 
       const sourcesHtml = (p.sources || []).map(s => `
         <a class="source-pill" href="${escapeHtml(s.url)}" target="_blank" rel="noopener">
@@ -1916,15 +3343,16 @@ const AUDIT_DATA = {
             <div class="pred-badges">
               <span class="rank-badge">${escapeHtml(displayRank)}</span>
               <span class="verdict-pill ${vm.cls}">${escapeHtml(vm.label)}</span>
+              <span class="source-tag ${sm.cls}">${escapeHtml(sm.label)}</span>
               <span class="domain-pill ${dm.cls}">${escapeHtml(dm.label)}</span>
               <span class="timeframe-pill">Target: ${escapeHtml(p.target_timeframe)}</span>
             </div>
-            <div class="miss-meter" title="Miss Score: 0 (confirmed right) to 100 (wildly overpromised)">
-              <span class="miss-label">Miss Score</span>
+            <div class="miss-meter" title="${escapeHtml(meterLabel)}: 0 to 100">
+              <span class="miss-label">${escapeHtml(meterLabel)}</span>
               <div class="miss-bar-track">
-                <div class="miss-bar-fill" style="width:${Math.max(4, Math.min(100, Number(p.miss_rank_score) || 0))}%;background:${sColor}"></div>
+                <div class="miss-bar-fill" style="width:${Math.max(4, Math.min(100, p._score))}%;background:${sColor}"></div>
               </div>
-              <span class="miss-score-num" style="color:${sColor}">${escapeHtml(p.miss_rank_score)}/100</span>
+              <span class="miss-score-num" style="color:${sColor}">${escapeHtml(p._score)}/100</span>
             </div>
           </div>
 
@@ -1938,15 +3366,12 @@ const AUDIT_DATA = {
 
           <div class="pred-columns">
             <div>
-              <div class="col-heading">What Leopold Said (June 2024)</div>
+              <div class="col-heading">${escapeHtml(quoteOriginLabel)}</div>
               <blockquote class="quote-box">&ldquo;${escapeHtml(p.exact_quote)}&rdquo;</blockquote>
-              <a class="ts-btn" href="${escapeHtml(p.timestamp_url)}" target="_blank" rel="noopener">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-                Watch at ${escapeHtml(p.timestamp_hms)} &nearr;
-              </a>
+              ${ctaHtml}
             </div>
             <div>
-              <div class="col-heading">Concrete Reality (As of Dec 2026)</div>
+              <div class="col-heading">${isNewBet ? "Dec 2026 Baseline Reality" : "Concrete Reality (As of Dec 2026)"}</div>
               <p class="reality-text">${escapeHtml(p.what_actually_happened)}</p>
               ${p.score_rationale ? `<p class="rationale-text"><strong>Grading note:</strong> ${escapeHtml(p.score_rationale)}</p>` : ""}
               <div class="sources-row">${sourcesHtml}</div>
@@ -1962,6 +3387,15 @@ const AUDIT_DATA = {
       document.querySelectorAll("[data-verdict]").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       state.verdict = btn.dataset.verdict;
+      renderList();
+    });
+  });
+
+  document.querySelectorAll("[data-source]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-source]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.source = btn.dataset.source;
       renderList();
     });
   });
@@ -1986,6 +3420,7 @@ const AUDIT_DATA = {
   });
 
   renderKPIs();
+  renderShifts();
   renderCharts();
   renderList();
 })();
