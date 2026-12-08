@@ -901,7 +901,7 @@
     </div>
     <div class="lab-grid">
       <div class="panel-card">
-        <h2 class="panel-title" style="margin-bottom:12px;">Balance Sheet Structure (FY25 vs Q3&rsquo;26)</h2>
+        <h2 class="panel-title" style="margin-bottom:12px;">Asset Expansion Trajectory (FY23 &ndash; Q3&rsquo;26)</h2>
         <div id="labStructChart" class="lab-chart"></div>
       </div>
       <div class="panel-card">
@@ -963,7 +963,19 @@ const HISTORY = [
   { p: 'FY23', cash: 8920918, debt: 32498506, eq: 53503752 },
   { p: 'FY24', cash: 14156363, debt: 25452109, eq: 73915704 },
   { p: 'FY25', cash: 34942253, debt: 24757848, eq: 120666751 },
+  { p: 'Q1\'26', cash: 54330000, debt: 21832000, eq: 164380000 },
+  { p: 'Q2\'26', cash: 87957923, debt: 21113139, eq: 262693228 },
   { p: 'Q3\'26', cash: 114459602, debt: 18127761, eq: 309087581 }
+];
+
+// 6 full-balance-sheet periods (KRW millions; FY23/FY24/Q1'26 from 424B4 in KRW billions * 1000; FY25/Q2'26/Q3'26 exact KRW millions from 6-Ks)
+const FULL_HIST = [
+  { p: 'FY23', assets: 100330000, cash: 8921000, recv: 6600000, inv: 13481000, ppe: 52705000, ltInv: 4106000, tax: 44000, debt: 32497000, liab: 46826000, eq: 53504000 },
+  { p: 'FY24', assets: 119855000, cash: 14156000, recv: 13019000, inv: 13314000, ppe: 60157000, ltInv: 4041000, tax: 3084000, debt: 25451000, liab: 45940000, eq: 73915000 },
+  { p: 'FY25', assets: 176107659, cash: 34942253, recv: 18199078, inv: 14289390, ppe: 77502704, ltInv: 14547099, tax: 7023813, debt: 24757848, liab: 55440908, eq: 120666751 },
+  { p: 'Q1\'26', assets: 222829000, cash: 54330000, recv: 33808000, inv: 15974000, ppe: 82052000, ltInv: 20658000, tax: 14580000, debt: 21832000, liab: 58449000, eq: 164380000 },
+  { p: 'Q2\'26', assets: 348862214, cash: 87957923, recv: 47821395, inv: 17985706, ppe: 88889146, ltInv: 85309524, tax: 31958025, debt: 21113139, liab: 86168986, eq: 262693228 },
+  { p: 'Q3\'26', assets: 391800038, cash: 114459602, recv: 59115844, inv: 19355772, ppe: 97211093, ltInv: 83998379, tax: 27571406, debt: 18127761, liab: 82712457, eq: 309087581 }
 ];
 
 const NODES = {
@@ -1553,26 +1565,24 @@ function renderDrawerChart(kind) {
     ], { ...base, yaxis: { title: `Net Cash (${unitStr()})`, gridcolor: 'rgba(255,255,255,0.07)', zerolinecolor: 'rgba(255,255,255,0.25)' }, xaxis: { gridcolor: 'rgba(0,0,0,0)' } }, { responsive: true, displayModeBar: false });
   } else if (kind === 'wc') {
     Plotly.newPlot(el, [
-      { x: ['FY25', 'Q3\'26'], y: [conv(18199078), conv(59115844)], name: 'Receivables', type: 'bar', marker: { color: '#00C972' } },
-      { x: ['FY25', 'Q3\'26'], y: [conv(14289390), conv(19355772)], name: 'Inventories', type: 'bar', marker: { color: '#3080FF' } },
-      { x: ['FY25', 'Q3\'26'], y: [conv(7023813), conv(27571406)], name: 'Curr Tax Liab', type: 'bar', marker: { color: '#FF3B4E' } }
-    ], { ...base, barmode: 'group', showlegend: true, legend: { orientation: 'h', y: -0.25 }, yaxis: { title: unitStr(), gridcolor: 'rgba(255,255,255,0.07)' } }, { responsive: true, displayModeBar: false });
+      { x: FULL_HIST.map(h => h.p), y: FULL_HIST.map(h => conv(h.recv)), name: 'Receivables', type: 'scatter', mode: 'lines+markers', line: { color: '#00C972', width: 2 } },
+      { x: FULL_HIST.map(h => h.p), y: FULL_HIST.map(h => conv(h.inv)), name: 'Inventories', type: 'scatter', mode: 'lines+markers', line: { color: '#3080FF', width: 2 } },
+      { x: FULL_HIST.map(h => h.p), y: FULL_HIST.map(h => conv(h.tax)), name: 'Curr Tax Liab', type: 'scatter', mode: 'lines+markers', line: { color: '#FF3B4E', width: 2 } }
+    ], { ...base, showlegend: true, legend: { orientation: 'h', y: -0.28 }, yaxis: { title: unitStr(), gridcolor: 'rgba(255,255,255,0.07)' } }, { responsive: true, displayModeBar: false });
   } else if (kind === 'mix') {
-    Plotly.newPlot(el, [{
-      type: 'pie',
-      labels: ['Cash & ST', 'Net PP&E', 'LT Inv', 'Receiv.', 'Inv.', 'Other'],
-      values: [114459602, 97211093, 83998379, 59115844, 19355772, 17659048].map(conv),
-      hole: 0.55,
-      textinfo: 'percent',
-      marker: { colors: ['#00C972', '#3080FF', '#FF640A', '#8F8F8F', '#5D5D5D', '#303030'] }
-    }], { ...base, margin: { t: 8, r: 8, b: 8, l: 8 }, showlegend: true, legend: { orientation: 'v', x: 1.02, y: 0.5, font: { size: 10 } } }, { responsive: true, displayModeBar: false });
+    Plotly.newPlot(el, [
+      { name: 'Cash & ST', x: FULL_HIST.map(h => h.p), y: FULL_HIST.map(h => conv(h.cash)), type: 'bar', marker: { color: '#00C972' } },
+      { name: 'Net PP&E', x: FULL_HIST.map(h => h.p), y: FULL_HIST.map(h => conv(h.ppe)), type: 'bar', marker: { color: '#3080FF' } },
+      { name: 'LT Inv', x: FULL_HIST.map(h => h.p), y: FULL_HIST.map(h => conv(h.ltInv)), type: 'bar', marker: { color: '#FF640A' } },
+      { name: 'Other', x: FULL_HIST.map(h => h.p), y: FULL_HIST.map(h => conv(h.assets - h.cash - h.ppe - h.ltInv)), type: 'bar', marker: { color: '#454545' } }
+    ], { ...base, barmode: 'stack', showlegend: true, legend: { orientation: 'h', y: -0.28 }, yaxis: { title: unitStr(), gridcolor: 'rgba(255,255,255,0.07)' } }, { responsive: true, displayModeBar: false });
   } else {
     Plotly.newPlot(el, [{
-      x: ['Retained', 'Cap Surplus', 'Other Eq', 'Total Eq'],
-      y: [281506662, 51340802, -27606348, 309087581].map(conv),
+      x: HISTORY.map(h => h.p),
+      y: HISTORY.map(h => conv(h.eq)),
       type: 'bar',
-      marker: { color: ['#00C972', '#3080FF', '#FF3B4E', '#F0F0FA'] }
-    }], { ...base, yaxis: { title: unitStr(), gridcolor: 'rgba(255,255,255,0.07)', zerolinecolor: 'rgba(255,255,255,0.25)' } }, { responsive: true, displayModeBar: false });
+      marker: { color: '#00C972' }
+    }], { ...base, yaxis: { title: `Equity (${unitStr()})`, gridcolor: 'rgba(255,255,255,0.07)' } }, { responsive: true, displayModeBar: false });
   }
 }
 
@@ -1670,14 +1680,12 @@ function renderLabCharts() {
   ], { ...base, barmode: 'group', yaxis: { title: unitStr(), gridcolor: 'rgba(255,255,255,0.07)', zerolinecolor: 'rgba(255,255,255,0.25)' } }, { responsive: true, displayModeBar: false });
 
   Plotly.newPlot('labStructChart', [
-    { name: 'Cash & ST', x: ['FY25 A', 'Q3\'26 A', 'FY25 L+E', 'Q3\'26 L+E'], y: [conv(34942253), conv(114459602), 0, 0], type: 'bar', marker: { color: '#00C972' } },
-    { name: 'PP&E', x: ['FY25 A', 'Q3\'26 A', 'FY25 L+E', 'Q3\'26 L+E'], y: [conv(77502704), conv(97211093), 0, 0], type: 'bar', marker: { color: '#3080FF' } },
-    { name: 'LT Inv', x: ['FY25 A', 'Q3\'26 A', 'FY25 L+E', 'Q3\'26 L+E'], y: [conv(14547099), conv(83998379), 0, 0], type: 'bar', marker: { color: '#FF640A' } },
-    { name: 'Other A', x: ['FY25 A', 'Q3\'26 A', 'FY25 L+E', 'Q3\'26 L+E'], y: [conv(49115603), conv(96130964), 0, 0], type: 'bar', marker: { color: '#5D5D5D' } },
-    { name: 'Debt', x: ['FY25 A', 'Q3\'26 A', 'FY25 L+E', 'Q3\'26 L+E'], y: [0, 0, conv(24757848), conv(18127761)], type: 'bar', marker: { color: '#FF3B4E' } },
-    { name: 'Other L', x: ['FY25 A', 'Q3\'26 A', 'FY25 L+E', 'Q3\'26 L+E'], y: [0, 0, conv(30683060), conv(64584696)], type: 'bar', marker: { color: '#8F8F8F' } },
-    { name: 'Equity', x: ['FY25 A', 'Q3\'26 A', 'FY25 L+E', 'Q3\'26 L+E'], y: [0, 0, conv(120666751), conv(309087581)], type: 'bar', marker: { color: '#F0F0FA' } }
-  ], { ...base, barmode: 'stack', yaxis: { title: unitStr(), gridcolor: 'rgba(255,255,255,0.07)' } }, { responsive: true, displayModeBar: false });
+    { name: 'Cash & ST', x: FULL_HIST.map(h => h.p), y: FULL_HIST.map(h => conv(h.cash)), type: 'bar', marker: { color: '#00C972' } },
+    { name: 'Net PP&E', x: FULL_HIST.map(h => h.p), y: FULL_HIST.map(h => conv(h.ppe)), type: 'bar', marker: { color: '#3080FF' } },
+    { name: 'LT Inv', x: FULL_HIST.map(h => h.p), y: FULL_HIST.map(h => conv(h.ltInv)), type: 'bar', marker: { color: '#FF640A' } },
+    { name: 'Receivables', x: FULL_HIST.map(h => h.p), y: FULL_HIST.map(h => conv(h.recv)), type: 'bar', marker: { color: '#AFAFAF' } },
+    { name: 'Inventories & Other', x: FULL_HIST.map(h => h.p), y: FULL_HIST.map(h => conv(h.assets - h.cash - h.ppe - h.ltInv - h.recv)), type: 'bar', marker: { color: '#454545' } }
+  ], { ...base, barmode: 'stack', yaxis: { title: `Total Assets (${unitStr()})`, gridcolor: 'rgba(255,255,255,0.07)' } }, { responsive: true, displayModeBar: false });
 
   Plotly.newPlot('labMixChart', [{
     type: 'pie',
