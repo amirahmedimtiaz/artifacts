@@ -686,7 +686,7 @@
           <span class="slider-readout" id="tasksVal">100 tasks/mo</span>
         </div>
         <div class="ctrl-group" id="creditsBox" style="display:none;">
-          <button type="button" class="toggle-chip active" id="togCredits"><span class="toggle-dot"></span>Net Separate API Credits (Max 5x $100 / Ultra $200)</button>
+          <button type="button" class="toggle-chip" id="togCredits"><span class="toggle-dot"></span>Net Separate API Credits (Max 5x $100 / Ultra $200)</button>
         </div>
         <span class="badge modeled" id="modeBadge" style="display:none;"></span>
       </div>
@@ -864,7 +864,7 @@ const SUB_DATA = {"metadata":{"generated_at":"2026-12-08","index_name":"Artifici
     showShift: false,
     utilPct: 50,
     tasksIdx: 6, // 100 tasks/mo
-    netCredits: true,
+    netCredits: false,
     activeProviders: new Set(allProviders),
     search: '',
     tableParetoOnly: false,
@@ -926,6 +926,7 @@ const SUB_DATA = {"metadata":{"generated_at":"2026-12-08","index_name":"Artifici
 
   function fmtUsd(v) {
     if (!Number.isFinite(v)) return '—';
+    if (v === 0) return '$0.00';
     if (v >= 100) return '$' + v.toFixed(0);
     if (v >= 10) return '$' + v.toFixed(2);
     if (v >= 0.1) return '$' + v.toFixed(3);
@@ -933,6 +934,7 @@ const SUB_DATA = {"metadata":{"generated_at":"2026-12-08","index_name":"Artifici
   }
 
   function fmtMult(v) {
+    if (v === Infinity) return 'Net $0';
     if (!Number.isFinite(v) || v <= 0) return '1.0×';
     return v >= 10 ? v.toFixed(1) + '×' : v.toFixed(2) + '×';
   }
@@ -947,6 +949,7 @@ const SUB_DATA = {"metadata":{"generated_at":"2026-12-08","index_name":"Artifici
       return {
         model: m,
         effCost: m.api_cost_per_task,
+        plotCost: m.api_cost_per_task,
         apiCost: m.api_cost_per_task,
         plan: null,
         planName: 'Pay-as-you-go API',
@@ -989,17 +992,20 @@ const SUB_DATA = {"metadata":{"generated_at":"2026-12-08","index_name":"Artifici
         const feeNet = state.netCredits ? Math.max(0, plan.monthly_usd - separateCredits) : plan.monthly_usd;
         const overflow = Math.max(0, N * m.api_cost_per_task - plan.monthly_usd * kSat);
         cost = (feeNet + overflow) / N;
-        kEff = m.api_cost_per_task / cost;
-        tag = overflow > 0 ? 'Plan + API Overage' : `Within ${N} Tasks Cap`;
+        kEff = cost > 0 ? m.api_cost_per_task / cost : Infinity;
+        tag = overflow > 0
+          ? 'Plan + API Overage'
+          : (feeNet === 0 && separateCredits > 0 ? `Credited ($0 Net) · ${N} Tasks` : `Within ${N} Tasks Cap`);
       }
 
       if (!best || cost < best.effCost) {
         best = {
           effCost: cost,
+          plotCost: Math.max(1e-4, cost),
           plan,
           planName: plan.name,
           planMonthly: plan.monthly_usd,
-          mult: m.api_cost_per_task / cost,
+          mult: cost > 0 ? m.api_cost_per_task / cost : Infinity,
           sourceTag: tag,
           isWokey
         };
@@ -1011,6 +1017,7 @@ const SUB_DATA = {"metadata":{"generated_at":"2026-12-08","index_name":"Artifici
       return {
         model: m,
         effCost: m.api_cost_per_task,
+        plotCost: m.api_cost_per_task,
         apiCost: m.api_cost_per_task,
         plan: null,
         planName: 'API Fallback (No Qualifying Plan)',
@@ -1029,6 +1036,7 @@ const SUB_DATA = {"metadata":{"generated_at":"2026-12-08","index_name":"Artifici
       return {
         model: m,
         effCost: m.api_cost_per_task,
+        plotCost: m.api_cost_per_task,
         apiCost: m.api_cost_per_task,
         plan: null,
         planName: 'API Fallback (Cheaper Than Plan)',
@@ -1047,6 +1055,7 @@ const SUB_DATA = {"metadata":{"generated_at":"2026-12-08","index_name":"Artifici
     return {
       model: m,
       effCost: best.effCost,
+      plotCost: best.plotCost,
       apiCost: m.api_cost_per_task,
       plan: best.plan,
       planName: best.planName,
@@ -1065,7 +1074,7 @@ const SUB_DATA = {"metadata":{"generated_at":"2026-12-08","index_name":"Artifici
     for (const m of SUB_DATA.models) {
       if (!state.activeProviders.has(m.provider)) continue;
       const pt = computePoint(m);
-      if (pt && Number.isFinite(pt.effCost) && pt.effCost > 0) {
+      if (pt && Number.isFinite(pt.effCost) && pt.plotCost > 0) {
         pt.pareto = false;
         pts.push(pt);
       }
@@ -1108,7 +1117,8 @@ const SUB_DATA = {"metadata":{"generated_at":"2026-12-08","index_name":"Artifici
     document.getElementById('kpiValueCost').textContent = `${fmtUsd(valuePick.effCost)} / task`;
     document.getElementById('kpiValueSub').textContent = `${valuePick.model.model} (AA ${valuePick.model.aa_index.toFixed(1)}) · ${valuePick.planName}`;
 
-    const maxMultPt = [...pts].sort((a, b) => b.mult - a.mult)[0];
+    const finiteMultPts = pts.filter((p) => Number.isFinite(p.mult));
+    const maxMultPt = (finiteMultPts.length ? finiteMultPts : pts).sort((a, b) => b.mult - a.mult)[0];
     document.getElementById('kpiMaxMult').textContent = fmtMult(maxMultPt.mult);
     document.getElementById('kpiMultSub').textContent = `${maxMultPt.planName} on ${maxMultPt.model.release_name}`;
 
@@ -1139,8 +1149,8 @@ const SUB_DATA = {"metadata":{"generated_at":"2026-12-08","index_name":"Artifici
       const apiOrigY = [];
       const apiOrigText = [];
       frontier.forEach((p) => {
-        if (p.apiCost > p.effCost * 1.02) {
-          vecX.push(p.apiCost, p.effCost, null);
+        if (p.apiCost > p.plotCost * 1.02) {
+          vecX.push(p.apiCost, p.plotCost, null);
           vecY.push(p.model.aa_index, p.model.aa_index, null);
           apiOrigX.push(p.apiCost);
           apiOrigY.push(p.model.aa_index);
@@ -1187,7 +1197,7 @@ const SUB_DATA = {"metadata":{"generated_at":"2026-12-08","index_name":"Artifici
         traces.push({
           type: 'scatter',
           mode: 'lines',
-          x: arr.map((p) => p.effCost),
+          x: arr.map((p) => p.plotCost),
           y: arr.map((p) => p.model.aa_index),
           line: { color: col, width: 1.4 },
           opacity: 0.35,
@@ -1217,7 +1227,7 @@ const SUB_DATA = {"metadata":{"generated_at":"2026-12-08","index_name":"Artifici
         type: 'scatter',
         mode: 'markers+text',
         name: prov,
-        x: arr.map((p) => p.effCost),
+        x: arr.map((p) => p.plotCost),
         y: arr.map((p) => p.model.aa_index),
         text: arr.map((p) => (p.pareto ? p.model.model : '')),
         textposition: arr.map((p, idx) => (idx % 2 === 0 ? 'top left' : 'middle left')),
@@ -1260,7 +1270,7 @@ const SUB_DATA = {"metadata":{"generated_at":"2026-12-08","index_name":"Artifici
         type: 'scatter',
         mode: 'lines',
         name: 'Pareto Frontier',
-        x: frontier.map((p) => p.effCost),
+        x: frontier.map((p) => p.plotCost),
         y: frontier.map((p) => p.model.aa_index),
         line: { color: paretoCol, width: 2.3, dash: 'dot' },
         hoverinfo: 'skip',
@@ -1268,7 +1278,7 @@ const SUB_DATA = {"metadata":{"generated_at":"2026-12-08","index_name":"Artifici
       });
     }
 
-    const xs = displayPts.map((p) => p.effCost);
+    const xs = displayPts.map((p) => p.plotCost);
     const minX = xs.length ? Math.min(...xs) : 0.001;
     const maxX = xs.length ? Math.max(...xs) : 10;
     const optRight = Math.min(maxX, Math.max(minX * 10, 0.15));
