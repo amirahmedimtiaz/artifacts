@@ -1,0 +1,2791 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SK hynix Audit — Interactive Benjamin Graham Logic Map</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23121214' stroke='%233080FF' stroke-width='1.5'/%3E%3Ccircle cx='6' cy='12' r='2.2' fill='%2300C972'/%3E%3Ccircle cx='12' cy='7' r='2.2' fill='%233080FF'/%3E%3Ccircle cx='12' cy='17' r='2.2' fill='%233080FF'/%3E%3Ccircle cx='18' cy='12' r='2.2' fill='%23FF3B4E'/%3E%3C/svg%3E">
+<meta name="description" content="Interactive progressive-disclosure epistemic map (Facts -> Reasonings -> Conclusions) auditing SK hynix Inc. (KRX: 000660.KS | Nasdaq ADS: SKHY) and Situational Awareness LP Letter 5 as Benjamin Graham. Styled after OpenAI, SpaceX, and SpaceX Super Intelligence.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Inter:wght@400;500;600&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+<style>
+  :root {
+    --void: #000000;
+    --bg-base: #0A0A0A;
+    --bg-l1: #121212;
+    --bg-l2: #181818;
+    --bg-l3: #212121;
+    --bg-l4: #2A2A2A;
+    --ink-100: #F0F0FA;
+    --ink-85: rgba(240, 240, 250, 0.85);
+    --ink-60: rgba(240, 240, 250, 0.60);
+    --ink-44: rgba(240, 240, 250, 0.44);
+    --ink-25: rgba(240, 240, 250, 0.25);
+
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --border-default: rgba(255, 255, 255, 0.14);
+    --border-strong: rgba(255, 255, 255, 0.30);
+
+    --empirical: #00C972;
+    --empirical-soft: rgba(0, 201, 114, 0.12);
+    --empirical-border: rgba(0, 201, 114, 0.34);
+
+    --forecast: #FF640A;
+    --forecast-soft: rgba(255, 100, 10, 0.13);
+    --forecast-border: rgba(255, 100, 10, 0.36);
+
+    --gap: #FF3B4E;
+    --gap-soft: rgba(255, 59, 78, 0.13);
+    --gap-border: rgba(255, 59, 78, 0.38);
+
+    --reason: #3080FF;
+    --reason-soft: rgba(48, 128, 255, 0.14);
+    --reason-border: rgba(48, 128, 255, 0.40);
+
+    --conclusion: #FF3B4E;
+    --conclusion-soft: rgba(255, 59, 78, 0.14);
+    --conclusion-border: rgba(255, 59, 78, 0.42);
+
+    --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-sweep: cubic-bezier(0.19, 1, 0.22, 1);
+    --ease-std: cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg-base);
+    color: var(--ink-100);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-feature-settings: "liga" 1, "calt" 1;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: rgba(48, 128, 255, 0.35); color: #FFFFFF; }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: var(--bg-base); }
+  ::-webkit-scrollbar-thumb { background: #2D2D32; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: #46464F; }
+
+  a { color: var(--ink-100); text-decoration: none; }
+  :focus-visible { outline: 1.5px solid var(--reason); outline-offset: 2px; border-radius: 4px; }
+
+  /* Subtle SpaceX dot-grid + atmospheric horizon glow */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+      radial-gradient(ellipse 75% 42% at 50% -6%, rgba(48, 128, 255, 0.085), transparent 68%),
+      radial-gradient(rgba(240, 240, 250, 0.075) 1px, transparent 1px);
+    background-size: 100% 100%, 24px 24px;
+  }
+
+  /* =====================================================================
+     TOP HUD BAR (OpenAI 56px + SpaceX uppercase DIN + SpaceXSI pills)
+     ===================================================================== */
+  .hud-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 56px;
+    z-index: 70;
+    background: rgba(10, 10, 10, 0.84);
+    backdrop-filter: blur(22px) saturate(150%);
+    border-bottom: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    gap: 16px;
+  }
+
+  .hud-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  .brand-mark {
+    width: 24px;
+    height: 24px;
+    border-radius: 5px;
+    border: 1px solid var(--border-strong);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    background: var(--bg-l2);
+  }
+  .brand-title {
+    font-family: 'Barlow', sans-serif;
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .brand-title span {
+    color: var(--ink-44);
+    font-weight: 500;
+    margin-left: 8px;
+  }
+
+  .mode-tabs {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--bg-l1);
+    border: 1px solid var(--border-subtle);
+    border-radius: 999px;
+    padding: 3px;
+  }
+  .mode-tab {
+    appearance: none;
+    background: transparent;
+    border: none;
+    color: var(--ink-60);
+    font-family: 'Barlow', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: color 0.18s var(--ease-std), background 0.18s var(--ease-std);
+    white-space: nowrap;
+  }
+  .mode-tab:hover { color: var(--ink-100); }
+  .mode-tab.active {
+    background: var(--ink-100);
+    color: var(--void);
+  }
+
+  .hud-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .verdict-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--gap-soft);
+    border: 1px solid var(--gap-border);
+    font-family: 'Roboto Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: #FF8C97;
+    white-space: nowrap;
+  }
+  .live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gap);
+    box-shadow: 0 0 8px var(--gap);
+  }
+
+  /* SpaceX hover-inversion hairline CTA */
+  .spx-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 4px;
+    border: 1px solid rgba(240, 240, 250, 0.28);
+    background: rgba(0, 0, 0, 0.45);
+    color: var(--ink-100);
+    font-family: 'Barlow', sans-serif;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.35s var(--ease-sweep), color 0.35s var(--ease-sweep), border-color 0.35s var(--ease-sweep);
+    white-space: nowrap;
+  }
+  .spx-btn:hover {
+    background: var(--ink-100);
+    color: var(--void);
+    border-color: var(--ink-100);
+  }
+
+  /* =====================================================================
+     VIEW CONTAINERS
+     ===================================================================== */
+  .view-shell {
+    position: relative;
+    z-index: 1;
+    padding-top: 56px;
+    min-height: 100dvh;
+  }
+  .view-panel { display: none; }
+  .view-panel.active { display: block; }
+
+  /* =====================================================================
+     VIEW 1: SPATIAL LOGIC MAP (Fits cleanly above the fold on 1440x900)
+     ===================================================================== */
+  .map-workspace {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 12px 24px 80px;
+  }
+
+  .map-topbar {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding-bottom: 11px;
+    border-bottom: 1px solid var(--border-subtle);
+    margin-bottom: 10px;
+  }
+  .map-headline h1 {
+    margin: 0;
+    font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    color: var(--ink-100);
+  }
+  .map-headline h1 .muted {
+    color: var(--ink-60);
+    font-weight: 400;
+  }
+  .telemetry-line {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 11.5px;
+    color: var(--ink-44);
+  }
+  .telemetry-line strong { color: var(--ink-85); font-weight: 500; }
+  .telemetry-line .pos { color: var(--empirical); }
+  .telemetry-line .neg { color: #FF7B88; }
+  .telemetry-line .warn { color: #FF944D; }
+  .telemetry-line .sep { opacity: 0.3; }
+
+  .filter-pills {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .f-pill {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--bg-l1);
+    border: 1px solid var(--border-default);
+    color: var(--ink-60);
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.16s var(--ease-std);
+  }
+  .f-pill:hover { border-color: var(--border-strong); color: var(--ink-100); }
+  .f-pill.active {
+    background: var(--ink-100);
+    color: var(--void);
+    border-color: var(--ink-100);
+    font-weight: 600;
+  }
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .dot.empirical { background: var(--empirical); }
+  .dot.forecast { background: var(--forecast); }
+  .dot.gap { background: var(--gap); }
+  .dot.reason { background: var(--reason); }
+  .dot.conclusion { background: var(--conclusion); }
+
+  /* 3-Column Spatial Graph Stage */
+  .graph-stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(295px, 1.1fr) minmax(280px, 1fr) minmax(290px, 1.02fr);
+    gap: 72px;
+    align-items: stretch;
+    min-height: 626px;
+    padding: 4px 0;
+  }
+
+  #wire-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: visible;
+  }
+  .wire {
+    fill: none;
+    stroke: rgba(240, 240, 250, 0.085);
+    stroke-width: 1.15;
+    transition: stroke 0.22s var(--ease-std), stroke-opacity 0.22s var(--ease-std), stroke-width 0.22s var(--ease-std);
+  }
+  .wire.dimmed { stroke-opacity: 0.025; }
+  .wire.hover-lit { stroke: rgba(240, 240, 250, 0.45); stroke-width: 1.6; }
+  .wire.active-empirical { stroke: var(--empirical); stroke-opacity: 0.85; stroke-width: 2; }
+  .wire.active-forecast { stroke: var(--forecast); stroke-opacity: 0.85; stroke-width: 2; }
+  .wire.active-gap { stroke: var(--gap); stroke-opacity: 0.88; stroke-width: 2; }
+  .wire.active-reason { stroke: var(--reason); stroke-opacity: 0.92; stroke-width: 2.2; }
+
+  @keyframes wireFlow {
+    from { stroke-dashoffset: 28; }
+    to { stroke-dashoffset: 0; }
+  }
+  .wire-pulse {
+    fill: none;
+    stroke: #FFFFFF;
+    stroke-opacity: 0.65;
+    stroke-width: 1.5;
+    stroke-dasharray: 4 24;
+    animation: wireFlow 1.4s linear infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wire-pulse { animation: none; display: none; }
+  }
+
+  .stage-col {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .col-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2px 7px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .col-title {
+    font-family: 'Barlow', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-85);
+  }
+  .col-meta {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 10.5px;
+    color: var(--ink-44);
+  }
+
+  .nodes-stack {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 3.5px;
+  }
+  .nodes-stack.spaced-r {
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .nodes-stack.spaced-c {
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  /* Compact Interactive Map Nodes (Zero prose clutter!) */
+  .map-node {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(18, 18, 18, 0.92);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    padding: 6px 10px;
+    cursor: pointer;
+    text-align: left;
+    color: var(--ink-100);
+    transition:
+      opacity 0.22s var(--ease-std),
+      border-color 0.18s var(--ease-std),
+      background-color 0.18s var(--ease-std),
+      transform 0.2s var(--ease-spring),
+      box-shadow 0.2s var(--ease-std);
+    user-select: none;
+  }
+  .map-node:hover {
+    background: var(--bg-l3);
+    border-color: var(--border-strong);
+    transform: translateY(-1px);
+  }
+  .map-node.dimmed { opacity: 0.17; }
+  .map-node.in-chain {
+    background: #1C1D22;
+    border-color: rgba(240, 240, 250, 0.42);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+  }
+  .map-node.selected {
+    background: #222633;
+    border-color: #FFFFFF;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.55), 0 8px 28px rgba(0, 0, 0, 0.65);
+  }
+  .map-node.hidden-node { display: none; }
+
+  /* Stage 1 Fact Node (Ultra-compact 26.5px telemetry row) */
+  .map-node.stage-fact {
+    min-height: 26.5px;
+    padding: 3px 10px;
+  }
+  .node-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .node-id {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    min-width: 24px;
+    color: var(--ink-85);
+  }
+  .node-id.empirical { color: var(--empirical); }
+  .node-id.forecast { color: var(--forecast); }
+  .node-id.gap { color: #FF7B88; }
+  .node-id.reason { color: #6CA8FF; }
+  .node-id.conclusion { color: #FF7B88; }
+
+  .node-short {
+    font-size: 12.2px;
+    font-weight: 500;
+    color: var(--ink-85);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .node-metric {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 10.8px;
+    color: var(--ink-60);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Stage 2 Reasoning Node */
+  .map-node.stage-reason {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    border-color: rgba(48, 128, 255, 0.18);
+    background: rgba(20, 22, 27, 0.92);
+  }
+  .map-node.stage-reason:hover {
+    border-color: rgba(48, 128, 255, 0.55);
+    background: #1A202D;
+  }
+  .map-node.stage-reason.selected {
+    border-color: #6CA8FF;
+    background: #1B2538;
+  }
+  .r-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .r-title {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--ink-100);
+    line-height: 1.25;
+  }
+  .r-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 10.5px;
+    color: var(--ink-44);
+  }
+
+  /* Stage 3 Conclusion Node */
+  .map-node.stage-conclusion {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 13px 16px;
+    border-radius: 12px;
+    border-color: rgba(255, 255, 255, 0.13);
+    background: linear-gradient(180deg, rgba(28, 28, 30, 0.95) 0%, rgba(18, 18, 20, 0.96) 100%);
+    min-height: 136px;
+  }
+  .map-node.stage-conclusion:hover {
+    border-color: rgba(255, 59, 78, 0.55);
+    background: linear-gradient(180deg, #251B1E 0%, #171416 100%);
+  }
+  .map-node.stage-conclusion.selected {
+    border-color: #FF6B79;
+    background: linear-gradient(180deg, #2C1A1E 0%, #191215 100%);
+  }
+  .c-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .c-badge {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--conclusion-soft);
+    border: 1px solid var(--conclusion-border);
+    color: #FF8C97;
+  }
+  .c-title {
+    font-size: 15.8px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.28;
+    color: var(--ink-100);
+  }
+  .c-metric-line {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 11.3px;
+    color: var(--ink-60);
+  }
+  .c-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 8px;
+    border-top: 1px solid var(--border-subtle);
+    font-family: 'Barlow', sans-serif;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-60);
+    transition: color 0.18s ease;
+  }
+  .map-node.stage-conclusion:hover .c-cta,
+  .map-node.stage-conclusion.selected .c-cta { color: var(--ink-100); }
+  .c-arrow { transition: transform 0.25s var(--ease-sweep); }
+  .map-node.stage-conclusion:hover .c-arrow { transform: translateX(4px); }
+
+  /* =====================================================================
+     FLOATING BOTTOM TELEMETRY DOCK (SpaceXSI gb-dock specular glass)
+     ===================================================================== */
+  .floating-dock {
+    position: fixed;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    transition: left 0.38s var(--ease-spring);
+    z-index: 65;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px 7px 14px;
+    border-radius: 999px;
+    background: rgba(24, 24, 26, 0.78);
+    backdrop-filter: blur(32px) saturate(160%);
+    box-shadow:
+      0 0 0 0.5px rgba(255, 255, 255, 0.22),
+      0 12px 36px rgba(0, 0, 0, 0.65),
+      inset 0 0.55px 0 rgba(255, 255, 255, 0.18);
+    max-width: calc(100vw - 24px);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  @media (min-width: 1121px) {
+    .floating-dock.drawer-shifted {
+      left: calc(50% - 255px);
+      max-width: calc(100vw - 534px);
+    }
+  }
+  .floating-dock::-webkit-scrollbar { display: none; }
+  .dock-label {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-44);
+    white-space: nowrap;
+    margin-right: 4px;
+  }
+  .dock-btn {
+    appearance: none;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--ink-85);
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 11px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.16s var(--ease-std);
+  }
+  .dock-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.32);
+    color: #FFFFFF;
+  }
+  .dock-btn.active {
+    background: var(--ink-100);
+    color: var(--void);
+    border-color: var(--ink-100);
+    font-weight: 600;
+  }
+  .dock-btn.reset-btn {
+    background: var(--gap-soft);
+    border-color: var(--gap-border);
+    color: #FF8C97;
+  }
+  .dock-btn.reset-btn:hover {
+    background: var(--gap);
+    color: #FFFFFF;
+  }
+
+  /* =====================================================================
+     DRILL-DOWN INSPECTOR DRAWER (Details appear ONLY on click!)
+     ===================================================================== */
+  .drawer-scrim {
+    position: fixed;
+    inset: 0;
+    top: 56px;
+    background: rgba(0, 0, 0, 0.42);
+    z-index: 75;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s var(--ease-std);
+  }
+  .drawer-scrim.open { opacity: 1; pointer-events: auto; }
+
+  .inspector-drawer {
+    position: fixed;
+    top: 56px;
+    right: 0;
+    bottom: 0;
+    width: min(510px, 100vw);
+    z-index: 80;
+    background: #121214;
+    border-left: 1px solid var(--border-default);
+    box-shadow: -16px 0 48px rgba(0, 0, 0, 0.72);
+    transform: translateX(102%);
+    transition: transform 0.38s var(--ease-spring);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .inspector-drawer.open { transform: translateX(0); }
+
+  .drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 20px;
+    background: #161618;
+    border-bottom: 1px solid var(--border-subtle);
+    flex-shrink: 0;
+  }
+  .drawer-head-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .drawer-back {
+    appearance: none;
+    background: var(--bg-l3);
+    border: 1px solid var(--border-default);
+    color: var(--ink-85);
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 11px;
+    cursor: pointer;
+    display: none;
+  }
+  .drawer-back.visible { display: inline-flex; align-items: center; gap: 4px; }
+  .drawer-back:hover { background: var(--bg-l4); color: #FFFFFF; }
+
+  .drawer-type-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .drawer-type-pill.empirical { background: var(--empirical-soft); border: 1px solid var(--empirical-border); color: var(--empirical); }
+  .drawer-type-pill.forecast { background: var(--forecast-soft); border: 1px solid var(--forecast-border); color: var(--forecast); }
+  .drawer-type-pill.gap { background: var(--gap-soft); border: 1px solid var(--gap-border); color: #FF8C97; }
+  .drawer-type-pill.reason { background: var(--reason-soft); border: 1px solid var(--reason-border); color: #7BB3FF; }
+  .drawer-type-pill.conclusion { background: var(--conclusion-soft); border: 1px solid var(--conclusion-border); color: #FF8C97; }
+
+  .drawer-close {
+    appearance: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    border: 1px solid var(--border-default);
+    background: transparent;
+    color: var(--ink-60);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: all 0.15s ease;
+  }
+  .drawer-close:hover { background: var(--bg-l3); color: #FFFFFF; border-color: var(--border-strong); }
+
+  .drawer-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 22px 22px 34px;
+  }
+  .drawer-title {
+    margin: 0 0 12px;
+    font-size: 1.4rem;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1.24;
+    color: #FFFFFF;
+  }
+  .drawer-kpis {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .drawer-kpi {
+    padding: 6px 10px;
+    background: var(--bg-l2);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-100);
+  }
+  .drawer-kpi span { color: var(--ink-44); margin-right: 6px; font-size: 10.5px; text-transform: uppercase; }
+
+  .drawer-prose {
+    font-size: 14.3px;
+    line-height: 1.68;
+    color: var(--ink-85);
+    margin-bottom: 16px;
+  }
+  .drawer-prose p { margin: 0 0 12px; }
+  .drawer-prose p:last-child { margin-bottom: 0; }
+  .drawer-prose ul, .drawer-prose ol { margin: 8px 0 12px; padding-left: 18px; }
+  .drawer-prose li { margin-bottom: 6px; }
+  .drawer-prose strong { color: #FFFFFF; font-weight: 600; }
+
+  .drawer-formula {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 11.4px;
+    line-height: 1.62;
+    padding: 12px 14px;
+    background: #0B0B0D;
+    border: 1px solid var(--border-default);
+    border-radius: 8px;
+    color: #9BC5FF;
+    margin: 14px 0 18px;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .drawer-visual {
+    margin: 18px 0;
+    padding: 14px;
+    background: #0D0D0F;
+    border: 1px solid var(--border-default);
+    border-radius: 10px;
+  }
+  .drawer-visual-title {
+    font-family: 'Barlow', sans-serif;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-60);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .drawer-plot { width: 100%; height: 224px; }
+
+  .mini-sim-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 12px;
+    margin-bottom: 6px;
+  }
+  .mini-sim-out {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .mini-box {
+    background: var(--bg-l2);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    padding: 9px 11px;
+  }
+  .mini-box .k { font-family: 'Roboto Mono', monospace; font-size: 10px; color: var(--ink-44); text-transform: uppercase; }
+  .mini-box .v { font-family: 'Roboto Mono', monospace; font-size: 15.5px; font-weight: 600; color: #FFFFFF; margin-top: 2px; }
+
+  .spx-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 11.8px;
+  }
+  .spx-table tr { border-bottom: 1px solid rgba(240, 240, 250, 0.14); }
+  .spx-table tr:last-child { border-bottom: none; }
+  .spx-table td { padding: 9px 0; }
+  .spx-table td:first-child { color: var(--ink-60); text-transform: uppercase; font-size: 10.8px; letter-spacing: 0.04em; }
+  .spx-table td:last-child { text-align: right; font-weight: 600; color: var(--ink-100); }
+  .spx-table td.warn { color: #FF7B88; }
+  .spx-table td.pos { color: var(--empirical); }
+  .spx-table td.solar { color: #FF944D; }
+
+  /* Hop-by-Hop Graph Navigation inside Drawer */
+  .hop-section {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-subtle);
+  }
+  .hop-label {
+    font-family: 'Barlow', sans-serif;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ink-44);
+    margin-bottom: 10px;
+  }
+  .hop-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .hop-chip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 11px;
+    background: var(--bg-l2);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    color: var(--ink-85);
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.15s var(--ease-std);
+  }
+  .hop-chip:hover {
+    background: var(--bg-l3);
+    border-color: var(--border-strong);
+    color: #FFFFFF;
+  }
+  .hop-chip-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .hop-chip-text { font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .drawer-source {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border-subtle);
+    font-family: 'Roboto Mono', monospace;
+    font-size: 11.2px;
+    color: var(--ink-44);
+    line-height: 1.55;
+  }
+  .drawer-source a {
+    color: #7BB3FF;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* =====================================================================
+     VIEW 2: ARITHMETIC LAB (Dark Frontier Sandbox)
+     ===================================================================== */
+  .lab-wrap {
+    max-width: 1260px;
+    margin: 0 auto;
+    padding: 32px 24px 80px;
+  }
+  .lab-hero {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-subtle);
+    margin-bottom: 24px;
+  }
+  .lab-hero h2 {
+    margin: 0;
+    font-size: clamp(1.55rem, 3vw, 2.2rem);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+  }
+  .lab-hero h2 span { color: var(--ink-60); font-weight: 400; }
+
+  .lab-card {
+    background: var(--bg-l1);
+    border: 1px solid var(--border-default);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 22px;
+  }
+  .preset-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  .lab-preset {
+    appearance: none;
+    height: 34px;
+    padding: 0 13px;
+    border-radius: 4px;
+    border: 1px solid rgba(240, 240, 250, 0.25);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--ink-85);
+    font-family: 'Roboto Mono', monospace;
+    font-size: 11.3px;
+    cursor: pointer;
+    transition: all 0.25s var(--ease-sweep);
+  }
+  .lab-preset:hover, .lab-preset.active {
+    background: var(--ink-100);
+    color: var(--void);
+    border-color: var(--ink-100);
+    font-weight: 600;
+  }
+
+  .lab-sim-grid {
+    display: grid;
+    grid-template-columns: 330px 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+  .lab-controls {
+    background: var(--bg-l2);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+  }
+  .ctrl label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.8px;
+    color: var(--ink-85);
+    margin-bottom: 7px;
+  }
+  .ctrl .v {
+    font-family: 'Roboto Mono', monospace;
+    color: #7BB3FF;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--reason);
+    cursor: pointer;
+  }
+  .ctrl-hint {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 10.3px;
+    color: var(--ink-44);
+    margin-top: 4px;
+  }
+  .cushion-seg {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .cush-btn {
+    appearance: none;
+    padding: 6px 8px;
+    border-radius: 5px;
+    border: 1px solid var(--border-default);
+    background: var(--bg-l1);
+    color: var(--ink-60);
+    font-family: 'Roboto Mono', monospace;
+    font-size: 10.5px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .cush-btn:hover { color: #FFFFFF; border-color: var(--border-strong); }
+  .cush-btn.active {
+    background: var(--reason-soft);
+    border-color: var(--reason-border);
+    color: #9BC5FF;
+    font-weight: 600;
+  }
+
+  .lab-kpis {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .lab-kpi {
+    background: var(--bg-l2);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .lab-kpi .k { font-family: 'Roboto Mono', monospace; font-size: 10.3px; text-transform: uppercase; color: var(--ink-44); }
+  .lab-kpi .val { font-family: 'Roboto Mono', monospace; font-size: 1.48rem; font-weight: 600; color: #FFFFFF; margin-top: 4px; }
+  .lab-kpi .val.pos { color: var(--empirical); }
+  .lab-kpi .val.solar { color: var(--forecast); }
+  .lab-kpi .val.neg { color: #FF7B88; }
+  .lab-kpi .sub { font-family: 'Roboto Mono', monospace; font-size: 10.8px; color: var(--ink-60); margin-top: 3px; }
+
+  .lab-plot { width: 100%; height: 325px; }
+  .lab-charts-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 22px;
+  }
+  .lab-chart-title {
+    font-size: 1.05rem;
+    font-weight: 500;
+    margin: 0 0 4px;
+    color: #FFFFFF;
+  }
+  .lab-chart-sub {
+    font-size: 13px;
+    color: var(--ink-60);
+    margin: 0 0 12px;
+    line-height: 1.48;
+  }
+
+  /* Parity Calculator Card */
+  .parity-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .parity-field {
+    background: var(--bg-l2);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .parity-field label {
+    display: block;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    color: var(--ink-44);
+    margin-bottom: 6px;
+  }
+  .parity-input {
+    width: 100%;
+    background: #0D0D0F;
+    border: 1px solid var(--border-default);
+    border-radius: 6px;
+    padding: 8px 10px;
+    color: #FFFFFF;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .parity-input:focus {
+    outline: none;
+    border-color: var(--reason);
+  }
+
+  /* =====================================================================
+     VIEW 3: EVIDENTIARY GATE (SpaceX Spec Table + Sources)
+     ===================================================================== */
+  .gate-table-wrap {
+    background: var(--bg-l1);
+    border: 1px solid var(--border-default);
+    border-radius: 16px;
+    padding: 8px 24px 24px;
+    margin-bottom: 24px;
+  }
+  .gate-row {
+    display: grid;
+    grid-template-columns: 28px 1fr auto;
+    gap: 16px;
+    align-items: start;
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(240, 240, 250, 0.14);
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  .gate-row:last-child { border-bottom: none; }
+  .gate-row input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    accent-color: var(--empirical);
+    cursor: pointer;
+  }
+  .gate-name {
+    font-size: 15px;
+    font-weight: 500;
+    color: #FFFFFF;
+    margin-bottom: 4px;
+  }
+  .gate-desc {
+    font-size: 13.5px;
+    color: var(--ink-60);
+    max-width: 72ch;
+    line-height: 1.55;
+  }
+  .gate-status-badge {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 4px 10px;
+    border-radius: 4px;
+    background: var(--gap-soft);
+    border: 1px solid var(--gap-border);
+    color: #FF8C97;
+    white-space: nowrap;
+  }
+  .gate-row.verified .gate-status-badge {
+    background: var(--empirical-soft);
+    border-color: var(--empirical-border);
+    color: var(--empirical);
+  }
+  .gate-banner {
+    padding: 14px 18px;
+    border-radius: 10px;
+    background: var(--bg-l2);
+    border: 1px solid var(--border-default);
+    font-family: 'Roboto Mono', monospace;
+    font-size: 12.2px;
+    color: var(--ink-85);
+    margin-bottom: 24px;
+  }
+  .sources-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 24px;
+    padding: 0;
+    list-style: none;
+    margin: 0;
+  }
+  .sources-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-subtle);
+    font-size: 13.2px;
+  }
+  .sources-list a {
+    color: var(--ink-85);
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .sources-list a:hover { color: #FFFFFF; }
+  .sources-list .src-tag {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 10.8px;
+    color: var(--ink-44);
+    flex-shrink: 0;
+  }
+
+  /* =====================================================================
+     RESPONSIVE
+     ===================================================================== */
+  @media (max-width: 1120px) {
+    .graph-stage {
+      grid-template-columns: 1fr;
+      gap: 28px;
+      min-height: auto;
+    }
+    #wire-layer { display: none; }
+    .map-node.stage-conclusion { min-height: auto; }
+    .lab-sim-grid, .lab-charts-2, .sources-list, .parity-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 780px) {
+    .hud-header { padding: 0 10px; gap: 6px; justify-content: space-between; }
+    .hud-brand, .verdict-pill { display: none; }
+    .mode-tabs { max-width: calc(100vw - 82px); overflow-x: auto; scrollbar-width: none; }
+    .mode-tabs::-webkit-scrollbar { display: none; }
+    .mode-tab { padding: 5px 7.5px; font-size: 10px; letter-spacing: 0.04em; }
+    .spx-btn { padding: 0 8px; font-size: 10px; height: 28px; }
+    .map-workspace { padding: 14px 14px 86px; }
+    .lab-kpis { grid-template-columns: 1fr; }
+    .inspector-drawer {
+      top: auto;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100vw;
+      height: 82dvh;
+      border-left: none;
+      border-top: 1px solid var(--border-strong);
+      border-radius: 16px 16px 0 0;
+      transform: translateY(102%);
+    }
+    .inspector-drawer.open { transform: translateY(0); }
+    .gate-row { grid-template-columns: 24px 1fr; }
+    .gate-status-badge { grid-column: 2; justify-self: start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- =================================================================== -->
+<!-- TOP HUD BAR                                                         -->
+<!-- =================================================================== -->
+<header class="hud-header">
+  <div class="hud-brand">
+    <div class="brand-mark" aria-hidden="true">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#F0F0FA" stroke-width="2">
+        <circle cx="5" cy="12" r="2.5"/><circle cx="12" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><circle cx="19" cy="12" r="2.5"/>
+        <path d="M7.3 10.9L9.8 7.6M7.3 13.1L9.8 16.4M14.2 7.6L16.7 10.9M14.2 16.4L16.7 13.1" stroke-opacity="0.7"/>
+      </svg>
+    </div>
+    <div class="brand-title">SK hynix Audit <span>Benjamin Graham</span></div>
+  </div>
+
+  <nav class="mode-tabs" role="tablist" aria-label="Workspace modes">
+    <button class="mode-tab active" data-view="map" role="tab" aria-selected="true" type="button">Logic Map</button>
+    <button class="mode-tab" data-view="lab" role="tab" aria-selected="false" type="button">Arithmetic Lab</button>
+    <button class="mode-tab" data-view="gate" role="tab" aria-selected="false" type="button">Evidentiary Gate</button>
+  </nav>
+
+  <div class="hud-actions">
+    <div class="verdict-pill" title="Graham Classification (KRX Cyclical Speculation / ADS Avoid)">
+      <span class="live-dot"></span>CYCLICAL SPECULATION
+    </div>
+    <a class="spx-btn" href="../">Artifacts &#8599;</a>
+  </div>
+</header>
+
+<main class="view-shell">
+
+  <!-- ================================================================= -->
+  <!-- VIEW 1: INTERACTIVE SPATIAL LOGIC MAP                             -->
+  <!-- ================================================================= -->
+  <section id="view-map" class="view-panel active">
+    <div class="map-workspace">
+      <div class="map-topbar">
+        <div class="map-headline">
+          <h1>SK hynix &amp; SALP Letter 5 <span class="muted">&mdash; Facts &rarr; Reasonings &rarr; Conclusions</span></h1>
+          <div class="telemetry-line">
+            <span>KRX <strong>₩1.27M</strong> (<span class="neg">&minus;56.5%</span> Peak · ₩898T)</span>
+            <span class="sep">/</span>
+            <span>LTM CORE <strong class="pos">5.74&times;</strong> vs 6-YR AVG <strong class="neg">76.7&times;</strong></span>
+            <span class="sep">/</span>
+            <span>P/TBV <strong>2.94&times;</strong> (20.1% Cash+Kioxia)</span>
+            <span class="sep">/</span>
+            <span>SKHY ADS <strong class="warn">+32.9%</strong></span>
+            <span class="sep">/</span>
+            <span>SALP WT <strong class="warn">41.9%&rarr;3.9%</strong></span>
+          </div>
+        </div>
+
+        <div class="filter-pills" role="group" aria-label="Filter Stage 1 inputs">
+          <button class="f-pill active" data-filter="all" type="button">All 20</button>
+          <button class="f-pill" data-filter="empirical" type="button"><span class="dot empirical"></span>Empirical 9</button>
+          <button class="f-pill" data-filter="forecast" type="button"><span class="dot forecast"></span>SALP / Forecasts 6</button>
+          <button class="f-pill" data-filter="gap" type="button"><span class="dot gap"></span>Gaps 5</button>
+        </div>
+      </div>
+
+      <div class="graph-stage" id="graph-stage">
+        <svg id="wire-layer" aria-hidden="true"></svg>
+
+        <!-- Column 1: Facts & Gaps -->
+        <div class="stage-col">
+          <div class="col-head">
+            <span class="col-title">01 &middot; Facts &amp; Record Gaps</span>
+            <span class="col-meta">F1&ndash;F15 &middot; G1&ndash;G5</span>
+          </div>
+          <div class="nodes-stack" id="col-facts"></div>
+        </div>
+
+        <!-- Column 2: Reasonings -->
+        <div class="stage-col">
+          <div class="col-head">
+            <span class="col-title">02 &middot; Graham Reasonings</span>
+            <span class="col-meta">Applied strictly to 01</span>
+          </div>
+          <div class="nodes-stack spaced-r" id="col-reasons"></div>
+        </div>
+
+        <!-- Column 3: Conclusions -->
+        <div class="stage-col">
+          <div class="col-head">
+            <span class="col-title">03 &middot; Derived Conclusions</span>
+            <span class="col-meta">Derived strictly from 02</span>
+          </div>
+          <div class="nodes-stack spaced-c" id="col-conclusions"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================= -->
+  <!-- VIEW 2: ARITHMETIC LAB                                            -->
+  <!-- ================================================================= -->
+  <section id="view-lab" class="view-panel">
+    <div class="lab-wrap">
+      <div class="lab-hero">
+        <h2>Graham Arithmetic Lab <span>&mdash; Cycle Normalization, Asset Floor &amp; ADR Parity</span></h2>
+        <button class="spx-btn" id="btn-back-to-map" type="button">&larr; Return to Logic Map</button>
+      </div>
+
+      <!-- MODULE 1: CYCLE & VALUATION NORMALIZATION STRESS-TESTER -->
+      <div class="lab-card">
+        <div class="preset-row" role="group" aria-label="Cycle normalization presets">
+          <button class="lab-preset" data-preset="peak" type="button">3Q26 Peak Run-Rate (₩418T / 79.7%)</button>
+          <button class="lab-preset" data-preset="ltm" type="button">LTM Core Ex-Kioxia (₩269T / 74.5%)</button>
+          <button class="lab-preset active" data-preset="mid" type="button">Mid-Cycle Norm. (₩160T / 40.0%)</button>
+          <button class="lab-preset" data-preset="trough" type="button">FY23 Downcycle Echo (₩80T / 5.0%)</button>
+          <button class="lab-preset" data-preset="salp" type="button">SALP Bull Case (₩360T / 75.0%)</button>
+        </div>
+
+        <div class="lab-sim-grid">
+          <div class="lab-controls">
+            <div class="ctrl">
+              <label for="lab-rev"><span>Normalized Annual Revenue</span><span id="lv-rev" class="v">₩160T</span></label>
+              <input id="lab-rev" type="range" min="40" max="440" step="1" value="160">
+              <div class="ctrl-hint">6-Yr Avg ₩53T &middot; FY25 ₩97T &middot; LTM ₩269T &middot; 3Q Ann ₩418T</div>
+            </div>
+            <div class="ctrl">
+              <label for="lab-om"><span>Normalized Operating Margin</span><span id="lv-om" class="v">40.0%</span></label>
+              <input id="lab-om" type="range" min="-25" max="85" step="0.1" value="40">
+              <div class="ctrl-hint">FY23 &minus;23.6% &middot; 6-Yr Avg 27.6% &middot; FY25 48.6% &middot; 3Q26 79.7%</div>
+            </div>
+            <div class="ctrl">
+              <label for="lab-mult"><span>Graham Cycle P/E Multiple</span><span id="lv-mult" class="v">10.0&times;</span></label>
+              <input id="lab-mult" type="range" min="4" max="18" step="0.5" value="10">
+              <div class="ctrl-hint">Commodity cycle fair P/E (applied to Core PAT = OP &times; 0.78)</div>
+            </div>
+            <div class="ctrl">
+              <label><span>Balance-Sheet Cushion Credit</span><span id="lv-cush" class="v">+₩96.3T</span></label>
+              <div class="cushion-seg" role="group" aria-label="Asset floor credit">
+                <button class="cush-btn" data-cush="0" type="button">None (₩0)</button>
+                <button class="cush-btn active" data-cush="96.33" type="button">Net Cash (₩96T)</button>
+                <button class="cush-btn" data-cush="138.33" type="button">Cash+50% Kioxia</button>
+                <button class="cush-btn" data-cush="180.33" type="button">Cash+100% Kioxia</button>
+              </div>
+              <div class="ctrl-hint">Net Cash ₩96.3T + Correlated Kioxia LT Inv ₩84.0T (Sep 30)</div>
+            </div>
+          </div>
+
+          <div>
+            <div class="lab-kpis">
+              <div class="lab-kpi">
+                <div class="k">Normalized Core PAT</div>
+                <div id="lk-pat" class="val">₩49.9T</div>
+                <div id="lk-pe" class="sub">KRX 18.0&times; &middot; ADS 23.3&times;</div>
+              </div>
+              <div class="lab-kpi">
+                <div class="k">Implied Value / Share</div>
+                <div id="lk-val" class="val">₩843K</div>
+                <div id="lk-floor" class="sub">TBV Floor ₩431K &middot; Dec 8 ₩1,270K</div>
+              </div>
+              <div class="lab-kpi">
+                <div class="k">Margin of Safety vs KRX</div>
+                <div id="lk-mos" class="val neg">&minus;50.7%</div>
+                <div id="lk-mos-sub" class="sub">Price exceeds implied value</div>
+              </div>
+            </div>
+            <div id="lab-chart-cycle" class="lab-plot"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODULE 2: SIDE-BY-SIDE EARNING POWER & CAPITAL ALLOCATION CHARTS -->
+      <div class="lab-charts-2">
+        <div class="lab-card" style="margin-bottom:0;">
+          <h3 class="lab-chart-title">FY2020&ndash;3Q2026 Earning Power vs. Graham 6-Yr Average</h3>
+          <p class="lab-chart-sub">Core PAT (OP &times; 0.78) vs. Reported PAT: 3Q26 peak run-rate towers 22&times; above the ₩11.7T 6-year average while FY23 lost &minus;₩9.14T (F2, F3, F4, R1).</p>
+          <div id="lab-chart-spine" class="lab-plot"></div>
+        </div>
+        <div class="lab-card" style="margin-bottom:0;">
+          <h3 class="lab-chart-title">2026 Price Ladder: Book Floor, Buyback VWAP, IPO &amp; ADR</h3>
+          <p class="lab-chart-sub">Issued 17.79M sh @ ₩2.24M (Jul), retired 23.69M sh @ ₩1.69M VWAP (&minus;24.8% underwater), while Nasdaq SKHY trades +29.7%&ndash;32.9% above KRX (F1, F7, F8, R3).</p>
+          <div id="lab-chart-parity" class="lab-plot"></div>
+        </div>
+      </div>
+
+      <!-- MODULE 3: LIVE KOSPI vs NASDAQ SKHY ADS PARITY CALCULATOR -->
+      <div class="lab-card" style="margin-bottom:0;">
+        <h3 class="lab-chart-title">KOSPI Common (000660.KS) vs. Nasdaq ADS (SKHY) Live Parity Calculator</h3>
+        <p class="lab-chart-sub">1 Nasdaq ADS = 0.1 common share (424B4). Adjust live KRX price, SKHY USD quotation, and KRW/USD FX to measure Mr. Market&rsquo;s cross-border toll (86-session range +15.3% to +61.2%, median +39.1%).</p>
+
+        <div class="parity-grid">
+          <div class="parity-field">
+            <label for="par-krx">KRX 000660.KS Price (₩)</label>
+            <input id="par-krx" class="parity-input" type="number" step="5000" value="1270000">
+          </div>
+          <div class="parity-field">
+            <label for="par-ads">Nasdaq SKHY Price (US$ / ADS)</label>
+            <input id="par-ads" class="parity-input" type="number" step="0.5" value="124.67">
+          </div>
+          <div class="parity-field">
+            <label for="par-fx">USD / KRW FX Rate (₩/$)</label>
+            <input id="par-fx" class="parity-input" type="number" step="5" value="1320.7">
+          </div>
+        </div>
+
+        <div class="lab-kpis" style="margin-bottom:0;">
+          <div class="lab-kpi">
+            <div class="k">ADS Implied KRW / Share</div>
+            <div id="pk-eq" class="val">₩1,646,517</div>
+            <div id="pk-usd" class="sub">KRX Equivalent = $96.16 / ADS</div>
+          </div>
+          <div class="lab-kpi">
+            <div class="k">Nasdaq ADS Premium / (Disc.)</div>
+            <div id="pk-prem" class="val solar">+29.65%</div>
+            <div id="pk-spread" class="sub">+₩376,517 / sh toll ($28.51/ADS)</div>
+          </div>
+          <div class="lab-kpi">
+            <div class="k">Comparative LTM Core P/E &amp; P/B</div>
+            <div id="pk-mult" class="val">5.74&times; vs 7.44&times;</div>
+            <div id="pk-pb" class="sub">P/B: KRX 2.90&times; vs SKHY 3.77&times;</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================= -->
+  <!-- VIEW 3: EVIDENTIARY GATE & SOURCES                                -->
+  <!-- ================================================================= -->
+  <section id="view-gate" class="view-panel">
+    <div class="lab-wrap">
+      <div class="lab-hero">
+        <h2>Graham Evidentiary Gate <span>&mdash; Burden of Proof Before Investment Classification</span></h2>
+        <button class="spx-btn" id="btn-gate-to-map" type="button">&larr; Return to Logic Map</button>
+      </div>
+
+      <div id="gate-banner" class="gate-banner">
+        0 / 5 PRIMARY-FILING GATES VERIFIED &mdash; VERDICT: CYCLICAL SPECULATION (KRX) / AVOID +33% ADR TOLL (C1, C4)
+      </div>
+
+      <div class="gate-table-wrap" id="gate-list">
+        <label class="gate-row">
+          <input type="checkbox" data-gate="1">
+          <div>
+            <div class="gate-name">01 &middot; Standalone HBM vs. Conventional DRAM Margin &amp; Volume Split (G1, F3, R6)</div>
+            <div class="gate-desc">Audited disaggregation separating HBM revenue, bit shipments, and operating margins from cyclical DDR5/LPDDR5 &amp; NAND spikes, plus resolution of IDC&rsquo;s 2Q26 DRAM share dip (34.8% &rarr; 25.6%).</div>
+          </div>
+          <span class="gate-status-badge">UNVERIFIED</span>
+        </label>
+        <label class="gate-row">
+          <input type="checkbox" data-gate="2">
+          <div>
+            <div class="gate-name">02 &middot; Binding HBM4 LTA Price Floors &amp; Take-or-Pay Enforceability (G2, F11, R6)</div>
+            <div class="gate-desc">Primary filing verification replacing trade-secret redactions and 424B4 cancellation disclaimers (&ldquo;pricing determined at purchase&rdquo;) to substantiate SALP&rsquo;s claim of binding price floors without ceilings.</div>
+          </div>
+          <span class="gate-status-badge">UNVERIFIED</span>
+        </label>
+        <label class="gate-row">
+          <input type="checkbox" data-gate="3">
+          <div>
+            <div class="gate-name">03 &middot; End-Customer Concentration &amp; 2027&ndash;28 Industry Supply Schedule (G3, F9, F15, R6)</div>
+            <div class="gate-desc">Look-through exposure to Nvidia and top hyperscalers beyond anonymized Customer A (14.8%) &amp; B (10.1%), alongside quantified 2027&ndash;28 Samsung, Micron, and CXMT wafer/HBM bit-supply additions.</div>
+          </div>
+          <span class="gate-status-badge">UNVERIFIED</span>
+        </label>
+        <label class="gate-row">
+          <input type="checkbox" data-gate="4">
+          <div>
+            <div class="gate-name">04 &middot; Post-CapEx Normalized Margins, Depreciation Load &amp; Core FCF (G4, F6, R1, R4)</div>
+            <div class="gate-desc">Audited evidence of sustainable mid-cycle operating margins and free cash flow conversion (LTM ex-Kioxia FCF = 54% of OP) once ₩42.71T unrecognized PPE commitments and &gt;₩100T Yongin/P&amp;T7/M17 fabs begin depreciating.</div>
+          </div>
+          <span class="gate-status-badge">UNVERIFIED</span>
+        </label>
+        <label class="gate-row">
+          <input type="checkbox" data-gate="5">
+          <div>
+            <div class="gate-name">05 &middot; Post-2026 BIS China License, Kioxia Monetization &amp; Program B Execution (G5, F4, F7, F9, R2, R3, R6)</div>
+            <div class="gate-desc">Renewal terms for the 1-year U.S. BIS China fab license (₩10.47T China assets / 23.7% China sales), Dec 2026 SAMR waiver outcome, Kioxia lock-up/tax terms post-SPC 2 conversion, and daily execution/cancellation split of the Oct ₩20.01T buyback.</div>
+          </div>
+          <span class="gate-status-badge">UNVERIFIED</span>
+        </label>
+      </div>
+
+      <div class="lab-card">
+        <h3 class="lab-chart-title" style="margin-bottom:12px;">Audited Primary Filings &amp; Public Sources Directory (As of Dec 8, 2026)</h3>
+        <ul class="sources-list">
+          <li><a href="https://www.sec.gov/Archives/edgar/data/2120882/000119312526461909/d166755d6k.htm" target="_blank" rel="noopener"><span>SK hynix Form 6-K &mdash; Q3 2026 Business Report (Nov 16)</span><span class="src-tag">SEC 6-K &#8599;</span></a></li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/2120882/000119312526299963/d32785d424b4.htm" target="_blank" rel="noopener"><span>SK hynix Form 424B4 &mdash; Nasdaq ADS IPO Prospectus (Jul 10)</span><span class="src-tag">SEC 424B4 &#8599;</span></a></li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/2120882/000119312526354777/d147827d6k.htm" target="_blank" rel="noopener"><span>SK hynix Form 6-K &mdash; 2Q 2026 Semi-Annual Report (Aug 18)</span><span class="src-tag">SEC 6-K &#8599;</span></a></li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/2120882/000119312526303972/d143606d6k.htm" target="_blank" rel="noopener"><span>SK hynix Form 6-K &mdash; Paid-in Capital Increase / ADS Close (Jul 15)</span><span class="src-tag">SEC 6-K &#8599;</span></a></li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/2120882/000119312526430986/d370650d6k.htm" target="_blank" rel="noopener"><span>SK hynix Form 6-K &mdash; Daily Report ₩40T Buyback (Oct 26)</span><span class="src-tag">SEC 6-K &#8599;</span></a></li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/2120882/000119312526430987/d377510d6ka.htm" target="_blank" rel="noopener"><span>SK hynix Form 6-K/A &mdash; 23.69M Share Cancellation (Oct 26)</span><span class="src-tag">SEC 6-K/A &#8599;</span></a></li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/2120882/000119312526435019/d165312d6k.htm" target="_blank" rel="noopener"><span>SK hynix Form 6-K &mdash; ₩20T Buyback Resolution (Oct 28)</span><span class="src-tag">SEC 6-K &#8599;</span></a></li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/2120882/000119312526435015/d236994d6k.htm" target="_blank" rel="noopener"><span>SK hynix Form 6-K &mdash; Q3 ₩20,000/sh Dividend (Oct 28)</span><span class="src-tag">SEC 6-K &#8599;</span></a></li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/2120882/000119312526469266/d79768d6k.htm" target="_blank" rel="noopener"><span>SK hynix Form 6-K &mdash; Kioxia SPC 2 ~14.1% Conversion (Nov 20)</span><span class="src-tag">SEC 6-K &#8599;</span></a></li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/2120882/000119312526476869/d135553d6k.htm" target="_blank" rel="noopener"><span>SK hynix Form 6-K &mdash; Value-Up Plan Status (Nov 25)</span><span class="src-tag">SEC 6-K &#8599;</span></a></li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/2120882/000119312526339024/d13432d6k.htm" target="_blank" rel="noopener"><span>SK hynix Form 6-K &mdash; Yongin Fab 2 ₩35.22T CapEx (Aug 7)</span><span class="src-tag">SEC 6-K &#8599;</span></a></li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/2120882/000119312526490199/d130108d6k.htm" target="_blank" rel="noopener"><span>SK hynix Form 6-K &mdash; Chongqing Sale Rumor Denial (Dec 8)</span><span class="src-tag">SEC 6-K &#8599;</span></a></li>
+          <li><a href="https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/121822586381465204.pdf" target="_blank" rel="noopener"><span>SK hynix FY2025 Consolidated Audit Report (K-IFRS)</span><span class="src-tag">IR CDN PDF &#8599;</span></a></li>
+          <li><a href="https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/57467790007756546.PDF" target="_blank" rel="noopener"><span>SK hynix FY2023 Consolidated Audit Report (Trough Cycle)</span><span class="src-tag">IR CDN PDF &#8599;</span></a></li>
+          <li><a href="https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/21453379321009165.pdf" target="_blank" rel="noopener"><span>SK hynix 3Q 2026 Earnings Presentation (ENG)</span><span class="src-tag">IR CDN PDF &#8599;</span></a></li>
+          <li><a href="https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalwareness-lpletter-5-q32026.pdf" target="_blank" rel="noopener"><span>Situational Awareness LP &mdash; Partner Letter 5 (Gwern Mirror)</span><span class="src-tag">SALP L5 &#8599;</span></a></li>
+          <li><a href="https://firebasestorage.googleapis.com/v0/b/slice-359019.appspot.com/o/pdf%2FJl4Os3c3sIU2Gi9QCpLHjbKG4so1%2FSkJSUcU1QOek--d-VjRja_letter5salp.pdf?alt=media&token=88980d0e-6369-46c2-a72f-08ab292f1740" target="_blank" rel="noopener"><span>Situational Awareness LP &mdash; Letter 5 Lossless Original</span><span class="src-tag">SALP L5 &#8599;</span></a></li>
+          <li><a href="https://situational-awareness.ai" target="_blank" rel="noopener"><span>Leopold Aschenbrenner &mdash; Situational Awareness (June 2024)</span><span class="src-tag">ESSAY &#8599;</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- =================================================================== -->
+<!-- FLOATING BOTTOM GLASS DOCK (SpaceXSI gb-dock style)                 -->
+<!-- =================================================================== -->
+<div class="floating-dock" id="floating-dock" role="region" aria-label="Quick trace controls">
+  <span class="dock-label" id="dock-status">DRILL DOWN:</span>
+  <button class="dock-btn" data-quick="C1" type="button">C1 Verdict</button>
+  <button class="dock-btn" data-quick="C2" type="button">C2 Margin Floor</button>
+  <button class="dock-btn" data-quick="C3" type="button">C3 SALP Audit</button>
+  <button class="dock-btn" data-quick="C4" type="button">C4 5 Gates</button>
+  <button class="dock-btn reset-btn" id="dock-reset" style="display:none;" type="button">Reset (Esc)</button>
+</div>
+
+<!-- =================================================================== -->
+<!-- DRILL-DOWN INSPECTOR DRAWER (Details hidden until clicked!)         -->
+<!-- =================================================================== -->
+<div class="drawer-scrim" id="drawer-scrim"></div>
+<aside class="inspector-drawer" id="inspector-drawer" role="dialog" aria-modal="false" aria-label="Node drill-down details">
+  <div class="drawer-head">
+    <div class="drawer-head-left">
+      <button class="drawer-back" id="drawer-back" type="button">&larr; Back</button>
+      <span class="drawer-type-pill" id="drawer-pill"></span>
+    </div>
+    <button class="drawer-close" id="drawer-close" type="button" aria-label="Close inspector">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body" id="drawer-body"></div>
+</aside>
+
+<script>
+(function () {
+  /* =====================================================================
+     1. STRUCTURED EPISTEMIC DATASET (All details revealed on click)
+     ===================================================================== */
+  const NODES = {
+    // STAGE 1A: EMPIRICAL & DISCLOSED FACTS (9 NODES)
+    F1: {
+      id: 'F1', stage: 1, cat: 'empirical', typeLabel: 'Empirical Fact · Market Tape',
+      short: 'KRX Price, Cap & Dec 8 Flows', metric: '₩2.92M → ₩1.27M',
+      title: 'KRX 000660.KS Valuation, −56.5% Drawdown & Dec 8 Investor Flows',
+      kpis: [{ k: 'Dec 8 Close', v: '₩1,270,000' }, { k: 'Market Cap', v: '₩897.6T ($680B)' }, { k: 'From Jun Peak', v: '−56.49%' }],
+      body: '<p>SK hynix common shares (KRX: 000660.KS) closed at <strong>₩1,270,000</strong> on December 8, 2026 (+2.92% DoD after reversing +7.17% off a ₩1,185,000 low), down <strong>&minus;56.49%</strong> from the June 22 peak close of <strong>₩2,919,000</strong> (&minus;57.69% from the ₩3,002,000 52-week high; 52-week low ₩501,000).</p><p>On <strong>706,799,093</strong> issued shares (post-Nov 5 cancellation), Market Cap equals <strong>₩897.63T</strong> (US$679.67B @ ₩1,320.7/$) vs. ₩2,063.15T pro-forma at June&rsquo;s peak. Realized 20d/60d volatility stands at <strong>87.7% / 82.0%</strong> (14-day ATR ₩97,643). On Dec 8, foreign investors sold <strong>&minus;₩943.2B</strong> net and retail sold &minus;₩267.8B, absorbed by &ldquo;other corporations&rdquo; (incl. treasury buybacks) at <strong>+₩904.1B</strong> and domestic institutions (+₩304.1B).</p>',
+      visual: 'alloc',
+      sourceText: 'Form 6-K Q3 Report (Nov 16, p. 3), Form 6-K/A (Oct 26) & Public KRX Tape',
+      sourceUrl: 'https://www.sec.gov/Archives/edgar/data/2120882/000119312526461909/d166755d6k.htm'
+    },
+    F2: {
+      id: 'F2', stage: 1, cat: 'empirical', typeLabel: 'Empirical Fact · Audited K-IFRS',
+      short: 'FY20–FY25 Audited Cycle', metric: '−₩9.1T → ₩42.9T',
+      title: 'Six-Year Audited Financial Cycle & Multi-Year Averages (FY2020–FY2025)',
+      kpis: [{ k: '6-Yr Avg PAT', v: '₩11.70T' }, { k: 'FY23 Trough', v: '−₩9.14T PAT' }, { k: '6-Yr Avg FCF', v: '₩6.04T' }],
+      body: '<p>Audited consolidated K-IFRS statements show wide cyclical swings across FY2020&ndash;FY2025:</p><ul><li><strong>Revenue:</strong> ₩31.90T (FY20) &rarr; ₩43.00T (FY21) &rarr; ₩44.62T (FY22) &rarr; <strong>₩32.77T</strong> (FY23) &rarr; ₩66.19T (FY24) &rarr; <strong>₩97.15T</strong> (FY25).</li><li><strong>Operating Profit (OM%):</strong> ₩5.01T (15.7%) &rarr; ₩12.41T (28.9%) &rarr; ₩6.81T (15.3%) &rarr; <strong>&minus;₩7.73T (&minus;23.6%)</strong> &rarr; ₩23.47T (35.5%) &rarr; <strong>₩47.21T (48.6%)</strong>.</li><li><strong>Reported PAT &amp; FCF:</strong> FY23 PAT dropped to <strong>&minus;₩9.14T</strong> with consecutive negative FCF in FY22 (&minus;₩4.97T) and FY23 (&minus;₩4.50T), before rising to FY25 PAT of ₩42.95T (Core PAT <code>OP&times;0.78</code> = ₩36.82T) and FCF of ₩24.79T.</li><li><strong>6-Year Audited Averages (FY20&ndash;FY25):</strong> Revenue <strong>₩52.60T</strong>, OP <strong>₩14.53T</strong> (27.6% OM), PAT <strong>₩11.70T</strong>, FCF <strong>₩6.04T</strong>.</li></ul>',
+      visual: 'cycle',
+      sourceText: 'SK hynix FY2021–FY2025 Consolidated Audit Reports (IR CDN) & Form 424B4',
+      sourceUrl: 'https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/121822586381465204.pdf'
+    },
+    F3: {
+      id: 'F3', stage: 1, cat: 'empirical', typeLabel: 'Empirical Fact · 3Q26 6-K',
+      short: '3Q26 Surge & LTM Core Power', metric: '₩83.3T OP / 79.7%',
+      title: '3Q 2026 Record Operating Results, 9M26 Mix & LTM Core Earnings',
+      kpis: [{ k: '3Q26 OP / OM', v: '₩83.3T / 79.7%' }, { k: 'LTM Core PAT', v: '₩156.51T' }, { k: 'LTM FCF ex-Div', v: '₩108.30T' }],
+      body: '<p>Quarterly and LTM K-IFRS operating results through 3Q 2026 (Form 6-K Q3 Report, Nov 16):</p><ul><li><strong>3Q 2026 (3M):</strong> Revenue <strong>₩104.62T</strong> (+31.9% QoQ vs. 2Q26 ₩79.32T; 1Q26 ₩52.58T), Gross Profit <strong>₩89.65T (85.70% GM)</strong>, Operating Profit <strong>₩83.33T (79.66% OM</strong>, +37.6% QoQ vs. 2Q26 OP ₩60.54T), D&amp;A ₩4.33T, Reported PAT <strong>₩39.78T</strong>, Core PAT (<code>OP&times;0.78</code>) <strong>₩65.00T</strong>.</li><li><strong>9M 2026 Mix &amp; Earnings (Note 21(2)):</strong> Revenue ₩236.51T &mdash; DRAM <strong>₩175.87T (74.4%)</strong>, NAND Flash <strong>₩59.53T (25.2%)</strong>, Others ₩1.11T (0.5%); 9M OP ₩181.49T (76.74% OM), Income Tax Expense <strong>₩50.99T</strong>, Reported PAT <strong>₩174.04T</strong>, Core PAT <strong>₩141.56T</strong>, CapEx ₩31.96T.</li><li><strong>LTM (4Q25&ndash;3Q26):</strong> Revenue <strong>₩269.34T</strong>, OP <strong>₩200.66T</strong> (74.50% OM), D&amp;A <strong>₩15.65T</strong>, EBITDA ₩216.31T, Reported PAT ₩189.29T, Core PAT <strong>₩156.51T</strong>, CapEx ₩44.21T, Reported FCF ₩122.29T (<strong>₩108.30T</strong> ex-Kioxia dividend).</li></ul>',
+      visual: 'cycle',
+      sourceText: 'SK hynix Form 6-K (Q3 2026 Report, Nov 16, 2026) & Form 6-K (2Q 2026, Aug 18)',
+      sourceUrl: 'https://www.sec.gov/Archives/edgar/data/2120882/000119312526461909/d166755d6k.htm'
+    },
+    F4: {
+      id: 'F4', stage: 1, cat: 'empirical', typeLabel: 'Empirical Fact · 3Q26 Notes',
+      short: 'Kioxia & FX Profit Distortion', metric: '+₩63.2T → −₩22.9T',
+      title: 'Non-Operating Kioxia FVTPL Swings, Special Dividends & FX Volatility',
+      kpis: [{ k: '1H26 FVTPL Gain', v: '+₩63.18T' }, { k: '3Q26 FVTPL Rev.', v: '−₩22.92T' }, { k: '9M Kioxia Div', v: '₩13.99T' }],
+      body: '<p>Even as 3Q26 operating profit jumped +37.6% QoQ (₩60.54T &rarr; ₩83.33T), <strong>Reported PAT plunged &minus;57.7% QoQ (₩93.92T &rarr; ₩39.78T)</strong> because Net Finance Income swung from +₩62.22T in 2Q26 to <strong>&minus;₩32.60T</strong> in 3Q26:</p><ul><li><strong>Kioxia Fair-Value Swings (Note 6):</strong> 1H26 booked <strong>+₩63.18T</strong> unrealized FVTPL gains (+₩9.94T 1Q, +₩53.24T 2Q), followed by a <strong>&minus;₩22.92T</strong> reversal in 3Q26 (9M26 net +₩40.26T) plus <strong>&minus;₩11.63T</strong> net FX loss in 3Q26.</li><li><strong>Kioxia Dividend (Note 24):</strong> 9M26 included <strong>₩13.99T</strong> of dividend income (following SPC 1&rsquo;s June 2026 share sale), accounting for the gap between Reported CFO (₩145.63T) and Core CFO ex-Kioxia dividend (<strong>₩131.65T</strong>).</li><li><strong>SPC 2 Conversion &amp; EBs:</strong> 1H26 EB retirement caused a &minus;₩3.98T non-cash derivative loss (offset in equity). On Nov 20 (6-K), SK hynix announced Dec 4 conversion of ₩1.28T SPC 2 CBs + JPY 100M Bain buyout for an indirect <strong>~14.1%</strong> Kioxia stake.</li></ul>',
+      visual: 'kioxia',
+      sourceText: 'Form 6-K Q3 Report (Notes 6, 14, 24), Aug 14 6-K & Nov 20 6-K (SPC 2)',
+      sourceUrl: 'https://www.sec.gov/Archives/edgar/data/2120882/000119312526469266/d79768d6k.htm'
+    },
+    F5: {
+      id: 'F5', stage: 1, cat: 'empirical', typeLabel: 'Empirical Fact · Sep 30 BS',
+      short: 'Net Cash, Kioxia & Book Equity', metric: '₩96.3T / ₩309T Eq',
+      title: 'September 30, 2026 Balance Sheet, Net Cash, LT Investments & Receivables',
+      kpis: [{ k: 'Net Cash', v: '₩96.33T' }, { k: 'LT Inv (Kioxia)', v: '₩84.00T' }, { k: 'Tangible Eq.', v: '₩304.81T' }],
+      body: '<p>From the September 30, 2026 consolidated balance sheet (3Q26 6-K):</p><ul><li><strong>Liquidity vs. Debt:</strong> Cash &amp; equivalents (₩38.32T) + STFI (₩37.93T) + ST investments (₩38.21T) = <strong>₩114.46T</strong> against Borrowings (₩15.80T) + Leases (₩2.33T) = <strong>₩18.13T</strong> &rarr; <strong>Net Cash ₩96.33T</strong> incl. leases (₩98.66T ex-leases; swung from &minus;₩23.58T Net Debt in FY23).</li><li><strong>Long-Term Investments:</strong> <strong>₩84.00T</strong> (₩80.65T Level 2 + ₩3.35T Level 3; predominantly restricted indirect Kioxia equity).</li><li><strong>Equity &amp; Working Capital:</strong> Shareholders&rsquo; Equity reached <strong>₩309.09T</strong> (Tangible Equity <strong>₩304.81T</strong> ex-₩4.27T intangibles; ₩431,259/sh). Trade receivables tripled YTD from ₩18.20T to <strong>₩59.12T</strong> (a ₩47.44T 9M26 cash outflow); inventories rose +35.5% to ₩19.36T; net PP&amp;E reached <strong>₩97.21T</strong>.</li></ul>',
+      visual: 'burden',
+      sourceText: 'SK hynix Form 6-K Q3 2026 Report (Balance Sheet & Notes 6, 14, 30)',
+      sourceUrl: 'https://www.sec.gov/Archives/edgar/data/2120882/000119312526461909/d166755d6k.htm'
+    },
+    F6: {
+      id: 'F6', stage: 1, cat: 'empirical', typeLabel: 'Empirical Fact · Commitments',
+      short: 'CapEx Commits & Post-3Q Cash', metric: '₩42.7T + ₩45.3T',
+      title: '6.4× Surge in Unrecognized PPE Commitments & Post-Sep 30 Cash Outlays',
+      kpis: [{ k: 'PPE Commits', v: '₩42.71T (6.4×)' }, { k: 'Post-3Q Payouts', v: '~₩45.27T' }, { k: 'FY26 Return Plan', v: '~₩100T' }],
+      body: '<p>Two large cash claims sit immediately outside the September 30 cash balance:</p><ul><li><strong>Unrecognized PPE CapEx Commitments (Note 29(5)):</strong> Jumped <strong>6.4&times; YTD</strong> from ₩6.67T (Dec 31, 2025) to <strong>₩42.71T</strong> consolidated (₩39.81T parent). Multi-year board approvals include Yongin Fab 1 (₩26.6T rem.), Cheongju P&amp;T7 (₩18.9T + ₩7.09T accel.), EUV scanners (₩11.9T by Dec 2027), Cheongju M17 (₩19.10T through 2031), and Yongin Fab 2 phases 1&ndash;6 (₩35.22T through 2031).</li><li><strong>Post-Sep 30 Return Outlays (~₩45.27T):</strong> ~₩11.16T remaining Aug buyback settlement + ₩20.01T Oct buyback + <strong>₩14.10T</strong> Q3 cash dividend (₩20,000/sh, Nov 30 record) inside a ~₩100T FY26 target (&ge;₩30T div / &ge;₩60T buyback-cancel, Oct 28 &amp; Nov 25 6-Ks).</li><li><strong>Rumor Clarifications (Nov 27&ndash;Dec 8 6-Ks):</strong> No decision on Solidigm ₩60T US fab, Ohio DRAM fab, or Chongqing stake sale.</li></ul>',
+      visual: 'burden',
+      sourceText: 'Form 424B4 (p. 52), Jul 22 / Aug 7 / Oct 28 / Nov 16 / Nov 25–Dec 8 Form 6-Ks',
+      sourceUrl: 'https://www.sec.gov/Archives/edgar/data/2120882/000119312526339024/d13432d6k.htm'
+    },
+    F7: {
+      id: 'F7', stage: 1, cat: 'empirical', typeLabel: 'Empirical Fact · Capital Alloc.',
+      short: 'Jul ADS IPO vs. Aug/Oct Buybacks', metric: '₩2.24M vs ₩1.69M',
+      title: 'The 40-Day Capital Pivot: July ₩39.14T ADS IPO vs. ₩60T Buybacks',
+      kpis: [{ k: 'Jul IPO Raised', v: '₩39.14T (17.8M sh)' }, { k: 'Aug Buyback VWAP', v: '₩1,688,426' }, { k: 'Program A MTM', v: '−24.8% (−₩9.9T)' }],
+      body: '<ul><li><strong>July 9&ndash;14 Nasdaq ADS IPO (424B4 &amp; Jul 15 6-K):</strong> Issued <strong>17.79M new common shares (177.9M ADSs)</strong> at <strong>$149.00/ADS</strong> ($1,490/sh eq. = <strong>₩2.24M&ndash;2.29M/sh</strong>; +4.8% above Seoul), raising <strong>₩39.14T net</strong> (US$26.25B net pre-expenses). Cornerstone non-binding interest up to $7B from Baillie Gifford, Coatue, and <strong>Situational Awareness Partners LP</strong>.</li><li><strong>Aug 19&ndash;Oct 21 Buyback (&ldquo;Program A&rdquo;, Oct 26 6-K/A):</strong> Just 40 days post-IPO, spent <strong>₩40.004T</strong> across 41 sessions retiring <strong>23,693,272 shares</strong> (cancelled Nov 5, &minus;3.24% shares) at <strong>₩1,688,426 VWAP</strong> (only 7/41 sessions &lt;₩1.5M). At Dec 8 (₩1.27M), Program A is <strong>&minus;24.78% (&minus;₩9.91T) underwater</strong>.</li><li><strong>Oct 28 Program B (₩20.01T):</strong> 14.92M target shares (Oct 29&ndash;Jan 28), split <strong>~50% cancellation / ~50% employee equity compensation</strong>; remaining distributable-profit limit ₩49.44T.</li></ul>',
+      visual: 'alloc',
+      sourceText: 'Form 424B4 (Jul 10) & Form 6-Ks (Jul 15, Aug 19, Oct 26, Oct 28, 2026)',
+      sourceUrl: 'https://www.sec.gov/Archives/edgar/data/2120882/000119312526430986/d370650d6k.htm'
+    },
+    F8: {
+      id: 'F8', stage: 1, cat: 'empirical', typeLabel: 'Empirical Fact · Dual Listing',
+      short: 'Nasdaq SKHY Structural Premium', metric: '+29.7% to +32.9%',
+      title: 'Nasdaq ADS (SKHY) Persistent Cross-Border Premium Over Seoul Common',
+      kpis: [{ k: 'SKHY Dec 7', v: '$124.67 (₩1.65M)' }, { k: '86-Day Median', v: '+39.1%' }, { k: 'US Float', v: '~2.5% (178M ADS)' }],
+      body: '<p>Each Nasdaq ADS (<code>SKHY</code>) represents <strong>0.1 common share</strong> (Form 424B4). At the Dec 7 close of <strong>US$124.67</strong> (&minus;5.78%), <code>SKHY</code> implies <strong>₩1,646,517/share</strong> at ₩1,320.7/$ &mdash; a <strong>+29.65%</strong> premium to Dec 8 KRX (₩1,270,000) and <strong>+32.75%&ndash;+32.9%</strong> above Dec 7 KRX (₩1,234,000).</p><p>Across <strong>86 trading sessions</strong> since the July IPO, <code>SKHY</code> traded at a median <strong>+39.1%</strong> premium (range <strong>+15.3% to +61.2%</strong>; 86% of sessions &gt;+30%; monthly means Jul +31.6% &rarr; Oct +43.7% &rarr; Nov +42.6% &rarr; Dec +37.4%). Annualized realized volatility is 117% on SKHY vs. 100% on KRX (daily return correlation 0.40).</p>',
+      visual: 'alloc',
+      sourceText: 'Form 424B4 (ADS Ratio/Terms) & 86-Session KRX/Nasdaq Public Parity Series',
+      sourceUrl: 'https://www.sec.gov/Archives/edgar/data/2120882/000119312526299963/d32785d424b4.htm'
+    },
+    F9: {
+      id: 'F9', stage: 1, cat: 'empirical', typeLabel: 'Empirical Fact · Risk Filings',
+      short: 'China Exposure, Customers & IDC', metric: '23.7% CN / 25.6% Shr',
+      title: 'Geographic Exposure, Anonymized Customer Concentration & Regulatory Filings',
+      kpis: [{ k: 'China 9M Sales', v: '23.7% (₩56.1T)' }, { k: 'Top-2 Cust.', v: '24.87% (Anon)' }, { k: 'IDC 2Q DRAM', v: '25.6% Share' }],
+      body: '<ul><li><strong>Geography &amp; China Fabs (Notes 4(1), 21(3)):</strong> 9M26 sales by selling entity: U.S.A. <strong>62.5%</strong> (₩147.74T), <strong>China 23.7%</strong> (₩56.14T), Asia ex-China 9.0%, Korea 2.6%, Europe 2.3%. China non-current assets total <strong>₩10.47T (9.9%)</strong> across Wuxi DRAM, Dalian NAND, and Chongqing packaging.</li><li><strong>Regulatory Disclosed Risks (424B4 pp. 21&ndash;28):</strong> U.S. BIS revoked VEU effective Dec 31, 2025, granting a <strong>one-year 2026 license</strong> for China fabs; 5-yr SAMR Solidigm eSSD conditions expire Dec 2026; June 25, 2026 N.D. Cal DRAM antitrust class action and Google TurboQuant risk disclosed.</li><li><strong>Customers &amp; Share:</strong> 9M26 &gt;10% customers: Customer A <strong>14.79%</strong>, Customer B <strong>10.08%</strong> (vs. FY25 top customer 23.9%). IDC 2Q26 DRAM revenue share was <strong>25.6%</strong> (vs. 34.8% FY25) and NAND <strong>19.3%</strong> (3Q 6-K p. 11).</li></ul>',
+      visual: 'burden',
+      sourceText: 'Form 424B4 (pp. 18–28) & Form 6-K Q3 2026 Report (p. 11, Notes 4, 21, 29)',
+      sourceUrl: 'https://www.sec.gov/Archives/edgar/data/2120882/000119312526299963/d32785d424b4.htm'
+    },
+
+    // STAGE 1B: ATTRIBUTED STATEMENTS, FORECASTS & SALP THESES (6 NODES)
+    F10: {
+      id: 'F10', stage: 1, cat: 'forecast', typeLabel: 'Attributed Thesis · SALP IIb',
+      short: 'SALP IIb: "Nvidia of RL Era"', metric: '>$200B OP / ~2× 27E',
+      title: 'Leopold Aschenbrenner / SALP Letter 5 Section IIb Valuation Pitch (pp. 86–97)',
+      kpis: [{ k: 'SALP Entry', v: '₩180K (Nov 24)' }, { k: 'SALP 27E P/E', v: '~2× (~1× P/B)' }, { k: 'Buyback Claim', v: '>50% by EOY27' }],
+      body: '<p><strong>Recorded strictly as hedge-fund letter assertions (Letter 5, Sec IIb pp. 86&ndash;97):</strong> Leopold writes SALP entered SK hynix in Nov 2024 at <code>₩180K</code> (~$100B cap, ~1&times; fwd P/B; Sept 2024 bull case <code>₩2M</code> / ~$1T in 2027) and named it <em>&ldquo;the Nvidia of the RL era&rdquo;</em> in Letter 1 (Jan 2025, p. 86).</p><p>Letter 5 asserts DRAM prices quadrupled (3Q25&ndash;3Q26), Hynix OP grew 7&times; to <strong>&ldquo;over $200B&rdquo;</strong> run-rate (p. 93), and at Nov 2026 prose levels (<code>~₩1M</code>) models <strong>~2&times; 2027E earnings</strong>, <strong>~1&times; EOY27 book value</strong>, and capacity to <strong>&ldquo;buy back over half the company by the end of next year&rdquo;</strong> (pp. 65, 94). Also pitches Kioxia (&minus;80%, &lt;1&times; 2027E, <em>&ldquo;one of our largest positions&rdquo;</em>, p. 96).</p>',
+      visual: 'salp',
+      sourceText: 'Situational Awareness LP Partner Letter 5 (Nov 24, 2026, pp. 65, 86–97)',
+      sourceUrl: 'https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalwareness-lpletter-5-q32026.pdf'
+    },
+    F11: {
+      id: 'F11', stage: 1, cat: 'forecast', typeLabel: 'Attributed Model · SALP Supply',
+      short: 'SALP Memory Wall & LTA Claims', metric: '$10B/GW / 75% Wafer',
+      title: 'SALP Compute-Bottleneck, Wafer-Crunch & LTA Pricing Assertions (pp. 62, 88–95)',
+      kpis: [{ k: '2027E Mem/GW', v: '~$10B (vs $66.6B)' }, { k: 'AI DRAM Share', v: '~75% Wafers' }, { k: 'SALP LTA Claim', v: 'Floors, No Caps' }],
+      body: '<p><strong>Recorded strictly as SALP models &amp; third-party estimates (L5 pp. 62, 88&ndash;95, 152):</strong> Cites SemiAnalysis showing frontier lab compute shifted from 67% pre-training (1Q24) to 53% RL + 37% inference (3Q26, Fig. 47 p. 89), leaving &lt;5% FLOPS utilization on memory-bandwidth walls (p. 88, Fig. 66 p. 152).</p><p>SALP cites a <code>&gt;3:1</code> HBM bit-consumption penalty and 4-year fab build times (pp. 93, 95), claims vendors require <code>&lt;1 yr</code> fab payback (p. 62), and models AI memory spend climbing from $2.6B/GW (2024) &rarr; $6.7B (2026) &rarr; <strong>~$10B/GW (2027E)</strong> absorbing <strong>~75% of DRAM wafers</strong> against $66.6B total value/GW (Figs. 48&ndash;49). Asserts <em>&ldquo;some recent LTAs signed by Hynix contain price floors but not price ceilings&rdquo;</em> (p. 93).</p>',
+      sourceText: 'Situational Awareness LP Partner Letter 5 (pp. 62, 88–95, 152–153; Figs. 47–49, 66)',
+      sourceUrl: 'https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalwareness-lpletter-5-q32026.pdf'
+    },
+    F12: {
+      id: 'F12', stage: 1, cat: 'forecast', typeLabel: 'Attributed Premise · SALP Macro',
+      short: 'SALP $1T Labs & "Abbreviated DCF"', metric: '3× RSI / "Commodity"',
+      title: 'Section I Macro Demand Forecasts & Section IIe "Abbreviated DCF" Concession',
+      kpis: [{ k: '2027E RSI Pace', v: '3.0× Median' }, { k: 'EOY27 Lab Rev', v: '>$1T Run-Rate' }, { k: 'Sec IIe Label', v: '"Commodity"' }],
+      body: '<p><strong>Recorded strictly as SALP macro forecasts &amp; valuation framing (L5 pp. 10&ndash;68, 118):</strong> Predicts Recursive Self-Improvement (RSI) hits <strong>median 3.0&times;</strong> progress in 2027 (pp. 10&ndash;11), HPMA &ldquo;virtual departments&rdquo; lift enterprise AI spend from &lt;1% to &gt;50% of OpEx (pp. 32&ndash;47), and combined lab revenue exits 2027 <strong>above $1T</strong> (vs. $120&ndash;200B buyside for Anthropic, p. 40). Claims markets price only 0.3&ndash;0.6&times; progress (<em>&ldquo;most bearish AI since ChatGPT&rdquo;</em>, pp. 63&ndash;68).</p><p>Crucially, in <strong>Section IIe (p. 118)</strong>, SALP explicitly classifies memory as a <strong>&ldquo;low-quality&rdquo; / &ldquo;commodity&rdquo;</strong> play valued via an <strong>&ldquo;abbreviated DCF&rdquo;</strong> during transient RSI physical scarcity &mdash; not a permanent wide-moat compounder.</p>',
+      sourceText: 'Situational Awareness LP Partner Letter 5 (Sec I pp. 10–68; Sec IIe p. 118)',
+      sourceUrl: 'https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalwareness-lpletter-5-q32026.pdf'
+    },
+    F13: {
+      id: 'F13', stage: 1, cat: 'forecast', typeLabel: 'Attributed Record · SALP IIIa',
+      short: 'SALP Weight Cut & July Meltdown', metric: '41.9%→3.9% / −65%',
+      title: 'SALP Own Hynix Weight Shrinkage (Fig. 46) & −65% Q3 2026 Fund Drawdown',
+      kpis: [{ k: 'Book Wt Peak→Oct', v: '41.9% → 3.9%' }, { k: 'Q3 Net Return', v: '−65.0% (−67% Jul)' }, { k: 'Pair Spread', v: 'MU −30% vs −55%' }],
+      body: '<p><strong>Disclosed in SALP&rsquo;s own Lightkeeper chart &amp; performance table (L5 p. 3, Fig. 46 p. 87, Sec IIIa pp. 123&ndash;129):</strong></p><ul><li><strong>Book-Weight Contraction (Fig. 46):</strong> SK hynix fell from <strong>41.9%</strong> of SALP&rsquo;s public long book (May 2025; 32% 2025 avg) &rarr; <strong>24.5%</strong> (Dec 2025) &rarr; <strong>15.6%</strong> (June 2026) &rarr; <strong>3.9% by Oct 2026</strong>.</li><li><strong>July 2026 Meltdown (pp. 3, 123&ndash;128):</strong> Entering July at ~1.6&times; long / ~1.0&times; short, SALP lost <strong>&minus;67% net in July</strong> (Q3 <strong>&minus;67.0% gross / &minus;65.0% net</strong>) after a July 29&ndash;30 capitulation block trade covering all shorts and selling half of public longs.</li><li><strong>Direct Memory Pair Failure (p. 124):</strong> Short Micron fell &minus;30% while long Hynix/Kioxia plunged <strong>&minus;55% / &minus;65%</strong>, and AI-disruption shorts rallied +30&ndash;50%. SALP admits &ldquo;accruing crowdedness&rdquo; turned memory into &ldquo;hedge fund darlings.&rdquo;</li></ul>',
+      visual: 'salp',
+      sourceText: 'Situational Awareness LP Letter 5 (p. 3, Fig. 46 p. 87, Sec IIIa pp. 123–129)',
+      sourceUrl: 'https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalwareness-lpletter-5-q32026.pdf'
+    },
+    F14: {
+      id: 'F14', stage: 1, cat: 'forecast', typeLabel: 'Attributed Record · Disclosures',
+      short: 'SALP Conflicts, Anchor & SEC', metric: 'Cornerstone / Unaud.',
+      title: 'Interested-Party Roles, Spousal Tie, SEC Inquiry & Disclosure Clauses',
+      kpis: [{ k: 'Commercial Role', v: 'Broker + IPO Anchor' }, { k: 'Regulator', v: 'SEC July Inquiry' }, { k: 'Report Status', v: 'Unaudited / 2&20' }],
+      body: '<ul><li><strong>Brokering &amp; IPO Anchoring (L5 p. 91; 424B4):</strong> Leopold states <em>&ldquo;We brokered Hynix&rsquo;s and Anthropic&rsquo;s first meeting. In July, we anchored Hynix&rsquo;s US ADR as a cornerstone investor in their IPO.&rdquo;</em></li><li><strong>Governance &amp; SEC Inquiry (L5 p. 138):</strong> Discloses Leopold&rsquo;s wife is Chief of Staff to Anthropic CEO Dario Amodei (under CCO preclearance) and that <em>&ldquo;our regulator, the SEC, has inquired to understand what happened in July.&rdquo;</em></li><li><strong>Important Disclosures (L5 pp. 165&ndash;167):</strong> States the letter is <strong>unaudited</strong>, incomplete, forward-looking, subject to 2%/20% fees, and SALP assumes <strong>no duty to update</strong> and may change positions without notice &mdash; while omitting a standalone &ldquo;securities held / trading against narrative&rdquo; conflict section.</li></ul>',
+      sourceText: 'SALP Letter 5 (pp. 91, 138, 165–167) & SK hynix Form 424B4 Cover',
+      sourceUrl: 'https://firebasestorage.googleapis.com/v0/b/slice-359019.appspot.com/o/pdf%2FJl4Os3c3sIU2Gi9QCpLHjbKG4so1%2FSkJSUcU1QOek--d-VjRja_letter5salp.pdf?alt=media&token=88980d0e-6369-46c2-a72f-08ab292f1740'
+    },
+    F15: {
+      id: 'F15', stage: 1, cat: 'forecast', typeLabel: 'Attributed Record · Thesis Shift',
+      short: 'Jun ’24 Essay vs. L5 Reversal', metric: '"Easy" HBM / 0 CXMT',
+      title: 'June 2024 Situational Awareness Essay vs. Nov 2026 Letter 5 Contradictions',
+      kpis: [{ k: 'Jun 24 Hynix Mentions', v: 'Zero (0)' }, { k: 'Jun 24 HBM View', v: '"Easy to Scale"' }, { k: 'L5 CXMT Mentions', v: 'Zero (0)' }],
+      body: '<p>Comparing Leopold&rsquo;s June 2024 pre-fund manifesto (<code>situationalawareness.pdf</code>, 165 pp.) against Nov 2026 Letter 5 (167 pp.) documents two sharp reversals:</p><ul><li><strong>Bottleneck Flip:</strong> The June 2024 essay contained <strong>zero mentions</strong> of SK hynix, DRAM, NAND, Micron, or Samsung, named <em>power</em> (100 GW) the #1 constraint (pp. 80&ndash;85), and dismissed CoWoS/HBM as <strong>&ldquo;comparatively &lsquo;easy&rsquo; to scale&rdquo;</strong> (p. 86). Post-o1 RL scaling inverted that thesis.</li><li><strong>Disappearing China/CXMT Risk:</strong> June 2024 explicitly warned that <strong>&ldquo;CXMT is said to be sampling HBM next year&rdquo;</strong> and questioned why HBM wasn&rsquo;t export controlled (p. 131 fn. 102) &mdash; yet Letter 5 contains <strong>zero mentions</strong> of CXMT, YMTC, or export controls across all 167 pages.</li></ul>',
+      sourceText: 'Situational Awareness Essay (Jun 2024, pp. 80–86, 131 fn. 102) vs. SALP Letter 5',
+      sourceUrl: 'https://situational-awareness.ai'
+    },
+
+    // STAGE 1C: MATERIAL RECORD GAPS (5 NODES)
+    G1: {
+      id: 'G1', stage: 1, cat: 'gap', typeLabel: 'Missing Record Gap',
+      short: 'No HBM vs. Conv-DRAM Split', metric: 'UNDISCLOSED',
+      title: 'Absence of Standalone HBM vs. Conventional DRAM Revenue & Margin Split',
+      kpis: [{ k: 'Disclosed?', v: 'Aggregate Only' }, { k: 'Reported Line', v: 'DRAM ₩175.9T' }],
+      body: '<p>Note 21(2) of the 3Q26 6-K reports only aggregate <strong>DRAM (₩175.87T, 74.4%)</strong> and <strong>NAND Flash (₩59.53T, 25.2%)</strong>. Neither unit volumes, ASPs, nor gross/operating margins are disaggregated between HBM and conventional DDR5/LPDDR5 &mdash; leaving outside investors unable to separate specialized HBM economics from cyclical commodity-DRAM windfalls.</p>',
+      visual: 'burden',
+      sourceText: 'Evidentiary gap verified against 3Q26 Form 6-K Note 21(2)'
+    },
+    G2: {
+      id: 'G2', stage: 1, cat: 'gap', typeLabel: 'Missing Record Gap',
+      short: 'Omitted LTA Price/Floor Terms', metric: 'TRADE SECRET',
+      title: 'Absence of Binding HBM4 LTA Pricing, Volume & Take-or-Pay Clauses',
+      kpis: [{ k: '3Q26 6-K Status', v: 'Trade Secret' }, { k: '424B4 Clause', v: 'May Delay / Cancel' }],
+      body: '<p>Section II.5.B of the 3Q26 6-K omits LTA details as <em>&ldquo;trade secrets&rdquo;</em> and cautions that <em>&ldquo;terms... may vary depending on market conditions.&rdquo;</em> Form 424B4 (p. 24) adds that <em>&ldquo;specific quantities and pricing are typically determined through mutual agreement at the time of purchase&rdquo;</em> and customers may delay or cancel orders. Legally binding 2027&ndash;28 price floors are completely unverified.</p>',
+      visual: 'burden',
+      sourceText: 'Evidentiary gap verified against 3Q26 6-K Sec II.5.B & Form 424B4 p. 24'
+    },
+    G3: {
+      id: 'G3', stage: 1, cat: 'gap', typeLabel: 'Missing Record Gap',
+      short: 'Hidden Cust. & Competitor Supply', metric: 'ANON / NO DATA',
+      title: 'Anonymized End-Customer Concentration & Missing 2027–28 Industry Supply',
+      kpis: [{ k: 'Top-2 Cust.', v: 'Anonymized' }, { k: 'Peer 27–28 Bits', v: 'Omitted' }, { k: 'Antitrust / Tech', v: 'Unquantified' }],
+      body: '<p>Filings anonymize Customer A (14.79%) and Customer B (10.08%) without look-through Nvidia or hyperscaler share routed via ODMs. Zero quantified 2027&ndash;28 wafer or HBM bit-supply plans for Samsung, Micron, CXMT, or NAND rivals appear in the record, and financial exposure to the N.D. Cal DRAM antitrust class action and TurboQuant compression (424B4 p. 23) is unquantified.</p>',
+      visual: 'burden',
+      sourceText: 'Evidentiary gap verified against 3Q26 6-K Note 4(2) & Form 424B4 pp. 18–24'
+    },
+    G4: {
+      id: 'G4', stage: 1, cat: 'gap', typeLabel: 'Missing Record Gap',
+      short: 'Unknown Mid-Cycle Margins', metric: 'NO PRECEDENT',
+      title: 'Absence of Demonstrated Post-AI Mid-Cycle Margins & Depreciation Ramp',
+      kpis: [{ k: '3Q26 OM', v: '79.7%' }, { k: 'FY20–25 Range', v: '−23.6% to +48.6%' }],
+      body: '<p>SK hynix&rsquo;s 3Q26 operating margin (<strong>79.7%</strong>) sits 31 percentage points above its highest prior audited year (48.6% in FY25) and 103 points above FY23 (&minus;23.6%). Filings contain no framework for normalized post-digestion operating margins or future depreciation expense once ₩42.71T of unrecognized PPE commitments and &gt;₩100T of Yongin/P&amp;T7/M17 fabs come online.</p>',
+      visual: 'burden',
+      sourceText: 'Evidentiary gap identified against Benjamin Graham full-cycle earning-power baseline'
+    },
+    G5: {
+      id: 'G5', stage: 1, cat: 'gap', typeLabel: 'Missing Record Gap',
+      short: 'Buyback Pace, Kioxia & BIS Terms', metric: '3 EXEC GAPS',
+      title: 'Undisclosed Oct ₩20T Buyback Pace, Kioxia Lock-Up & Post-2026 BIS Renewal',
+      kpis: [{ k: 'Oct ₩20T Pace', v: 'Unreported' }, { k: 'Kioxia Lock-Up', v: 'Undisclosed' }, { k: '2027 BIS License', v: 'Pending' }],
+      body: '<p>Three live execution and regulatory variables remain absent from the record: (1) daily purchase pace and final cancellation-vs-compensation split of the Oct 28 ₩20.01T buyback; (2) exact Kioxia lock-up expiration dates, disposal mechanics, and tax/dividend timing post-Dec 4 SPC 2 conversion (Note 29(6)); and (3) post-2026 U.S. BIS China fab license renewal terms plus Dec 2026 SAMR eSSD waiver outcome.</p>',
+      visual: 'burden',
+      sourceText: 'Evidentiary gap verified against Oct 28 / Nov 16 / Nov 20 Form 6-Ks & Form 424B4'
+    },
+
+    // STAGE 2: GRAHAM REASONINGS (7 NODES — STRICTLY APPLIED TO STAGE 1)
+    R1: {
+      id: 'R1', stage: 2, cat: 'reason', typeLabel: 'Graham Reasoning · Cycle P/E Trap',
+      short: 'Peak Multiple vs. Multi-Year Power', metric: '3.45× vs 76.7× 6-Yr',
+      title: 'Classic Cyclical P/E Trap: Cheap on Peak, Steep on Full-Cycle Averages',
+      kpis: [{ k: '3Q Core Ann P/E', v: '3.45×' }, { k: 'LTM Core P/E', v: '5.74×' }, { k: '6-Yr Avg P/E', v: '76.69×' }],
+      formula: 'Dec 8 Market Cap = 706.80M sh × ₩1,270,000 = ₩897.63T (US$679.67B @ ₩1,320.7/$)\n• 3Q26 Core Ann. PAT = ₩65.00T × 4 = ₩260.00T  →  P/E = 3.45× (Rep. Ann. 5.64×)\n• LTM Core PAT = ₩156.51T  →  P/E = 5.74×  |  LTM P/FCF ex-Kioxia Div (₩108.30T) = 8.29×\n• FY20–25 6-Yr Audited Avg PAT = ₩11.70T  →  P/E = 76.69×  (EV/6-Yr Avg OP = 55.15×)\n• 7-Yr Avg incl. LTM Core PAT = ₩32.39T  →  P/E = 27.71×  (incl. LTM Rep. ₩37.07T = 24.21×)',
+      body: '<p>Benjamin Graham warned that cyclical producers appear cheapest at the top of an unprecedented earnings boom and costliest on multi-year averages. At ₩1,270,000, SK hynix looks optically cheap at <strong>3.45&times;</strong> 3Q26 annualized core earnings and <strong>5.74&times;</strong> LTM core earnings &mdash; yet trades at <strong>76.69&times;</strong> its audited FY20&ndash;25 6-year average PAT (and <strong>27.71&times;</strong> even adding the extraordinary LTM boom into a 7-year average).</p><p>With 3Q26 operating margins (79.7%) completely unanchored from audited history (&minus;23.6% to +48.6%, G4), single-quarter multiples measure boom pricing rather than proven durable earning power.</p>',
+      visual: 'cycle',
+      deps: ['F1', 'F2', 'F3', 'F5', 'G4']
+    },
+    R2: {
+      id: 'R2', stage: 2, cat: 'reason', typeLabel: 'Graham Reasoning · Asset Quality',
+      short: 'Core Quality & Correlated Cushion', metric: '20.1% Cushion / 2.94× TBV',
+      title: 'Earnings-Quality Distortion & Haircut on the Headline Balance-Sheet Cushion',
+      kpis: [{ k: '9M Non-Op Lift', v: '+₩32.48T' }, { k: 'Net Cash / Cap', v: '10.73%' }, { k: 'Kioxia / Cap', v: '9.36%' }],
+      formula: '9M26 Reported PAT (₩174.04T) − Core PAT (₩141.56T) = +₩32.48T (+22.9% non-op lift)\n3Q26 Reported PAT (₩39.78T) − Core PAT (₩65.00T) = −₩25.22T (−₩22.92T FVTPL, −₩11.63T FX)\nLiquidity Cushion = ₩96.33T Net Cash (10.73%) + ₩84.00T LT Inv (9.36%) = ₩180.33T (20.09% MCap)\nEV ex-Cash = ₩801.30T (3.99× LTM OP) | EV ex-Cash & LT Inv = ₩717.30T (3.57× LTM OP)\nP/B = 897.63 / 309.09 = 2.90×  |  P/TBV = 897.63 / 304.81 = 2.94× (₩431,259/sh)',
+      body: '<p>Headline earnings are heavily distorted by Kioxia mark-to-market accounting (+₩63.18T 1H26 gain, &minus;₩22.92T 3Q26 reversal, ₩13.99T dividends). Stripping non-operating items isolates real core earning power, while the Sep 30 balance sheet holds genuine strength (₩96.33T net cash, ₩304.81T tangible equity).</p><p>Yet Graham applies three strict haircuts to the <strong>20.09%</strong> headline cushion: (1) <strong>₩45.27T</strong> in post-Sep 30 cash payouts and <strong>₩42.71T</strong> in unrecognized PPE commitments compete for cash; (2) <strong>₩84.00T</strong> (nearly half the cushion) is restricted, cycle-correlated Kioxia memory stock (G5); and (3) tripled receivables (₩59.12T) and ₩97.21T PP&amp;E carry cyclical write-down risk. At <strong>2.94&times; P/TBV</strong>, equity buffers insolvency but does not create a Graham net-asset floor.</p>',
+      visual: 'kioxia',
+      deps: ['F1', 'F3', 'F4', 'F5', 'F6', 'G5']
+    },
+    R3: {
+      id: 'R3', stage: 2, cat: 'reason', typeLabel: 'Graham Reasoning · Mr. Market',
+      short: 'Capital Pivot & +32.9% ADR Toll', metric: '−24.8% Buyback / +33% ADR',
+      title: 'Accretive Round-Trip vs. Underwater Buyback & Unjustified Nasdaq ADR Toll',
+      kpis: [{ k: 'Net Shares Retired', v: '+5.90M (+33%)' }, { k: 'Program A MTM', v: '−24.8% (−₩9.9T)' }, { k: 'SKHY Toll', v: '+29.7%–32.9%' }],
+      formula: 'IPO–Buyback Round-Trip: Raised ₩39.14T (17.79M sh @ ~₩2.24M) → Spent ₩40.00T (23.69M sh @ ₩1.69M)\n  Net Result = −5.90M shares retired for ~₩0.86T net cash; BUT Program A alone is −₩9.91T (−24.8%) vs ₩1.27M\nNasdaq SKHY Parity: $124.67 × 10 × ₩1,320.7 = ₩1,646,517/sh  (+29.65% vs Dec 8 KRX; +32.9% vs Dec 7)\n  SKHY Implied Multiples: 7.44× LTM Core P/E (vs 5.74× KRX) | 3.77× P/B (vs 2.90× KRX)',
+      body: '<p>Capital allocation cuts both ways: on a <em>round-trip</em> basis, issuing 17.79M shares near ₩2.24M in July and retiring 23.69M shares at ₩1.69M in Aug&ndash;Oct shrank share count by 5.90M shares for minimal net cash. Standalone, however, Program A is <strong>&minus;24.8% underwater</strong> at ₩1,270,000, and Program B diverts ~50% (₩10T) to employee compensation rather than cancellation (G5).</p><p>Meanwhile, Mr. Market slashed KRX &minus;56.5% even as quarterly OP rose +37.6% QoQ, yet simultaneously charges Nasdaq <code>SKHY</code> buyers a <strong>+29.7%&ndash;32.9% premium</strong> (86-session median <strong>+39.1%</strong>) for the <em>exact same underlying equity claim</em> solely due to a 2.5% US float &mdash; an unmistakable violation of Graham&rsquo;s Law of One Price.</p>',
+      visual: 'alloc',
+      deps: ['F1', 'F3', 'F5', 'F7', 'F8', 'G5']
+    },
+    R4: {
+      id: 'R4', stage: 2, cat: 'reason', typeLabel: 'Graham Reasoning · Fixed Burden',
+      short: 'CapEx Leverage vs. Abbreviated DCF', metric: '54% FCF Conv. / −₩9.1T',
+      title: 'Fixed Fab Depreciation Overhang & Downside Asymmetry in Commodity Cycles',
+      kpis: [{ k: '3Q Ann OP ($)', v: '$252.4B (LTM $152B)' }, { k: 'LTM FCF / OP', v: '54.0% ex-Div' }, { k: 'FY22→23 Swing', v: '+₩6.8T → −₩7.7T' }],
+      formula: 'SALP "$200B+ OP" Audit: 3Q26 Ann. OP = ₩83.33T × 4 = ₩333.34T = US$252.4B (@ ₩1,320.7/$)  [Verified]\nCash Conversion Reality: LTM FCF ex-Kioxia Div (₩108.30T) / LTM OP (₩200.66T) = 54.0%\nFY22→FY23 Operating Leverage: Rev −26.6% (₩44.6T → ₩32.8T) → OP swung −₩14.5T (+₩6.8T → −₩7.7T)\nFixed Burden Pipeline: ₩42.71T unrecognized PPE commits (6.4× YTD) + >₩100T multi-yr fab plans',
+      body: '<p>Primary filings confirm Leopold&rsquo;s headline figure that 3Q26 annualized operating profit exceeded $200B ($252.4B). Yet Graham refuses to equate peak OP with permanent owner cash flow:</p><ol><li><strong>Cash Leakage:</strong> Heavy cash claims &mdash; including 9M26 income taxes (₩50.99T), 9M26 receivables outflow (₩47.44T), and LTM CapEx (₩44.21T) &mdash; reduced LTM FCF ex-Kioxia dividend to just <strong>54.0%</strong> of LTM OP.</li><li><strong>Fixed-Cost Trap:</strong> In FY23, a &minus;26.6% revenue drop flipped OP to &minus;₩7.73T and burned &minus;₩9.47T FCF over two years. Capitalizing ₩42.71T+ of new fab commitments permanently elevates future depreciation above today&rsquo;s ₩15.65T LTM run-rate.</li><li><strong>Conceded Transience:</strong> SALP itself classifies memory as a <em>&ldquo;commodity&rdquo;</em> <strong>&ldquo;abbreviated DCF&rdquo;</strong> play (F12) &mdash; betting cash arrives before 4-year fabs and margin mean-reversion collide (G4).</li></ol>',
+      visual: 'minisim',
+      deps: ['F1', 'F2', 'F3', 'F5', 'F6', 'F10', 'F11', 'F12', 'G4']
+    },
+    R5: {
+      id: 'R5', stage: 2, cat: 'reason', typeLabel: 'Graham Reasoning · Source Audit',
+      short: 'SALP Conflicts, Actions & Crowding', metric: '−90.7% Wt Cut / −65% Q3',
+      title: 'Interested-Party Bias, Actions-vs.-Words Contradiction & Reflexive Drawdown',
+      kpis: [{ k: 'Rel. Weight Cut', v: '−90.7% (41.9→3.9)' }, { k: 'Jun ’24 → L5', v: '2 Reversals' }, { k: 'July L/S Loss', v: '−67% Net' }],
+      formula: 'SALP Book Weight Cut (Fig. 46): (3.9% − 41.9%) / 41.9% = −90.7% relative (−38.0 pp)\nBuyback Paradox Check: 50% of Dec 8 MCap = ₩448.8T vs. ₩49.44T remaining distributable profit limit (Oct 28)\nJuly Crowding Proof: Short MU (−30%) vs. Long Hynix/Kioxia (−55%/−65%) → −65.0% Q3 net loss',
+      body: '<p>Applying Graham&rsquo;s skepticism of interested promoters to Letter 5 exposes five severe epistemic defects:</p><ol><li><strong>Conflicts:</strong> SALP brokered SK hynix&rsquo;s Anthropic introduction (where Leopold&rsquo;s wife is Chief of Staff), anchored July&rsquo;s peak ADR IPO, holds Kioxia as a top position, issues unaudited forecasts with no update duty, and faces an SEC July inquiry (F14).</li><li><strong>Actions vs. Prose:</strong> While Letter 5 pitches Hynix at &ldquo;~2&times; 2027E&rdquo;, SALP slashed its own public book weight by <strong>&minus;90.7%</strong> relative (41.9% &rarr; 3.9%, F13).</li><li><strong>Reversals:</strong> Dismissed HBM as &ldquo;easy to scale&rdquo; in June 2024 yet flagged CXMT HBM sampling; erased CXMT completely (0 mentions) in Nov 2026 (F15).</li><li><strong>Crowding &amp; Arithmetic:</strong> Its &minus;65% Q3 blowup refutes &ldquo;unloved&rdquo; positioning, while claiming Hynix can retire &gt;50% of shares by EOY27 ignores price elasticity and distributable-profit caps (F7, F10).</li></ol>',
+      visual: 'salp',
+      deps: ['F1', 'F7', 'F10', 'F12', 'F13', 'F14', 'F15']
+    },
+    R6: {
+      id: 'R6', stage: 2, cat: 'reason', typeLabel: 'Graham Reasoning · Evidentiary Gaps',
+      short: 'Unverified Moat, LTAs & Geopolitics', metric: '4 Unproven Pillars',
+      title: 'Core Structural-Moat Claims Collide with Primary-Filing Omissions & Risks',
+      kpis: [{ k: 'HBM Margin', v: 'Undisclosed (G1)' }, { k: 'LTA Floors', v: 'Unverified (G2)' }, { k: 'China Risk', v: '23.7% / 1-Yr Lic.' }],
+      body: '<p>Every structural pillar required to treat 75&ndash;80% margins as durable fails primary-filing verification:</p><ul><li><strong>Opaque Economics (G1, F9):</strong> Without HBM vs. conventional DRAM disaggregation, investors cannot verify how much profit comes from scarce HBM vs. cyclical DDR5/NAND spikes &mdash; and IDC&rsquo;s 2Q26 DRAM share dipped to 25.6% (vs. 34.8% FY25).</li><li><strong>LTA Contradiction (F11, G2):</strong> SALP&rsquo;s claim of &ldquo;price floors without ceilings&rdquo; is uncorroborated and directly in tension with 424B4 p. 24 (pricing determined at purchase; orders cancellable) and 3Q26 6-K trade-secret redactions.</li><li><strong>Supply &amp; Concentration Blind Spots (F9, F15, G3):</strong> Anonymized top-2 customers (24.87%) obscure look-through Nvidia/hyperscaler risk, while 2027&ndash;28 Samsung, Micron, and CXMT bit additions are omitted.</li><li><strong>Geopolitical Overhang (F9, G5):</strong> 23.7% of sales (₩56.1T) and ₩10.47T of fab assets sit in China under a 1-year 2026 U.S. BIS license with unverified 2027 renewal terms.</li></ul>',
+      visual: 'burden',
+      deps: ['F3', 'F9', 'F11', 'F15', 'G1', 'G2', 'G3', 'G5']
+    },
+    R7: {
+      id: 'R7', stage: 2, cat: 'reason', typeLabel: 'Graham Reasoning · Valuation Test',
+      short: 'Normalized Stress-Test & Floor Gap', metric: '₩431K TBV vs ₩1.27M',
+      title: 'Margin-of-Safety Stress Test: Normalized Earning Power vs. Quoted Prices',
+      kpis: [{ k: 'Mid-Cycle P/E', v: '18.0× (@ ₩160T/40%)' }, { k: 'TBV Floor Gap', v: '−66.0% (₩431K)' }, { k: 'SKHY Mid P/E', v: '23.3×' }],
+      formula: 'Mid-Cycle Stress (₩160T Rev × 40% OM × 0.78 tax) = ₩49.92T Core PAT  [still >3× FY20–25 avg OP]\n  • At Dec 8 KRX (₩897.6T): 17.98× Normalized P/E  |  At SKHY ADS (₩1,163.8T): 23.31×\n  • Fair Value @ 10× + Net Cash (₩96.3T) = ₩595.5T = ₩842,575/sh  (−33.7% below ₩1,270K)\nSevere Downcycle (₩80T Rev × 5% OM × 0.78) = ₩3.12T PAT → 288× P/E; Sole Floor = TBV ₩431K (−66%)\nSALP Bull Case (₩360T × 75% × 0.78 = ₩210.6T PAT) → 4.26× P/E (requires $1T AI labs & 75% wafers)',
+      body: '<p>Stress-testing SK hynix across full-cycle regimes pinpoints the exact margin-of-safety boundary. Even under an optimistic mid-cycle normalization (₩160T revenue at 40% operating margin &mdash; well above FY20&ndash;25 averages), KRX trades at <strong>18.0&times;</strong> normalized earnings and <strong>51% above</strong> a 10&times;-plus-net-cash intrinsic anchor (₩843K/sh), while Tangible Book sits 66% lower at ₩431K/sh and ₩42.71T of PPE commitments plus ~₩45.27T of near-term cash payouts draw on Sep 30 liquidity (F6).</p><p>Protecting principal at ₩1,270,000 therefore requires multi-year continuation of historically unprecedented margins (or SALP&rsquo;s $1T-lab / 75%-wafer abbreviated-DCF windfall). At $124.67 (₩1.65M/sh eq.), Nasdaq <code>SKHY</code> requires even steeper perfection and destroys margin of safety immediately.</p>',
+      visual: 'minisim',
+      deps: ['F1', 'F2', 'F3', 'F5', 'F6', 'F8', 'F11', 'F12', 'G4']
+    },
+
+    // STAGE 3: DERIVED CONCLUSIONS (4 NODES — DERIVED STRICTLY FROM STAGE 2)
+    C1: {
+      id: 'C1', stage: 3, cat: 'conclusion', typeLabel: 'Derived Conclusion · Verdict',
+      badge: 'VERDICT', short: 'Cyclical Speculation (KRX) / Avoid ADS', metric: '5.7× Peak · 76.7× Avg · +33% ADR',
+      title: 'Classification: Cyclical Speculation on KRX; Unjustified Premium on Nasdaq ADS',
+      kpis: [{ k: 'KRX 000660.KS', v: 'Cyclical Speculation' }, { k: 'Nasdaq SKHY', v: 'Avoid (+33% Toll)' }, { k: 'Derived From', v: 'R1, R2, R3, R4, R6, R7' }],
+      body: '<p>Unlike loss-making IPOs, SK hynix demonstrates real current earning power and balance-sheet liquidity. Nevertheless, under Benjamin Graham&rsquo;s strict definition, buying KRX common at <strong>₩1,270,000</strong> (5.74&times; peak LTM core earnings, <strong>76.69&times;</strong> 6-year average PAT, <strong>2.94&times;</strong> tangible book) remains a <strong>cyclical speculative operation</strong>, because safety of principal depends on historically unprecedented 75&ndash;80% margins persisting rather than proven full-cycle earning power or verified structural moat durability.</p><p>Buying Nasdaq ADS <code>SKHY</code> at a <strong>+29.7%&ndash;32.9% structural premium</strong> over Seoul for an identical equity claim is unambiguously speculative and violates Graham&rsquo;s Law of One Price.</p>',
+      visual: 'cycle',
+      deps: ['R1', 'R2', 'R3', 'R4', 'R6', 'R7']
+    },
+    C2: {
+      id: 'C2', stage: 3, cat: 'conclusion', typeLabel: 'Derived Conclusion · Margin',
+      badge: 'MARGIN OF SAFETY', short: 'Partial Asset Buffer, No Cycle Floor', metric: '20.1% Cash+Kioxia · ₩42.7T CapEx',
+      title: 'Balance-Sheet Resilience Exists, But Hard Margin of Safety Is Absent at 2.94× TBV',
+      kpis: [{ k: 'Solvency Buffer', v: 'Strong (₩96T Cash)' }, { k: 'Price Margin of Safety', v: 'Insufficient' }, { k: 'Derived From', v: 'R1, R2, R4, R7' }],
+      body: '<p>SK hynix&rsquo;s ₩96.33T net cash and ₩304.81T tangible equity provide meaningful solvency protection against an FY23-style downturn, distinguishing it from leveraged or cash-burning speculations.</p><p>However, at <strong>2.94&times; P/TBV</strong>, no hard Graham margin of safety protects quoted principal: nearly half the 20.1% liquidity cushion is restricted, cycle-correlated Kioxia stock; ₩42.71T in unrecognized PPE commitments and ₩45.27T in near-term cash payouts compete for cash; and fixed-fab operating leverage exposes earnings sharply if memory pricing and margins revert toward historical mid-cycle levels.</p>',
+      visual: 'minisim',
+      deps: ['R1', 'R2', 'R4', 'R7']
+    },
+    C3: {
+      id: 'C3', stage: 3, cat: 'conclusion', typeLabel: 'Derived Conclusion · SALP Audit',
+      badge: 'SALP AUDIT', short: 'OP Surge Confirmed; Pitch Unproven', metric: '41.9%→3.9% Wt · 0 CXMT Mentions',
+      title: 'Audit of Leopold’s Letter 5: Record Profits Verified; Moat & Floor Fail Proof',
+      kpis: [{ k: 'Verified', v: '$252B 3Q Ann. OP' }, { k: 'Unverified', v: 'LTA Floors / Moat' }, { k: 'Derived From', v: 'R2, R3, R4, R5, R6' }],
+      body: '<p>Primary filings confirm Letter 5&rsquo;s empirical headline that SK hynix&rsquo;s quarterly operating profit surged past a $200B+ annual run-rate ($252.4B in 3Q26). Yet Leopold&rsquo;s broader thesis fails Benjamin Graham&rsquo;s evidentiary standards:</p><ul><li>SALP writes as an interested broker and July ADR IPO cornerstone (near ₩2.24M/sh, omitting the +30%&ndash;33% Nasdaq ADR spread) that simultaneously slashed its own Hynix weight by &minus;90.7% relative (41.9% &rarr; 3.9%) and suffered a &minus;65% Q3 crowding unwind;</li><li>Its &ldquo;abbreviated DCF&rdquo; framing concedes commodity economics while omitting FCF conversion drag (54% of OP), CapEx/depreciation overhang, Kioxia accounting distortion, and China/CXMT supply risk;</li><li>Its &ldquo;price floors without ceilings&rdquo; LTA assertion contradicts filing disclaimers.</li></ul>',
+      visual: 'salp',
+      deps: ['R2', 'R3', 'R4', 'R5', 'R6']
+    },
+    C4: {
+      id: 'C4', stage: 3, cat: 'conclusion', typeLabel: 'Derived Conclusion · Action',
+      badge: 'STOPPING RULE', short: 'Withhold Until 5 Filing Gates Clear', metric: '5 Primary-Filing Gates Open',
+      title: 'Evidentiary Stopping Rule: Demand Deep Discount or Five Primary-Filing Proofs',
+      kpis: [{ k: 'Action', v: 'Withhold / Gate' }, { k: 'Open Gates', v: '5 Primary Filings' }, { k: 'Derived From', v: 'R1, R2, R3, R4, R6, R7' }],
+      body: '<p>Under Graham&rsquo;s burden-of-proof rule, an intelligent investor must refrain from classifying SK hynix as an investment at current quotations (and categorically avoid the +30%&ndash;33% Nasdaq ADS toll) unless either price falls steeply toward tangible book / normalized multi-year earning power, or primary filings clear <strong>five open gates</strong>:</p><ol><li>Standalone HBM vs. conventional DRAM margins &amp; volume split;</li><li>Binding HBM4 LTA price floors &amp; take-or-pay enforceability;</li><li>Look-through customer concentration &amp; 2027&ndash;28 Samsung/Micron/CXMT supply;</li><li>Normalized post-CapEx margins, depreciation load &amp; core FCF conversion;</li><li>Post-2026 U.S. BIS China license renewal, Kioxia lock-up &amp; Program B execution.</li></ol>',
+      visual: 'burden',
+      deps: ['R1', 'R2', 'R3', 'R4', 'R6', 'R7']
+    }
+  };
+
+  // Build reverse dependency index (feedsInto)
+  const FEEDS = {};
+  Object.values(NODES).forEach(n => {
+    (n.deps || []).forEach(parentId => {
+      if (!FEEDS[parentId]) FEEDS[parentId] = [];
+      FEEDS[parentId].push(n.id);
+    });
+  });
+
+  const FACT_IDS = ['F1','F2','F3','F4','F5','F6','F7','F8','F9','F10','F11','F12','F13','F14','F15','G1','G2','G3','G4','G5'];
+  const REASON_IDS = ['R1','R2','R3','R4','R5','R6','R7'];
+  const CONC_IDS = ['C1','C2','C3','C4'];
+
+  /* =====================================================================
+     2. RENDER COMPACT SPATIAL MAP NODES (Zero prose walls on landing!)
+     ===================================================================== */
+  const colFacts = document.getElementById('col-facts');
+  const colReasons = document.getElementById('col-reasons');
+  const colConcs = document.getElementById('col-conclusions');
+
+  FACT_IDS.forEach(id => {
+    const n = NODES[id];
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'map-node stage-fact';
+    btn.id = 'map-' + id;
+    btn.dataset.id = id;
+    btn.dataset.cat = n.cat;
+    btn.innerHTML =
+      '<div class="node-left">' +
+        '<span class="dot ' + n.cat + '"></span>' +
+        '<span class="node-id ' + n.cat + '">' + n.id + '</span>' +
+        '<span class="node-short">' + n.short + '</span>' +
+      '</div>' +
+      '<span class="node-metric">' + n.metric + '</span>';
+    colFacts.appendChild(btn);
+  });
+
+  REASON_IDS.forEach(id => {
+    const n = NODES[id];
+    const outCount = (FEEDS[id] || []).length;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'map-node stage-reason';
+    btn.id = 'map-' + id;
+    btn.dataset.id = id;
+    btn.dataset.cat = 'reason';
+    btn.innerHTML =
+      '<div class="r-top">' +
+        '<div class="node-left"><span class="dot reason"></span><span class="node-id reason">' + n.id + '</span></div>' +
+        '<span class="node-metric">' + n.metric + '</span>' +
+      '</div>' +
+      '<div class="r-title">' + n.short + '</div>' +
+      '<div class="r-foot"><span>' + n.deps.length + ' inputs &rarr; ' + outCount + ' conclusion' + (outCount > 1 ? 's' : '') + '</span><span>DRILL &rarr;</span></div>';
+    colReasons.appendChild(btn);
+  });
+
+  CONC_IDS.forEach(id => {
+    const n = NODES[id];
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'map-node stage-conclusion';
+    btn.id = 'map-' + id;
+    btn.dataset.id = id;
+    btn.dataset.cat = 'conclusion';
+    btn.innerHTML =
+      '<div class="c-top">' +
+        '<div class="node-left"><span class="dot conclusion"></span><span class="node-id conclusion">' + n.id + '</span></div>' +
+        '<span class="c-badge">' + n.badge + '</span>' +
+      '</div>' +
+      '<div>' +
+        '<div class="c-title">' + n.short + '</div>' +
+        '<div class="c-metric-line" style="margin-top:4px;">' + n.metric + '</div>' +
+      '</div>' +
+      '<div class="c-cta"><span>' + n.deps.length + ' Reasonings &middot; Inspect Chain</span><span class="c-arrow">&rarr;</span></div>';
+    colConcs.appendChild(btn);
+  });
+
+  /* =====================================================================
+     3. DYNAMIC SVG BEZIER WIRE ENGINE
+     ===================================================================== */
+  const stageEl = document.getElementById('graph-stage');
+  const wireSvg = document.getElementById('wire-layer');
+  let wireElements = [];
+
+  function computeEdges() {
+    const edges = [];
+    REASON_IDS.forEach(rId => {
+      NODES[rId].deps.forEach(fId => edges.push({ from: fId, to: rId, colorClass: 'active-' + NODES[fId].cat }));
+    });
+    CONC_IDS.forEach(cId => {
+      NODES[cId].deps.forEach(rId => edges.push({ from: rId, to: cId, colorClass: 'active-reason' }));
+    });
+    return edges;
+  }
+  const ALL_EDGES = computeEdges();
+
+  function drawWires() {
+    if (window.innerWidth <= 1120) {
+      wireSvg.innerHTML = '';
+      wireElements = [];
+      return;
+    }
+    const stageRect = stageEl.getBoundingClientRect();
+    if (!stageRect.width || !stageRect.height) return;
+
+    wireSvg.setAttribute('viewBox', '0 0 ' + stageRect.width + ' ' + stageRect.height);
+    wireSvg.innerHTML = '';
+    wireElements = [];
+
+    const ns = 'http://www.w3.org/2000/svg';
+    ALL_EDGES.forEach(edge => {
+      const a = document.getElementById('map-' + edge.from);
+      const b = document.getElementById('map-' + edge.to);
+      if (!a || !b || a.classList.contains('hidden-node') || b.classList.contains('hidden-node')) return;
+
+      const ra = a.getBoundingClientRect();
+      const rb = b.getBoundingClientRect();
+      const x1 = ra.right - stageRect.left;
+      const y1 = ra.top + ra.height / 2 - stageRect.top;
+      const x2 = rb.left - stageRect.left;
+      const y2 = rb.top + rb.height / 2 - stageRect.top;
+      const dx = (x2 - x1) * 0.52;
+      const d = 'M ' + x1.toFixed(1) + ' ' + y1.toFixed(1) +
+                ' C ' + (x1 + dx).toFixed(1) + ' ' + y1.toFixed(1) + ', ' +
+                (x2 - dx).toFixed(1) + ' ' + y2.toFixed(1) + ', ' +
+                x2.toFixed(1) + ' ' + y2.toFixed(1);
+
+      const path = document.createElementNS(ns, 'path');
+      path.setAttribute('d', d);
+      path.setAttribute('class', 'wire');
+      wireSvg.appendChild(path);
+      wireElements.push({ edge, path, d });
+    });
+
+    applyVisualHighlight();
+  }
+
+  /* =====================================================================
+     4. TRANSITIVE TRACE & DRILL-DOWN DRAWER CONTROLLER
+     ===================================================================== */
+  let selectedId = null;
+  let hoveredId = null;
+  let historyStack = [];
+
+  const drawer = document.getElementById('inspector-drawer');
+  const scrim = document.getElementById('drawer-scrim');
+  const drawerBody = document.getElementById('drawer-body');
+  const drawerPill = document.getElementById('drawer-pill');
+  const drawerBack = document.getElementById('drawer-back');
+  const dockStatus = document.getElementById('dock-status');
+  const dockReset = document.getElementById('dock-reset');
+
+  function getTransitiveSet(originId) {
+    const set = new Set([originId]);
+    const up = [originId];
+    while (up.length) {
+      const cur = up.shift();
+      (NODES[cur].deps || []).forEach(p => { if (!set.has(p)) { set.add(p); up.push(p); } });
+    }
+    const dn = [originId];
+    while (dn.length) {
+      const cur = dn.shift();
+      (FEEDS[cur] || []).forEach(c => { if (!set.has(c)) { set.add(c); dn.push(c); } });
+    }
+    return set;
+  }
+
+  function applyVisualHighlight() {
+    wireSvg.querySelectorAll('.wire-pulse').forEach(p => p.remove());
+    const ns = 'http://www.w3.org/2000/svg';
+
+    const focusId = selectedId;
+    const activeSet = focusId ? getTransitiveSet(focusId) : null;
+    const hoverSet = (!focusId && hoveredId) ? getTransitiveSet(hoveredId) : null;
+
+    document.querySelectorAll('.map-node').forEach(el => {
+      const id = el.dataset.id;
+      el.classList.remove('dimmed', 'in-chain', 'selected');
+      if (focusId) {
+        if (id === focusId) el.classList.add('selected');
+        else if (activeSet.has(id)) el.classList.add('in-chain');
+        else el.classList.add('dimmed');
+      } else if (hoverSet) {
+        if (hoverSet.has(id)) el.classList.add('in-chain');
+        else el.classList.add('dimmed');
+      }
+    });
+
+    wireElements.forEach(({ edge, path, d }) => {
+      path.setAttribute('class', 'wire');
+      if (focusId) {
+        if (activeSet.has(edge.from) && activeSet.has(edge.to)) {
+          path.classList.add(edge.colorClass);
+          const pulse = document.createElementNS(ns, 'path');
+          pulse.setAttribute('d', d);
+          pulse.setAttribute('class', 'wire-pulse');
+          wireSvg.appendChild(pulse);
+        } else {
+          path.classList.add('dimmed');
+        }
+      } else if (hoverSet) {
+        if (hoverSet.has(edge.from) && hoverSet.has(edge.to)) {
+          path.classList.add('hover-lit');
+        } else {
+          path.classList.add('dimmed');
+        }
+      }
+    });
+
+    document.querySelectorAll('.dock-btn[data-quick]').forEach(b => {
+      b.classList.toggle('active', b.dataset.quick === focusId);
+    });
+    if (focusId) {
+      const fCount = Array.from(activeSet).filter(x => x.startsWith('F') || x.startsWith('G')).length;
+      const rCount = Array.from(activeSet).filter(x => x.startsWith('R')).length;
+      const cCount = Array.from(activeSet).filter(x => x.startsWith('C')).length;
+      dockStatus.textContent = 'FOCUS ' + focusId + ' · ' + fCount + 'F → ' + rCount + 'R → ' + cCount + 'C';
+      dockReset.style.display = 'inline-block';
+    } else {
+      dockStatus.textContent = 'DRILL DOWN:';
+      dockReset.style.display = 'none';
+    }
+  }
+
+  function renderDrawerVisual(kind) {
+    if (!kind) return '';
+    if (kind === 'burden') {
+      return (
+        '<div class="drawer-visual">' +
+          '<div class="drawer-visual-title"><span>Balance-Sheet &amp; Filing-Gap Telemetry</span><span>F5 · F6 · F9 · G1–G5</span></div>' +
+          '<table class="spx-table">' +
+            '<tr><td>Sep 30 Net Cash (incl. Leases)</td><td class="pos">₩96.33T (10.7% MCap)</td></tr>' +
+            '<tr><td>LT Investments (Restricted Kioxia)</td><td class="solar">₩84.00T (9.4% MCap)</td></tr>' +
+            '<tr><td>Unrecognized PPE CapEx Commits</td><td class="warn">₩42.71T (6.4× YTD)</td></tr>' +
+            '<tr><td>Post-Sep 30 Cash Return Outlays</td><td class="warn">~₩45.27T (Div + BB)</td></tr>' +
+            '<tr><td>China Sales / Fab Assets (1-Yr BIS)</td><td class="warn">23.7% / ₩10.47T</td></tr>' +
+            '<tr><td>HBM Margin Split &amp; Binding LTA Floors</td><td class="warn">UNDISCLOSED (G1, G2)</td></tr>' +
+          '</table>' +
+        '</div>'
+      );
+    }
+    if (kind === 'minisim') {
+      return (
+        '<div class="drawer-visual">' +
+          '<div class="drawer-visual-title"><span>Live Mid-Cycle Margin Stress-Test</span><span>Rev = ₩160T · Tax 22%</span></div>' +
+          '<div class="mini-sim-row"><span>Normalized Operating Margin</span><strong id="ms-val" style="color:#7BB3FF;">40.0%</strong></div>' +
+          '<input id="ms-slider" type="range" min="-20" max="80" step="1" value="40">' +
+          '<div class="mini-sim-out">' +
+            '<div class="mini-box"><div class="k">Implied Core PAT</div><div class="v" id="ms-pat">₩49.9T</div></div>' +
+            '<div class="mini-box"><div class="k">KRX vs SKHY P/E</div><div class="v" id="ms-pe" style="color:var(--forecast);">18.0× / 23.3×</div></div>' +
+          '</div>' +
+          '<button class="spx-btn" id="ms-open-lab" style="width:100%;justify-content:center;margin-top:12px;" type="button">Open Full Arithmetic Lab &rarr;</button>' +
+        '</div>'
+      );
+    }
+    const titles = {
+      cycle: ['FY20–3Q26 Core PAT vs. 6-Yr Graham Avg', 'F2 · F3 · R1'],
+      kioxia: ['2026 Quarterly OP vs. Reported PAT Distortion', 'F4 · R2'],
+      alloc: ['2026 Share-Price Ladder: Book, KRX, SKHY & IPO', 'F1 · F7 · F8 · R3'],
+      salp: ['SALP Public Long Book Weight in SK hynix (Fig. 46)', 'F13 · R5 · C3']
+    };
+    const meta = titles[kind];
+    return (
+      '<div class="drawer-visual">' +
+        '<div class="drawer-visual-title"><span>' + meta[0] + '</span><span>' + meta[1] + '</span></div>' +
+        '<div id="drawer-plot" class="drawer-plot"></div>' +
+      '</div>'
+    );
+  }
+
+  const DARK_PLOT_FONT = { family: 'Roboto Mono, monospace', color: '#C8C8D4', size: 10.5 };
+  const PLOT_CFG = { displayModeBar: false, responsive: true };
+
+  function mountDrawerVisual(kind) {
+    if (kind === 'minisim') {
+      const sl = document.getElementById('ms-slider');
+      const vLbl = document.getElementById('ms-val');
+      const patEl = document.getElementById('ms-pat');
+      const peEl = document.getElementById('ms-pe');
+      const updateMini = () => {
+        const om = parseFloat(sl.value);
+        const pat = 160 * (om / 100) * 0.78;
+        vLbl.textContent = om.toFixed(0) + '%';
+        patEl.textContent = (pat < 0 ? '−₩' : '₩') + Math.abs(pat).toFixed(1) + 'T';
+        if (pat <= 0.5) {
+          peEl.textContent = 'N/M (Loss)';
+          peEl.style.color = '#FF7B88';
+        } else {
+          const peK = 897.63 / pat;
+          const peA = 1163.76 / pat;
+          peEl.textContent = (peK > 99 ? '>99×' : peK.toFixed(1) + '×') + ' / ' + (peA > 99 ? '>99×' : peA.toFixed(1) + '×');
+          peEl.style.color = peK <= 10 ? '#00C972' : (peK <= 16 ? '#FF944D' : '#FF7B88');
+        }
+      };
+      sl.addEventListener('input', updateMini);
+      updateMini();
+      document.getElementById('ms-open-lab').addEventListener('click', () => {
+        closeDrawer();
+        switchView('lab');
+      });
+      return;
+    }
+
+    const plotEl = document.getElementById('drawer-plot');
+    if (!plotEl) return;
+
+    if (kind === 'cycle') {
+      Plotly.newPlot(plotEl, [{
+        type: 'bar',
+        x: ['FY20', 'FY21', 'FY22', 'FY23', 'FY24', 'FY25', 'LTM', '3Q Ann'],
+        y: [3.9, 9.7, 5.3, -6.0, 18.3, 36.8, 156.5, 260.0],
+        marker: { color: ['#52525B', '#52525B', '#52525B', '#FF3B4E', '#3080FF', '#3080FF', '#00C972', '#FF640A'] },
+        text: ['3.9', '9.7', '5.3', '−6.0', '18.3', '36.8', '156.5', '260.0'],
+        textposition: 'outside',
+        textfont: { family: 'Roboto Mono, monospace', size: 9.5, color: '#F0F0FA' }
+      }], {
+        font: DARK_PLOT_FONT,
+        paper_bgcolor: 'rgba(0,0,0,0)',
+        plot_bgcolor: 'rgba(0,0,0,0)',
+        margin: { t: 22, r: 8, b: 32, l: 44 },
+        yaxis: { range: [-35, 305], tickprefix: '₩', ticksuffix: 'T', gridcolor: 'rgba(255,255,255,0.07)' },
+        shapes: [{ type: 'line', x0: -0.5, x1: 7.5, y0: 11.7, y1: 11.7, line: { color: '#00C972', width: 1.2, dash: 'dash' } }],
+        annotations: [{ x: 1.5, y: 11.7, ax: 0, ay: -54, xanchor: 'center', text: '6-Yr Avg ₩11.7T', showarrow: true, arrowcolor: '#00C972', arrowhead: 2, arrowsize: 0.7, arrowwidth: 1, font: { size: 9.5, color: '#00C972' } }]
+      }, PLOT_CFG);
+    } else if (kind === 'kioxia') {
+      Plotly.newPlot(plotEl, [
+        {
+          type: 'bar', name: 'Operating Profit',
+          x: ['1Q26', '2Q26', '3Q26'], y: [37.6, 60.5, 83.3],
+          marker: { color: '#3080FF' },
+          text: ['₩37.6T', '₩60.5T', '₩83.3T'], textposition: 'outside',
+          textfont: { size: 9.5, color: '#9BC5FF' }
+        },
+        {
+          type: 'bar', name: 'Reported PAT',
+          x: ['1Q26', '2Q26', '3Q26'], y: [40.3, 93.9, 39.8],
+          marker: { color: '#FF640A' },
+          text: ['₩40.3T', '₩93.9T', '₩39.8T'], textposition: 'outside',
+          textfont: { size: 9.5, color: '#FF944D' }
+        }
+      ], {
+        barmode: 'group',
+        font: DARK_PLOT_FONT,
+        paper_bgcolor: 'rgba(0,0,0,0)',
+        plot_bgcolor: 'rgba(0,0,0,0)',
+        margin: { t: 28, r: 8, b: 30, l: 42 },
+        legend: { orientation: 'h', y: 1.15, x: 0, font: { size: 10 } },
+        yaxis: { range: [0, 114], tickprefix: '₩', ticksuffix: 'T', gridcolor: 'rgba(255,255,255,0.07)' }
+      }, PLOT_CFG);
+    } else if (kind === 'alloc') {
+      Plotly.newPlot(plotEl, [{
+        type: 'bar',
+        x: ['TBV', 'Dec 8', 'SKHY', 'BB VWAP', 'Jul IPO', 'Jun Pk'],
+        y: [0.43, 1.27, 1.65, 1.69, 2.24, 2.92],
+        marker: { color: ['#00C972', '#3080FF', '#FF640A', '#FF3B4E', '#71717A', '#52525B'] },
+        text: ['₩0.43M', '₩1.27M', '₩1.65M', '₩1.69M', '₩2.24M', '₩2.92M'],
+        textposition: 'outside',
+        textfont: { family: 'Roboto Mono, monospace', size: 9.5, color: '#F0F0FA' }
+      }], {
+        font: DARK_PLOT_FONT,
+        paper_bgcolor: 'rgba(0,0,0,0)',
+        plot_bgcolor: 'rgba(0,0,0,0)',
+        margin: { t: 22, r: 8, b: 32, l: 44 },
+        yaxis: { range: [0, 3.45], tickprefix: '₩', ticksuffix: 'M', gridcolor: 'rgba(255,255,255,0.07)' },
+        shapes: [{ type: 'line', x0: -0.5, x1: 5.5, y0: 1.27, y1: 1.27, line: { color: '#3080FF', width: 1.2, dash: 'dash' } }]
+      }, PLOT_CFG);
+    } else if (kind === 'salp') {
+      Plotly.newPlot(plotEl, [{
+        type: 'bar',
+        x: ['May 25', 'Dec 25', 'Jun 26', 'Oct 26'],
+        y: [41.9, 24.5, 15.6, 3.9],
+        marker: { color: ['#00C972', '#3080FF', '#FF640A', '#FF3B4E'] },
+        text: ['41.9%', '24.5%', '15.6%', '3.9%'],
+        textposition: 'outside',
+        textfont: { family: 'Roboto Mono, monospace', size: 10.5, color: '#F0F0FA' }
+      }], {
+        font: DARK_PLOT_FONT,
+        paper_bgcolor: 'rgba(0,0,0,0)',
+        plot_bgcolor: 'rgba(0,0,0,0)',
+        margin: { t: 22, r: 10, b: 32, l: 42 },
+        yaxis: { range: [0, 52], ticksuffix: '%', gridcolor: 'rgba(255,255,255,0.07)' },
+        annotations: [{ x: 3, y: 12, text: '−90.7% rel. cut', showarrow: false, font: { size: 9.5, color: '#FF8C97' } }]
+      }, PLOT_CFG);
+    }
+  }
+
+  function openNode(id, pushHistory = true) {
+    if (selectedId && selectedId !== id && pushHistory) {
+      historyStack.push(selectedId);
+    }
+    if (NODES[id].stage === 1 && activeFilter !== 'all' && NODES[id].cat !== activeFilter) {
+      setFilter('all');
+    }
+
+    selectedId = id;
+    hoveredId = null;
+    const n = NODES[id];
+
+    drawerPill.className = 'drawer-type-pill ' + n.cat;
+    drawerPill.innerHTML = '<span class="dot ' + n.cat + '"></span>' + n.id + ' · ' + n.typeLabel;
+    drawerBack.classList.toggle('visible', historyStack.length > 0);
+
+    let html = '<h2 class="drawer-title">' + n.title + '</h2>';
+
+    if (n.kpis && n.kpis.length) {
+      html += '<div class="drawer-kpis">' + n.kpis.map(item =>
+        '<div class="drawer-kpi"><span>' + item.k + '</span>' + item.v + '</div>'
+      ).join('') + '</div>';
+    }
+
+    html += '<div class="drawer-prose">' + n.body + '</div>';
+
+    if (n.formula) {
+      html += '<pre class="drawer-formula">' + n.formula + '</pre>';
+    }
+
+    html += renderDrawerVisual(n.visual);
+
+    if (n.deps && n.deps.length) {
+      const upLabel = n.stage === 3 ? 'Derived Strictly From Reasonings' : 'Applied Strictly To Stage 1 Facts & Gaps';
+      html += '<div class="hop-section"><div class="hop-label">' + upLabel + ' (' + n.deps.length + ')</div><div class="hop-list">';
+      n.deps.forEach(depId => {
+        const d = NODES[depId];
+        html +=
+          '<button class="hop-chip" data-hop="' + d.id + '" type="button">' +
+            '<span class="hop-chip-left"><span class="dot ' + d.cat + '"></span><span class="node-id ' + d.cat + '">' + d.id + '</span><span class="hop-chip-text">' + d.short + '</span></span>' +
+            '<span class="node-metric">' + d.metric + ' &rarr;</span>' +
+          '</button>';
+      });
+      html += '</div></div>';
+    }
+
+    const outs = FEEDS[id] || [];
+    if (outs.length) {
+      const dnLabel = n.stage === 1 ? 'Feeds Into Graham Reasonings' : 'Drives Derived Conclusions';
+      html += '<div class="hop-section"><div class="hop-label">' + dnLabel + ' (' + outs.length + ')</div><div class="hop-list">';
+      outs.forEach(outId => {
+        const o = NODES[outId];
+        html +=
+          '<button class="hop-chip" data-hop="' + o.id + '" type="button">' +
+            '<span class="hop-chip-left"><span class="dot ' + o.cat + '"></span><span class="node-id ' + o.cat + '">' + o.id + '</span><span class="hop-chip-text">' + o.short + '</span></span>' +
+            '<span class="node-metric">Inspect &rarr;</span>' +
+          '</button>';
+      });
+      html += '</div></div>';
+    }
+
+    if (n.sourceText) {
+      html += '<div class="drawer-source">SOURCE: ' +
+        (n.sourceUrl ? '<a href="' + n.sourceUrl + '" target="_blank" rel="noopener">' + n.sourceText + ' &#8599;</a>' : n.sourceText) +
+      '</div>';
+    }
+
+    drawerBody.innerHTML = html;
+    drawerBody.scrollTop = 0;
+
+    drawerBody.querySelectorAll('[data-hop]').forEach(btn => {
+      btn.addEventListener('click', () => openNode(btn.dataset.hop, true));
+    });
+
+    drawer.classList.add('open');
+    scrim.classList.add('open');
+    dockEl.classList.add('drawer-shifted');
+    applyVisualHighlight();
+
+    if (n.visual) {
+      requestAnimationFrame(() => mountDrawerVisual(n.visual));
+    }
+  }
+
+  function closeDrawer() {
+    selectedId = null;
+    historyStack = [];
+    drawer.classList.remove('open');
+    scrim.classList.remove('open');
+    dockEl.classList.remove('drawer-shifted');
+    applyVisualHighlight();
+  }
+
+  document.querySelectorAll('.map-node').forEach(el => {
+    const id = el.dataset.id;
+    el.addEventListener('click', () => openNode(id, true));
+    el.addEventListener('mouseenter', () => {
+      if (!selectedId) { hoveredId = id; applyVisualHighlight(); }
+    });
+    el.addEventListener('mouseleave', () => {
+      if (!selectedId && hoveredId === id) { hoveredId = null; applyVisualHighlight(); }
+    });
+  });
+
+  document.getElementById('drawer-close').addEventListener('click', closeDrawer);
+  scrim.addEventListener('click', closeDrawer);
+  drawerBack.addEventListener('click', () => {
+    const prev = historyStack.pop();
+    if (prev) openNode(prev, false);
+  });
+  dockReset.addEventListener('click', closeDrawer);
+  document.querySelectorAll('.dock-btn[data-quick]').forEach(b => {
+    b.addEventListener('click', () => {
+      switchView('map');
+      openNode(b.dataset.quick, true);
+    });
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && selectedId) closeDrawer();
+  });
+
+  /* =====================================================================
+     5. STAGE 1 CATEGORY FILTER
+     ===================================================================== */
+  let activeFilter = 'all';
+  const filterBtns = document.querySelectorAll('.f-pill');
+
+  function setFilter(cat) {
+    activeFilter = cat;
+    filterBtns.forEach(b => b.classList.toggle('active', b.dataset.filter === cat));
+    FACT_IDS.forEach(id => {
+      const el = document.getElementById('map-' + id);
+      el.classList.toggle('hidden-node', cat !== 'all' && NODES[id].cat !== cat);
+    });
+    requestAnimationFrame(drawWires);
+  }
+  filterBtns.forEach(b => b.addEventListener('click', () => setFilter(b.dataset.filter)));
+
+  /* =====================================================================
+     6. TOP MODE TABS (LOGIC MAP / ARITHMETIC LAB / EVIDENTIARY GATE)
+     ===================================================================== */
+  const modeTabs = document.querySelectorAll('.mode-tab');
+  const panels = {
+    map: document.getElementById('view-map'),
+    lab: document.getElementById('view-lab'),
+    gate: document.getElementById('view-gate')
+  };
+  const dockEl = document.getElementById('floating-dock');
+  let labInitialized = false;
+
+  function switchView(viewName) {
+    modeTabs.forEach(t => {
+      const on = t.dataset.view === viewName;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    Object.keys(panels).forEach(k => panels[k].classList.toggle('active', k === viewName));
+    dockEl.style.display = (viewName === 'map') ? 'flex' : 'none';
+    if (viewName !== 'map' && selectedId) closeDrawer();
+    if (viewName === 'map') requestAnimationFrame(drawWires);
+    if (viewName === 'lab') {
+      if (!labInitialized) {
+        initLabCharts();
+        labInitialized = true;
+      } else {
+        updateLabSim();
+      }
+    }
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  modeTabs.forEach(t => t.addEventListener('click', () => switchView(t.dataset.view)));
+  document.getElementById('btn-back-to-map').addEventListener('click', () => switchView('map'));
+  document.getElementById('btn-gate-to-map').addEventListener('click', () => switchView('map'));
+
+  /* =====================================================================
+     7. ARITHMETIC LAB (Cycle Stress-Tester + Spine + ADR Parity)
+     ===================================================================== */
+  const SHARES_M = 706.799093; // Post-Nov 5 issued shares (millions)
+  const KRX_SPOT = 1270000;    // Dec 8, 2026 KRX close (KRW)
+  const KRX_MCAP = 897.634848; // KRW Trillions
+  const ADS_MCAP = 1163.757;   // KRW Trillions (@ $124.67 & ₩1,320.7/$)
+  const TBV_PER_SH = 431259;   // Sep 30 Tangible Book / share
+
+  const labRev = document.getElementById('lab-rev');
+  const labOm = document.getElementById('lab-om');
+  const labMult = document.getElementById('lab-mult');
+  const labPresets = document.querySelectorAll('.lab-preset');
+  const cushBtns = document.querySelectorAll('.cush-btn');
+  let activeCushionT = 96.33;
+
+  const PRESETS = {
+    peak:   { rev: 418, om: 79.7, mult: 6.0,  cush: 96.33 },
+    ltm:    { rev: 269, om: 74.5, mult: 8.0,  cush: 96.33 },
+    mid:    { rev: 160, om: 40.0, mult: 10.0, cush: 96.33 },
+    trough: { rev: 80,  om: 5.0,  mult: 10.0, cush: 96.33 },
+    salp:   { rev: 360, om: 75.0, mult: 8.0,  cush: 138.33 }
+  };
+
+  function setCushion(val) {
+    activeCushionT = parseFloat(val);
+    cushBtns.forEach(b => b.classList.toggle('active', Math.abs(parseFloat(b.dataset.cush) - activeCushionT) < 0.1));
+    document.getElementById('lv-cush').textContent = '+₩' + activeCushionT.toFixed(1) + 'T';
+  }
+
+  function formatKrwK(krw) {
+    if (krw >= 1000000) return '₩' + (krw / 1000000).toFixed(2) + 'M';
+    return '₩' + Math.round(krw / 1000).toLocaleString('en-US') + 'K';
+  }
+
+  function updateLabSim() {
+    const rev = parseFloat(labRev.value);
+    const om = parseFloat(labOm.value);
+    const mult = parseFloat(labMult.value);
+
+    document.getElementById('lv-rev').textContent = '₩' + rev.toFixed(0) + 'T';
+    document.getElementById('lv-om').textContent = om.toFixed(1) + '%';
+    document.getElementById('lv-mult').textContent = mult.toFixed(1) + '×';
+
+    const corePat = rev * (om / 100) * 0.78; // 22% statutory tax rate
+    const rawEquityValT = (corePat > 0 ? corePat * mult : 0) + activeCushionT;
+    const valPerSh = (rawEquityValT * 1e12) / (SHARES_M * 1e6);
+
+    const patEl = document.getElementById('lk-pat');
+    patEl.textContent = (corePat < 0 ? '−₩' : '₩') + Math.abs(corePat).toFixed(1) + 'T';
+    patEl.className = 'val ' + (corePat <= 0 ? 'neg' : '');
+
+    const peEl = document.getElementById('lk-pe');
+    if (corePat <= 0.5) {
+      peEl.textContent = 'KRX N/M (Loss) · ADS N/M';
+    } else {
+      const peK = KRX_MCAP / corePat;
+      const peA = ADS_MCAP / corePat;
+      peEl.textContent = 'KRX ' + (peK > 150 ? '>150×' : peK.toFixed(1) + '×') + ' · ADS ' + (peA > 150 ? '>150×' : peA.toFixed(1) + '×');
+    }
+
+    document.getElementById('lk-val').textContent = formatKrwK(valPerSh);
+    document.getElementById('lk-floor').textContent = 'TBV ₩431K · Dec 8 KRX ₩1.27M';
+
+    // Margin of Safety = (Intrinsic - Price) / Intrinsic; if Intrinsic <= Price, show % downside/overvaluation cleanly
+    const mosEl = document.getElementById('lk-mos');
+    const mosSub = document.getElementById('lk-mos-sub');
+    if (valPerSh <= 0) {
+      mosEl.textContent = 'NEGATIVE';
+      mosEl.className = 'val neg';
+      mosSub.textContent = 'Zero earnings floor; TBV ₩431K';
+    } else {
+      const mosPct = ((valPerSh - KRX_SPOT) / valPerSh) * 100;
+      const premPct = ((KRX_SPOT / valPerSh) - 1) * 100;
+      if (mosPct >= 25) {
+        mosEl.textContent = '+' + mosPct.toFixed(1) + '%';
+        mosEl.className = 'val pos';
+        mosSub.textContent = 'Discount to modeled intrinsic value';
+      } else if (mosPct >= 0) {
+        mosEl.textContent = '+' + mosPct.toFixed(1) + '%';
+        mosEl.className = 'val solar';
+        mosSub.textContent = 'Narrow buffer (<25% Graham hurdle)';
+      } else {
+        mosEl.textContent = '−' + premPct.toFixed(1) + '%';
+        mosEl.className = 'val neg';
+        mosSub.textContent = 'KRX trades +' + premPct.toFixed(0) + '% above modeled value';
+      }
+    }
+
+    // Build sensitivity curve: Implied Value per Share (₩M) across Operating Margin (-20% to +85%)
+    const xs = [], ys = [];
+    for (let m = -20; m <= 85; m += 2.5) {
+      xs.push(m);
+      const p = rev * (m / 100) * 0.78;
+      const eqT = (p > 0 ? p * mult : 0) + activeCushionT;
+      ys.push((eqT * 1e6) / SHARES_M / 1e6); // KRW millions per share
+    }
+    const selY = valPerSh / 1e6;
+    const yMax = Math.max(3.4, Math.ceil((Math.max(selY, 2.95) + 0.45) * 2) / 2);
+
+    Plotly.react('lab-chart-cycle', [
+      {
+        x: xs, y: ys, mode: 'lines',
+        name: 'Implied Value/Sh (₩' + rev + 'T × ' + mult.toFixed(1) + '× + Cushion)',
+        line: { color: '#3080FF', width: 2.8 }
+      },
+      {
+        x: [om], y: [selY], mode: 'markers+text', name: 'Selected Regime',
+        text: [' ' + formatKrwK(valPerSh)], textposition: 'top left',
+        textfont: { family: 'Roboto Mono, monospace', size: 11.5, color: '#FFFFFF' },
+        marker: { color: '#FF3B4E', size: 10, line: { color: '#FFFFFF', width: 1.5 } }
+      }
+    ], {
+      font: DARK_PLOT_FONT,
+      paper_bgcolor: '#121212',
+      plot_bgcolor: '#121212',
+      margin: { t: 28, r: 16, b: 46, l: 54 },
+      legend: { orientation: 'h', y: 1.14, x: 0, font: { size: 10.8 } },
+      xaxis: { title: 'Normalized Operating Margin (%)', range: [-24, 88], dtick: 15, ticksuffix: '%', gridcolor: 'rgba(255,255,255,0.06)', zerolinecolor: 'rgba(255,255,255,0.16)' },
+      yaxis: { title: 'Implied Share Value (₩M)', range: [0, yMax], tickprefix: '₩', ticksuffix: 'M', gridcolor: 'rgba(255,255,255,0.06)' },
+      shapes: [
+        { type: 'line', x0: -24, x1: 88, y0: 1.27, y1: 1.27, line: { color: '#00C972', width: 1.5, dash: 'dash' } },
+        { type: 'line', x0: -24, x1: 88, y0: 1.647, y1: 1.647, line: { color: '#FF640A', width: 1.3, dash: 'dash' } },
+        { type: 'line', x0: -24, x1: 88, y0: 0.431, y1: 0.431, line: { color: 'rgba(240,240,250,0.35)', width: 1.2, dash: 'dot' } },
+        { type: 'line', x0: 27.6, x1: 27.6, y0: 0, y1: yMax, line: { color: 'rgba(255,255,255,0.18)', width: 1.1, dash: 'dot' } }
+      ],
+      annotations: [
+        { x: -22, y: 1.31, xanchor: 'left', yanchor: 'bottom', text: 'Dec 8 KRX Close ₩1.27M', showarrow: false, font: { size: 9.8, color: '#00C972' } },
+        { x: -22, y: 1.69, xanchor: 'left', yanchor: 'bottom', text: 'Nasdaq SKHY Eq. ₩1.65M (+29.7%)', showarrow: false, font: { size: 9.8, color: '#FF944D' } },
+        { x: -22, y: 0.46, xanchor: 'left', yanchor: 'bottom', text: 'Tangible Book Floor ₩0.43M', showarrow: false, font: { size: 9.5, color: 'rgba(240,240,250,0.55)' } },
+        { x: 28.5, y: yMax * 0.93, xanchor: 'left', text: '6-Yr Avg OM (27.6%)', showarrow: false, font: { size: 9.5, color: 'rgba(240,240,250,0.48)' } }
+      ]
+    }, PLOT_CFG);
+  }
+
+  function updateParityCalc() {
+    const krx = Math.max(1000, parseFloat(document.getElementById('par-krx').value) || 1270000);
+    const ads = Math.max(0.1, parseFloat(document.getElementById('par-ads').value) || 124.67);
+    const fx = Math.max(100, parseFloat(document.getElementById('par-fx').value) || 1320.7);
+
+    const adsEqKrw = ads * 10 * fx;
+    const krxEqUsd = (krx / fx) / 10;
+    const premPct = ((adsEqKrw / krx) - 1) * 100;
+    const spreadKrw = adsEqKrw - krx;
+    const spreadUsd = ads - krxEqUsd;
+
+    const mcapKrxT = (krx * SHARES_M) / 1e6;
+    const mcapAdsT = (adsEqKrw * SHARES_M) / 1e6;
+    const peKrx = mcapKrxT / 156.5119;
+    const peAds = mcapAdsT / 156.5119;
+    const pbKrx = mcapKrxT / 309.0876;
+    const pbAds = mcapAdsT / 309.0876;
+
+    document.getElementById('pk-eq').textContent = '₩' + Math.round(adsEqKrw).toLocaleString('en-US');
+    document.getElementById('pk-usd').textContent = 'KRX Equivalent = $' + krxEqUsd.toFixed(2) + ' / ADS';
+
+    const premEl = document.getElementById('pk-prem');
+    premEl.textContent = (premPct >= 0 ? '+' : '−') + Math.abs(premPct).toFixed(2) + '%';
+    premEl.className = 'val ' + (premPct > 15 ? 'neg' : (premPct > 2 ? 'solar' : 'pos'));
+
+    document.getElementById('pk-spread').textContent =
+      (spreadKrw >= 0 ? '+₩' : '−₩') + Math.round(Math.abs(spreadKrw)).toLocaleString('en-US') +
+      '/sh (' + (spreadUsd >= 0 ? '+$' : '−$') + Math.abs(spreadUsd).toFixed(2) + '/ADS)';
+
+    document.getElementById('pk-mult').textContent = peKrx.toFixed(2) + '× vs ' + peAds.toFixed(2) + '×';
+    document.getElementById('pk-pb').textContent = 'P/B: KRX ' + pbKrx.toFixed(2) + '× vs SKHY ' + pbAds.toFixed(2) + '×';
+  }
+
+  function initLabCharts() {
+    updateLabSim();
+    updateParityCalc();
+
+    // Chart A: Multi-Year Earning Power (Core PAT vs Reported PAT + 6-Yr Avg)
+    Plotly.newPlot('lab-chart-spine', [
+      {
+        type: 'bar', name: 'Core PAT (OP × 0.78)',
+        x: ['FY20', 'FY21', 'FY22', 'FY23', 'FY24', 'FY25', 'LTM', '3Q26 Ann'],
+        y: [3.91, 9.68, 5.31, -6.03, 18.30, 36.82, 156.51, 260.00],
+        marker: { color: '#3080FF' }
+      },
+      {
+        type: 'bar', name: 'Reported PAT (incl. Kioxia/FX)',
+        x: ['FY20', 'FY21', 'FY22', 'FY23', 'FY24', 'FY25', 'LTM', '3Q26 Ann'],
+        y: [4.76, 9.62, 2.24, -9.14, 19.80, 42.95, 189.29, 159.10],
+        marker: { color: '#FF640A' }
+      }
+    ], {
+      barmode: 'group',
+      font: DARK_PLOT_FONT,
+      paper_bgcolor: '#121212',
+      plot_bgcolor: '#121212',
+      margin: { t: 30, r: 12, b: 40, l: 50 },
+      legend: { orientation: 'h', y: 1.13, x: 0, font: { size: 10.5 } },
+      yaxis: { range: [-34, 285], tickprefix: '₩', ticksuffix: 'T', gridcolor: 'rgba(255,255,255,0.06)', zerolinecolor: 'rgba(255,255,255,0.18)' },
+      shapes: [{ type: 'line', x0: -0.5, x1: 7.5, y0: 11.70, y1: 11.70, line: { color: '#00C972', width: 1.5, dash: 'dash' } }],
+      annotations: [
+        { x: 1.8, y: 11.70, ax: 0, ay: -58, xanchor: 'center', text: 'FY20–25 6-Yr Avg PAT: ₩11.70T (76.7×)', showarrow: true, arrowcolor: '#00C972', arrowhead: 2, arrowsize: 0.7, arrowwidth: 1, font: { size: 9.8, color: '#00C972' } },
+        { x: 3, y: -23, text: 'FY23 −₩9.1T', showarrow: false, font: { size: 9.5, color: '#FF8C97' } }
+      ]
+    }, PLOT_CFG);
+
+    // Chart B: Price Ladder & Capital Allocation
+    Plotly.newPlot('lab-chart-parity', [{
+      type: 'bar',
+      x: ['Tangible<br>Book', '52w<br>Low', 'Dec 8<br>KRX', 'SKHY ADS<br>Eq.', 'Aug BB<br>VWAP', 'Jul IPO<br>Eq.', 'Jun 22<br>Peak'],
+      y: [0.431, 0.501, 1.270, 1.647, 1.688, 2.242, 2.919],
+      marker: { color: ['#00C972', '#52525B', '#3080FF', '#FF640A', '#FF3B4E', '#71717A', '#3F3F46'] },
+      text: ['₩431K', '₩501K', '₩1.27M', '₩1.65M<br>+29.7%', '₩1.69M<br>−24.8%', '₩2.24M<br>+₩39T', '₩2.92M'],
+      textposition: 'outside',
+      textfont: { family: 'Roboto Mono, monospace', size: 9.8, color: '#F0F0FA' }
+    }], {
+      font: DARK_PLOT_FONT,
+      paper_bgcolor: '#121212',
+      plot_bgcolor: '#121212',
+      margin: { t: 28, r: 10, b: 48, l: 48 },
+      yaxis: { range: [0, 3.48], tickprefix: '₩', ticksuffix: 'M', gridcolor: 'rgba(255,255,255,0.06)' },
+      shapes: [{ type: 'line', x0: -0.5, x1: 6.5, y0: 1.27, y1: 1.27, line: { color: '#3080FF', width: 1.3, dash: 'dash' } }]
+    }, PLOT_CFG);
+  }
+
+  labPresets.forEach(btn => {
+    btn.addEventListener('click', () => {
+      labPresets.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const pr = PRESETS[btn.dataset.preset];
+      labRev.value = pr.rev;
+      labOm.value = pr.om;
+      labMult.value = pr.mult;
+      setCushion(pr.cush);
+      updateLabSim();
+    });
+  });
+
+  cushBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      labPresets.forEach(b => b.classList.remove('active'));
+      setCushion(btn.dataset.cush);
+      updateLabSim();
+    });
+  });
+
+  [labRev, labOm, labMult].forEach(el => el.addEventListener('input', () => {
+    labPresets.forEach(b => b.classList.remove('active'));
+    updateLabSim();
+  }));
+
+  ['par-krx', 'par-ads', 'par-fx'].forEach(id => {
+    document.getElementById(id).addEventListener('input', updateParityCalc);
+  });
+
+  /* =====================================================================
+     8. EVIDENTIARY GATE CHECKLIST (5 PRIMARY-FILING GATES)
+     ===================================================================== */
+  const gateChecks = document.querySelectorAll('#gate-list input[type="checkbox"]');
+  const gateBanner = document.getElementById('gate-banner');
+  gateChecks.forEach(cb => {
+    cb.addEventListener('change', () => {
+      let n = 0;
+      gateChecks.forEach(c => {
+        const row = c.closest('.gate-row');
+        row.classList.toggle('verified', c.checked);
+        row.querySelector('.gate-status-badge').textContent = c.checked ? 'VERIFIED' : 'UNVERIFIED';
+        if (c.checked) n++;
+      });
+      if (n === 0) {
+        gateBanner.textContent = '0 / 5 PRIMARY-FILING GATES VERIFIED — VERDICT: CYCLICAL SPECULATION (KRX) / AVOID +33% ADR TOLL (C1, C4)';
+      } else if (n < 5) {
+        gateBanner.textContent = n + ' / 5 PRIMARY-FILING GATES VERIFIED — EVIDENTIARY RECORD STILL INCOMPLETE; RETAIN CYCLICAL SPECULATION STATUS';
+      } else {
+        gateBanner.textContent = '5 / 5 PRIMARY-FILING GATES VERIFIED — ELIGIBLE TO RE-UNDERWRITE NORMALIZED EARNING POWER & TEST GRAHAM MARGIN OF SAFETY (KRX ONLY)';
+      }
+    });
+  });
+
+  /* =====================================================================
+     9. INIT & RESIZE OBSERVER FOR PIXEL-EXACT WIRES
+     ===================================================================== */
+  const ro = new ResizeObserver(() => requestAnimationFrame(drawWires));
+  ro.observe(stageEl);
+  window.addEventListener('resize', () => requestAnimationFrame(drawWires));
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => requestAnimationFrame(drawWires));
+  }
+  requestAnimationFrame(drawWires);
+
+  function applyInitialHash() {
+    const h = (window.location.hash || '').replace('#', '').trim();
+    if (!h) return;
+    if (h === 'lab' || h === 'gate') {
+      switchView(h);
+    } else if (NODES[h]) {
+      setTimeout(() => { drawWires(); openNode(h, false); }, 120);
+    }
+  }
+  applyInitialHash();
+})();
+</script>
+</body>
+</html>
