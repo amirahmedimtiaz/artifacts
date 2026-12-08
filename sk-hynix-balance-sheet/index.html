@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SK hynix (000660.KS) — Q3 2026 Balance Sheet Architecture</title>
+<title>SK hynix (000660.KS) — 2000–2026 Balance Sheet Architecture</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
 <style>
@@ -42,7 +42,6 @@
     overflow-x: hidden;
   }
 
-  /* Dot-grid obsidian canvas */
   .dot-grid {
     background-color: var(--void);
     background-image: radial-gradient(rgba(240, 240, 250, 0.09) 1px, transparent 1px);
@@ -56,7 +55,7 @@
     z-index: 40;
     height: 60px;
     padding: 0 24px;
-    background: rgba(10, 10, 10, 0.82);
+    background: rgba(10, 10, 10, 0.84);
     backdrop-filter: blur(20px) saturate(160%);
     border-bottom: 1px solid var(--border-subtle);
     display: flex;
@@ -79,14 +78,10 @@
     color: var(--ink-100);
     white-space: nowrap;
   }
-  .brand-sep {
-    color: var(--ink-44);
-    font-family: 'Roboto Mono', monospace;
-    font-size: 12px;
-  }
+  .brand-sep { color: var(--ink-44); font-family: 'Roboto Mono', monospace; font-size: 12px; }
   .brand-sub {
     font-family: 'Roboto Mono', monospace;
-    font-size: 12px;
+    font-size: 11.5px;
     color: var(--ink-60);
     white-space: nowrap;
     overflow: hidden;
@@ -95,7 +90,7 @@
   .nav-tabs {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 22px;
     height: 100%;
   }
   .nav-tab {
@@ -115,7 +110,7 @@
     transition: opacity 0.2s var(--ease-std);
     white-space: nowrap;
   }
-  .nav-tab:hover { opacity: 0.8; }
+  .nav-tab:hover { opacity: 0.82; }
   .nav-tab.active { opacity: 1; }
   .nav-tab.active::after {
     content: '';
@@ -131,6 +126,7 @@
     border-radius: 999px;
     padding: 2px;
     gap: 2px;
+    flex-shrink: 0;
   }
   .unit-btn {
     background: transparent;
@@ -144,11 +140,7 @@
     cursor: pointer;
     transition: all 0.18s var(--ease-std);
   }
-  .unit-btn.active {
-    background: #FFFFFF;
-    color: #0A0A0A;
-    font-weight: 700;
-  }
+  .unit-btn.active { background: #FFFFFF; color: #0A0A0A; font-weight: 700; }
 
   /* Compact Hero Strip */
   .hero-strip {
@@ -163,16 +155,13 @@
   }
   .headline {
     margin: 0;
-    font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+    font-size: clamp(1.3rem, 2.1vw, 1.8rem);
     font-weight: 500;
     letter-spacing: -0.03em;
     line-height: 1.2;
     color: #FFFFFF;
   }
-  .headline span {
-    color: var(--ink-60);
-    font-weight: 400;
-  }
+  .headline span { color: var(--ink-60); font-weight: 400; }
   .telemetry-strip {
     display: flex;
     flex-wrap: wrap;
@@ -181,11 +170,7 @@
     font-size: 12px;
     font-variant-numeric: tabular-nums;
   }
-  .tele-item {
-    display: flex;
-    align-items: baseline;
-    gap: 6px;
-  }
+  .tele-item { display: flex; align-items: baseline; gap: 6px; }
   .tele-k { color: var(--ink-44); text-transform: uppercase; font-size: 10px; letter-spacing: 0.06em; }
   .tele-v { color: var(--ink-100); font-weight: 600; }
   .tele-v.emp { color: var(--accent-empirical); }
@@ -254,25 +239,16 @@
     text-transform: uppercase;
     color: var(--ink-80);
   }
-  .col-count {
-    font-family: 'Roboto Mono', monospace;
-    font-size: 11px;
-    color: var(--ink-44);
-  }
+  .col-count { font-family: 'Roboto Mono', monospace; font-size: 11px; color: var(--ink-44); }
 
-  .filter-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 12px;
-  }
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
   .filter-btn {
     background: var(--bg-l1);
     border: 1px solid var(--border-subtle);
     color: var(--ink-60);
     font-family: 'Roboto Mono', monospace;
     font-size: 11px;
-    padding: 4px 9px;
+    padding: 5px 10px;
     border-radius: 6px;
     cursor: pointer;
     transition: all 0.18s var(--ease-std);
@@ -285,13 +261,8 @@
     font-weight: 600;
   }
 
-  .node-stack {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
+  .node-stack { display: flex; flex-direction: column; gap: 10px; }
 
-  /* Compact Telemetry Node */
   .node {
     position: relative;
     background: var(--bg-l2);
@@ -308,29 +279,13 @@
     color: inherit;
     transition: transform 0.18s var(--ease-std), background 0.18s var(--ease-std), border-color 0.18s var(--ease-std), opacity 0.18s var(--ease-std);
   }
-  .node:hover {
-    background: var(--bg-l3);
-    border-color: var(--border-strong);
-    transform: translateY(-1px);
-  }
-  .node:focus-visible {
-    outline: 2px solid var(--accent-reason);
-    outline-offset: 2px;
-  }
+  .node:hover { background: var(--bg-l3); border-color: var(--border-strong); transform: translateY(-1px); }
+  .node:focus-visible { outline: 2px solid var(--accent-reason); outline-offset: 2px; }
   .node.dimmed { opacity: 0.18; }
-  .node.selected {
-    background: var(--bg-l3);
-    border-color: #FFFFFF;
-    box-shadow: 0 0 0 1px rgba(255,255,255,0.22);
-  }
+  .node.selected { background: var(--bg-l3); border-color: #FFFFFF; box-shadow: 0 0 0 1px rgba(255,255,255,0.22); }
   .node.hidden-node { display: none; }
 
-  .node-left {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-width: 0;
-  }
+  .node-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
   .badge {
     font-family: 'Roboto Mono', monospace;
     font-size: 11px;
@@ -387,11 +342,7 @@
     transition: transform 0.36s var(--ease-spring), opacity 0.24s var(--ease-std);
     max-width: calc(100vw - 32px);
   }
-  .hud-dock.visible {
-    transform: translateX(-50%) translateY(0);
-    opacity: 1;
-    pointer-events: auto;
-  }
+  .hud-dock.visible { transform: translateX(-50%) translateY(0); opacity: 1; pointer-events: auto; }
   .hud-trace {
     font-family: 'Roboto Mono', monospace;
     font-size: 12px;
@@ -415,16 +366,13 @@
     transition: background 0.35s var(--ease-sweep), color 0.35s var(--ease-sweep);
     flex-shrink: 0;
   }
-  .hud-clear:hover {
-    background: var(--ink-100);
-    color: var(--void);
-  }
+  .hud-clear:hover { background: var(--ink-100); color: var(--void); }
 
   /* Inspector Drawer */
   .drawer-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.45);
+    background: rgba(0, 0, 0, 0.48);
     z-index: 48;
     opacity: 0;
     pointer-events: none;
@@ -437,7 +385,7 @@
     top: 0;
     right: 0;
     height: 100dvh;
-    width: min(520px, 100vw);
+    width: min(580px, 100vw);
     background: var(--bg-l1);
     border-left: 1px solid var(--border-default);
     z-index: 50;
@@ -450,7 +398,7 @@
   .drawer.open { transform: translateX(0); }
 
   .drawer-head {
-    padding: 18px 22px;
+    padding: 16px 22px;
     border-bottom: 1px solid var(--border-subtle);
     display: flex;
     align-items: center;
@@ -458,11 +406,7 @@
     gap: 12px;
     background: var(--bg-base);
   }
-  .drawer-nav {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
+  .drawer-nav { display: flex; align-items: center; gap: 8px; }
   .icon-btn {
     background: var(--bg-l2);
     border: 1px solid var(--border-default);
@@ -477,11 +421,7 @@
   .icon-btn:hover:not(:disabled) { background: var(--ink-100); color: var(--void); border-color: var(--ink-100); }
   .icon-btn:disabled { opacity: 0.3; cursor: not-allowed; }
 
-  .drawer-body {
-    padding: 22px;
-    overflow-y: auto;
-    flex: 1;
-  }
+  .drawer-body { padding: 22px; overflow-y: auto; flex: 1; }
   .drawer-kicker {
     font-family: 'Barlow', sans-serif;
     font-size: 11px;
@@ -491,28 +431,17 @@
     color: var(--ink-44);
     margin-bottom: 6px;
   }
-  .drawer-title {
-    margin: 0 0 8px;
-    font-size: 22px;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    color: #FFFFFF;
-  }
+  .drawer-title { margin: 0 0 8px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; color: #FFFFFF; }
   .drawer-metric-big {
     font-family: 'Roboto Mono', monospace;
     font-size: 26px;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
   }
-  .drawer-prose {
-    font-size: 14px;
-    line-height: 1.65;
-    color: var(--ink-80);
-    margin: 0 0 18px;
-  }
+  .drawer-prose { font-size: 13.5px; line-height: 1.62; color: var(--ink-80); margin: 0 0 18px; }
 
-  /* SpaceX Telemetry Table inside Drawer — Interactive Drill-Down Rows */
+  /* Interactive Telemetry Rows inside Drawer */
   .tele-table {
     width: 100%;
     border-collapse: collapse;
@@ -526,99 +455,146 @@
     cursor: pointer;
     transition: background 0.15s var(--ease-std);
   }
-  .tele-table tr.tele-row:hover {
-    background: rgba(255, 255, 255, 0.04);
-  }
-  .tele-table tr.tele-row td {
-    padding: 10px 4px;
-  }
+  .tele-table tr.tele-row:hover { background: rgba(255, 255, 255, 0.05); }
+  .tele-table tr.tele-row td { padding: 10px 4px; }
   .tele-table tr.tele-row td:first-child {
     color: var(--ink-80);
-    text-transform: uppercase;
-    font-size: 11px;
-    letter-spacing: 0.04em;
+    font-family: 'Inter', sans-serif;
+    font-size: 12.5px;
+    font-weight: 500;
   }
-  .tele-table tr.tele-row td:last-child {
-    text-align: right;
-    color: var(--ink-100);
-    font-weight: 600;
-  }
+  .tele-table tr.tele-row td:last-child { text-align: right; color: var(--ink-100); font-weight: 600; white-space: nowrap; }
   .tele-caret {
     display: inline-block;
     width: 14px;
     color: var(--ink-44);
     transition: transform 0.18s var(--ease-std);
   }
-  .tele-row.expanded .tele-caret {
-    transform: rotate(90deg);
-    color: var(--accent-reason);
-  }
-  .tele-note-row {
-    display: none;
-    background: var(--bg-base);
-    border-bottom: 1px solid var(--border-subtle);
-  }
-  .tele-note-row.open {
-    display: table-row;
-  }
+  .tele-row.expanded .tele-caret { transform: rotate(90deg); color: var(--accent-reason); }
+  .tele-note-row { display: none; background: var(--bg-base); border-bottom: 1px solid var(--border-subtle); }
+  .tele-note-row.open { display: table-row; }
   .tele-note-cell {
-    padding: 10px 12px 12px 20px !important;
+    padding: 12px 14px !important;
     font-family: 'Inter', sans-serif !important;
     font-size: 12.5px !important;
     line-height: 1.55 !important;
-    color: var(--ink-60) !important;
-    text-transform: none !important;
-    text-align: left !important;
-    font-weight: 400 !important;
-    white-space: normal !important;
-  }
-  .tele-note-ref {
-    display: inline-block;
-    font-family: 'Roboto Mono', monospace;
-    font-size: 10.5px;
-    color: var(--accent-reason);
-    margin-bottom: 4px;
-  }
-
-  /* Collapsible Statement Rows */
-  .stmt-table tr.sec {
-    cursor: pointer;
-    user-select: none;
-  }
-  .stmt-table tr.sec:hover td {
-    background: rgba(255, 255, 255, 0.08);
-  }
-  .stmt-table tr.item-row {
-    cursor: pointer;
-    transition: background 0.15s var(--ease-std);
-  }
-  .stmt-table tr.item-row:hover td {
-    background: rgba(255, 255, 255, 0.04);
-  }
-  .stmt-table tr.item-hidden {
-    display: none;
-  }
-  .stmt-note-row {
-    display: none;
-    background: var(--bg-base);
-  }
-  .stmt-note-row.open {
-    display: table-row;
-  }
-  .stmt-note-row td {
-    text-align: left !important;
-    font-family: 'Inter', sans-serif !important;
-    font-size: 12.5px !important;
     color: var(--ink-80) !important;
-    padding: 12px 16px 14px 28px !important;
+    text-align: left !important;
     white-space: normal !important;
-    line-height: 1.6;
     border-left: 2px solid var(--accent-reason);
   }
 
+  /* Rich Footnote Card (used in both Drawer sub-expansion & Full Statement) */
+  .fn-card { display: flex; flex-direction: column; gap: 10px; }
+  .fn-summary { font-size: 12.5px; line-height: 1.58; color: var(--ink-80); }
+  .fn-subtable {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 11.5px;
+    font-variant-numeric: tabular-nums;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .fn-subtable th {
+    text-align: right;
+    padding: 7px 10px !important;
+    background: rgba(255,255,255,0.04);
+    color: var(--ink-44) !important;
+    font-size: 10px !important;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid var(--border-default) !important;
+  }
+  .fn-subtable th:first-child { text-align: left; }
+  .fn-subtable td {
+    text-align: right;
+    padding: 7px 10px !important;
+    border-bottom: 1px solid var(--border-subtle) !important;
+    color: var(--ink-100) !important;
+    font-family: 'Roboto Mono', monospace !important;
+    font-size: 11.5px !important;
+    white-space: nowrap;
+  }
+  .fn-subtable td:first-child {
+    text-align: left;
+    font-family: 'Inter', sans-serif !important;
+    white-space: normal !important;
+    color: var(--ink-80) !important;
+    min-width: 180px;
+  }
+  .fn-subtable tr.memo-row td { color: var(--ink-60) !important; background: rgba(255, 100, 10, 0.04); }
+  .memo-tag {
+    display: inline-block;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 9.5px;
+    padding: 1px 5px;
+    border-radius: 3px;
+    margin-right: 5px;
+    color: var(--accent-forecast);
+    border: 1px solid rgba(255,100,10,0.35);
+    background: rgba(255,100,10,0.1);
+    text-transform: uppercase;
+  }
+  .fn-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 720px) { .fn-grid { grid-template-columns: 1fr; } }
+  .fn-box {
+    background: var(--bg-l1);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 9px 11px;
+  }
+  .fn-box-label {
+    font-family: 'Barlow', sans-serif;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .fn-box-label.drv { color: var(--accent-empirical); }
+  .fn-box-label.wat { color: var(--accent-forecast); }
+  .fn-box-text { font-size: 12px; line-height: 1.5; color: var(--ink-80); }
+  .fn-cite {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 10.5px;
+    color: var(--ink-44);
+    line-height: 1.45;
+  }
+  .supp-wrap {
+    background: rgba(48, 128, 255, 0.05);
+    border: 1px solid rgba(48, 128, 255, 0.20);
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+  .supp-title {
+    font-family: 'Barlow', sans-serif;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-reason);
+    margin-bottom: 6px;
+  }
+  .supp-kv {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 11px;
+  }
+  .supp-kv span b { color: var(--ink-100); }
+  .supp-kv span { color: var(--ink-60); }
+
   .drawer-chart {
     width: 100%;
-    height: 220px;
+    height: 230px;
     background: var(--bg-base);
     border: 1px solid var(--border-subtle);
     border-radius: 10px;
@@ -626,9 +602,7 @@
     overflow: hidden;
   }
 
-  .hop-section {
-    margin-bottom: 16px;
-  }
+  .hop-section { margin-bottom: 16px; }
   .hop-label {
     font-family: 'Barlow', sans-serif;
     font-size: 11px;
@@ -638,11 +612,7 @@
     color: var(--ink-44);
     margin-bottom: 8px;
   }
-  .hop-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
+  .hop-chips { display: flex; flex-wrap: wrap; gap: 6px; }
   .hop-chip {
     background: var(--bg-l2);
     border: 1px solid var(--border-default);
@@ -654,11 +624,7 @@
     cursor: pointer;
     transition: all 0.18s var(--ease-std);
   }
-  .hop-chip:hover {
-    border-color: #FFFFFF;
-    background: var(--bg-l3);
-  }
-
+  .hop-chip:hover { border-color: #FFFFFF; background: var(--bg-l3); }
   .source-box {
     margin-top: 18px;
     padding-top: 14px;
@@ -668,12 +634,8 @@
     color: var(--ink-44);
   }
 
-  /* Full Statement & Trajectory Views */
-  .panel-wrap {
-    max-width: 1320px;
-    margin: 0 auto;
-    padding: 16px 24px 64px;
-  }
+  /* Full Statement & History Lab */
+  .panel-wrap { max-width: 1360px; margin: 0 auto; padding: 16px 24px 64px; }
   .panel-card {
     background: var(--bg-l1);
     border: 1px solid var(--border-default);
@@ -689,12 +651,7 @@
     gap: 12px;
     margin-bottom: 16px;
   }
-  .panel-title {
-    margin: 0;
-    font-size: 17px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-  }
+  .panel-title { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
   .search-input {
     background: var(--bg-base);
     border: 1px solid var(--border-default);
@@ -706,11 +663,7 @@
     min-width: 240px;
   }
   .table-scroll { overflow-x: auto; }
-  .stmt-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 13px;
-  }
+  .stmt-table { width: 100%; border-collapse: collapse; font-size: 13px; }
   .stmt-table th {
     text-align: right;
     padding: 10px 12px;
@@ -731,11 +684,9 @@
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
-  .stmt-table td:first-child {
-    text-align: left;
-    font-family: 'Inter', sans-serif;
-    white-space: normal;
-  }
+  .stmt-table td:first-child { text-align: left; font-family: 'Inter', sans-serif; white-space: normal; }
+  .stmt-table tr.sec { cursor: pointer; user-select: none; }
+  .stmt-table tr.sec:hover td { background: rgba(255, 255, 255, 0.08); }
   .stmt-table tr.sec td {
     background: rgba(255, 255, 255, 0.04);
     color: var(--ink-80);
@@ -744,6 +695,21 @@
     font-size: 11.5px;
     letter-spacing: 0.09em;
     text-transform: uppercase;
+  }
+  .stmt-table tr.item-row { cursor: pointer; transition: background 0.15s var(--ease-std); }
+  .stmt-table tr.item-row:hover td { background: rgba(255, 255, 255, 0.04); }
+  .stmt-table tr.item-hidden { display: none; }
+  .stmt-note-row { display: none; background: var(--bg-base); }
+  .stmt-note-row.open { display: table-row; }
+  .stmt-note-row > td {
+    text-align: left !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 12.5px !important;
+    color: var(--ink-80) !important;
+    padding: 14px 18px 16px 28px !important;
+    white-space: normal !important;
+    line-height: 1.55;
+    border-left: 2px solid var(--accent-reason);
   }
   .stmt-table tr.sub td {
     background: rgba(255, 255, 255, 0.025);
@@ -762,17 +728,66 @@
   .neg { color: var(--accent-risk); }
   .neu { color: var(--ink-60); }
 
-  .lab-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 18px;
+  .lab-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
   }
-  @media (max-width: 900px) {
+  .lab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 20px; }
+  .lab-chart { width: 100%; height: 360px; }
+  @media (max-width: 960px) {
     .lab-grid { grid-template-columns: 1fr; }
     .topbar { padding: 0 14px; }
     .brand-sub, .brand-sep { display: none; }
   }
-  .lab-chart { width: 100%; height: 340px; }
+
+  /* Collapsible Era Cards & Annual Table */
+  .era-stack { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+  .era-card {
+    background: var(--bg-l1);
+    border: 1px solid var(--border-default);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .era-head {
+    width: 100%;
+    background: none;
+    border: none;
+    color: var(--ink-100);
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    cursor: pointer;
+    text-align: left;
+  }
+  .era-head:hover { background: rgba(255,255,255,0.03); }
+  .era-head-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .era-title { font-size: 14px; font-weight: 600; color: #FFFFFF; }
+  .era-metric { font-family: 'Roboto Mono', monospace; font-size: 12px; color: var(--ink-60); flex-shrink: 0; }
+  .era-body {
+    display: none;
+    padding: 0 18px 16px 42px;
+    font-size: 13px;
+    line-height: 1.62;
+    color: var(--ink-80);
+    border-top: 1px solid var(--border-subtle);
+    padding-top: 12px;
+  }
+  .era-card.open .era-body { display: block; }
+  .era-card.open .tele-caret { transform: rotate(90deg); color: var(--accent-reason); }
+
+  .src-link {
+    color: var(--accent-reason);
+    text-decoration: none;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 11px;
+  }
+  .src-link:hover { text-decoration: underline; }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; animation: none !important; }
@@ -785,12 +800,12 @@
   <div class="brand">
     <span class="brand-tag">SK HYNIX // 000660.KS</span>
     <span class="brand-sep">/</span>
-    <span class="brand-sub">Q3 2026 BALANCE SHEET MAP</span>
+    <span class="brand-sub">2000&ndash;2026 BALANCE SHEET ARCHITECTURE</span>
   </div>
   <nav class="nav-tabs" role="tablist">
     <button class="nav-tab active" data-view="map" role="tab">Spatial Map</button>
     <button class="nav-tab" data-view="statement" role="tab">Full Statement</button>
-    <button class="nav-tab" data-view="trajectory" role="tab">2020&ndash;2026 Lab</button>
+    <button class="nav-tab" data-view="trajectory" role="tab">2000&ndash;2026 History Lab</button>
   </nav>
   <div class="unit-pill" role="group" aria-label="Unit selector">
     <button class="unit-btn active" data-unit="KRW_T">₩T</button>
@@ -800,7 +815,7 @@
 </header>
 
 <section class="hero-strip">
-  <h1 class="headline">Consolidated Balance Sheet Architecture <span>&mdash; click any node to trace drivers &amp; drill down</span></h1>
+  <h1 class="headline">Consolidated Balance Sheet Architecture <span>&mdash; 26 years (29 periods) &amp; all 43 Q3&rsquo;26 footnote schedules</span></h1>
   <div class="telemetry-strip" id="heroTelemetry"></div>
 </section>
 
@@ -809,7 +824,6 @@
   <div class="map-shell" id="mapShell">
     <svg class="wire-layer" id="wireLayer" aria-hidden="true"></svg>
     <div class="columns">
-      <!-- STAGE 01 -->
       <div>
         <div class="col-header">
           <span class="col-title">Stage 01 // Balance Sheet Pillars</span>
@@ -824,7 +838,6 @@
         <div class="node-stack" id="col1"></div>
       </div>
 
-      <!-- STAGE 02 -->
       <div>
         <div class="col-header">
           <span class="col-title">Stage 02 // Structural Ratios &amp; Drivers</span>
@@ -833,7 +846,6 @@
         <div class="node-stack" id="col2" style="margin-top: 38px;"></div>
       </div>
 
-      <!-- STAGE 03 -->
       <div>
         <div class="col-header">
           <span class="col-title">Stage 03 // Owner Conclusions</span>
@@ -845,18 +857,18 @@
   </div>
 </main>
 
-<!-- VIEW 2: FULL STATEMENT -->
+<!-- VIEW 2: FULL STATEMENT (43 LINE ITEMS, COLLAPSED BY DEFAULT) -->
 <section id="view-statement" class="view">
   <div class="panel-wrap">
     <div class="panel-card">
       <div class="panel-head">
         <div>
-          <h2 class="panel-title">Consolidated Interim Statements of Financial Position</h2>
+          <h2 class="panel-title">Consolidated Interim Statements of Financial Position (43 Line Items)</h2>
           <div style="font-family:'Roboto Mono',monospace;font-size:11.5px;color:var(--ink-44);margin-top:4px;">
-            Sep 30, 2026 (Unaudited) vs. Dec 31, 2025 &bull; SEC Form 6-K (filed 2026-11-16) &bull; FX ₩1,342.18/USD
+            Sep 30, 2026 (Unaudited) vs. Dec 31, 2025 &bull; SEC Form 6-K (filed 2026-11-16) &bull; FX ₩1,358.40/USD (Note 29(3))
           </div>
         </div>
-        <input type="text" id="stmtSearch" class="search-input" placeholder="Filter line items...">
+        <input type="text" id="stmtSearch" class="search-input" placeholder="Search 43 line items...">
       </div>
       <div class="filter-bar" id="stmtFilters" style="margin-bottom:14px;">
         <button class="filter-btn active" data-cat="all">All</button>
@@ -870,7 +882,7 @@
         <table class="stmt-table">
           <thead>
             <tr>
-              <th>Line Item</th>
+              <th>Line Item (click section or item to drill down)</th>
               <th>Sep 30, 2026</th>
               <th>Dec 31, 2025</th>
               <th>YTD &Delta;</th>
@@ -885,28 +897,97 @@
   </div>
 </section>
 
-<!-- VIEW 3: 2020-2026 TRAJECTORY LAB -->
+<!-- VIEW 3: 2000-2026 HISTORY LAB -->
 <section id="view-trajectory" class="view">
   <div class="panel-wrap">
+    <div class="lab-controls">
+      <div class="filter-bar" id="eraFilters" style="margin-bottom:0;">
+        <button class="filter-btn active" data-era="all">All 2000&ndash;2026 (29 Periods)</button>
+        <button class="filter-btn" data-era="workout">Workout &amp; GFC 2000&ndash;2012</button>
+        <button class="filter-btn" data-era="sk">SK Era 2012&ndash;2022</button>
+        <button class="filter-btn" data-era="ai">AI Supercycle 2022&ndash;2026</button>
+      </div>
+      <div class="filter-bar" style="margin-bottom:0;">
+        <button class="filter-btn active" id="btnScaleLinear" data-scale="linear">Scale: Linear</button>
+        <button class="filter-btn" id="btnScaleLog" data-scale="log">Scale: Log (Assets/Equity)</button>
+      </div>
+    </div>
+
     <div class="panel-card">
       <div class="panel-head">
         <div>
-          <h2 class="panel-title">Multi-Year Deleveraging &amp; Net Cash Inflection (FY2020 &ndash; Q3 2026)</h2>
+          <h2 class="panel-title">26-Year Net Cash / (Debt), Cash &amp; ST Inv, and Total Debt Trajectory (FY2000 &ndash; Q3 2026)</h2>
           <div style="font-family:'Roboto Mono',monospace;font-size:11.5px;color:var(--ink-44);margin-top:4px;">
-            From ₩23.58T Net Debt at the FY2023 trough to ₩96.33T Net Cash in Q3 2026
+            From FY2000 Debt Peak (₩11.46T) &amp; FY2023 Net Debt Trough (&minus;₩23.58T) to Q3 2026 Net Cash Fortress (+₩96.33T) &bull; K-GAAP &rarr; K-IFRS at 2010/2011
           </div>
         </div>
       </div>
-      <div id="labHistoryChart" class="lab-chart"></div>
+      <div id="labNetCashChart" class="lab-chart"></div>
     </div>
+
     <div class="lab-grid">
       <div class="panel-card">
-        <h2 class="panel-title" style="margin-bottom:12px;">Asset Expansion Trajectory (FY23 &ndash; Q3&rsquo;26)</h2>
-        <div id="labStructChart" class="lab-chart"></div>
+        <div class="panel-head" style="margin-bottom:10px;">
+          <div>
+            <h2 class="panel-title">26-Year Total Assets &amp; Equity Compounding</h2>
+            <div style="font-family:'Roboto Mono',monospace;font-size:11px;color:var(--ink-44);margin-top:3px;">
+              FY2003 Equity Trough ₩2.85T &rarr; Q3&rsquo;26 ₩309.09T (108&times; equity expansion)
+            </div>
+          </div>
+        </div>
+        <div id="labCompoundingChart" class="lab-chart"></div>
       </div>
+
       <div class="panel-card">
-        <h2 class="panel-title" style="margin-bottom:12px;">Q3 2026 Asset Composition</h2>
-        <div id="labMixChart" class="lab-chart"></div>
+        <div class="panel-head" style="margin-bottom:10px;">
+          <div>
+            <h2 class="panel-title">Asset Mix &amp; Working Capital Evolution</h2>
+            <div style="font-family:'Roboto Mono',monospace;font-size:11px;color:var(--ink-44);margin-top:3px;">
+              Note: 2000&ndash;2012 LT Investments includes Associates/JVs; 2013&ndash;2026 separates them
+            </div>
+          </div>
+        </div>
+        <div id="labAssetMixChart" class="lab-chart"></div>
+      </div>
+    </div>
+
+    <div class="panel-card" style="padding:18px 22px;">
+      <div class="panel-head" style="margin-bottom:12px;">
+        <div>
+          <h2 class="panel-title">Five Structural Eras (2000 &ndash; 2026)</h2>
+          <div style="font-family:'Roboto Mono',monospace;font-size:11px;color:var(--ink-44);margin-top:3px;">Click any era card to expand primary balance-sheet milestones</div>
+        </div>
+      </div>
+      <div class="era-stack" id="eraMilestones" style="margin-bottom:0;"></div>
+    </div>
+
+    <div class="panel-card" style="padding:0;overflow:hidden;">
+      <button class="era-head" id="toggleHistTable" style="padding:16px 22px;">
+        <div class="era-head-left">
+          <span class="tele-caret" id="histTableCaret">&#9656;</span>
+          <span class="era-title">Verified Historical Consolidated Balance Sheet Table (FY2000 &ndash; Q3 2026 &bull; 29 Periods)</span>
+        </div>
+        <span class="era-metric" id="histTableHint">click to expand DART / IR / SEC source links</span>
+      </button>
+      <div id="histTableWrap" style="display:none;padding:0 22px 20px;">
+        <div class="table-scroll">
+          <table class="stmt-table">
+            <thead>
+              <tr>
+                <th>Period</th>
+                <th>Basis</th>
+                <th>Total Assets</th>
+                <th>Cash &amp; ST Inv</th>
+                <th>Total Debt</th>
+                <th>Net Cash / (Debt)</th>
+                <th>Total Equity</th>
+                <th>Retained Earnings</th>
+                <th>Primary Source</th>
+              </tr>
+            </thead>
+            <tbody id="histTableBody"></tbody>
+          </table>
+        </div>
       </div>
     </div>
   </div>
@@ -932,20 +1013,28 @@
 </aside>
 
 <script>
-const FX = 1342.18;
+const FX = 1358.40;
 let currentUnit = 'KRW_T';
 let stage1Filter = 'all';
 let stmtCat = 'all';
 let stmtQuery = '';
 let selectedId = null;
 let navHistory = [];
+let eraRange = 'all';
+let scaleMode = 'linear';
+
+const HIST_29 = [{"p": "FY00", "year": 2000, "std": "K-GAAP", "assets": 21282867, "ca": 3767853, "nca": 17515014, "cash": 316834, "recv": 1437461, "inv": 1734525, "ppe": 12045278, "ltInv": 943412, "assocJv": null, "intangibles": 3098843, "liab": 15728804, "cl": 11387084, "ncl": 4341720, "debt": 11460526, "eq": 5554063, "re": -2275545, "taxLiab": null, "era_note": "Peak leverage crisis following 1999 LG Semiconductor Big Deal absorption merger (which added W2,120.6B goodwill and W3,924.4B liabilities) and late-2000 dot-com/DRAM collapse. Total debt hit W11.46T with W7.93T due within 1 year (short-term borrowings W2,697B + current maturities of LT debt W5,231B), triggering severe liquidity crunch.", "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20010430000361", "lt_inv_includes_assoc": true}, {"p": "FY01", "year": 2001, "std": "K-GAAP", "assets": 14413341, "ca": 2259982, "nca": 12153358, "cash": 583769, "recv": 727520, "inv": 679299, "ppe": 8977476, "ltInv": 410738, "assocJv": null, "intangibles": 1961088, "liab": 9300167, "cl": 3494179, "ncl": 5805989, "debt": 6338174, "eq": 5113173, "re": -7288826, "taxLiab": null, "era_note": "Creditor workout initiated (renamed Hynix Semiconductor in Mar 2001; disaffiliated from Hyundai Group Aug 2001; placed under Creditor Council joint management Oct 4, 2001 under CRPA). Recorded W4.96T net loss, W1,449.6B debt exemption, and W2,993.9B debt-to-equity swap CBs (booked under Capital Adjustments within Equity, supporting total equity despite W7.29T accumulated deficit).", "source_url": "https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/4659261098547783.pdf", "lt_inv_includes_assoc": true}, {"p": "FY02", "year": 2002, "std": "K-GAAP", "assets": 10616809, "ca": 1871206, "nca": 8745603, "cash": 321015, "recv": 632176, "inv": 694438, "ppe": 6317736, "ltInv": 205634, "assocJv": null, "intangibles": 1636973, "liab": 6250777, "cl": 2116260, "ncl": 4134517, "debt": 4285403, "eq": 4366032, "re": -9813124, "taxLiab": null, "era_note": "Second phase of creditor workout & SFC restatement: Dec 30, 2002 Creditor Council W1,856.8B debt-to-equity swap (W1,818.3B net booked in Capital Adjustments), HYDIS TFT-LCD sale MOU with BOE, and Micron merger rejection. Figures reflect 2004 SFC-mandated restatement (original 2002 audit report had Assets W11,159,633M, PPE W6,824,691M, Equity W4,927,802M, Retained Earnings -W9,250,676M).", "source_url": "https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/4659214425323057.pdf", "lt_inv_includes_assoc": true}, {"p": "FY03", "year": 2003, "std": "K-GAAP", "assets": 8615710, "ca": 2252057, "nca": 6363653, "cash": 630796, "recv": 772502, "inv": 637523, "ppe": 4758005, "ltInv": 128724, "assocJv": null, "intangibles": 905847, "liab": 5763400, "cl": 2739747, "ncl": 3023653, "debt": 3851133, "eq": 2852310, "re": -11349293, "taxLiab": null, "era_note": "Equity trough and capital reduction: Apr 2003 21:1 reverse stock split / capital reduction shrunk common stock from W26,217.5B to W2,236.2B; accumulated deficit peaked at -W11.35T and total equity bottomed at W2,852.3B (stock hit cycle trough on 26 Mar 2003). Non-core divestments (HYDIS, System IC negotiations) shrank assets to W8.62T. Reflects 2004 SFC-mandated restatement (original 2003 report: Assets W8,603,848M, Equity W2,849,377M).", "source_url": "https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/4659214425323057.pdf", "lt_inv_includes_assoc": true}, {"p": "FY04", "year": 2004, "std": "K-GAAP", "assets": 8846875, "ca": 2720422, "nca": 6126453, "cash": 1092008, "recv": 816316, "inv": 557950, "ppe": 4760855, "ltInv": 149117, "assocJv": null, "intangibles": 654186, "liab": 4363236, "cl": 2009165, "ncl": 2354071, "debt": 2127667, "eq": 4483639, "re": 1942243, "taxLiab": null, "era_note": "Post-workout turnaround & System IC divestment (W472.1B proceeds). Strong memory cycle recovery turned retained earnings positive (+W1,942.2B) after wiping prior deficit against capital surplus; total debt nearly halved from W3.85T to W2.13T and capital leases were refinanced into long-term loans.", "source_url": "https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/4659190380537855.pdf", "lt_inv_includes_assoc": true}, {"p": "FY05", "year": 2005, "std": "K-GAAP", "assets": 10697291, "ca": 3200195, "nca": 7497096, "cash": 1298506, "recv": 904477, "inv": 573207, "ppe": 6242818, "ltInv": 30631, "assocJv": null, "intangibles": 598778, "liab": 4418914, "cl": 1922433, "ncl": 2496481, "debt": 1890998, "eq": 6278377, "re": 3790518, "taxLiab": null, "era_note": "Early workout exit & Wuxi JV launch: Jul 12, 2005 Creditor Council ended operational control (replaced by Share Management Council); Apr 2005 formed Hynix-ST Wuxi fab JV. Total debt reached post-workout low of W1.89T (down from W11.46T in 2000) while equity climbed to W6.28T.", "source_url": "https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/4659190380537855.pdf", "lt_inv_includes_assoc": true}, {"p": "FY06", "year": 2006, "std": "K-GAAP", "assets": 15384910, "ca": 5084156, "nca": 10300754, "cash": 2168377, "recv": 1456108, "inv": 895223, "ppe": 9282292, "ltInv": 19469, "assocJv": null, "intangibles": 562705, "liab": 6610364, "cl": 2730811, "ncl": 3879553, "debt": 3403094, "eq": 8774547, "re": 5845751, "taxLiab": null, "era_note": "2006 Vista / DRAM & NAND boom peak: Net profit of W2.06T lifted equity to W8.77T and cash & ST investments to W2.17T while heavy Wuxi/M10 capex expanded PPE +48.7% YoY to W9.28T and total debt rose to W3.40T.", "source_url": "https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/4659133038896323.pdf", "lt_inv_includes_assoc": true}, {"p": "FY07", "year": 2007, "std": "K-GAAP", "assets": 17718299, "ca": 4424775, "nca": 13293523, "cash": 2054379, "recv": 946707, "inv": 1006217, "ppe": 12368480, "ltInv": 15743, "assocJv": null, "intangibles": 528980, "liab": 8403970, "cl": 4059807, "ncl": 4344164, "debt": 5120685, "eq": 9314329, "re": 6075624, "taxLiab": null, "era_note": "Heavy capex expansion into downturn: PPE surged +33% to W12.37T and total debt jumped +50% to W5.12T just as DRAM pricing rolled over. Retained earnings reflects 2008 SKAS 1 restatement (-W115,593M vs W6,191,217M originally reported, offset in Capital Surplus; total equity unchanged at W9.31T).", "source_url": "https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/4659100503596751.pdf", "lt_inv_includes_assoc": true}, {"p": "FY08", "year": 2008, "std": "K-GAAP", "assets": 16576220, "ca": 2759455, "nca": 13816765, "cash": 719393, "recv": 750369, "inv": 1092103, "ppe": 12362603, "ltInv": 53568, "assocJv": null, "intangibles": 496408, "liab": 11049981, "cl": 5237522, "ncl": 5812459, "debt": 7748637, "eq": 5526239, "re": 1356063, "taxLiab": null, "era_note": "2008-2009 Global Financial Crisis & DRAM crash: W4.74T consolidated net loss cut retained earnings by 77.7% (to W1.36T) and equity by 40.7% (to W5.53T). Total debt surged to post-workout peak of W7.75T (140% of total equity) while cash & ST investments plunged from W2.05T to W0.72T; closed Eugene Oregon fab (reclassed to investment properties).", "source_url": "https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/4659100503596751.pdf", "lt_inv_includes_assoc": true}, {"p": "FY09", "year": 2009, "std": "K-GAAP", "assets": 16303533, "ca": 4917091, "nca": 11386442, "cash": 1518463, "recv": 1729733, "inv": 1057280, "ppe": 10143006, "ltInv": 164168, "assocJv": null, "intangibles": 461958, "liab": 10384255, "cl": 5769232, "ncl": 4615023, "debt": 6955243, "eq": 5919278, "re": 1005936, "taxLiab": null, "era_note": "GFC liquidity rescue & H2 2009 DRAM rebound: Issued new common shares (raising capital stock +W650B, capital surplus +W375B) to rebuild cash & ST investments to W1.52T and cut total debt from W7.75T to W6.96T. (Note: K-IFRS Jan 1, 2010 transition opening balance sheet in 2011 report shows Assets W16,544,003M, Liabilities W10,644,347M, Total Debt W7,320,666M, Equity W5,899,656M).", "source_url": "https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/4659056210724736.pdf", "lt_inv_includes_assoc": true}, {"p": "FY10", "year": 2010, "std": "K-GAAP", "assets": 17584251, "ca": 5691850, "nca": 11892401, "cash": 2194706, "recv": 1603650, "inv": 1264944, "ppe": 10816909, "ltInv": 156153, "assocJv": null, "intangibles": 548972, "liab": 9414758, "cl": 5341561, "ncl": 4073197, "debt": 5924034, "eq": 8169493, "re": 3653825, "taxLiab": null, "era_note": "Post-GFC recovery & K-GAAP final year (purchased ST's stake in Wuxi fab JV, eliminating ~W467B minority interest). In 2011 K-IFRS adoption, FY2010 was restated to K-IFRS (Assets W17,412,117M, Total Debt W6,054,689M, Equity W7,907,576M; see comparative_kifrs field).", "source_url": "https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/4658995731977828.pdf", "lt_inv_includes_assoc": true}, {"p": "FY11", "year": 2011, "std": "K-IFRS", "assets": 17238148, "ca": 4936850, "nca": 12301298, "cash": 1875928, "recv": 1540925, "inv": 1183608, "ppe": 10899308, "ltInv": 151432, "assocJv": null, "intangibles": 707648, "liab": 9362877, "cl": 4817286, "ncl": 4545591, "debt": 6776465, "eq": 7875271, "re": 3555323, "taxLiab": null, "era_note": "Mandatory K-IFRS adoption (effective Jan 1, 2011) & Euro-crisis/PC DRAM glut: Paid first post-crisis dividend (W88.5B for FY2010), posted slight net loss (-W56.0B), and agreed in Nov 2011 to SK Telecom acquisition. Total borrowings (including finance lease liabilities) rose to W6.78T.", "source_url": "https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/4658956557391791.pdf", "lt_inv_includes_assoc": true}, {"p": "FY12", "year": 2012, "std": "K-IFRS", "assets": 18648693, "ca": 5313573, "nca": 13335120, "cash": 1784616, "recv": 1719521, "inv": 1509331, "ppe": 11586192, "ltInv": 148724, "assocJv": null, "intangibles": 983630, "liab": 8909251, "cl": 4441180, "ncl": 4468071, "debt": 6471976, "eq": 9739442, "re": 3313265, "taxLiab": null, "era_note": "SK Group acquisition & name change to SK hynix Inc. (Mar 2012): SK Telecom acquired 21.05% stake via W2.33T primary share issuance (capital stock +W509.3B, capital surplus +W1.82T), lifting total equity +23.7% to W9.74T and cutting net debt despite -W158.8B net loss during the 2012 memory trough; acquired LAMD (SSD controller) increasing intangibles to W983.6B.", "source_url": "https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/4658896950665668.pdf", "lt_inv_includes_assoc": true}, {"p": "FY13", "year": 2013, "std": "K-IFRS", "assets": 20797298, "ca": 6653124, "nca": 14144174, "cash": 2786399, "recv": 1941675, "inv": 1178300, "ppe": 12129797, "ltInv": 158770, "assocJv": 107097, "intangibles": 1110403, "liab": 7730439, "cl": 3078239, "ncl": 4652200, "debt": 4550215, "eq": 13066859, "re": 6201322, "taxLiab": 12084, "era_note": "Post-SK Group acquisition recovery & Wuxi fab fire year; borrowings fell from W6.47T (2012) to W4.55T while equity climbed to W13.07T. Held-to-maturity financial assets of W245,808M sit in current Other financial assets (excluded from SK hynix's W2,786B Cash & STFI liquidity metric). Finance lease liabilities of W294,058M are included within Borrowings under K-IFRS 1017.", "source_url": "https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/4657122183934810.pdf", "lt_inv_includes_assoc": false}, {"p": "FY14", "year": 2014, "std": "K-IFRS", "assets": 26883278, "ca": 10363514, "nca": 16519764, "cash": 4054775, "recv": 3732926, "inv": 1497563, "ppe": 14090334, "ltInv": 127314, "assocJv": 97090, "intangibles": 1336680, "liab": 8846975, "cl": 5765304, "ncl": 3081671, "debt": 4174759, "eq": 18036303, "re": 10276904, "taxLiab": 583529, "era_note": "DRAM oligopoly boom; Foreign 7th convertible bonds (W498,935M at end-2013) were converted/repaid, lifting capital stock to W3,657,652M and capital surplus to W4,143,736M. Cash & STFI surged to W4.05T, bringing SK hynix to near net-cash parity (net debt W120.0B). Finance lease liabilities of W206,249M are included within Borrowings under K-IFRS 1017.", "source_url": "https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/4657066259797784.pdf", "lt_inv_includes_assoc": false}, {"p": "FY15", "year": 2015, "std": "K-IFRS", "assets": 29677906, "ca": 9760030, "nca": 19917876, "cash": 4791273, "recv": 2628448, "inv": 1923376, "ppe": 16966252, "ltInv": 131354, "assocJv": 122609, "intangibles": 1704896, "liab": 8290203, "cl": 4840698, "ncl": 3449505, "debt": 3818595, "eq": 21387703, "re": 14358988, "taxLiab": 627260, "era_note": "Transition to net cash (+W972.7B net cash) and first major post-SK Group share buyback: 22,000 thousand treasury shares acquired for W771,913M (Other equity). M14 fab ramp lifted PP&E to W16.97T. Finance lease liabilities of W153,693M are included within Borrowings under K-IFRS 1017.", "source_url": "https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/165355467150546.pdf", "lt_inv_includes_assoc": false}, {"p": "FY16", "year": 2016, "std": "K-IFRS", "assets": 32216026, "ca": 9838982, "nca": 22377044, "cash": 4135679, "recv": 3251652, "inv": 2026198, "ppe": 18777402, "ltInv": 147779, "assocJv": 131016, "intangibles": 1915591, "liab": 8192496, "cl": 4160849, "ncl": 4031647, "debt": 4335978, "eq": 24023530, "re": 17066583, "taxLiab": 374666, "era_note": "2016 mobile/PC glut trough and H2 inflection; equity grew to W24.02T while total debt remained modest at W4.34T (slight net debt of W200.3B). Finance lease liabilities of W60,307M are included within Borrowings under K-IFRS 1017.", "source_url": "https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/15745244123401759.pdf", "lt_inv_includes_assoc": false}, {"p": "FY17", "year": 2017, "std": "K-IFRS", "assets": 45418464, "ca": 17310444, "nca": 28108020, "cash": 8554654, "recv": 5552795, "inv": 2640439, "ppe": 24062601, "ltInv": 43226, "assocJv": 359864, "intangibles": 2247290, "liab": 11597545, "cl": 8116133, "ncl": 3481412, "debt": 4171270, "eq": 33820919, "re": 27287256, "taxLiab": 2385876, "era_note": "2017-2018 cloud/server memory supercycle takeoff; cash & ST investments more than doubled YoY to W8.55T (+W4.38T net cash), retained earnings jumped +59.9% to W27.29T, and current tax liabilities rose >6x to W2.39T. Finance lease liabilities of W76,289M are included within Borrowings under K-IFRS 1017.", "source_url": "https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/7355432810516067.pdf", "lt_inv_includes_assoc": false}, {"p": "FY18", "year": 2018, "std": "K-IFRS", "assets": 63658335, "ca": 19894146, "nca": 43764189, "cash": 8369350, "recv": 6319994, "inv": 4422733, "ppe": 34952617, "ltInv": 4325550, "assocJv": 562194, "intangibles": 2678770, "liab": 16806004, "cl": 13031852, "ncl": 3774152, "debt": 5281937, "eq": 46852331, "re": 42033601, "taxLiab": 4555670, "era_note": "Peak of 2017-2018 memory supercycle & Bain Consortium investment in Kioxia (formerly Toshiba Memory): invested JPY 266B in SPC1 LP equity + JPY 129B in SPC2 CBs (carried at W4,183,005M inside LT investment assets of W4,325,550M). Also repurchased another 22.0M treasury shares (Other equity -W2.51T), surged PP&E by +45.3% to W34.95T, and ended with +W3.09T net cash and W4.56T current tax liabilities. Finance lease liabilities of W68,157M are included within Borrowings under K-IFRS 1017.", "source_url": "https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/2348971185660279.pdf", "lt_inv_includes_assoc": false}, {"p": "FY19", "year": 2019, "std": "K-IFRS", "assets": 65248350, "ca": 14457602, "nca": 50790748, "cash": 3994713, "recv": 4261674, "inv": 5295835, "ppe": 39949940, "ltInv": 4381812, "assocJv": 768767, "intangibles": 2571049, "liab": 17312468, "cl": 7961966, "ncl": 9350502, "debt": 12190505, "eq": 47935882, "re": 42923362, "taxLiab": 89217, "era_note": "2019 cloud digestion downturn + M15/Wuxi capex cycle + K-IFRS 1116 lease capitalization. Cash & ST investments fell -52.3% to W3.99T while borrowings doubled to W10.52T (plus W1.67T lease liabilities -> W12.19T total debt, swinging to W8.20T net debt). Kioxia SPC1+SPC2 carried at W4,216,218M.", "source_url": "https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/7949093312743000.pdf", "lt_inv_includes_assoc": false}, {"p": "FY20", "year": 2020, "std": "K-IFRS", "assets": 71173853, "ca": 16570953, "nca": 54602900, "cash": 4948215, "recv": 4931322, "inv": 6136318, "ppe": 41230562, "ltInv": 6139627, "assocJv": 1166244, "intangibles": 3400278, "liab": 19264756, "cl": 9072360, "ncl": 10192396, "debt": 12895364, "eq": 51909097, "re": 46995728, "taxLiab": 636649, "era_note": "COVID-19 work-from-home demand recovery & Oct 2020 agreement to acquire Intel NAND/SSD business ($8.84B). Kioxia SPC1+SPC2 fair value jumped to W5,946,719M (driving LT investments to W6.14T). Total equity crossed W51.91T.", "source_url": "https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/7949093312743000.pdf", "lt_inv_includes_assoc": false}, {"p": "FY21", "year": 2021, "std": "K-IFRS", "assets": 96346525, "ca": 26907075, "nca": 69439450, "cash": 8672542, "recv": 8267111, "inv": 8950087, "ppe": 53225667, "ltInv": 6665513, "assocJv": 1410428, "intangibles": 4797162, "liab": 34155467, "cl": 14735395, "ncl": 19420072, "debt": 19149571, "eq": 62191058, "re": 55784068, "taxLiab": 3002734, "era_note": "2021 boom & Intel NAND/Solidigm First Closing (Dec 29, 2021): paid US$6,109M (W7,250,087M) first installment and recognized deferred second-closing consideration (US$2,235M in 2025 + US$500M in 2022) in Other payables / LT other payables. PP&E jumped to W53.23T, intangibles to W4.80T, borrowings to W17.62T, and Kioxia SPC1+SPC2 reached W6,347,537M.", "source_url": "https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/26023344963520479.pdf", "lt_inv_includes_assoc": false}, {"p": "FY22", "year": 2022, "std": "K-IFRS", "assets": 103871512, "ca": 28733332, "nca": 75138180, "cash": 6408992, "recv": 5186054, "inv": 15664707, "ppe": 60228528, "ltInv": 5733544, "assocJv": 1352845, "intangibles": 3512107, "liab": 40580970, "cl": 19843696, "ncl": 20737274, "debt": 24791685, "eq": 63290542, "re": 56685260, "taxLiab": 696553, "era_note": "2022-2023 memory downturn onset + Key Foundry acquisition (W518.5B identifiable net assets + W51.3B goodwill). Inventories spiked +75.0% YoY to W15.66T, PP&E crossed W60.23T (peak capex W19.01T), total debt jumped to W24.79T (net debt W18.38T), Solidigm CGU booked W1,344,440M intangible impairment, and Kioxia SPC1+SPC2 declined to W5,286,084M (W1,088,280M valuation loss).", "source_url": "https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/26023344963520479.pdf", "lt_inv_includes_assoc": false}, {"p": "FY23", "year": 2023, "std": "K-IFRS", "assets": 100330000, "ca": null, "nca": null, "cash": 8920918, "recv": 6600000, "inv": 13481000, "ppe": 52705000, "ltInv": 4106000, "assocJv": null, "intangibles": null, "liab": 46826000, "cl": null, "ncl": null, "debt": 32498506, "eq": 53503752, "re": null, "taxLiab": 44000, "era_note": "2023 memory downturn trough: -₩7.73T operating loss pushed Gross Debt/Leases to ₩32.50T peak (Net Debt -₩23.58T trough, 60.7% D/E), before HBM3E inflection turned cash flow positive in Q4'23.", "source_url": "https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/57467790007756546.PDF", "lt_inv_includes_assoc": false}, {"p": "FY24", "year": 2024, "std": "K-IFRS", "assets": 119855000, "ca": null, "nca": null, "cash": 14156363, "recv": 13019000, "inv": 13314000, "ppe": 60157000, "ltInv": 4041276, "assocJv": null, "intangibles": null, "liab": 45940000, "cl": null, "ncl": null, "debt": 25452109, "eq": 73915704, "re": null, "taxLiab": 3084000, "era_note": "HBM3E breakout year: Revenue doubled to ₩66.19T and Operating Profit hit ₩23.47T, cutting Net Debt by more than half to -₩11.30T while Equity surged +38.2% to ₩73.92T.", "source_url": "https://www.sec.gov/Archives/edgar/data/2059369/000119312526299963/d32785d424b4.htm", "lt_inv_includes_assoc": false}, {"p": "FY25", "year": 2025, "std": "K-IFRS", "assets": 176107659, "ca": 69458073, "nca": 106649586, "cash": 34942253, "recv": 18199078, "inv": 14289390, "ppe": 77502704, "ltInv": 14547099, "assocJv": 1320927, "intangibles": 4049402, "liab": 55440908, "cl": 37378999, "ncl": 18061909, "debt": 24757848, "eq": 120666751, "re": 106576548, "taxLiab": 7023813, "era_note": "Transition back to Net Cash (+₩10.18T) on ₩47.21T operating profit; Kioxia/SPC1+SPC2 valuation jumped to ₩14.15T and Total Equity crossed ₩120.67T.", "source_url": "https://www.sec.gov/Archives/edgar/data/2059369/000119312526299963/d32785d424b4.htm", "lt_inv_includes_assoc": false}, {"p": "Q1'26", "year": 2026.25, "std": "K-IFRS", "assets": 222829000, "ca": null, "nca": null, "cash": 54330000, "recv": 33808000, "inv": 15974000, "ppe": 82052000, "ltInv": 20658000, "assocJv": null, "intangibles": null, "liab": 58449000, "cl": null, "ncl": null, "debt": 21832000, "eq": 164380000, "re": null, "taxLiab": 14580000, "era_note": "AI memory supercycle acceleration: Total Assets crossed ₩222.8T, Net Cash widened to +₩32.50T, and LT Investment Assets climbed to ₩20.66T ahead of Kioxia monetization.", "source_url": "https://www.sec.gov/Archives/edgar/data/2059369/000119312526299963/d32785d424b4.htm", "lt_inv_includes_assoc": false}, {"p": "Q2'26", "year": 2026.5, "std": "K-IFRS", "assets": 348862214, "ca": null, "nca": null, "cash": 87957923, "recv": 47821395, "inv": 17985706, "ppe": 88889146, "ltInv": 85309524, "assocJv": null, "intangibles": null, "liab": 86168986, "cl": null, "ncl": null, "debt": 21113139, "eq": 262693228, "re": null, "taxLiab": 31958025, "era_note": "Kioxia SPC1 full equity exit (₩10.66T disposal + ₩13.99T dividend) & SPC2 CB Level 3→2 reclass lifted LT Investments to ₩85.31T peak while Equity doubled YTD to ₩262.69T.", "source_url": "https://www.sec.gov/Archives/edgar/data/2059369/000119312526354777/d147827d6k.htm", "lt_inv_includes_assoc": false}, {"p": "Q3'26", "year": 2026.75, "std": "K-IFRS", "assets": 391800038, "ca": 195941926, "nca": 195858112, "cash": 114459602, "recv": 59115844, "inv": 19355772, "ppe": 97211093, "ltInv": 83998379, "assocJv": 1233382, "intangibles": 4274063, "liab": 82712457, "cl": 62903474, "ncl": 19808983, "debt": 18127761, "eq": 309087581, "re": 281506662, "taxLiab": 27571406, "era_note": "Fortress balance sheet: July 14 Nasdaq ADS IPO (₩39.14T), $738.4M EB full conversion, ₩30.98T treasury buybacks, ₩114.46T Cash & ST Inv (+₩96.33T Net Cash), and ₩309.09T Equity (78.9% equity ratio).", "source_url": "https://www.sec.gov/Archives/edgar/data/2059369/000119312526461909/d166755d6k.htm", "lt_inv_includes_assoc": false}];
+const FOOTNOTES = {"Cash and cash equivalents": {"section": "Current assets", "q3": 38324414, "fy25": 14923766, "summary": "Cash on hand, demand deposits, and highly liquid short-term deposits/cash equivalents with original maturities of <=3 months, measured at amortized cost. Includes both Parent Company operating cash (W21,779,520M) and consolidated subsidiary/MMT cash (W16,544,894M net increment).", "sub_items": [{"label": "Parent Company (Separate) Cash and cash equivalents (Amortized cost)", "q3_2026": 21779520, "fy_2025": 2403922, "note": "Separate Note 5(3) / Separate BS"}, {"label": "Subsidiaries & MMT (Money Market Trust) Cash and cash equivalents, net of consolidation eliminations", "q3_2026": 16544894, "fy_2025": 12519844, "note": "Derived: Consolidated minus Separate; includes SK hynix America, China, Solidigm & MMT cash"}], "drivers": "9M26 CFO of W145,634,314M (including W14,017,349M dividends received largely from Kioxia/SPC1) and net Nasdaq ADR IPO proceeds of W39,142,782M funded W124,279,856M investing outflows, W30,976,440M treasury buybacks, and W7,976,554M debt repayments while lifting cash +W23.40T.", "owner_watch": "Distinguish true free corporate liquidity from cash trapped at foreign subsidiaries (China/US) or earmarked for imminent Q4/FY26 cash obligations: W27.57T accrued taxes, W14.10T Q3 cash dividend, W20.01T Oct-28 buyback, and W42.71T unrecorded capex commitments.", "source": "Q3 2026 6-K Consolidated BS (L11682), Consolidated CF (L18145-18950), Note 5(1) (L22058), Note 6(3)(a) (L24783); Separate BS (L51360), Separate Note 5(3) (L59961)", "supp": null}, "Short-term financial instruments": {"section": "Current assets", "q3": 37925282, "fy25": 14679719, "summary": "Time deposits and financial institution instruments maturing within 3-12 months, split between amortized cost deposits (99.3%) and FVTPL Level 3 instruments (W272,500M). Separate accounts hold W37,781,780M (99.6% of consolidated).", "sub_items": [{"label": "Amortized cost time deposits & financial instruments (Parent: W37,509,280M vs W13,850,000M; Subs: W143,502M vs W607,219M)", "q3_2026": 37652782, "fy_2025": 14457219, "note": "Consolidated Note 5(1) & 6(3)(a); Separate Note 5(3)"}, {"label": "FVTPL Level 3 instruments (includes W222,500M restricted for small-business support at FY25 + W50,000M 9M26 addition)", "q3_2026": 272500, "fy_2025": 222500, "note": "Consolidated Note 6(3)(a) & 6(3)(c); 424B4 Note 7 (restricted funds)"}], "drivers": "Consolidated net STFI CF additions were W13,750,409M (W32,612,511M increases less W18,862,102M decreases), yet carrying balance rose +W23,245,563M — the +W9.50T excess over net cash flow reflects >1yr long-term time deposits placed in 1H26 rolling inside the 12-month maturity window from Non-current Other financial assets / LTFI.", "owner_watch": "Track the W272,500M Level 3 restricted portion (W222,500M SME win-win cooperation deposit at FY25 + W50,000M Q3 addition; FY25 also had W5,506M consumption tax pledge) vs unrestricted W37.65T bank deposits earning interest (~3-4% implied; 9M26 consolidated interest income W1,036,968M).", "source": "Q3 2026 6-K Consolidated Note 5(1) (L22100), Note 6(3)(a)&(c) (L24447, L24825, L27385), Consolidated CF (L18210-18252); Separate Note 5(3) (L59667, L60003); 424B4 Note 7 (L34954-35037)", "supp": null}, "Short-term investment assets": {"section": "Current assets", "q3": 38209906, "fy25": 5338768, "summary": "100% FVTPL Level 2 short-term marketable fixed-income / debt securities and beneficiary certificates (money-market/bond trust funds) valued via present value techniques using observable yield curves. Parent holds W13,942,086M directly while consolidated MMT (Money Market Trust) accounts for virtually all of the W24,267,820M consolidated step-up.", "sub_items": [{"label": "Parent Company (Separate) Short-term investment assets (FVTPL Level 2)", "q3_2026": 13942086, "fy_2025": 1555767, "note": "Separate Note 5(3) (L59709, L60943)"}, {"label": "Consolidated Subsidiaries / MMT (Money Market Trust) Short-term investment assets (FVTPL Level 2)", "q3_2026": 24267820, "fy_2025": 3783001, "note": "Derived: Consolidated W38,209,906M minus Separate W13,942,086M; driven by MMT trust holdings (Separate Note 9(2): W65,767,780M total MMT)"}], "drivers": "Net cash deployment of W31,662,282M in 9M26 (Parent net W12,209,743M + MMT/subsidiaries net W19,452,539M) as SK hynix parked HBM cash windfalls and ADR proceeds in short-duration bond/trust instruments (peaked slightly higher at W38,724,378M at Q2 before Q3 buyback funding).", "owner_watch": "Monitor credit/duration exposure and mark-to-market interest-rate/FX sensitivity: Note 6(1)(a)(ii) reports +/-100 bps rate shift impacts pre-tax profit by W17,728M (2025: W39,014M), while +/-10% USD FX move affects pre-tax profit by W7,224,812M; these FVTPL Level 2 debt/trust assets also carry yield-curve valuation sensitivity.", "source": "Q3 2026 6-K Consolidated Note 5(1) (L22142), Note 6(1)&(3)(a) (L24092, L24489), Consolidated CF (L18254); Separate Note 5(3) (L59709), Separate Note 9(2) (L64908), Separate CF (L56467, L56709); 424B4 Note 6(3)(b) (L34514)", "supp": null}, "Trade receivables, net": {"section": "Current assets", "q3": 59115844, "fy25": 18199078, "summary": "Receivables from semiconductor sales (DRAM/NAND/HBM) to hyperscalers and OEMs, net of an immaterial W2,646M impairment allowance (0.004% of gross). Split between W57,888,485M measured at amortized cost and W1,227,359M measured at FVOCI Level 2 (eligible for non-recourse factoring).", "sub_items": [{"label": "Trade receivables at amortized cost (gross less allowance)", "q3_2026": 57888485, "fy_2025": 16942649, "note": "Consolidated Note 5(1) & 6(3)(a)"}, {"label": "Trade receivables at FVOCI (Level 2; factoring-eligible portfolio)", "q3_2026": 1227359, "fy_2025": 1256429, "note": "Consolidated Note 5(1) & 6(3)(a); 424B4 Note 6(3)(b)"}, {"label": "Memorandum — Gross trade receivables", "q3_2026": 59118490, "fy_2025": 18201785, "note": "Consolidated Note 7(2) (L27875, L28082)"}, {"label": "Memorandum — Provision for impairment", "q3_2026": -2646, "fy_2025": -2707, "note": "Consolidated Note 7(2) (L27890, L28097)"}], "drivers": "Receivables more than tripled (+W40.92T, +225%) as quarterly revenue exploded to W104.62T in Q3 2026 (9M26 revenue W236.51T vs 9M25 W64.32T; 9M26 CFO working capital drag of -W47.44T). Note 29(4) discloses USD 737M in non-recourse AR factoring lines at Citibank and others.", "owner_watch": "At W59.12T against Q3 quarterly revenue of W104.62T (~51 days DSO), receivables remain well within standard 45-60 day hyperscaler payment terms with virtually zero credit loss (W2.65B allowance), though Q4 collections represent a massive cash conversion lever.", "source": "Q3 2026 6-K Consolidated Note 5(1) (L22184), Note 6(3)(a) (L24531, L24867), Note 7(2) (L27875), Note 29(4) (L49384), Note 30(1) (L49821); Business Report Revenue (L13253)", "supp": null}, "Loans and other receivables, net (Current)": {"section": "Current assets", "q3": 770462, "fy25": 386343, "summary": "Non-trade current receivables measured at amortized cost, dominated by Accrued income (W541,658M — primarily accrued interest on the ~W114T liquidity pool) and Other receivables (W122,684M), net of W76M impairment allowance.", "sub_items": [{"label": "Other receivables (Current, net)", "q3_2026": 122684, "fy_2025": 89511, "note": "Note 7(1) (L27519)"}, {"label": "Accrued income", "q3_2026": 541658, "fy_2025": 156266, "note": "Note 7(1) (L27537) — accrued interest on deposits/debt securities"}, {"label": "Short-term loans", "q3_2026": 69061, "fy_2025": 117592, "note": "Note 7(1) (L27555)"}, {"label": "Short-term guarantee and other deposits", "q3_2026": 37059, "fy_2025": 22974, "note": "Note 7(1) (L27573)"}, {"label": "Memorandum — Gross current loans & other receivables / Impairment allowance", "q3_2026": 770538, "fy_2025": 386419, "note": "Note 7(2): Gross minus W(76)M allowance in both periods"}], "drivers": "Accrued income more than tripled (+W385,392M) alongside the surge in cash, bank time deposits, and debt securities (9M26 interest income W1,036,968M vs cash interest received W643,429M in Consolidated CF). Separate current loans & receivables jumped to W3,992,079M due to Dalian subsidiary working-capital loans maturing within 12 months (eliminated on consolidation).", "owner_watch": "Verify subsidiary working capital loans in Separate vs Consolidated; accrued interest confirms steady ~3-4% yield accrual across the expanded treasury book.", "source": "Q3 2026 6-K Consolidated Note 7(1)-(2) (L27466-28207); Separate BS (L51448); Business Report Credit Provided to Related Parties (L9889-10016)", "supp": null}, "Other financial assets (Current)": {"section": "Current assets", "q3": 5349, "fy25": 195259, "summary": "Current derivative financial assets only: specifically one floating-to-fixed cross-currency interest rate swap (CCIRS) with Korea Development Bank hedging USD 31,250 thousand of equipment borrowings, maturing October 2, 2026 (2 days post-quarter).", "sub_items": [{"label": "Floating-to-fixed cross-currency IRS (Cash flow hedge, KDB, USD 31,250k, mat. 2026-10-02, Level 2)", "q3_2026": 5349, "fy_2025": 195197, "note": "Note 18(1)(b) (L35798) & Note 6(3)(a); FY25 includes matured cash-flow hedge swaps"}, {"label": "Currency forward contracts (FVTPL, non-hedge)", "q3_2026": 0, "fy_2025": 62, "note": "Note 18(3) (L36177)"}], "drivers": "Fell -W189,910M as FY25 cash-flow hedge swaps matured alongside repayment of Global Bonds 10-2nd/11-1st in Jan 2026 and FX forwards settled.", "owner_watch": "Routine treasury hedging asset; matures Oct 2, 2026 leaving minimal current derivative exposure.", "source": "Q3 2026 6-K Consolidated Note 5(1) (L22268), Note 6(3)(a) (L24615), Note 18(1)&(3) (L35646-36208)", "supp": null}, "Inventories, net": {"section": "Current assets", "q3": 19355772, "fy25": 14289390, "summary": "Semiconductor inventories carried at lower of cost or NRV: W19,854,810M gross cost less W499,038M valuation allowance (2.51% reserve, down from 3.35% at FY25). Work-in-process accounts for 63.1% of net carrying value.", "sub_items": [{"label": "Work-in-process (Cost W12,368,152M / W9,290,708M; Allowance W(144,679)M / W(83,271)M)", "q3_2026": 12223473, "fy_2025": 9207437, "note": "Note 8 (L28347, L28632)"}, {"label": "Finished goods (Cost W3,340,370M / W2,616,635M; Allowance W(155,232)M / W(209,670)M)", "q3_2026": 3185138, "fy_2025": 2406965, "note": "Note 8 (L28321, L28606)"}, {"label": "Raw materials (Cost W2,595,569M / W1,507,058M; Allowance W(15,955)M / W(17,745)M)", "q3_2026": 2579614, "fy_2025": 1489313, "note": "Note 8 (L28373, L28658)"}, {"label": "Supplies (Cost W1,358,766M / W1,086,570M; Allowance W(182,911)M / W(183,958)M)", "q3_2026": 1175855, "fy_2025": 902612, "note": "Note 8 (L28399, L28684)"}, {"label": "Goods in transit (Cost W183,657M / W277,760M; no allowance)", "q3_2026": 183657, "fy_2025": 277760, "note": "Note 8 (L28425, L28710)"}, {"label": "Merchandise (Cost W8,296M / W5,564M; Allowance W(261)M / W(261)M)", "q3_2026": 8035, "fy_2025": 5303, "note": "Note 8 (L28295, L28580)"}], "drivers": "Inventory grew +W5,066,382M (+35.5%), heavily concentrated in WIP (+W3.02T) and raw materials (+W1.09T) to feed HBM4/DDR5 ramp and higher wafer/die unit costs (Note 30 CF inventory outflow -W5,278,657M). Finished goods NRV allowance dropped -W54.4B while WIP reserve rose +W61.4B.", "owner_watch": "Against Q3 COGS of W14.96T (~117 days DIO, though finished goods alone are only ~19 days of COGS!), inventory is remarkably lean — WIP build reflects HBM multi-die stacking/TSV cycle times rather than finished-goods glut.", "source": "Q3 2026 6-K Consolidated Note 8 (L28238-28783), Note 30(1) (L49857), Consolidated IS (L13285)", "supp": null}, "Current tax assets": {"section": "Current assets", "q3": 24813, "fy25": 67715, "summary": "Prepaid corporate income taxes and tax refunds receivable at specific subsidiaries (Parent Separate holds W4,599M unchanged).", "sub_items": [{"label": "Parent Company (Separate) Current tax assets", "q3_2026": 4599, "fy_2025": 4599, "note": "Separate BS (L51514)"}, {"label": "Consolidated Subsidiaries Current tax assets", "q3_2026": 20214, "fy_2025": 63116, "note": "Derived: Consolidated minus Separate"}], "drivers": "Declined as subsidiaries utilized prepaid tax credits against surging 2026 taxable income.", "owner_watch": "Immaterial balance compared to W27.57T Current tax liabilities.", "source": "Q3 2026 6-K Consolidated BS (L11808), Separate BS (L51514)", "supp": null}, "Other current assets": {"section": "Current assets", "q3": 2210084, "fy25": 1378035, "summary": "Non-financial current operating assets dominated by Value added tax (VAT) refundable (64.5%) and Prepaid expenses (22.3%), alongside Advance payments and IFRS 15 Contract assets.", "sub_items": [{"label": "Value added tax (VAT) refundable", "q3_2026": 1426564, "fy_2025": 876429, "note": "Note 9 (L28899)"}, {"label": "Prepaid expenses", "q3_2026": 492326, "fy_2025": 291529, "note": "Note 9 (L28881)"}, {"label": "Advance payments", "q3_2026": 137871, "fy_2025": 73312, "note": "Note 9 (L28863)"}, {"label": "Contract assets (IFRS 15)", "q3_2026": 69621, "fy_2025": 125240, "note": "Note 9 (L28917)"}, {"label": "Others", "q3_2026": 83702, "fy_2025": 11525, "note": "Note 9 (L28935)"}], "drivers": "VAT refundable jumped +W550,135M (+62.8%) on zero-rated export dominance and surging domestic fab capex (W31.22T PP&E additions in 9M26 generating refundable input VAT); Prepaid expenses rose +W200,797M with business scale.", "owner_watch": "Routine working-capital tax and prepayment accounts; VAT refundable converts promptly to cash under Korea export zero-rating.", "source": "Q3 2026 6-K Consolidated Note 9 (L28810-28984)", "supp": null}, "Investments in associates and joint ventures": {"section": "Non-current assets", "q3": 1233382, "fy25": 1320927, "summary": "Equity-method investments in SK Group affiliate vehicles (SK China, SK SEA), Wuxi fab/back-end JVs (HITECH Semiconductor, SK hynix system ic Wuxi), SiFive, and domestic semiconductor PE trusts. SK hynix system ic (Wuxi) carrying value fell to zero (W(87,178)M unrecognized net deficit).", "sub_items": [{"label": "SK China Company Limited (Associate, 16.01% vs 11.87% FY25; Net asset W529,593M)", "q3_2026": 445063, "fy_2025": 463560, "note": "Note 10(2) (L29413): Board seat -> significant influence"}, {"label": "SK South East Asia Investment Pte. Ltd. (Associate, 25.00% vs 20.00% FY25; Net asset W388,830M)", "q3_2026": 388830, "fy_2025": 370671, "note": "Note 10(2) (L29447)"}, {"label": "Other associates (net asset W132,186M)", "q3_2026": 138632, "fy_2025": 160957, "note": "Note 10(2) (L29549)"}, {"label": "HITECH Semiconductor (Wuxi) Co., Ltd. (JV, 45.00%; Net asset W135,107M)", "q3_2026": 133352, "fy_2025": 152015, "note": "Note 10(2) (L29617) & Note 29(2) back-end margin guarantee"}, {"label": "Wuxi xinfa IC industry park., Ltd. (Associate, 30.00%; Net asset W45,259M)", "q3_2026": 45259, "fy_2025": 46990, "note": "Note 10(2) (L29515)"}, {"label": "SiFive, Inc. (Associate, 5.60% vs 6.84% FY25; Net asset W34,853M)", "q3_2026": 35376, "fy_2025": 9175, "note": "Note 10(2) (L29481): Board appointment right"}, {"label": "Specialized PE Trust for Win-win System Semiconductor (JV, 37.50%)", "q3_2026": 20172, "fy_2025": 19574, "note": "Note 10(2) (L29719)"}, {"label": "Other joint ventures (net asset W20,622M)", "q3_2026": 20622, "fy_2025": 10398, "note": "Note 10(2) (L29754)"}, {"label": "Specialized PE Trust for Growth of Semiconductor (JV, 33.33%)", "q3_2026": 6076, "fy_2025": 9039, "note": "Note 10(2) (L29685)"}, {"label": "SK hynix system ic (Wuxi) Co., Ltd. (JV, 49.79%; Net asset share W(87,178)M)", "q3_2026": 0, "fy_2025": 78548, "note": "Note 10(1) fn 4 & 10(2) (L29651): losses reduced CV to zero"}], "drivers": "9M26 rollforward: Beginning W1,320,927M + Acquisitions W12,100M + Share of loss W(20,133)M + Other equity movement (OCI) W(45,316)M + Dividends W(26,126)M (mainly HITECH W(20,534)M) + Recovery of principal W(8,070)M = Ending W1,233,382M. Wuxi foundry JV (SK hynix system ic Wuxi) posted 9M26 net loss of W(160,391)M, wiping out remaining W78.5B book value.", "owner_watch": "SK hynix system ic (Wuxi) has W1,730.4B liabilities against W1,552.2B assets (net deficit) and HITECH carries a guaranteed margin back-end contract (Note 29(2)) plus RMB 554M debt guarantees for Hystars.", "source": "Q3 2026 6-K Consolidated Note 10(1)-(5) (L29164-32296), Note 29(2) (L48842); Business Report Contingent Liabilities (L11250)", "supp": null}, "Long-term investment assets": {"section": "Non-current assets", "q3": 83998379, "fy25": 14547099, "summary": "100% FVTPL non-current equity and debt investments (Note 5(1)). Split at Q3 into W80,652,706M Level 2 (96.0%: Kioxia/SPC2 convertible bonds transferred from Level 3 + Parent & consolidated MMT long-term debt/beneficiary certificate portfolios) and W3,345,673M Level 3 (4.0%: unlisted equity/VC/PE holdings).", "sub_items": [{"label": "Level 2 — Parent Company (SPC2 Kioxia CBs transferred from Level 3 [~W36.27T at transfer] + Parent 9M26 LT debt/fund acquisitions [W8.47T] net of Q3 MTM)", "q3_2026": 44812914, "fy_2025": 0, "note": "Separate Note 5(3)(a)&(c) (L59751, L61027, L62332): Separate Level 2 = W44,812,914M"}, {"label": "Level 2 — Consolidated Subsidiaries & MMT (Money Market Trust) long-term debt securities / beneficiary certificates / funds", "q3_2026": 35839792, "fy_2025": 0, "note": "Derived: Consolidated Level 2 (W80,652,706M) minus Separate Level 2 (W44,812,914M); funded via W29,923,176M sub LT acquisitions + gains"}, {"label": "Level 3 — Parent Company non-Kioxia unlisted investments", "q3_2026": 132962, "fy_2025": 14285809, "note": "Separate Note 5(3)(a)&(c) (L59782, L62362); FY25 included SPC1 W7,405,240M & SPC2 CBs W6,746,627M"}, {"label": "Level 3 — Consolidated Subsidiaries unlisted equity / VC / fund investments (SHIFTIX/AIVATION/Solidigm/etc.)", "q3_2026": 3212711, "fy_2025": 261290, "note": "Derived: Consolidated Level 3 (W3,345,673M) minus Separate Level 3 (W132,962M)"}], "drivers": "9M26 saw a structural transformation across two axes: (1) Kioxia monetization & reclassification: SPC1 sold all remaining Kioxia shares in June 2026 (W10,656,042M Level 3 disposal, W13,985,795M dividend income), while SPC2 CBs appreciated dramatically (+W39,425,459M consolidated / +W38,617,547M Parent 9M26 Level 3 valuation gain) and reclassified Level 3->Level 2 (-W36,266,121M at Sep 30, down from -W66,077,210M at June 30 after Q3's -W22,917,913M FVTPL MTM loss and -W6,128,819M FX loss); (2) Treasury deployment: 9M26 cash acquisitions totaled W38,396,681M (W8.47T Parent + W29.92T subs/MMT, with Parent investing W54.04T net into consolidated MMT).", "owner_watch": "Huge quarterly P&L volatility: FVTPL valuation swings hit Finance income/expense directly (Q2 spike drove W85.31T peak; Q3 pullback cut -W22.92T in Finance income plus -W5.67T 9M26 LT investment FX loss). Also watch Nov 20, 2026 SPC2 CB conversion (129,000 shares + 1,001 Bain shares -> 100% SPC2 = ~14.1% indirect Kioxia; lock-up/board limits per Note 29(6)) and Oct 29, 2026 USD 377.2M Penguin Solutions convertible preferred acquisition.", "source": "Q3 2026 6-K Consolidated Note 5(1) (L22310), Note 6(3)(a)&(c) (L24573, L27424), Consolidated CF (L18364-18398), Note 24 (L39867, L40439), Note 29(6) (L49414); Separate Note 5(3) (L59751, L62332), Separate Note 9(2) (L64908); Q2 6-K Note 6(3) (L30360-31300); 424B4 Note 6(3)(b) (L34661); Nov 20 6-K (d79768d6k.txt)", "supp": {"level_3_9m26_rollforward_consolidated": {"beginning": 14547099, "acquisitions": 2424097, "disposals": -10656042, "valuation_gain": 39425459, "fx_diff": -6128819, "transfer_to_level_2": -36266121, "ending": 3345673}, "level_3_6m26_rollforward_q2_comparison": {"beginning": 14547099, "acquisitions": 2111992, "disposals": -10655502, "valuation_gain": 62943900, "fx_diff": 397942, "transfer_to_level_2": -66077210, "ending": 3268221}, "quarterly_total_balance_trajectory": {"fy_2025": 14547099, "q1_2026": 20657583, "q2_2026": 85309524, "q3_2026": 83998379}}}, "Loans and other receivables, net (Non-current)": {"section": "Non-current assets", "q3": 304142, "fy25": 420036, "summary": "Non-current receivables measured at amortized cost, comprising Guarantee deposits (47.4%), Long-term loans (35.7%), and Long-term other receivables (16.8%), net of W887M impairment allowance.", "sub_items": [{"label": "Guarantee deposits", "q3_2026": 144261, "fy_2025": 156488, "note": "Note 7(1) (L27696)"}, {"label": "Long-term loans", "q3_2026": 108446, "fy_2025": 189262, "note": "Note 7(1) (L27678)"}, {"label": "Long-term other receivables", "q3_2026": 51187, "fy_2025": 74024, "note": "Note 7(1) (L27660)"}, {"label": "Others", "q3_2026": 248, "fy_2025": 262, "note": "Note 7(1) (L27714)"}, {"label": "Memorandum — Gross non-current loans & other receivables / Impairment allowance", "q3_2026": 305029, "fy_2025": 420972, "note": "Note 7(2): Gross minus W(887)M (FY25: W(936)M) impairment allowance"}], "drivers": "Declined -W115,894M (-27.6%) as long-term loans rolled toward current maturities or were collected (9M26 consolidated loan collections W128,966M vs new loans W18,177M).", "owner_watch": "Note that Separate NC loans & other receivables fell from W6,883,188M (FY25) to W208,696M as intercompany working capital loans to Dalian/Solidigm rolled into current (<1yr) or were repaid.", "source": "Q3 2026 6-K Consolidated Note 7(1)-(2) (L27642-28160), Separate BS (L51687)", "supp": null}, "Other financial assets (Non-current)": {"section": "Non-current assets", "q3": 3516600, "fy25": 1114462, "summary": "Amortized-cost non-current financial instruments / deposits (>1 year maturity, W3,516,088M, of which Parent holds W3,500,011M) plus W512M of long-term cash-flow-hedge interest rate swaps. Absorbed Q2's standalone 'Long-term financial instruments' line item (W7,101,803M at June 30).", "sub_items": [{"label": "Non-current financial instruments / deposits at amortized cost (Parent: W3,500,011M vs W1,100,011M; Subs: W16,077M vs W13,781M)", "q3_2026": 3516088, "fy_2025": 1113792, "note": "Consolidated Note 5(1) & 6(3)(a) (L22291, L24951); Separate Note 5(3) (L60087, L61363)"}, {"label": "IRS cash-flow hedge — Woori Bank (KRW 100,000M borrowing, mat. 2028-04-04, Level 2)", "q3_2026": 499, "fy_2025": 670, "note": "Note 18(1)(b) (L35820); FY25 includes prior NC hedge swaps"}, {"label": "IRS cash-flow hedge — Shinhan Bank (KRW 154,600M borrowing, mat. 2027-10-18, Level 2)", "q3_2026": 13, "fy_2025": 0, "note": "Note 18(1)(b) (L35839)"}], "drivers": "9M26 CF 'Increase in other financial assets' reached W20,574,504M (Parent W12,100,000M + subs/MMT W8,474,504M), combining Q1 OFA outflows (W3.50T) and Q2 'Increase in long-term financial instruments' (W13.10T) plus Q3 additions (W3.97T) after Q3 collapsed LTFI back into NC OFA. Ending NC OFA is W3.52T (vs W7.10T LTFI + W18.7B NC OFA at Q2) because >W17T of original >1-year deposits rolled inside 12 months into Short-term financial instruments or matured.", "owner_watch": "Confirms SK hynix actively laddered bank deposits past 12 months during 2026 before most tranches aged back into current STFI.", "source": "Q3 2026 6-K Consolidated Note 5(1) (L22268), Note 6(3)(a) (L24615, L24951), Note 18(1)(b) (L35798), Consolidated CF (L18276-18318); Separate Note 5(3) (L60087), Separate CF (L56577); Q2 6-K BS (L21823, L21865) & CF (L25473-25519); 424B4 Q1 BS (L58411) & CF (L61651)", "supp": null}, "Property, plant and equipment, net": {"section": "Non-current assets", "q3": 97211093, "fy25": 77502704, "summary": "Semiconductor fabs, cleanrooms, EUV/DRAM/HBM wafer fabrication equipment, and massive ongoing construction-in-progress (M15X, Yongin Cluster, P&T7, M17). Q3 Interim Note 11 provides the consolidated rollforward; FY25 audited Note 12 gives the exact asset-class mix (51.0% machinery, 28.1% CIP, 13.2% buildings).", "sub_items": [{"label": "Machinery (FY25 cost W139,232,683M, accum dep/imp/grant W(99,672,513)M)", "q3_2026": null, "fy_2025": 39560170, "note": "424B4 Note 12(1) (L39650); Q3 Note 11 reports consolidated total only"}, {"label": "Construction-in-progress (FY25 cost W21,769,815M, accum imp W(26,070)M)", "q3_2026": null, "fy_2025": 21743745, "note": "424B4 Note 12(1) (L39662); expanding rapidly in 9M26 on M15X & Yongin Fab 1"}, {"label": "Buildings (FY25 cost W13,544,821M, accum dep/imp/grant W(3,296,730)M)", "q3_2026": null, "fy_2025": 10248091, "note": "424B4 Note 12(1) (L39642)"}, {"label": "Structures (FY25 cost W5,322,428M, accum dep/imp/grant W(1,714,963)M)", "q3_2026": null, "fy_2025": 3607465, "note": "424B4 Note 12(1) (L39646)"}, {"label": "Land (FY25 cost W1,685,927M)", "q3_2026": null, "fy_2025": 1685927, "note": "424B4 Note 12(1) (L39638)"}, {"label": "Others (tools/fixtures/equipment; FY25 cost W3,034,803M)", "q3_2026": null, "fy_2025": 634071, "note": "424B4 Note 12(1) (L39658)"}, {"label": "Vehicles (FY25 cost W46,864M)", "q3_2026": null, "fy_2025": 23235, "note": "424B4 Note 12(1) (L39654)"}, {"label": "Total Property, plant and equipment, net (Consolidated; Parent Separate: W86,682,150M vs W67,394,741M)", "q3_2026": 97211093, "fy_2025": 77502704, "note": "Q3 Note 11(1) (L32517); 9M26 acquisitions W31,216,302M vs dep W(11,173,019)M"}], "drivers": "9M26 capital intensity accelerated sharply: W31,216,302M PP&E acquisitions (W30,998,642M cash capex; vs W17,824,964M 9M25) against W11,173,019M depreciation (+W19.71T net PP&E jump). Unrecognized capex commitments exploded 6.4x from W6,667,863M (FY25) to W42,706,201M (Note 29(5)) across Yongin Phase 1 (W21.61T + W35.22T multi-year plans), P&T7 (W19T), and M17 (W19.1T).", "owner_watch": "Only W746,373M BV (Land & buildings W25,185M; Machinery W721,188M) is pledged as collateral (Note 29(3)). Key watch: 9M26 capex (W31.0T) is 2.8x depreciation (W11.2T) and W42.71T committed capex will drive heavy depreciation step-up as M15X/Yongin capitalize from CIP.", "source": "Q3 2026 6-K Consolidated Note 11 (L32300-32547), Note 29(3)&(5) (L48846-49413), Business Report Prior Business Matters (L11147-11220); 424B4 Note 12 (L39228-39902)", "supp": {"9m26_rollforward": {"beginning": 77502704, "acquisitions": 31216302, "disposal_and_retirement": -22165, "depreciation": -11173019, "transfers": 6013, "fx_and_others": -319200, "business_combination": 458, "ending": 97211093}, "unrecognized_capex_commitments": {"q3_2026": 42706201, "fy_2025": 6667863}}}, "Right-of-use assets, net": {"section": "Non-current assets", "q3": 2268801, "fy25": 2336457, "summary": "Leased fab cleanroom equipment, industrial gas/utility facilities, land, buildings, and vehicles recognized under K-IFRS 1116. Interim Note 12(1) reports aggregate net rollforward; FY25 audited Note 13 shows Machinery/Utility equipment (85.2% at FY25) dominates ROU assets.", "sub_items": [{"label": "Total Right-of-use assets, net (Parent Separate: W1,710,357M vs W1,754,246M; Subsidiaries: W558,444M vs W582,211M)", "q3_2026": 2268801, "fy_2025": 2336457, "note": "Q3 Consolidated Note 12(1) (L32548-32732); Separate BS (L51753)"}], "drivers": "9M26 depreciation of W(303,544)M, terminations W(8,330)M, and FX W(13,630)M slightly exceeded W257,848M new lease additions.", "owner_watch": "Track alongside Lease liabilities (W2,328,171M total: W465,357M current + W1,862,814M NC).", "source": "Q3 2026 6-K Consolidated Note 12(1) (L32548-32732); Separate BS (L51753); 424B4 Note 13 (L40648-41249)", "supp": {"9m26_rollforward": {"beginning": 2336457, "acquisitions": 257848, "terminations": -8330, "depreciation": -303544, "fx_differences": -13630, "ending": 2268801}}}, "Intangible assets, net": {"section": "Non-current assets", "q3": 4274063, "fy25": 4049402, "summary": "Goodwill (allocated to SK hynix CGU ex-Solidigm; W807,523M at FY25), internally capitalized development costs (W631,775M at FY25), industrial property rights (W96,141M at FY25), and other intangibles including Solidigm NAND IP/software/infrastructure-usage rights (W2,513,963M at FY25).", "sub_items": [{"label": "Others (software, NAND technology/customer intangibles, facility usage rights; FY25 cost W5,773,909M)", "q3_2026": null, "fy_2025": 2513963, "note": "424B4 Note 14(1) (L42274)"}, {"label": "Goodwill (FY25 cost W1,830,625M, accum impairment W(1,023,102)M)", "q3_2026": null, "fy_2025": 807523, "note": "424B4 Note 14(1) (L42262)"}, {"label": "Development costs (FY25 cost W5,213,157M, accum amort/imp W(4,581,382)M)", "q3_2026": null, "fy_2025": 631775, "note": "424B4 Note 14(1) (L42270); 9M26 capitalized R&D W399,827M per Note 22"}, {"label": "Industrial property rights (FY25 cost W242,212M)", "q3_2026": null, "fy_2025": 96141, "note": "424B4 Note 14(1) (L42266)"}, {"label": "Total Intangible assets, net (Parent Separate: W3,576,549M vs W3,232,687M)", "q3_2026": 4274063, "fy_2025": 4049402, "note": "Q3 Note 13 (L32984-33227); 9M26 acquisitions W874,970M vs amort W(617,852)M"}], "drivers": "9M26 acquisitions of W874,970M (including W399,827M capitalized R&D per Note 22 vs W10,094,842M gross R&D spend = conservative 3.96% capitalization rate) exceeded W617,852M amortization, lifting net intangibles +W224,661M.", "owner_watch": "R&D capitalization remains very disciplined (~4% of W10.09T 9M26 R&D expenditure); Separate vs Consolidated gap (~W697.5B) largely reflects Solidigm / foreign subsidiary intangibles.", "source": "Q3 2026 6-K Consolidated Note 13 (L32984-33227), Note 22 (L38858-38900), Separate BS (L51776); 424B4 Note 14 (L41950-42344)", "supp": {"9m26_rollforward": {"beginning": 4049402, "acquisitions": 874970, "disposal_and_retirement": -2930, "amortization": -617852, "transfers": -6154, "business_combination": 689, "fx_and_others": -24062, "ending": 4274063}}}, "Investment property, net": {"section": "Non-current assets", "q3": 179, "fy25": 188, "summary": "Nominal leased-out land/building property held entirely at the Parent Company (Separate BS: W179M vs W188M), depreciated over time.", "sub_items": [{"label": "Investment property, net (Parent Company)", "q3_2026": 179, "fy_2025": 188, "note": "Consolidated BS (L12040); Separate BS (L51798)"}], "drivers": "Routine W9M 9M26 depreciation.", "owner_watch": "Immaterial.", "source": "Q3 2026 6-K Consolidated BS (L12040), Separate BS (L51798)", "supp": null}, "Deferred tax assets": {"section": "Non-current assets", "q3": 1059702, "fy25": 3660493, "summary": "Remaining deferred tax assets at foreign/domestic subsidiaries (e.g., Solidigm / US / China entities) after netting within tax jurisdictions. Parent Company Korea flipped completely from W2,789,409M DTA (FY25) to W0 DTA (W5,443,034M DTL) in 9M26.", "sub_items": [{"label": "Parent Company (Separate) Deferred tax assets", "q3_2026": 0, "fy_2025": 2789409, "note": "Separate BS (L51820): Parent Korea swung from net DTA to net DTL W5,443,034M"}, {"label": "Consolidated Subsidiaries Deferred tax assets (after jurisdictional netting)", "q3_2026": 1059702, "fy_2025": 871084, "note": "Derived: Consolidated minus Separate; supported by 424B4 Note 20(1)"}], "drivers": "424B4 Note 20(1) shows FY25 gross DTA was anchored by Tax credit carryforwards (W3,815,968M) and Embedded derivative liabilities (W1,313,985M) offsetting W(2,895,903)M DTL on FVTPL investments. In 9M26, surging Korean taxable profit utilized tax credits, full $738.4M EB conversion extinguished the embedded-derivative DTA, and +W40.26T FVTPL investment gains created massive taxable temporary differences — flipping Korea entirely out of net DTA into net DTL.", "owner_watch": "Remaining W1.06T DTA sits at subsidiaries; note 424B4 Note 20(2) also flagged W10,218,899M unrecognized net deductible temporary differences and W3,488,375M unrecognized tax losses/credits at FY25.", "source": "Q3 2026 6-K Consolidated BS (L12058), Separate BS (L51820); 424B4 Note 20 (L46394-47715)", "supp": null}, "Employee benefit assets": {"section": "Non-current assets", "q3": 1706260, "fy25": 1552888, "summary": "Net overfunded defined-benefit pension surplus where plan assets (W5,240,313M consolidated) exceed present value of defined-benefit obligations (W3,610,464M) at Parent (W1,682,801M) and certain domestic subsidiaries (W23,459M).", "sub_items": [{"label": "Fair value of plan assets (Parent + surplus subsidiaries)", "q3_2026": 5240313, "fy_2025": 4933932, "note": "Note 17(1)&(3) (L34767, L35121): 9M26 contributions W422,839M + interest W197,390M - remeasurements W(99,861)M - benefits W(221,980)M"}, {"label": "Present value of defined benefit obligations (less)", "q3_2026": -3610464, "fy_2025": -3447188, "note": "Note 17(1)&(2) (L34749, L34878)"}, {"label": "Add back net deficits reclassified to Defined benefit liabilities, net", "q3_2026": 76411, "fy_2025": 66144, "note": "Note 17(1) (L34837): Consolidated net surplus W1,629,849M + deficit plans W76,411M = W1,706,260M"}], "drivers": "Employer contributions of W422,839M (Parent W415,000M) and W197,390M plan asset interest outpaced W226,662M current service cost and W(99,861)M plan asset remeasurement loss.", "owner_watch": "Plan is 145% funded overall (W5.24T assets vs W3.61T DBO), insulating SK hynix from mandatory cash top-ups.", "source": "Q3 2026 6-K Consolidated Note 17 (L34700-35645), Separate BS (L51842)", "supp": null}, "Other non-current assets": {"section": "Non-current assets", "q3": 285511, "fy25": 144930, "summary": "Long-term non-financial prepayments and advances (50.3% long-term advance payments, 36.9% others, 12.8% long-term prepaid expenses).", "sub_items": [{"label": "Long-term advance payments", "q3_2026": 143732, "fy_2025": 79810, "note": "Note 9 (L29022)"}, {"label": "Others (non-current)", "q3_2026": 105352, "fy_2025": 31342, "note": "Note 9 (L29058)"}, {"label": "Long-term prepaid expenses", "q3_2026": 36427, "fy_2025": 33778, "note": "Note 9 (L29040)"}], "drivers": "Doubled (+W140,581M, +97.0%) on multi-year fab construction, utility/power infrastructure, and equipment supply prepayments.", "owner_watch": "Consistent with the W42.71T capex backlog.", "source": "Q3 2026 6-K Consolidated Note 9 (L29004-29141)", "supp": null}, "Trade payables": {"section": "Current liabilities", "q3": 2733840, "fy25": 2848455, "summary": "Short-term accounts payable to raw material, wafer, gas, chemical, and back-end inventory suppliers, 100% measured at amortized cost. Parent Company trade payables (W3,247,299M, including intercompany wafer purchases from Wuxi China fab) exceed Consolidated (W2,733,840M) after intercompany elimination.", "sub_items": [{"label": "Consolidated Trade payables (Amortized cost; includes supplier-finance payables up to W365,188M across trade & other payables)", "q3_2026": 2733840, "fy_2025": 2848455, "note": "Consolidated Note 5(2) (L23072) & Note 29(8) (L49431)"}], "drivers": "Remained remarkably stable (-W114,615M, -4.0%) despite 9M26 revenue tripling, reflecting tight supplier payment terms and zero short-term borrowings drawn under supplier-finance LC lines (Note 5(2) fn 2; Note 29(8): W365,188M total paid under supplier finance arrangements).", "owner_watch": "Note 30 CF shows +W4,361,955M working-capital adjustment for trade payables (reflecting FX/reclass differences vs BS), while actual DPO remains very low (~17 days of Q3 COGS).", "source": "Q3 2026 6-K Consolidated Note 5(2) (L23072), Note 29(8) (L49431-49438); Separate BS (L52096)", "supp": null}, "Other payables (Current)": {"section": "Current liabilities", "q3": 8833440, "fy25": 6434144, "summary": "Non-trade accounts payable ('미지급금') measured 100% at amortized cost (Note 5(2)): principally payables for PP&E / semiconductor equipment & fab construction, non-inventory services/utilities, and related-party non-trade payables (Note 28).", "sub_items": [{"label": "Parent Company (Separate) Other payables (Current)", "q3_2026": 7999750, "fy_2025": 6298382, "note": "Separate BS (L52118) & Separate Note 4(2)"}, {"label": "Consolidated Subsidiaries Other payables (Current), net of eliminations", "q3_2026": 833690, "fy_2025": 135762, "note": "Derived: Consolidated minus Separate"}], "drivers": "Rose +W2,399,296M (+37.3%) alongside the surge in 9M26 PP&E acquisitions (W31.22T) and fab buildouts; Note 30(2) highlights W39,011M net non-cash increase in PP&E-related payables at Sep 30 (separate from Q1/Q2 settlement timing). Cross-referenced to Note 20 for dividend payables (none unpaid at Sep 30 since Q3 W14.10T dividend was resolved Oct 28).", "owner_watch": "Expected to rise further in Q4 2026 / FY2027 as W42.71T capex commitments translate into delivered fab equipment and milestone invoices.", "source": "Q3 2026 6-K Consolidated BS (L12308), Note 5(2) (L23106), Note 30(1)-(2) (L49911, L50105); Separate BS (L52118)", "supp": null}, "Other non-trade payables (Current)": {"section": "Current liabilities", "q3": 17550507, "fy25": 6283111, "summary": "Accrued expenses ('미지급비용') dominated overwhelmingly (~89.7%) by accrued employee benefit & profit-sharing (PS) obligations excluded from Note 5 financial instruments, plus ~W1.82T of non-employee accrued expenses and deposits payable.", "sub_items": [{"label": "Accrued employee benefit obligations (K-IFRS 1019; excluded from Note 5 financial liabilities — primarily 2026 Profit Sharing [PS] & performance bonus accruals)", "q3_2026": 15731149, "fy_2025": 4742095, "note": "Derived exact residual: Total Current+NC Other non-trade payables (W17,582,823M) minus Note 5(2) financial portion (W1,819,358M) minus NC non-trade payables (W32,316M), assuming NC is financial (per 424B4 Note 15)"}, {"label": "Financial accrued expenses & deposits payable (Amortized cost, Note 5(2); includes NC portion of W32,316M / W19,970M)", "q3_2026": 1819358, "fy_2025": 1541016, "note": "Consolidated Note 5(2) (L23140, L23527); 424B4 Note 15 shows FY25 Current accrued expenses W6,277,237M + Deposits payable W5,874M = W6,283,111M"}], "drivers": "Surged +W11,267,396M (+179.3%; Note 30 CF +W10,314,856M) as 9M26 operating profit hit W181.49T (Q3 alone W83.33T), driving massive accruals for SK hynix's ~10%-of-operating-profit employee Profit Sharing (PS) formula and wages (9M26 employee benefit expense jumped to W24.36T per Note 23, with Q3 alone at W10.56T).", "owner_watch": "Crucial cash vs equity settlement dynamic: while ~W15.7T of accrued employee obligations sit here awaiting annual bonus payout (Q1 2027), the 2026 labor agreement allows/requires paying 50% of PS in treasury shares, explaining the simultaneous +W3.59T equity credit to Share options (Other equity). Watch Q4 accrual & Q1 2027 payout.", "source": "Q3 2026 6-K Consolidated BS (L12330), Note 5(2) fn 1 (L23140, L23376), Note 23 (L39241), Note 30(1) (L49929); Separate BS (L52140), Separate Note 4(2) (L58574); 424B4 Note 15 (L43017-43166)", "supp": null}, "Borrowings (Current)": {"section": "Current liabilities", "q3": 4555314, "fy25": 8161757, "summary": "Short-term bank borrowings/commercial paper (W1,333,255M), current portion of long-term equipment/bank loans (W2,063,652M), and current portion of unsecured debentures maturing within 12 months (W1,158,407M: Series 221-3, 225-1, and Global Bond 14-1st USD 500M).", "sub_items": [{"label": "Short-term borrowings (CP & bank working capital loans)", "q3_2026": 1333255, "fy_2025": 2395797, "note": "Note 14 (L33285); FY25 incl. Shinhan CP W300B & Nonghyup/others W2,095.8B"}, {"label": "Current portion of long-term borrowings (equipment/general bank loans)", "q3_2026": 2063652, "fy_2025": 1470301, "note": "Note 14 (L33303)"}, {"label": "Current portion of debentures (Series 221-3 W130B due 2027-02-14, Series 225-1 W350B due 2027-04-08, Global 14-1st USD 500M ~W679.2B due 2027-01-16, net of discount; FY25 incl. 2023 EB W1,059.5B & matured 220-3/223-2/224-1/Global 10-2/11-1)", "q3_2026": 1158407, "fy_2025": 4295659, "note": "Q3 Note 14 (L33321, L33528); 424B4 Note 16(3) (L43855-44633)"}], "drivers": "Fell -W3,606,443M (-44.2%) due to (1) full repayment of maturing FY25/26 bonds (Global 10-2nd USD 1B, Global 11-1st USD 750M, KRW Series 220-3/223-2/224-1 totaling W910B) and (2) 100% conversion of the remaining USD 738.4M 2023 Exchangeable Bonds into 8,932,474 shares (eliminating W1,059,530M carrying bond principal).", "owner_watch": "Near-term maturities (W4.56T) are covered 25.1x by consolidated cash & ST investments (W114.46T). All domestic bond covenants (Debt ratio <=500%, Liens <=500% equity) fully compliant.", "source": "Q3 2026 6-K Consolidated Note 14 (L33232-33630), Business Report Key Terms of Debt Securities (L5682-6484); 424B4 Note 16 (L43177-44633)", "supp": null}, "Other financial liabilities (Current)": {"section": "Current liabilities", "q3": 504, "fy25": 4913879, "summary": "Collapsed -99.99% from W4,913,879M (FY25) to W504M (Q3) upon complete settlement of the 2023 Exchangeable Bond embedded derivatives (W4,911,677M at FY25) and currency forward contracts (W277M at FY25).", "sub_items": [{"label": "Other current financial liabilities at amortized cost", "q3_2026": 504, "fy_2025": 1925, "note": "Derived from Note 5(2) (total amort cost W1,194M minus NC W690M) & Note 18"}, {"label": "Embedded derivatives (2023 Exchangeable Bond conversion/call/put options, FVTPL Level 2)", "q3_2026": 0, "fy_2025": 4911677, "note": "Note 18(2) (L35980-36064): 100% extinguished on full exchange of USD 1.7B EB"}, {"label": "Currency forward contracts (FVTPL, non-hedge)", "q3_2026": 0, "fy_2025": 277, "note": "Note 18(3) (L36177)"}], "drivers": "Bondholders exercised exchange rights on the final USD 738.4M of 2023 EBs during 9M26 (receiving 8,932,474 treasury shares), triggering W5,792,195M non-cash derecognition of EB host + embedded derivative liabilities (Note 30(2)).", "owner_watch": "Structural overhang of the 2023 EB embedded derivative MTM swing (which caused multi-trillion finance-expense volatility in 2025-1H26) is now permanently zero.", "source": "Q3 2026 6-K Consolidated Note 5(2) (L23242), Note 6(3)(a) (L25226, L25546), Note 18(2)-(3) (L35980-36208), Note 30(2) (L50123)", "supp": null}, "Provisions (Current)": {"section": "Current liabilities", "q3": 130956, "fy25": 228937, "summary": "Product warranty reserves (96.7%), restoration, loss provision, and greenhouse gas emission allowance accruals. Note: Separate Provisions are higher at W275,641M because Parent carries an intercompany W148,882M accrual for wafer purchase commitments from Wuxi fab (eliminated on consolidation).", "sub_items": [{"label": "Warranty provision (incl. legacy product durability compensation/replacement reserve)", "q3_2026": 126605, "fy_2025": 222751, "note": "Note 16(1)&(2) (L34036, L34596): utilization W(5,571)M, reversal W(90,575)M"}, {"label": "Restoration provision", "q3_2026": 1863, "fy_2025": 1827, "note": "Note 16(1) (L34120)"}, {"label": "Loss provision", "q3_2026": 1447, "fy_2025": 0, "note": "Note 16(1) (L34162)"}, {"label": "Emission allowances provision (allocated 848 vs est. 777 ten-thousand tons CO2-eq)", "q3_2026": 1041, "fy_2025": 4359, "note": "Note 16(1)&(3) (L34078, L34604)"}], "drivers": "Fell -W97,981M (-42.8%) due to W90,575M reversal of prior-year warranty provisions and W3,318M reversal of emission allowance obligations.", "owner_watch": "Low and declining warranty claim trends despite massive HBM/enterprise SSD shipment ramp.", "source": "Q3 2026 6-K Consolidated Note 16 (L33950-34695); Separate Note 15 (L66940-67622)", "supp": null}, "Current tax liabilities": {"section": "Current liabilities", "q3": 27571406, "fy25": 7023813, "summary": "Corporate income taxes payable across Korea (Parent Separate: W26,619,243M, 96.5% of consolidated) and overseas subsidiaries (W952,163M).", "sub_items": [{"label": "Parent Company (Separate) Current tax liabilities", "q3_2026": 26619243, "fy_2025": 6890244, "note": "Separate BS (L52228)"}, {"label": "Consolidated Subsidiaries Current tax liabilities", "q3_2026": 952163, "fy_2025": 133569, "note": "Derived: Consolidated minus Separate"}], "drivers": "Surged +W20,547,593M (+292.5%) as 9M26 consolidated pre-tax profit hit W225,033,713M, generating W50,989,618M income tax expense (22.66% ETR; 3M26 ETR 21.56%) against W24,902,334M cash taxes paid in 9M26 (and ~W5.48T swung into Net DTL/DTA depletion).", "owner_watch": "Represents a major near-term cash tax outflow due in 2027 (March/April Korean final corporate tax settlement plus interim installments); monitor effective tax rate stability as Korean R&D/investment tax credits are exhausted.", "source": "Q3 2026 6-K Consolidated BS (L12418), Consolidated IS (L13714-13767), Consolidated CF (L18102), Separate BS (L52228)", "supp": null}, "Lease liabilities (Current)": {"section": "Current liabilities", "q3": 465357, "fy25": 547296, "summary": "Principal lease obligations due within 12 months under K-IFRS 1116 (primarily fab equipment, cleanroom gas/utility facilities, and office leases).", "sub_items": [{"label": "Current lease liabilities (out of W2,328,171M total lease liabilities)", "q3_2026": 465357, "fy_2025": 547296, "note": "Consolidated BS (L12440) & Note 12(2) (L32756-32961)"}], "drivers": "Declined -W81,939M as 9M26 cash lease payments of W468,502M exceeded W257,475M new lease additions and W72,115M interest accretion.", "owner_watch": "Modest, well-matched against W2,268,801M ROU assets.", "source": "Q3 2026 6-K Consolidated BS (L12440), Note 12(2) (L32756-32961)", "supp": null}, "Other current liabilities": {"section": "Current liabilities", "q3": 1062150, "fy25": 937607, "summary": "Non-financial operating liabilities comprising IFRS 15 Contract liabilities / customer advances (49.0%), employee/tax Withholdings (40.9%), Advance receipts, and Unearned income.", "sub_items": [{"label": "Contract liabilities (IFRS 15 deferred revenue / customer prepayments)", "q3_2026": 520765, "fy_2025": 474185, "note": "Note 15 (L33738)"}, {"label": "Withholdings (payroll taxes, social security, VAT/other withholdings)", "q3_2026": 434838, "fy_2025": 318105, "note": "Note 15 (L33720)"}, {"label": "Others (current)", "q3_2026": 69829, "fy_2025": 79520, "note": "Note 15 (L33756)"}, {"label": "Advance receipts", "q3_2026": 29732, "fy_2025": 59298, "note": "Note 15 (L33684)"}, {"label": "Unearned income", "q3_2026": 6986, "fy_2025": 6499, "note": "Note 15 (L33702)"}], "drivers": "Increased +W124,543M (+13.3%) on higher payroll withholdings (+W116.7B) from bonus/salary payouts and slightly higher customer contract liabilities (+W46.6B).", "owner_watch": "Notably low customer prepayments (W520.8B) relative to W236.5T 9M26 sales—indicating hyperscaler HBM demand is largely billed on normal 45-60 day credit rather than funded via customer deposits.", "source": "Q3 2026 6-K Consolidated Note 15 (L33631-33805)", "supp": null}, "Long-term other payables": {"section": "Non-current liabilities", "q3": 312421, "fy25": 375141, "summary": "Non-current non-trade payables measured 100% at amortized cost (Note 5(2)), held mainly at Parent (W306,682M vs W370,227M FY25), representing deferred/installment equipment, IP license, or facility settlement obligations due beyond 12 months.", "sub_items": [{"label": "Parent Company (Separate) Long-term other payables", "q3_2026": 306682, "fy_2025": 370227, "note": "Separate BS (L52379)"}, {"label": "Consolidated Subsidiaries Long-term other payables", "q3_2026": 5739, "fy_2025": 4914, "note": "Derived: Consolidated minus Separate"}], "drivers": "Declined -W62,720M (-16.7%) via scheduled amortization/reclassification of multi-year equipment or license installment payables into current.", "owner_watch": "Routine deferred capex/IP payment liability.", "source": "Q3 2026 6-K Consolidated BS (L12569), Note 5(2) (L23106), Separate BS (L52379)", "supp": null}, "Other non-trade payables (Non-current)": {"section": "Non-current liabilities", "q3": 32316, "fy25": 19970, "summary": "Non-current accrued expenses and deposits payable (424B4 Note 15: FY25 consisted of W8,400M long-term accrued expenses and W11,570M non-current deposits payable; Parent holds W10,981M at Q3).", "sub_items": [{"label": "Parent Company (Separate) Other non-trade payables (Non-current)", "q3_2026": 10981, "fy_2025": 11115, "note": "Separate BS (L52401)"}, {"label": "Consolidated Subsidiaries Other non-trade payables (Non-current)", "q3_2026": 21335, "fy_2025": 8855, "note": "Derived: Consolidated minus Separate"}], "drivers": "Minor increase (+W12,346M) at overseas subsidiaries.", "owner_watch": "Immaterial balance.", "source": "Q3 2026 6-K Consolidated BS (L12591), Separate BS (L52401); 424B4 Note 15 (L43103-43148)", "supp": null}, "Borrowings (Non-current)": {"section": "Non-current liabilities", "q3": 11244276, "fy25": 14086148, "summary": "Long-term bank/equipment loans (W1,595,241M) and long-term unsecured KRW & USD global corporate bonds maturing beyond 12 months (W9,649,035M). Parent holds 97.3% (W10,938,663M).", "sub_items": [{"label": "Debentures (Non-current; remaining KRW Series 220-4, 221-4, 222-1/2, 223-3/4, 224-2/3/4, 225-2/3, 226-1/2/3 & USD Global 10-3, 11-2/3, 14-2, 15-1/2 due 2027-Q4 through 2035)", "q3_2026": 9649035, "fy_2025": 11206398, "note": "Note 14 (L33426); 424B4 Note 16(3) (L43855-44580); FX appreciation also reduced USD bond KRW value"}, {"label": "Long-term borrowings (equipment/general facilities from MUFG, KEXIM, KDB, etc.)", "q3_2026": 1595241, "fy_2025": 2879750, "note": "Note 14 (L33408); 424B4 Note 16(2) (L43633-43790)"}], "drivers": "Fell -W2,841,872M (-20.2%) due to (1) scheduled roll-down of bonds/loans maturing in Oct 2026-Sep 2027 into Current (e.g., Global 14-1st USD 500M, Series 221-3 W130B, Series 225-1 W350B), (2) debt prepayments/amortization (9M26 repayments W7,976,554M vs new proceeds W2,078,790M), and (3) KRW appreciation lowering USD bond translation (W1,358.40 vs ~W1,434.90/USD at FY25).", "owner_watch": "Total gross debt (W15.80T borrowings + W2.33T leases = W18.13T) is dwarfed by W114.46T cash & short-term investments, leaving SK hynix net cash positive by W96.33T (excl. W84.00T LT investments). Note 6(3)(a) fair value of all borrowings is W15,544,791M vs W15,799,590M carrying value.", "source": "Q3 2026 6-K Consolidated Note 14 (L33390-33475), Note 6(3)(a) (L25462), Consolidated CF (L18695-18735); 424B4 Note 16(2)-(3) (L43633-44633)", "supp": null}, "Other financial liabilities (Non-current)": {"section": "Non-current liabilities", "q3": 855, "fy25": 2487, "summary": "Non-current cash-flow-hedge CCIRS liability with Shinhan Bank hedging a USD 14,000k floating equipment borrowing maturing Oct 2, 2029 (W165M, Level 2) plus W690M non-current amortized-cost financial liabilities.", "sub_items": [{"label": "Other non-current financial liabilities at amortized cost", "q3_2026": 690, "fy_2025": 1585, "note": "Derived from Note 5(2) (total amort cost W1,194M minus Current W504M; FY25 Note 5(2) W1,585M)"}, {"label": "Floating-to-fixed CCIRS liability (Cash flow hedge, Shinhan Bank, USD 14,000k, mat. 2029-10-02, Level 2)", "q3_2026": 165, "fy_2025": 902, "note": "Note 18(1)(b) (L35906-35957) & Note 6(3)(a) (L25226); FY25 residual from W2,826M total cash-flow hedge liabilities"}], "drivers": "Routine mark-to-market movement and settlement of older swap tranches.", "owner_watch": "Immaterial balance.", "source": "Q3 2026 6-K Consolidated Note 5(2) (L23242), Note 6(3)(a) (L25226, L25546), Note 18(1)(b) (L35906-35957)", "supp": null}, "Defined benefit liabilities, net": {"section": "Non-current liabilities", "q3": 76411, "fy25": 66144, "summary": "Net pension/severance obligation at subsidiaries (Parent Company has zero net liability because Parent's plan is overfunded by W1,682,801M) where DBO exceeds plan assets.", "sub_items": [{"label": "Net defined benefit deficit at consolidated subsidiaries", "q3_2026": 76411, "fy_2025": 66144, "note": "Note 17(1) (L34837); Separate BS has no net DB liability"}], "drivers": "Increased +W10,267M (+15.5%) due to ongoing service cost accrual at smaller/overseas subsidiaries.", "owner_watch": "Minimal pension deficit; entire group pension program is W1.63T net overfunded.", "source": "Q3 2026 6-K Consolidated Note 17(1) (L34837), Separate BS (L52445-52530)", "supp": null}, "Deferred tax liabilities": {"section": "Non-current liabilities", "q3": 5728690, "fy25": 248395, "summary": "Deferred tax liabilities surged 23.1x (+W5,480,295M) because Parent Company Korea (Separate DTL: W5,443,034M vs W0 FY25) flipped into a massive net taxable temporary difference position, driven primarily by deferred taxes on unrealized FVTPL financial-asset valuation gains (W40.26T in 9M26, especially Kioxia/SPC2).", "sub_items": [{"label": "Parent Company (Separate) Deferred tax liabilities", "q3_2026": 5443034, "fy_2025": 0, "note": "Separate BS (L52467): Parent swung from W2,789,409M DTA to W5,443,034M DTL"}, {"label": "Consolidated Subsidiaries Deferred tax liabilities", "q3_2026": 285656, "fy_2025": 248395, "note": "Derived: Consolidated minus Separate"}], "drivers": "At FY25 (424B4 Note 20(1)), W(2,895,903)M DTL on FVTPL investments was shielded inside Korea by W3,815,968M tax credit carryforwards and W1,313,985M EB embedded-derivative DTA. In 9M26, those DTAs disappeared while FVTPL gains jumped +W40.26T (peaking even higher in Q2, when DTL reached W7,836,633M before Q3's -W22.92T FVTPL pullback reduced DTL by -W2.11T QoQ).", "owner_watch": "This W5.44T Parent DTL is primarily an unrealized mark-to-market tax reserve on SPC2/Kioxia & bond funds — cash tax is only triggered upon realization/disposal or CB conversion if taxable.", "source": "Q3 2026 6-K Consolidated BS (L12679), Separate BS (L52467), Note 24 (L39867); Q2 6-K BS (L22361); 424B4 Note 20(1) (L46526-46829)", "supp": null}, "Lease liabilities (Non-current)": {"section": "Non-current liabilities", "q3": 1862814, "fy25": 1962647, "summary": "Long-term lease obligations (>12 months) under K-IFRS 1116 across Parent (W1,494,508M) and subsidiaries (W368,306M), representing 80.0% of W2,328,171M total lease liabilities.", "sub_items": [{"label": "Parent Company (Separate) Lease liabilities (Non-current)", "q3_2026": 1494508, "fy_2025": 1580034, "note": "Separate BS (L52489)"}, {"label": "Consolidated Subsidiaries Lease liabilities (Non-current)", "q3_2026": 368306, "fy_2025": 382613, "note": "Derived: Consolidated minus Separate"}], "drivers": "Declined -W99,833M as scheduled lease payments outpaced new lease signings.", "owner_watch": "Note 12(2) total lease rollforward shows W72,115M 9M26 lease interest expense and W(33,601)M FX translation gain.", "source": "Q3 2026 6-K Consolidated BS (L12701), Note 12(2) (L32756-32961), Separate BS (L52489)", "supp": {"total_lease_liabilities_9m26_rollforward": {"beginning": 2509943, "acquisitions": 257475, "terminations": -9259, "interest_expense": 72115, "payments": -468502, "fx_differences": -33601, "ending": 2328171}}}, "Other non-current liabilities": {"section": "Non-current liabilities", "q3": 551200, "fy25": 1300977, "summary": "Almost entirely Other long-term employee benefits (99.98%: W551,063M — long-service awards and long-term deferred incentive obligations, incl. Parent W520,316M and Solidigm/other subs W30,747M) plus W137M others.", "sub_items": [{"label": "Other long-term employee benefits (Parent W520,316M vs W1,249,741M; Subs W30,747M vs W51,106M)", "q3_2026": 551063, "fy_2025": 1300847, "note": "Note 15 (L33843); Separate Note 14 (L66868)"}, {"label": "Others (Non-current)", "q3_2026": 137, "fy_2025": 130, "note": "Note 15 (L33861)"}], "drivers": "Fell -W749,777M (-57.6%; declined sharply in Q3 from W2,882,065M at Q2) as long-term incentive tranches vested/reclassified into current or settled (including Solidigm RSU acquisition/reorganization and SAR/LT bonus settlements).", "owner_watch": "Compare alongside Current Other non-trade payables (W15.73T employee obligations) and Note 31(2) SAR liability (W58,328M).", "source": "Q3 2026 6-K Consolidated Note 15 (L33825-33927), Separate Note 14 (L66850-66917); Q2 6-K BS (L22389)", "supp": null}, "Capital stock": {"section": "Equity", "q3": 3746602, "fy25": 3657652, "summary": "730,492,365 issued common shares (FY25: 728,002,365) at W5,000 par value (authorized: 9,000,000,000 shares). Note: par value of 730,492,365 shares is W3,652,462M; the remaining W94,140M represents historical par-value excess from past profit-funded treasury share retirements under Korean Commercial Act Article 343(1) (which reduce issued share count without reducing stated Capital Stock).", "sub_items": [{"label": "Nominal par value of issued common shares (730,492,365 vs 728,002,365 shs x W5,000)", "q3_2026": 3652462, "fy_2025": 3640012, "note": "Note 19(1)-(2) (L36217, L36771): +17,790,000 ADR shares - 15,300,000 retired shares"}, {"label": "Stated Capital stock retained from historical profit-funded share cancellations (incl. 15,300,000 shs in 9M26 = W76,500M added to gap)", "q3_2026": 94140, "fy_2025": 17640, "note": "Derived reconciliation: W3,746,602M minus (730,492,365 * 0.005); prior retirements left capital stock unchanged"}], "drivers": "Issued 17,790,000 common shares on July 14, 2026 for the Nasdaq ADR IPO (+W88,950M par capital stock) and cancelled 15,300,000 treasury shares during 9M26 (zero capital stock reduction). Subsequent event: Nov 5, 2026 cancelled 23,693,272 more shares, reducing issued shares to 706,799,093 with no change to Capital stock.", "owner_watch": "Under Korean Commercial Act, distributable-profit share cancellations shrink share count (boosting EPS) without shrinking legal capital stock.", "source": "Q3 2026 6-K Consolidated Note 19(1)-(2) (L36214-36839), Consolidated SOCE (L17069), Subsequent Events (L11440); July 15 6-K (d143606d6k.txt); Oct 26 6-KA (d377510d6ka.txt)", "supp": null}, "Capital surplus": {"section": "Equity", "q3": 51340802, "fy25": 8953714, "summary": "Share premium / Additional paid-in capital (76.1%: W39,075,238M) plus Other capital surplus (23.9%: W12,265,564M, primarily gains on treasury share disposals). Separate capital surplus is W50,745,155M (diff W595,647M = subsidiary equity-transaction effects).", "sub_items": [{"label": "Additional paid-in capital (Share premium)", "q3_2026": 39075238, "fy_2025": 3625797, "note": "Note 19(1) (L36323): +W39,053,832M ADR IPO premium minus W(3,604,391)M Mar-25 AGM transfer to RE"}, {"label": "Other capital surplus (treasury disposal gains, changes in sub ownership, etc.)", "q3_2026": 12265564, "fy_2025": 5327917, "note": "Note 19(1) (L36341): +W6,996,294M treasury disposal gains + W415,705M sub ownership changes + W4,892M SBP - W(479,244)M capital reduction surplus transfer to RE"}], "drivers": "Rose +W42,387,088M (+473.4%) from two mega-events: (1) July 14, 2026 ADR IPO added +W39,053,832M net share premium (W39,890,535M gross proceeds less W836,703M underwriting/issuance costs); (2) Full conversion of USD 738.4M 2023 EBs + employee stock grants disposed 9,385,076 treasury shares, booking +W6,996,294M gain on disposal of treasury shares (total disposal value W7,254,203M less W257,909M treasury cost); partially offset by W(4,083,635)M transferred to distributable retained earnings on Mar 25, 2026.", "owner_watch": "Distributable-profit reserve transfer of W4.08T added headroom for SK hynix's FY2026 ~W100T shareholder return program.", "source": "Q3 2026 6-K Consolidated Note 19(1) (L36305-36390, L36699-36716), Consolidated SOCE (L17069-17697); Separate Note 18(1) (L68962-69047)", "supp": null}, "Other equity": {"section": "Equity", "q3": -27606348, "fy25": -1348598, "summary": "Contra-equity dominated by Acquisition cost of treasury shares (W(31,069,123)M for 19,375,769 shares held at Sep 30, avg cost W1,603,504/sh), partially offset by Share options (+W3,652,549M) and Others (W(189,774)M).", "sub_items": [{"label": "Acquisition cost of treasury shares (19,375,769 shs vs 26,310,845 shs FY25)", "q3_2026": -31069123, "fy_2025": -1499954, "note": "Note 19(1) (L36428): Beg W(1,499,954)M - Acq W(30,976,440)M [17.75M shs] + Disp W257,909M [9.39M shs] + Retire W872,237M [15.30M shs]"}, {"label": "Share options (equity-settled employee/executive share compensation reserve)", "q3_2026": 3652549, "fy_2025": 64018, "note": "Note 19(1) (L36447) & SOCE (L17545): +W3,588,530M in Q3 2026 (identical in Parent Separate Note 18)"}, {"label": "Others (Separate: W(189,788)M)", "q3_2026": -189774, "fy_2025": 87338, "note": "Note 19(1) (L36465); includes Solidigm/sub equity adjustments (+W14M sub ownership) & SBP reclassifications"}], "drivers": "Swung -W26,257,750M deeper negative as SK hynix repurchased 17,750,000 shares for W30,976,440M (including settled portion of the Aug 19 W40T buyback — completed Oct 21 at 23,693,272 shares / W40.00T and cancelled Nov 5). Meanwhile, Share options jumped +W3,588,530M solely in Q3 (at Q2 SOCE, Share-based payment transactions in Other equity was W(24,105)M), tracking the equity-settled treasury-share employee profit-sharing/bonus accrual ahead of share delivery.", "owner_watch": "Subsequent Q4 movements: remaining ~W9.03T of the Aug-19 buyback settled Oct 1-21 and all 23.69M shares (W40.00T) were retired Nov 5 (shifting -W40.00T from Other equity -> Retained earnings!), followed immediately by the Oct 28 W20.01T (14.92M share) buyback (~W10T shareholder return + ~W10T employee/officer comp).", "source": "Q3 2026 6-K Consolidated Note 19(1) (L36410-36716), Consolidated SOCE (L17341-17706), Note 31 (L50149-51135), Subsequent Events (L11360-11468); Separate Note 18(1) (L69067-69172); Q2 6-K SOCE (L25060)", "supp": null}, "Accumulated other comprehensive income": {"section": "Equity", "q3": -492779, "fy25": 2676862, "summary": "Flipped from +W2,676,862M (FY25) to W(492,779)M (Q3) almost entirely because Korean won appreciation vs USD in Q3 reversed foreign-currency translation reserves for overseas subsidiaries (US/China/Solidigm).", "sub_items": [{"label": "Foreign operations — foreign currency translation differences, net of tax", "q3_2026": -699565, "fy_2025": 2416253, "note": "Note 19(1) (L36571) & SOCE (L16731): 9M26 loss W(3,115,818)M (Q3 alone W(5,234,778)M total incl. NCI)"}, {"label": "Equity-accounted investees — share of other comprehensive income", "q3_2026": 206748, "fy_2025": 252064, "note": "Note 19(1) (L36552) & SOCE (L16595): 9M26 loss W(45,316)M"}, {"label": "Gain on valuation of derivatives (cash flow hedge reserve, net of tax)", "q3_2026": 38, "fy_2025": 8545, "note": "Note 19(1) (L36590) & SOCE (L16663): 9M26 loss W(8,507)M"}], "drivers": "At Q2 (June 30, 2026), AOCI peaked at +W4,819,699M on weak KRW; sharp KRW strengthening in Q3 (to ~W1,358.40/USD) generated a W(5.23)T FX translation swing on USD/RMB subsidiary net assets.", "owner_watch": "Pure non-cash accounting translation effect; reverses whenever KRW weakens vs USD.", "source": "Q3 2026 6-K Consolidated Note 19(1) (L36534-36639), Consolidated SOCE (L16595-16899), Consolidated OCI (L14001-14161); Q2 6-K BS (L22539)", "supp": null}, "Retained earnings": {"section": "Equity", "q3": 281506662, "fy25": 106576548, "summary": "Unappropriated retained earnings (99.54%: W280,215,248M), Korean Commercial Code legal reserve (W1,055,907M, appropriated at 10% of cash dividends paid until 50% of capital stock), and discretionary technology development reserve (W235,507M).", "sub_items": [{"label": "Unappropriated retained earnings", "q3_2026": 280215248, "fy_2025": 105496001, "note": "Note 20 (L36932)"}, {"label": "Legal reserve (10% of cash dividends paid under Korean Commercial Act)", "q3_2026": 1055907, "fy_2025": 845040, "note": "Note 20 (L36896); Separate legal reserve W1,063,843M"}, {"label": "Discretionary reserve (Reserve for technology development)", "q3_2026": 235507, "fy_2025": 235507, "note": "Note 20 (L36914)"}], "drivers": "Exploded +W174,930,114M (+164.1%) on W173,684,804M 9M26 parent-attributable net profit (Q3 alone W39,534,392M), plus W4,083,635M transferred from Capital surplus (Mar 25 AGM), less W(1,866,227)M cash dividends paid (FY25 final W1,327,712M + Q1 W266,653M + Q2 W271,862M), W(872,237)M retirement of 15.30M treasury shares, and W(99,861)M defined-benefit remeasurements.", "owner_watch": "Note two massive Q4 2026 deductions not yet reflected at Sep 30: (1) W14,103,466M Q3 cash dividend (W20,000/share = W10,000 regular + W10,000 Kioxia special) resolved Oct 28; and (2) W40,004,339M Nov 5 retirement of 23,693,272 treasury shares (which reduces Retained earnings by W40.00T while offsetting Other equity!).", "source": "Q3 2026 6-K Consolidated Note 20 (L36841-37013), Consolidated SOCE (L16459-17856), Dividends MD&A (L4845-5460), Subsequent Events (L11360-11468); Oct 28 6-K (d236990d6k.txt)", "supp": {"9m26_rollforward": {"beginning": 106576548, "profit_attributable_to_parent": 173684804, "db_remeasurements": -99861, "transfer_from_capital_surplus": 4083635, "dividends_paid": -1866227, "retirement_of_treasury_shares": -872237, "ending": 281506662}}}, "Non-controlling interests": {"section": "Equity", "q3": 592642, "fy25": 150573, "summary": "Minority equity interests across partially owned consolidated subsidiaries, chiefly Solidigm / HYAICO (formerly SK hynix NAND Product Solutions Corp. and its newly organized Solidigm Inc. / SHIFTIX / AIVATION entities where employee RSU exercises/redemptions shifted Parent ownership from 97.48% to 95.70%/97.24%) and SK Powertech (99.64% owned).", "sub_items": [{"label": "Non-controlling interests (primarily ~2.76%-4.30% Solidigm/NAND entities & 0.36% SK Powertech)", "q3_2026": 592642, "fy_2025": 150573, "note": "Consolidated SOCE (L16375-17872) & Note 1(2) (L20201-20471)"}], "drivers": "Rose +W442,069M (+293.6%) from W359,291M 9M26 NCI profit share (reflecting Solidigm's strong NAND earnings recovery: Q3 alone W241,201M NCI profit!), +W81,891M NCI share-based payments, and +W36,383M ownership changes during Solidigm's Q3 corporate reorganization (Note 1(2) fn 1-4), less W(35,494)M FX translation loss.", "owner_watch": "Monitor Solidigm's reorganization (SK hynix NAND Product Solutions Corp. transferred NAND/SSD ops to Solidigm Inc., acquired employee RSUs, and established SHIFTIX/AIVATION US investment vehicles, earning W12,608B equity at Sep 30 up from W2,273B at FY25 per Note 1(4)).", "source": "Q3 2026 6-K Consolidated SOCE (L16375-17872), Note 1(2)-(4) (L20131-21151)", "supp": null}};
+const BS_ROWS = [{"type": "sec", "cat": "current_assets", "name": "Current Assets", "q3": 195941926, "fy25": 69458073}, {"cat": "current_assets", "name": "Cash and cash equivalents", "q3": 38324414, "fy25": 14923766, "fnKey": "Cash and cash equivalents"}, {"cat": "current_assets", "name": "Short-term financial instruments", "q3": 37925282, "fy25": 14679719, "fnKey": "Short-term financial instruments"}, {"cat": "current_assets", "name": "Short-term investment assets", "q3": 38209906, "fy25": 5338768, "fnKey": "Short-term investment assets"}, {"cat": "current_assets", "name": "Trade receivables, net", "q3": 59115844, "fy25": 18199078, "fnKey": "Trade receivables, net"}, {"cat": "current_assets", "name": "Loans and other receivables, net (Current)", "q3": 770462, "fy25": 386343, "fnKey": "Loans and other receivables, net (Current)"}, {"cat": "current_assets", "name": "Other financial assets (Current)", "q3": 5349, "fy25": 195259, "fnKey": "Other financial assets (Current)"}, {"cat": "current_assets", "name": "Inventories, net", "q3": 19355772, "fy25": 14289390, "fnKey": "Inventories, net"}, {"cat": "current_assets", "name": "Current tax assets", "q3": 24813, "fy25": 67715, "fnKey": "Current tax assets"}, {"cat": "current_assets", "name": "Other current assets", "q3": 2210084, "fy25": 1378035, "fnKey": "Other current assets"}, {"type": "sub", "cat": "current_assets", "name": "Total Current Assets", "q3": 195941926, "fy25": 69458073}, {"type": "sec", "cat": "noncurrent_assets", "name": "Non-Current Assets", "q3": 195858112, "fy25": 106649586}, {"cat": "noncurrent_assets", "name": "Investments in associates and joint ventures", "q3": 1233382, "fy25": 1320927, "fnKey": "Investments in associates and joint ventures"}, {"cat": "noncurrent_assets", "name": "Long-term investment assets", "q3": 83998379, "fy25": 14547099, "fnKey": "Long-term investment assets"}, {"cat": "noncurrent_assets", "name": "Loans and other receivables, net (Non-current)", "q3": 304142, "fy25": 420036, "fnKey": "Loans and other receivables, net (Non-current)"}, {"cat": "noncurrent_assets", "name": "Other financial assets (Non-current)", "q3": 3516600, "fy25": 1114462, "fnKey": "Other financial assets (Non-current)"}, {"cat": "noncurrent_assets", "name": "Property, plant and equipment, net", "q3": 97211093, "fy25": 77502704, "fnKey": "Property, plant and equipment, net"}, {"cat": "noncurrent_assets", "name": "Right-of-use assets, net", "q3": 2268801, "fy25": 2336457, "fnKey": "Right-of-use assets, net"}, {"cat": "noncurrent_assets", "name": "Intangible assets, net", "q3": 4274063, "fy25": 4049402, "fnKey": "Intangible assets, net"}, {"cat": "noncurrent_assets", "name": "Investment property, net", "q3": 179, "fy25": 188, "fnKey": "Investment property, net"}, {"cat": "noncurrent_assets", "name": "Deferred tax assets", "q3": 1059702, "fy25": 3660493, "fnKey": "Deferred tax assets"}, {"cat": "noncurrent_assets", "name": "Employee benefit assets", "q3": 1706260, "fy25": 1552888, "fnKey": "Employee benefit assets"}, {"cat": "noncurrent_assets", "name": "Other non-current assets", "q3": 285511, "fy25": 144930, "fnKey": "Other non-current assets"}, {"type": "sub", "cat": "noncurrent_assets", "name": "Total Non-Current Assets", "q3": 195858112, "fy25": 106649586}, {"type": "tot", "cat": "all", "name": "TOTAL ASSETS", "q3": 391800038, "fy25": 176107659}, {"type": "sec", "cat": "current_liab", "name": "Current Liabilities", "q3": 62903474, "fy25": 37378999}, {"cat": "current_liab", "name": "Trade payables", "q3": 2733840, "fy25": 2848455, "fnKey": "Trade payables"}, {"cat": "current_liab", "name": "Other payables (Current)", "q3": 8833440, "fy25": 6434144, "fnKey": "Other payables (Current)"}, {"cat": "current_liab", "name": "Other non-trade payables (Current)", "q3": 17550507, "fy25": 6283111, "fnKey": "Other non-trade payables (Current)"}, {"cat": "current_liab", "name": "Borrowings (Current)", "q3": 4555314, "fy25": 8161757, "fnKey": "Borrowings (Current)"}, {"cat": "current_liab", "name": "Other financial liabilities (Current)", "q3": 504, "fy25": 4913879, "fnKey": "Other financial liabilities (Current)"}, {"cat": "current_liab", "name": "Provisions (Current)", "q3": 130956, "fy25": 228937, "fnKey": "Provisions (Current)"}, {"cat": "current_liab", "name": "Current tax liabilities", "q3": 27571406, "fy25": 7023813, "fnKey": "Current tax liabilities"}, {"cat": "current_liab", "name": "Lease liabilities (Current)", "q3": 465357, "fy25": 547296, "fnKey": "Lease liabilities (Current)"}, {"cat": "current_liab", "name": "Other current liabilities", "q3": 1062150, "fy25": 937607, "fnKey": "Other current liabilities"}, {"type": "sub", "cat": "current_liab", "name": "Total Current Liabilities", "q3": 62903474, "fy25": 37378999}, {"type": "sec", "cat": "noncurrent_liab", "name": "Non-Current Liabilities", "q3": 19808983, "fy25": 18061909}, {"cat": "noncurrent_liab", "name": "Long-term other payables", "q3": 312421, "fy25": 375141, "fnKey": "Long-term other payables"}, {"cat": "noncurrent_liab", "name": "Other non-trade payables (Non-current)", "q3": 32316, "fy25": 19970, "fnKey": "Other non-trade payables (Non-current)"}, {"cat": "noncurrent_liab", "name": "Borrowings (Non-current)", "q3": 11244276, "fy25": 14086148, "fnKey": "Borrowings (Non-current)"}, {"cat": "noncurrent_liab", "name": "Other financial liabilities (Non-current)", "q3": 855, "fy25": 2487, "fnKey": "Other financial liabilities (Non-current)"}, {"cat": "noncurrent_liab", "name": "Defined benefit liabilities, net", "q3": 76411, "fy25": 66144, "fnKey": "Defined benefit liabilities, net"}, {"cat": "noncurrent_liab", "name": "Deferred tax liabilities", "q3": 5728690, "fy25": 248395, "fnKey": "Deferred tax liabilities"}, {"cat": "noncurrent_liab", "name": "Lease liabilities (Non-current)", "q3": 1862814, "fy25": 1962647, "fnKey": "Lease liabilities (Non-current)"}, {"cat": "noncurrent_liab", "name": "Other non-current liabilities", "q3": 551200, "fy25": 1300977, "fnKey": "Other non-current liabilities"}, {"type": "sub", "cat": "noncurrent_liab", "name": "Total Non-Current Liabilities", "q3": 19808983, "fy25": 18061909}, {"type": "sub", "cat": "all", "name": "Total Liabilities", "q3": 82712457, "fy25": 55440908}, {"type": "sec", "cat": "equity", "name": "Equity", "q3": 309087581, "fy25": 120666751}, {"cat": "equity", "name": "Capital stock", "q3": 3746602, "fy25": 3657652, "fnKey": "Capital stock"}, {"cat": "equity", "name": "Capital surplus", "q3": 51340802, "fy25": 8953714, "fnKey": "Capital surplus"}, {"cat": "equity", "name": "Other equity", "q3": -27606348, "fy25": -1348598, "fnKey": "Other equity"}, {"cat": "equity", "name": "Accumulated other comprehensive income", "q3": -492779, "fy25": 2676862, "fnKey": "Accumulated other comprehensive income"}, {"cat": "equity", "name": "Retained earnings", "q3": 281506662, "fy25": 106576548, "fnKey": "Retained earnings"}, {"type": "sub", "cat": "equity", "name": "Equity attributable to owners of Parent", "q3": 308494939, "fy25": 120516178}, {"cat": "equity", "name": "Non-controlling interests", "q3": 592642, "fy25": 150573, "fnKey": "Non-controlling interests"}, {"type": "sub", "cat": "equity", "name": "Total Equity", "q3": 309087581, "fy25": 120666751}, {"type": "tot", "cat": "all", "name": "TOTAL LIABILITIES AND EQUITY", "q3": 391800038, "fy25": 176107659}];
 
 function conv(valM) {
+  if (valM === null || valM === undefined) return null;
   if (currentUnit === 'KRW_T') return valM / 1e6;
   if (currentUnit === 'USD_B') return (valM / FX) / 1e3;
   return valM;
 }
 function fmt(valM, signed = false) {
+  if (valM === null || valM === undefined) return '—';
   const v = conv(valM);
   const s = signed && v > 0 ? '+' : '';
   if (currentUnit === 'KRW_T') return `${s}₩${v.toFixed(2)}T`;
@@ -956,27 +1045,55 @@ function unitStr() {
   return currentUnit === 'KRW_T' ? '₩T' : (currentUnit === 'USD_B' ? '$B' : '₩M');
 }
 
-const HISTORY = [
-  { p: 'FY20', cash: 4948000, debt: 12895364, eq: 51909097 },
-  { p: 'FY21', cash: 8670000, debt: 19149571, eq: 62191058 },
-  { p: 'FY22', cash: 6408992, debt: 24791685, eq: 63290542 },
-  { p: 'FY23', cash: 8920918, debt: 32498506, eq: 53503752 },
-  { p: 'FY24', cash: 14156363, debt: 25452109, eq: 73915704 },
-  { p: 'FY25', cash: 34942253, debt: 24757848, eq: 120666751 },
-  { p: 'Q1\'26', cash: 54330000, debt: 21832000, eq: 164380000 },
-  { p: 'Q2\'26', cash: 87957923, debt: 21113139, eq: 262693228 },
-  { p: 'Q3\'26', cash: 114459602, debt: 18127761, eq: 309087581 }
-];
+function renderFootnoteHtml(fnKey, customCard) {
+  if (customCard) {
+    return `<div class="fn-card">
+      <div class="fn-summary">${customCard.summary}</div>
+      ${customCard.grid ? `<div class="fn-grid">${customCard.grid}</div>` : ''}
+      <div class="fn-cite">SOURCE // ${customCard.source}</div>
+    </div>`;
+  }
+  const fn = FOOTNOTES[fnKey];
+  if (!fn) return '';
+  const hasMemoWarning = fn.sub_items.some(s =>
+    s.label.startsWith('Memorandum') || s.q3_2026 === null
+  );
+  const subRows = fn.sub_items.map(s => {
+    const isMemo = s.label.startsWith('Memorandum') || s.q3_2026 === null || s.label.startsWith('Total ');
+    const badge = s.label.startsWith('Memorandum') ? '<span class="memo-tag">Memo</span>' :
+      (s.q3_2026 === null ? '<span class="memo-tag">FY25 Class</span>' :
+      (s.label.startsWith('Total ') ? '<span class="memo-tag">Total</span>' : ''));
+    return `<tr class="${isMemo ? 'memo-row' : ''}">
+      <td>${badge}${s.label}</td>
+      <td>${fmt(s.q3_2026)}</td>
+      <td>${fmt(s.fy_2025)}</td>
+      <td style="text-align:left;font-family:Inter,sans-serif;white-space:normal;color:var(--ink-60);max-width:210px;">${s.note}</td>
+    </tr>`;
+  }).join('');
 
-// 6 full-balance-sheet periods (KRW millions; FY23/FY24/Q1'26 from 424B4 in KRW billions * 1000; FY25/Q2'26/Q3'26 exact KRW millions from 6-Ks)
-const FULL_HIST = [
-  { p: 'FY23', assets: 100330000, cash: 8921000, recv: 6600000, inv: 13481000, ppe: 52705000, ltInv: 4106000, tax: 44000, debt: 32497000, liab: 46826000, eq: 53504000 },
-  { p: 'FY24', assets: 119855000, cash: 14156000, recv: 13019000, inv: 13314000, ppe: 60157000, ltInv: 4041000, tax: 3084000, debt: 25451000, liab: 45940000, eq: 73915000 },
-  { p: 'FY25', assets: 176107659, cash: 34942253, recv: 18199078, inv: 14289390, ppe: 77502704, ltInv: 14547099, tax: 7023813, debt: 24757848, liab: 55440908, eq: 120666751 },
-  { p: 'Q1\'26', assets: 222829000, cash: 54330000, recv: 33808000, inv: 15974000, ppe: 82052000, ltInv: 20658000, tax: 14580000, debt: 21832000, liab: 58449000, eq: 164380000 },
-  { p: 'Q2\'26', assets: 348862214, cash: 87957923, recv: 47821395, inv: 17985706, ppe: 88889146, ltInv: 85309524, tax: 31958025, debt: 21113139, liab: 86168986, eq: 262693228 },
-  { p: 'Q3\'26', assets: 391800038, cash: 114459602, recv: 59115844, inv: 19355772, ppe: 97211093, ltInv: 83998379, tax: 27571406, debt: 18127761, liab: 82712457, eq: 309087581 }
-];
+  let suppHtml = '';
+  if (fn.supp) {
+    suppHtml = Object.entries(fn.supp).map(([title, obj]) => {
+      const niceTitle = title.replace(/_/g, ' ');
+      const kvs = Object.entries(obj).map(([k, v]) => `<span>${k.replace(/_/g, ' ')}: <b>${fmt(v, v < 0)}</b></span>`).join('');
+      return `<div class="supp-wrap"><div class="supp-title">Schedule // ${niceTitle}</div><div class="supp-kv">${kvs}</div></div>`;
+    }).join('');
+  }
+
+  return `<div class="fn-card">
+    <div class="fn-summary">${fn.summary}</div>
+    <table class="fn-subtable">
+      <thead><tr><th>Sub-Item Composition${hasMemoWarning ? ' (Memo/Total rows do not add)' : ''}</th><th>Q3 2026</th><th>FY 2025</th><th style="text-align:left;">Filing Note</th></tr></thead>
+      <tbody>${subRows}</tbody>
+    </table>
+    ${suppHtml}
+    <div class="fn-grid">
+      <div class="fn-box"><div class="fn-box-label drv">Key Drivers</div><div class="fn-box-text">${fn.drivers}</div></div>
+      <div class="fn-box"><div class="fn-box-label wat">Owner Watch</div><div class="fn-box-text">${fn.owner_watch}</div></div>
+    </div>
+    <div class="fn-cite">SOURCE // ${fn.source}</div>
+  </div>`;
+}
 
 const NODES = {
   // STAGE 1: BALANCE SHEET PILLARS
@@ -984,44 +1101,38 @@ const NODES = {
     id: 'A1', stage: 1, group: 'assets', tone: 'emp',
     title: 'Cash & ST Investments',
     metric: () => fmt(114459602),
-    kicker: 'Current Assets // Liquidity',
-    prose: 'Combined cash & cash equivalents (₩38.32T), short-term financial instruments (₩37.93T), and short-term investment assets (₩38.21T) more than tripled (+227.6% YTD), representing 29.2% of total assets.',
+    kicker: 'Current Assets // Liquidity Fortress',
+    prose: 'Consolidated liquidity tripled (+227.6% YTD) to ₩114.46T (29.2% of assets) on ₩145.63T 9M26 CFO and ₩39.14T ADR IPO proceeds. Parent holds ₩65.77T in 100%-owned Money Market Trust (MMT), which unpacks across Cash, ST Investments, and LT Investments.',
     rows: () => [
-      ['Cash & cash equivalents', fmt(38324414)],
-      ['Short-term financial instruments', fmt(37925282)],
-      ['Short-term investment assets', fmt(38209906)],
-      ['Total Liquid Cash (Q3\'26)', fmt(114459602)],
-      ['FY 2025 Comparable', fmt(34942253)]
+      { label: 'Cash and cash equivalents', val: fmt(38324414), fnKey: 'Cash and cash equivalents' },
+      { label: 'Short-term financial instruments', val: fmt(37925282), fnKey: 'Short-term financial instruments' },
+      { label: 'Short-term investment assets', val: fmt(38209906), fnKey: 'Short-term investment assets' },
+      { label: 'Total Liquid Cash & ST Inv (Q3\'26)', val: fmt(114459602), custom: { summary: 'Sum of Cash (₩38.32T, amort. cost), 3–12M ST deposits (₩37.93T, incl. ₩272.5B Level 3), and FVTPL Level 2 ST debt/trusts (₩38.21T).', source: 'Q3 2026 6-K Consolidated BS & Notes 5, 6.' } }
     ],
     chart: 'netcash',
-    source: 'SEC Form 6-K (Q3 2026), Consolidated Statement of Financial Position, Notes 5 & 6.'
+    source: 'SEC Form 6-K (Q3 2026), Consolidated Notes 5, 6 & Separate Note 9(2).'
   },
   A2: {
     id: 'A2', stage: 1, group: 'assets', tone: 'emp',
     title: 'Trade Receivables, Net',
     metric: () => fmt(59115844),
     kicker: 'Current Assets // Working Capital',
-    prose: 'Trade receivables jumped +224.8% YTD from ₩18.20T to ₩59.12T (15.1% of total assets), reflecting the rapid ramp in quarterly revenue scale (3Q26 revenue reached ₩104.62T).',
+    prose: 'Trade receivables jumped +224.8% YTD to ₩59.12T (15.1% of assets) alongside 3Q26 quarterly revenue of ₩104.62T (~51 days DSO), with only ₩2,646M impairment allowance (0.004%).',
     rows: () => [
-      ['Sep 30, 2026', fmt(59115844)],
-      ['Dec 31, 2025', fmt(18199078)],
-      ['YTD Change', fmt(59115844 - 18199078, true)],
-      ['% of Total Assets', '15.1%']
+      { label: 'Trade receivables, net', val: fmt(59115844), fnKey: 'Trade receivables, net' },
+      { label: 'Loans and other receivables, net (Current)', val: fmt(770462), fnKey: 'Loans and other receivables, net (Current)' }
     ],
     chart: 'wc',
-    source: 'SEC Form 6-K (Q3 2026), Notes 5, 6, 7 & 28.'
+    source: 'SEC Form 6-K (Q3 2026), Notes 5, 6, 7 & 29(4).'
   },
   A3: {
     id: 'A3', stage: 1, group: 'assets', tone: 'emp',
     title: 'Inventories, Net',
     metric: () => fmt(19355772),
     kicker: 'Current Assets // Working Capital',
-    prose: 'Inventories rose a disciplined +35.5% YTD to ₩19.36T—far slower than revenue and receivables—keeping inventory share at just 4.9% of total assets.',
+    prose: 'Inventories rose a disciplined +35.5% YTD to ₩19.36T (4.9% of assets). Work-in-process accounts for 63.1% (₩12.22T) to feed HBM4/DDR5 wafer stacking, while finished goods remain lean at ~19 days of Q3 COGS.',
     rows: () => [
-      ['Sep 30, 2026', fmt(19355772)],
-      ['Dec 31, 2025', fmt(14289390)],
-      ['YTD Change', fmt(19355772 - 14289390, true)],
-      ['% of Total Assets', '4.9%']
+      { label: 'Inventories, net (Gross ₩19.85T less ₩0.50T NRV)', val: fmt(19355772), fnKey: 'Inventories, net' }
     ],
     chart: 'wc',
     source: 'SEC Form 6-K (Q3 2026), Note 8.'
@@ -1031,58 +1142,62 @@ const NODES = {
     title: 'Property, Plant & Equipment',
     metric: () => fmt(97211093),
     kicker: 'Non-Current Assets // Fab Capacity',
-    prose: 'Net PP&E expanded +25.4% YTD to ₩97.21T (24.8% of total assets) as 9M26 PP&E capex reached ₩31.00T to fund HBM and leading-edge DRAM fab capacity.',
+    prose: 'Net PP&E expanded +25.4% YTD to ₩97.21T (24.8% of assets) as 9M26 PP&E additions hit ₩31.22T vs ₩11.17T depreciation. Unrecorded capex commitments surged 6.4× to ₩42.71T (Yongin, M15X, P&T7, M17).',
     rows: () => [
-      ['Net PP&E (Sep 30, 2026)', fmt(97211093)],
-      ['Net PP&E (Dec 31, 2025)', fmt(77502704)],
-      ['9M 2026 PP&E Capex', fmt(30998642)],
-      ['% of Total Assets', '24.8%']
+      { label: 'Property, plant and equipment, net', val: fmt(97211093), fnKey: 'Property, plant and equipment, net' },
+      { label: 'Right-of-use assets, net', val: fmt(2268801), fnKey: 'Right-of-use assets, net' }
     ],
     chart: 'mix',
-    source: 'SEC Form 6-K (Q3 2026), Notes 11 & 29.'
+    source: 'SEC Form 6-K (Q3 2026), Notes 11, 12 & 29(5); 424B4 Note 12.'
   },
   A5: {
     id: 'A5', stage: 1, group: 'assets', tone: 'forecast',
     title: 'Long-Term Investments',
     metric: () => fmt(83998379),
-    kicker: 'Non-Current Assets // Strategic & Financial',
-    prose: 'Long-term investment assets surged +477.4% YTD from ₩14.55T to ₩84.00T (21.4% of total assets), making non-operating financial/strategic holdings nearly as large as Net PP&E.',
+    kicker: 'Non-Current Assets // Kioxia & MMT',
+    prose: 'Surged +477.4% YTD to ₩84.00T (21.4% of assets), 100% FVTPL: Level 2 (₩80.65T: Parent ₩44.81T [~₩36.27T Kioxia SPC2 CBs + ₩8.47T LT bonds/funds] + MMT/Subs ₩35.84T) and Level 3 (₩3.35T). SPC1 exited all Kioxia equity in June (₩13.99T dividend).',
     rows: () => [
-      ['Sep 30, 2026', fmt(83998379)],
-      ['Dec 31, 2025', fmt(14547099)],
-      ['YTD Change', fmt(83998379 - 14547099, true)],
-      ['% of Total Assets', '21.4%']
+      { label: 'Long-term investment assets (Level 2 + Level 3)', val: fmt(83998379), fnKey: 'Long-term investment assets' },
+      { label: 'Investments in associates and joint ventures', val: fmt(1233382), fnKey: 'Investments in associates and joint ventures' }
     ],
     chart: 'mix',
-    source: 'SEC Form 6-K (Q3 2026), Notes 5 & 6.'
+    source: 'SEC Form 6-K (Q3 2026), Notes 5, 6, 10, 24 & Separate Note 9(2); Nov 20 6-K.'
   },
   A6: {
     id: 'A6', stage: 1, group: 'assets', tone: 'emp',
     title: 'Intangibles & Other Assets',
-    metric: () => fmt(17659048),
-    kicker: 'Assets // Residual',
-    prose: 'Includes net intangible assets (₩4.27T), non-current other financial assets (₩3.52T), ROU assets (₩2.27T), other current assets (₩2.21T), employee benefit assets (₩1.71T), associates/JVs (₩1.23T), and deferred tax assets (₩1.06T).',
+    metric: () => fmt(17659348),
+    kicker: 'Assets // All 13 Residual Line Items',
+    prose: 'Comprises net intangibles (₩4.27T), NC other financial assets (₩3.52T, after folding Q2\'s ₩7.10T LTFI back in), ROU assets (₩2.27T), other current assets (₩2.21T), pension surplus (₩1.71T), associates/JVs (₩1.23T), DTA (₩1.06T), loans/receivables (₩1.07T), and minor items.',
     rows: () => [
-      ['Intangible assets, net', fmt(4274063)],
-      ['Other financial assets (NC)', fmt(3516600)],
-      ['Right-of-use assets, net', fmt(2268801)],
-      ['Other current & non-current', fmt(7599584)]
+      { label: 'Intangible assets, net', val: fmt(4274063), fnKey: 'Intangible assets, net' },
+      { label: 'Other financial assets (Non-current)', val: fmt(3516600), fnKey: 'Other financial assets (Non-current)' },
+      { label: 'Right-of-use assets, net', val: fmt(2268801), fnKey: 'Right-of-use assets, net' },
+      { label: 'Other current assets', val: fmt(2210084), fnKey: 'Other current assets' },
+      { label: 'Employee benefit assets', val: fmt(1706260), fnKey: 'Employee benefit assets' },
+      { label: 'Investments in associates and joint ventures', val: fmt(1233382), fnKey: 'Investments in associates and joint ventures' },
+      { label: 'Deferred tax assets', val: fmt(1059702), fnKey: 'Deferred tax assets' },
+      { label: 'Loans and other receivables, net (Current)', val: fmt(770462), fnKey: 'Loans and other receivables, net (Current)' },
+      { label: 'Loans and other receivables, net (Non-current)', val: fmt(304142), fnKey: 'Loans and other receivables, net (Non-current)' },
+      { label: 'Other non-current assets', val: fmt(285511), fnKey: 'Other non-current assets' },
+      { label: 'Current tax assets', val: fmt(24813), fnKey: 'Current tax assets' },
+      { label: 'Other financial assets (Current)', val: fmt(5349), fnKey: 'Other financial assets (Current)' },
+      { label: 'Investment property, net', val: fmt(179), fnKey: 'Investment property, net' }
     ],
     chart: 'mix',
-    source: 'SEC Form 6-K (Q3 2026), Notes 9, 10, 12, 13, 17 & 18.'
+    source: 'SEC Form 6-K (Q3 2026), Notes 7, 9, 10, 12, 13, 17 & 18.'
   },
   L1: {
     id: 'L1', stage: 1, group: 'liab', tone: 'risk',
     title: 'Borrowings & Leases',
     metric: () => fmt(18127761),
     kicker: 'Total Financial Debt',
-    prose: 'Total borrowings (₩15.80T) plus lease liabilities (₩2.33T) declined −26.8% YTD from ₩24.76T and are down −44.2% from the FY2023 trough peak of ₩32.50T.',
+    prose: 'Total borrowings (₩15.80T) plus lease liabilities (₩2.33T) declined −26.8% YTD from ₩24.76T (and −44.2% from the FY2023 trough peak of ₩32.50T), aided by full conversion of the remaining $738.4M 2023 Exchangeable Bonds.',
     rows: () => [
-      ['Current borrowings', fmt(4555314)],
-      ['Non-current borrowings', fmt(11244276)],
-      ['Total lease liabilities', fmt(2328171)],
-      ['Total Debt & Leases (Q3\'26)', fmt(18127761)],
-      ['FY 2025 Comparable', fmt(24757848)]
+      { label: 'Borrowings (Current)', val: fmt(4555314), fnKey: 'Borrowings (Current)' },
+      { label: 'Borrowings (Non-current)', val: fmt(11244276), fnKey: 'Borrowings (Non-current)' },
+      { label: 'Lease liabilities (Current)', val: fmt(465357), fnKey: 'Lease liabilities (Current)' },
+      { label: 'Lease liabilities (Non-current)', val: fmt(1862814), fnKey: 'Lease liabilities (Non-current)' }
     ],
     chart: 'netcash',
     source: 'SEC Form 6-K (Q3 2026), Notes 12, 14 & 29.'
@@ -1092,46 +1207,53 @@ const NODES = {
     title: 'Current Tax Liabilities',
     metric: () => fmt(27571406),
     kicker: 'Current Liabilities // Tax Accrual',
-    prose: 'Current income tax liabilities jumped +292.5% YTD from ₩7.02T to ₩27.57T (plus ₩5.73T in deferred tax liabilities), representing a major near-term cash outflow as 2026 supercycle profits are settled.',
+    prose: 'Current income tax liabilities jumped +292.5% YTD to ₩27.57T on ₩225.03T 9M26 pre-tax profit, while Parent Korea flipped completely from ₩2.79T DTA to ₩5.44T DTL (Consolidated DTL ₩5.73T) on unrealized FVTPL gains.',
     rows: () => [
-      ['Current tax liabilities (Q3\'26)', fmt(27571406)],
-      ['Current tax liabilities (FY25)', fmt(7023813)],
-      ['Deferred tax liabilities (Q3\'26)', fmt(5728690)],
-      ['% of Total Liabilities', '33.3% (Current)']
+      { label: 'Current tax liabilities', val: fmt(27571406), fnKey: 'Current tax liabilities' },
+      { label: 'Deferred tax liabilities', val: fmt(5728690), fnKey: 'Deferred tax liabilities' }
     ],
     chart: 'wc',
-    source: 'SEC Form 6-K (Q3 2026), Consolidated Statement of Financial Position.'
+    source: 'SEC Form 6-K (Q3 2026), Consolidated & Separate BS; 424B4 Note 20.'
   },
   L3: {
     id: 'L3', stage: 1, group: 'liab', tone: 'risk',
     title: 'Payables & Other Liab.',
     metric: () => fmt(37013290),
     kicker: 'Operating & Deferred Liabilities',
-    prose: 'Comprises other non-trade payables (₩17.55T, +179.3% YTD), other payables (₩8.83T), deferred tax liabilities (₩5.73T), trade payables (₩2.73T), and other operating accruals (₩2.17T).',
+    prose: 'Driven by Other non-trade payables (₩17.55T: ₩15.73T accrued employee profit-sharing vs ₩1.82T financial), capex payables (₩8.83T), deferred taxes (₩5.73T), and trade payables (₩2.73T), while 2023 EB embedded derivatives (₩4.91T) dropped to zero.',
     rows: () => [
-      ['Other non-trade payables', fmt(17550507)],
-      ['Other payables (Current)', fmt(8833440)],
-      ['Deferred tax liabilities', fmt(5728690)],
-      ['Trade payables', fmt(2733840)]
+      { label: 'Other non-trade payables (Current)', val: fmt(17550507), fnKey: 'Other non-trade payables (Current)' },
+      { label: 'Other payables (Current)', val: fmt(8833440), fnKey: 'Other payables (Current)' },
+      { label: 'Deferred tax liabilities', val: fmt(5728690), fnKey: 'Deferred tax liabilities' },
+      { label: 'Trade payables', val: fmt(2733840), fnKey: 'Trade payables' },
+      { label: 'Other current liabilities', val: fmt(1062150), fnKey: 'Other current liabilities' },
+      { label: 'Other non-current liabilities', val: fmt(551200), fnKey: 'Other non-current liabilities' },
+      { label: 'Long-term other payables', val: fmt(312421), fnKey: 'Long-term other payables' },
+      { label: 'Provisions (Current)', val: fmt(130956), fnKey: 'Provisions (Current)' },
+      { label: 'Defined benefit liabilities, net', val: fmt(76411), fnKey: 'Defined benefit liabilities, net' },
+      { label: 'Other non-trade payables (Non-current)', val: fmt(32316), fnKey: 'Other non-trade payables (Non-current)' },
+      { label: 'Other financial liabilities (Non-current)', val: fmt(855), fnKey: 'Other financial liabilities (Non-current)' },
+      { label: 'Other financial liabilities (Current)', val: fmt(504), fnKey: 'Other financial liabilities (Current)' }
     ],
     chart: 'wc',
-    source: 'SEC Form 6-K (Q3 2026), Notes 15, 16, 20 & 28.'
+    source: 'SEC Form 6-K (Q3 2026), Notes 5, 15, 16, 17, 18 & 23.'
   },
   E1: {
     id: 'E1', stage: 1, group: 'equity', tone: 'emp',
     title: 'Total Equity',
     metric: () => fmt(309087581),
     kicker: 'Shareholders\' Equity // 78.9% of Assets',
-    prose: 'Total equity expanded +156.2% YTD to ₩309.09T on ₩281.51T retained earnings and ₩51.34T capital surplus (post-ADS IPO), partially offset by −₩27.61T in other equity from 2026 treasury stock buybacks.',
+    prose: 'Total equity expanded +156.2% YTD to ₩309.09T (up 108× from the FY2003 ₩2.85T workout trough) on ₩281.51T retained earnings and ₩51.34T capital surplus, offset by −₩27.61T other equity (₩31.07T treasury cost net of +₩3.65T share options).',
     rows: () => [
-      ['Retained earnings', fmt(281506662)],
-      ['Capital surplus', fmt(51340802)],
-      ['Capital stock', fmt(3746602)],
-      ['Other equity (incl. treasury)', fmt(-27606348)],
-      ['Total Equity (Q3\'26)', fmt(309087581)]
+      { label: 'Retained earnings', val: fmt(281506662), fnKey: 'Retained earnings' },
+      { label: 'Capital surplus', val: fmt(51340802), fnKey: 'Capital surplus' },
+      { label: 'Capital stock', val: fmt(3746602), fnKey: 'Capital stock' },
+      { label: 'Other equity', val: fmt(-27606348), fnKey: 'Other equity' },
+      { label: 'Accumulated other comprehensive income', val: fmt(-492779), fnKey: 'Accumulated other comprehensive income' },
+      { label: 'Non-controlling interests', val: fmt(592642), fnKey: 'Non-controlling interests' }
     ],
     chart: 'equity',
-    source: 'SEC Form 6-K (Q3 2026), Notes 19, 20 & 31.'
+    source: 'SEC Form 6-K (Q3 2026), Consolidated SOCE, Notes 1, 19, 20 & 31.'
   },
 
   // STAGE 2: STRUCTURAL RATIOS & DRIVERS
@@ -1140,76 +1262,76 @@ const NODES = {
     title: 'Net Cash Fortress',
     metric: () => fmt(96331841, true),
     kicker: 'Liquidity Reasoning // A1 − L1',
-    prose: 'Subtracting total borrowings and lease liabilities (₩18.13T) from liquid cash and short-term investments (₩114.46T) yields +₩96.33T in net cash—an 845.9% increase over FY2025 (+₩10.18T).',
+    prose: 'Subtracting gross debt & leases (₩18.13T) from liquid cash & ST investments (₩114.46T) yields +₩96.33T net cash—an historic reversal from −₩11.14T in FY2000, −₩7.03T in FY2008 GFC, and −₩23.58T at the FY2023 trough.',
     rows: () => [
-      ['Cash & ST Investments (A1)', fmt(114459602)],
-      ['Less: Debt & Leases (L1)', fmt(-18127761)],
-      ['Net Cash (Q3 2026)', fmt(96331841, true)],
-      ['Net Cash (FY 2025)', fmt(10184405, true)],
-      ['Net Debt (FY 2023 Trough)', fmt(-23577588)]
+      { label: 'Cash and cash equivalents', val: fmt(38324414), fnKey: 'Cash and cash equivalents' },
+      { label: 'Short-term financial instruments', val: fmt(37925282), fnKey: 'Short-term financial instruments' },
+      { label: 'Short-term investment assets', val: fmt(38209906), fnKey: 'Short-term investment assets' },
+      { label: 'Borrowings (Current)', val: fmt(4555314), fnKey: 'Borrowings (Current)' },
+      { label: 'Borrowings (Non-current)', val: fmt(11244276), fnKey: 'Borrowings (Non-current)' },
+      { label: 'Net Cash (Q3 2026)', val: fmt(96331841, true), custom: { summary: '₩114,459,602M liquid cash & ST investments minus ₩18,127,761M total borrowings & leases. Does NOT include ₩84.00T LT investment assets.', source: 'Derived from A1 and L1 (Q3 2026 6-K).' } }
     ],
     chart: 'netcash',
-    source: 'Derived from A1 and L1 (SEC Form 6-K, Q3 2026).'
+    source: 'Derived across 29 periods (FY2000–Q3 2026).'
   },
   R2: {
     id: 'R2', stage: 2, tone: 'reason',
     title: 'Working Capital & Tax Lag',
     metric: () => '3.11× CR',
     kicker: 'Liquidity Ratio // Current Assets / Current Liab.',
-    prose: 'Current assets (₩195.94T) cover current liabilities (₩62.90T) by 3.11× (up from 1.86× in FY25). However, ₩59.12T of trade receivables and ₩27.57T of accrued current taxes mean cash timing will swing sharply across quarters.',
+    prose: 'Current assets (₩195.94T) cover current liabilities (₩62.90T) by 3.11× (up from 1.86× FY25). However, ₩59.12T receivables, ₩27.57T accrued taxes, and ₩15.73T current employee PS accruals create large near-term cash-timing swings.',
     rows: () => [
-      ['Total Current Assets', fmt(195941926)],
-      ['Total Current Liabilities', fmt(62903474)],
-      ['Current Ratio (Q3\'26 vs FY25)', '3.11× vs 1.86×'],
-      ['Quick Ratio (ex-Inventories)', '2.81×']
+      { label: 'Trade receivables, net', val: fmt(59115844), fnKey: 'Trade receivables, net' },
+      { label: 'Inventories, net', val: fmt(19355772), fnKey: 'Inventories, net' },
+      { label: 'Current tax liabilities', val: fmt(27571406), fnKey: 'Current tax liabilities' },
+      { label: 'Other non-trade payables (Current)', val: fmt(17550507), fnKey: 'Other non-trade payables (Current)' }
     ],
     chart: 'wc',
-    source: 'Derived from A1, A2, A3, L2, L3.'
+    source: 'Derived from A1, A2, A3, L2 & L3.'
   },
   R3: {
     id: 'R3', stage: 2, tone: 'reason',
     title: 'Asset Mix Pivot',
     metric: () => '21.4% LT Inv',
     kicker: 'Capital Intensity Shift // A4 vs A5',
-    prose: 'Historically a pure fab-heavy balance sheet, SK hynix\'s Net PP&E share fell from 44.0% of total assets in FY25 to 24.8% in Q3\'26 as Cash & ST Investments (29.2%) and Long-Term Investments (21.4%) swelled.',
+    prose: 'Historically 55–70% Net PP&E, SK hynix\'s PP&E share fell from 44.0% (FY25) to 24.8% (Q3\'26) as Cash & ST Inv (29.2%) and Long-Term Investments (21.4%) swelled via Kioxia appreciation and ₩38.40T LT bond/fund acquisitions.',
     rows: () => [
-      ['Cash & ST Inv % Assets', '29.2% (FY25: 19.8%)'],
-      ['Net PP&E % Assets', '24.8% (FY25: 44.0%)'],
-      ['LT Investments % Assets', '21.4% (FY25: 8.3%)'],
-      ['Receivables + Inv % Assets', '20.0% (FY25: 18.4%)']
+      { label: 'Property, plant and equipment, net', val: fmt(97211093), fnKey: 'Property, plant and equipment, net' },
+      { label: 'Long-term investment assets', val: fmt(83998379), fnKey: 'Long-term investment assets' },
+      { label: 'Other financial assets (Non-current)', val: fmt(3516600), fnKey: 'Other financial assets (Non-current)' }
     ],
     chart: 'mix',
-    source: 'Derived from A1–A6.'
+    source: 'Derived from A1–A6 across 2000–2026.'
   },
   R4: {
     id: 'R4', stage: 2, tone: 'reason',
     title: 'Deleveraging Cycle',
     metric: () => '5.9% D/E',
-    kicker: 'Solvency // L1 / E1',
-    prose: 'Gross Debt-to-Equity plunged from 60.7% at the FY2023 memory downturn trough to 20.5% in FY2025 and just 5.9% as of September 30, 2026.',
+    kicker: 'Solvency // L1 / E1 across 26 Years',
+    prose: 'Gross Debt/Equity fell from 206.3% (FY2000 crisis) and 140.2% (FY2008 GFC) and 60.7% (FY2023 trough) down to 20.5% (FY2025) and 5.9% at Q3 2026, while Equity/Assets climbed to 78.9%.',
     rows: () => [
-      ['Debt & Leases / Equity (Q3\'26)', '5.9%'],
-      ['Debt & Leases / Equity (FY25)', '20.5%'],
-      ['Debt & Leases / Equity (FY23)', '60.7%'],
-      ['Equity / Total Assets', '78.9%']
+      { label: 'Borrowings (Current)', val: fmt(4555314), fnKey: 'Borrowings (Current)' },
+      { label: 'Borrowings (Non-current)', val: fmt(11244276), fnKey: 'Borrowings (Non-current)' },
+      { label: 'Other financial liabilities (Current)', val: fmt(504), fnKey: 'Other financial liabilities (Current)' },
+      { label: 'Total Equity (78.9% of Assets)', val: fmt(309087581), fnKey: 'Retained earnings' }
     ],
     chart: 'netcash',
-    source: 'Derived from L1 and E1.'
+    source: 'Derived from L1 and E1 (2000–2026 historical dataset).'
   },
   R5: {
     id: 'R5', stage: 2, tone: 'reason',
     title: 'IPO & Buyback Flows',
     metric: () => fmt(-27606348),
-    kicker: 'Capital Allocation // Capital Surplus vs Treasury',
-    prose: 'In 9M26, SK hynix raised ₩39.14T in ADS IPO proceeds (lifting capital surplus to ₩51.34T) while deploying ₩28.84T into treasury share acquisitions (reflected in −₩27.61T other equity before the Nov 5 cancellation of 23.69M shares).',
+    kicker: 'Capital Allocation // ADR IPO vs Treasury Buybacks',
+    prose: 'In 9M26, the July 14 Nasdaq ADR IPO raised ₩39.14T net proceeds (+₩39.05T capital surplus), while SK hynix spent ₩30.98T repurchasing 17.75M shares (of which 15.30M were retired in 9M26 and 23.69M retired Nov 5 ahead of a ₩20.01T Oct-28 buyback).',
     rows: () => [
-      ['Capital surplus (Q3\'26)', fmt(51340802)],
-      ['9M26 IPO proceeds', fmt(39142782)],
-      ['9M26 Treasury acquisitions', fmt(28841739)],
-      ['Other equity (Q3\'26)', fmt(-27606348)]
+      { label: 'Capital surplus', val: fmt(51340802), fnKey: 'Capital surplus' },
+      { label: 'Other equity', val: fmt(-27606348), fnKey: 'Other equity' },
+      { label: 'Capital stock', val: fmt(3746602), fnKey: 'Capital stock' },
+      { label: 'Retained earnings', val: fmt(281506662), fnKey: 'Retained earnings' }
     ],
     chart: 'equity',
-    source: 'SEC Form 6-K (Q3 2026) & SK_hynix_Financial_Spine_2020_2026Q3.json.'
+    source: 'SEC Form 6-K (Q3 2026) Notes 19 & 20; Oct 28 6-K.'
   },
 
   // STAGE 3: OWNER CONCLUSIONS
@@ -1217,46 +1339,44 @@ const NODES = {
     id: 'C1', stage: 3, tone: 'emp',
     title: 'Zero Insolvency Risk',
     metric: () => '78.9% Eq',
-    kicker: 'Conclusion 01 // Downside Protection',
-    prose: 'With ₩96.33T in net cash, 5.9% gross Debt/Equity, and a 78.9% equity ratio, SK hynix can self-fund multi-year fab capex through a severe memory downcycle without distressed financing or dilution.',
+    kicker: 'Conclusion 01 // Fortress Protection',
+    prose: 'Contrast FY2000–2003 (creditor workout, 21:1 reverse split) and FY2008–2009 (GFC equity rescue) with Q3 2026: +₩96.33T net cash, 5.9% Debt/Equity, 78.9% equity ratio, and 3.11× current ratio fully insulate SK hynix to self-fund its ₩42.71T capex backlog.',
     rows: () => [
-      ['Net Cash Buffer', fmt(96331841, true)],
-      ['Gross Debt / Equity', '5.9%'],
-      ['Equity Ratio', '78.9%'],
-      ['Current Ratio', '3.11×']
+      { label: 'Cash and cash equivalents', val: fmt(38324414), fnKey: 'Cash and cash equivalents' },
+      { label: 'Property, plant and equipment, net', val: fmt(97211093), fnKey: 'Property, plant and equipment, net' },
+      { label: 'Borrowings (Non-current)', val: fmt(11244276), fnKey: 'Borrowings (Non-current)' }
     ],
     chart: 'netcash',
-    source: 'Synthesized from R1 and R4.'
+    source: 'Synthesized from R1, R4 & 26-year trajectory.'
   },
   C2: {
     id: 'C2', stage: 3, tone: 'forecast',
     title: 'Supercycle Cash & Tax Lag',
-    metric: () => fmt(59115844 + 27571406),
-    kicker: 'Conclusion 02 // Working Capital Watch',
-    prose: 'Trade receivables (₩59.12T) and current tax liabilities (₩27.57T) are both at historic highs. Owners should expect large cash-tax payments in upcoming quarters and monitor receivable days if memory pricing normalizes.',
+    metric: () => fmt(59115844 + 27571406 + 15731149),
+    kicker: 'Conclusion 02 // Imminent Cash Commitments',
+    prose: 'Record profits create three large pending cash/equity obligations beyond Sep 30: ₩27.57T accrued taxes, ₩15.73T employee PS bonus accruals (50% equity-settled), ₩14.10T Q3 cash dividend (resolved Oct 28), and ₩42.71T capex commitments—making ₩59.12T AR collections critical.',
     rows: () => [
-      ['Trade Receivables (A2)', fmt(59115844)],
-      ['Current Tax Liabilities (L2)', fmt(27571406)],
-      ['Other Non-Trade Payables', fmt(17550507)],
-      ['Current Ratio Buffer', '3.11×']
+      { label: 'Trade receivables, net', val: fmt(59115844), fnKey: 'Trade receivables, net' },
+      { label: 'Current tax liabilities', val: fmt(27571406), fnKey: 'Current tax liabilities' },
+      { label: 'Other non-trade payables (Current)', val: fmt(17550507), fnKey: 'Other non-trade payables (Current)' },
+      { label: 'Other payables (Current)', val: fmt(8833440), fnKey: 'Other payables (Current)' }
     ],
     chart: 'wc',
-    source: 'Synthesized from R2.'
+    source: 'Synthesized from R2 & Q3 2026 Subsequent Events / Note 29.'
   },
   C3: {
     id: 'C3', stage: 3, tone: 'reason',
     title: 'Non-Operating Asset Weight',
     metric: () => fmt(114459602 + 83998379),
     kicker: 'Conclusion 03 // Enterprise Value Bridge',
-    prose: 'Combined Cash & ST Investments (₩114.46T) plus Long-Term Investment Assets (₩84.00T) total ₩198.46T—50.7% of total assets. Valuation must explicitly separate core memory operating earnings from non-operating cash and investments.',
+    prose: 'Cash & ST Inv (₩114.46T) plus Long-Term Investment Assets (₩84.00T: Kioxia SPC2 + MMT/Parent bond portfolios) sum to ₩198.46T—50.7% of total assets! Valuation must explicitly bridge core DRAM/NAND/HBM operating earnings separately from this ₩198.46T financial/strategic pool.',
     rows: () => [
-      ['Cash & ST Investments (A1)', fmt(114459602)],
-      ['Long-Term Investments (A5)', fmt(83998379)],
-      ['Combined Cash + LT Inv', fmt(198457981)],
-      ['Share of Total Assets', '50.7%']
+      { label: 'Short-term investment assets', val: fmt(38209906), fnKey: 'Short-term investment assets' },
+      { label: 'Long-term investment assets', val: fmt(83998379), fnKey: 'Long-term investment assets' },
+      { label: 'Deferred tax liabilities', val: fmt(5728690), fnKey: 'Deferred tax liabilities' }
     ],
     chart: 'mix',
-    source: 'Synthesized from R1, R3 and R5.'
+    source: 'Synthesized from R1, R3 & R5.'
   }
 };
 
@@ -1271,77 +1391,47 @@ const EDGES = [
   ['R1', 'C3'], ['R3', 'C3'], ['R5', 'C3']
 ];
 
-const BS_ROWS = [
-  { type: 'sec', cat: 'current_assets', name: 'Current Assets', q3: 195941926, fy25: 69458073 },
-  { cat: 'current_assets', name: 'Cash and cash equivalents', q3: 38324414, fy25: 14923766, noteRef: 'Notes 5, 6', note: 'Unrestricted bank deposits and highly liquid short-term instruments with original maturities of 3 months or less. Jumped +156.8% YTD on 9M26 operating cash flow (₩145.63T) and ADS IPO proceeds (₩39.14T).' },
-  { cat: 'current_assets', name: 'Short-term financial instruments', q3: 37925282, fy25: 14679719, noteRef: 'Notes 5, 6', note: 'Time deposits and money-market instruments with maturities between 3 and 12 months. Expanded +158.4% YTD as excess cash was laddered into yield-bearing short-term deposits.' },
-  { cat: 'current_assets', name: 'Short-term investment assets', q3: 38209906, fy25: 5338768, noteRef: 'Notes 5, 6', note: 'Marketable short-term securities and liquid debt/fund instruments. Surged +615.7% YTD (+₩32.87T), forming the third equal pillar of SK hynix\'s ₩114.46T liquid cash fortress.' },
-  { cat: 'current_assets', name: 'Trade receivables, net', q3: 59115844, fy25: 18199078, noteRef: 'Notes 5, 6, 7, 28', note: 'Amounts due from hyperscaler, OEM, and module customers, net of expected credit loss allowances. Tripled (+224.8% YTD) alongside 3Q26 quarterly revenue reaching ₩104.62T; key working-capital item to monitor if memory pricing normalizes.' },
-  { cat: 'current_assets', name: 'Loans and other receivables, net', q3: 770462, fy25: 386343, noteRef: 'Notes 5, 6, 7, 28', note: 'Short-term non-trade receivables, accrued interest income, and employee/affiliate loans. Rose +99.4% YTD primarily on higher accrued interest from the expanded cash balance.' },
-  { cat: 'current_assets', name: 'Other financial assets', q3: 5349, fy25: 195259, noteRef: 'Notes 5, 6, 18', note: 'Short-term derivative assets (FX forwards/swaps) and other current financial contracts. Declined −97.3% YTD as prior-year derivative positions settled.' },
-  { cat: 'current_assets', name: 'Inventories, net', q3: 19355772, fy25: 14289390, noteRef: 'Note 8', note: 'Raw materials, work-in-process wafers, and finished DRAM/HBM/NAND goods carried at lower of cost or NRV. Grew only +35.5% YTD despite >3× revenue growth, signaling tight fab inventory discipline.' },
-  { cat: 'current_assets', name: 'Current tax assets', q3: 24813, fy25: 67715, noteRef: 'Tax', note: 'Prepaid or refundable corporate income taxes at certain foreign subsidiaries. Immaterial at <0.01% of total assets.' },
-  { cat: 'current_assets', name: 'Other current assets', q3: 2210084, fy25: 1378035, noteRef: 'Note 9', note: 'Prepaid expenses, advance payments to suppliers, and VAT receivables. Rose +60.4% YTD in line with higher fab operating scale.' },
-  { type: 'sub', cat: 'current_assets', name: 'Total Current Assets', q3: 195941926, fy25: 69458073 },
-
-  { type: 'sec', cat: 'noncurrent_assets', name: 'Non-Current Assets', q3: 195858112, fy25: 106649586 },
-  { cat: 'noncurrent_assets', name: 'Investments in associates and joint ventures', q3: 1233382, fy25: 1320927, noteRef: 'Note 10', note: 'Equity-method investments in semiconductor ecosystem affiliates and joint ventures. Slightly down −6.6% YTD.' },
-  { cat: 'noncurrent_assets', name: 'Long-term investment assets', q3: 83998379, fy25: 14547099, noteRef: 'Notes 5, 6', note: 'Long-term financial and strategic equity/fund investments (including FVTPL/FVOCI holdings). Surged +477.4% (+₩69.45T) YTD to 21.4% of total assets—nearly matching Net PP&E.' },
-  { cat: 'noncurrent_assets', name: 'Loans and other receivables, net', q3: 304142, fy25: 420036, noteRef: 'Notes 5, 6, 7, 28', note: 'Long-term deposits, guarantee deposits, and non-current loans receivable. Declined −27.6% YTD.' },
-  { cat: 'noncurrent_assets', name: 'Other financial assets', q3: 3516600, fy25: 1114462, noteRef: 'Notes 5, 6, 18', note: 'Non-current derivative instruments and long-term restricted/structured financial assets. Increased +215.5% YTD.' },
-  { cat: 'noncurrent_assets', name: 'Property, plant and equipment, net', q3: 97211093, fy25: 77502704, noteRef: 'Notes 11, 29', note: 'Semiconductor fabs (Icheon, Cheongju, Yongin, Wuxi, Dalian), EUV/lithography machinery, and construction-in-progress net of depreciation. Expanded +25.4% YTD on ₩31.00T of 9M26 PP&E capex.' },
-  { cat: 'noncurrent_assets', name: 'Right-of-use assets, net', q3: 2268801, fy25: 2336457, noteRef: 'Notes 12, 28', note: 'Capitalized K-IFRS 1116 operating leases for industrial gases, facilities, and equipment. Stable at −2.9% YTD.' },
-  { cat: 'noncurrent_assets', name: 'Intangible assets, net', q3: 4274063, fy25: 4049402, noteRef: 'Note 13', note: 'Goodwill (primarily Solidigm/Intel NAND), semiconductor patents, software, and IP licenses. Up +5.5% YTD on ₩0.96T intangible capex.' },
-  { cat: 'noncurrent_assets', name: 'Investment property, net', q3: 179, fy25: 188, noteRef: 'Filing', note: 'Residual leased land/buildings held for rental income; immaterial.' },
-  { cat: 'noncurrent_assets', name: 'Deferred tax assets', q3: 1059702, fy25: 3660493, noteRef: 'Tax', note: 'Future deductible temporary differences and tax-loss carryforwards. Dropped −71.1% YTD as prior downturn tax credits were fully utilized against 2026 supercycle profits.' },
-  { cat: 'noncurrent_assets', name: 'Employee benefit assets', q3: 1706260, fy25: 1552888, noteRef: 'Note 17', note: 'Net defined-benefit pension plan surplus (plan assets exceeding present value of obligations). Up +9.9% YTD.' },
-  { cat: 'noncurrent_assets', name: 'Other non-current assets', q3: 285511, fy25: 144930, noteRef: 'Note 9', note: 'Long-term prepaid expenses and advance payments for fab infrastructure.' },
-  { type: 'sub', cat: 'noncurrent_assets', name: 'Total Non-Current Assets', q3: 195858112, fy25: 106649586 },
-  { type: 'tot', cat: 'all', name: 'TOTAL ASSETS', q3: 391800038, fy25: 176107659 },
-
-  { type: 'sec', cat: 'current_liab', name: 'Current Liabilities', q3: 62903474, fy25: 37378999 },
-  { cat: 'current_liab', name: 'Trade payables', q3: 2733840, fy25: 2848455, noteRef: 'Notes 5, 6, 28', note: 'Amounts owed to wafer, chemical, and raw-material suppliers. Slightly down −4.0% YTD, showing prompt supplier settlement.' },
-  { cat: 'current_liab', name: 'Other payables', q3: 8833440, fy25: 6434144, noteRef: 'Notes 5, 6, 20, 28', note: 'Payables for fab equipment/capex vendors and accrued dividends. Up +37.3% YTD alongside accelerated 2026 capex.' },
-  { cat: 'current_liab', name: 'Other non-trade payables', q3: 17550507, fy25: 6283111, noteRef: 'Notes 5, 6, 28', note: 'Accrued employee profit-sharing bonuses, payroll, and operating accruals. Jumped +179.3% YTD reflecting record 2026 operating profit accruals.' },
-  { cat: 'current_liab', name: 'Borrowings (Current)', q3: 4555314, fy25: 8161757, noteRef: 'Notes 5, 6, 14, 29', note: 'Short-term bank loans and current portion of corporate bonds maturing within 12 months. Paid down −44.2% YTD.' },
-  { cat: 'current_liab', name: 'Other financial liabilities', q3: 504, fy25: 4913879, noteRef: 'Notes 5, 6, 18', note: 'Short-term derivative and embedded-derivative liabilities (including prior exchangeable bond liabilities). Virtually eliminated (−100.0% YTD).' },
-  { cat: 'current_liab', name: 'Provisions', q3: 130956, fy25: 228937, noteRef: 'Note 16', note: 'Warranty and product-return provisions. Down −42.8% YTD.' },
-  { cat: 'current_liab', name: 'Current tax liabilities', q3: 27571406, fy25: 7023813, noteRef: 'Tax', note: 'Accrued corporate income taxes payable within 12 months. Surged +292.5% (+₩20.55T) YTD on ₩181.49T of 9M26 operating profit—a major upcoming cash outflow.' },
-  { cat: 'current_liab', name: 'Lease liabilities (Current)', q3: 465357, fy25: 547296, noteRef: 'Notes 5, 6, 12, 28', note: 'Current portion of K-IFRS 1116 lease obligations. Down −15.0% YTD.' },
-  { cat: 'current_liab', name: 'Other current liabilities', q3: 1062150, fy25: 937607, noteRef: 'Note 15', note: 'Customer advances, unearned revenue, and withholdings. Up +13.3% YTD.' },
-  { type: 'sub', cat: 'current_liab', name: 'Total Current Liabilities', q3: 62903474, fy25: 37378999 },
-
-  { type: 'sec', cat: 'noncurrent_liab', name: 'Non-Current Liabilities', q3: 19808983, fy25: 18061909 },
-  { cat: 'noncurrent_liab', name: 'Long-term other payables', q3: 312421, fy25: 375141, noteRef: 'Notes 5, 6', note: 'Long-term deferred equipment and IP license payables. Down −16.7% YTD.' },
-  { cat: 'noncurrent_liab', name: 'Other non-trade payables', q3: 32316, fy25: 19970, noteRef: 'Notes 5, 6', note: 'Long-term accrued employee and non-trade obligations.' },
-  { cat: 'noncurrent_liab', name: 'Borrowings (Non-current)', q3: 11244276, fy25: 14086148, noteRef: 'Notes 5, 6, 14, 29', note: 'Long-term corporate bonds and syndicated bank facilities maturing beyond 12 months. Reduced −20.2% YTD as SK hynix deleverages.' },
-  { cat: 'noncurrent_liab', name: 'Other financial liabilities', q3: 855, fy25: 2487, noteRef: 'Notes 5, 6, 18', note: 'Long-term derivative liabilities; immaterial.' },
-  { cat: 'noncurrent_liab', name: 'Defined benefit liabilities, net', q3: 76411, fy25: 66144, noteRef: 'Note 17', note: 'Unfunded defined-benefit obligations at select overseas subsidiaries.' },
-  { cat: 'noncurrent_liab', name: 'Deferred tax liabilities', q3: 5728690, fy25: 248395, noteRef: 'Tax', note: 'Taxable temporary differences (notably unrealized fair-value gains on long-term investments and accelerated tax depreciation). Rose 23× YTD to ₩5.73T.' },
-  { cat: 'noncurrent_liab', name: 'Lease liabilities (Non-current)', q3: 1862814, fy25: 1962647, noteRef: 'Notes 5, 6, 12, 28', note: 'Long-term portion of K-IFRS 1116 lease obligations. Down −5.1% YTD.' },
-  { cat: 'noncurrent_liab', name: 'Other non-current liabilities', q3: 551200, fy25: 1300977, noteRef: 'Note 15', note: 'Long-term customer deposits and deferred government grants. Down −57.6% YTD.' },
-  { type: 'sub', cat: 'noncurrent_liab', name: 'Total Non-Current Liabilities', q3: 19808983, fy25: 18061909 },
-  { type: 'sub', cat: 'all', name: 'Total Liabilities', q3: 82712457, fy25: 55440908 },
-
-  { type: 'sec', cat: 'equity', name: 'Equity', q3: 309087581, fy25: 120666751 },
-  { cat: 'equity', name: 'Capital stock', q3: 3746602, fy25: 3657652, noteRef: 'Note 19', note: 'Par value of issued common shares (₩5,000 par). Increased slightly (+2.4% YTD) from new share issuance in the 2026 ADS IPO.' },
-  { cat: 'equity', name: 'Capital surplus', q3: 51340802, fy25: 8953714, noteRef: 'Note 19', note: 'Additional paid-in capital above par value. Jumped +₩42.39T (+473.4% YTD) primarily from 2026 Nasdaq ADS IPO proceeds (₩39.14T).' },
-  { cat: 'equity', name: 'Other equity (incl. treasury stock)', q3: -27606348, fy25: -1348598, noteRef: 'Notes 19, 31', note: 'Contra-equity account capturing ₩28.84T of 9M26 treasury share repurchases held as of Sep 30, 2026 (23.69M treasury shares were subsequently cancelled on Nov 5, 2026).' },
-  { cat: 'equity', name: 'Accumulated other comprehensive income', q3: -492779, fy25: 2676862, noteRef: 'Note 19', note: 'Foreign currency translation adjustments and FVOCI valuation reserves. Swung negative on KRW/USD FX translation movements.' },
-  { cat: 'equity', name: 'Retained earnings', q3: 281506662, fy25: 106576548, noteRef: 'Note 20', note: 'Cumulative undistributed net profits. Surged +₩174.93T (+164.1% YTD) on 9M26 parent net income of ₩173.68T minus ₩1.87T cash dividends paid.' },
-  { type: 'sub', cat: 'equity', name: 'Equity attributable to owners of Parent', q3: 308494939, fy25: 120516178 },
-  { cat: 'equity', name: 'Non-controlling interests', q3: 592642, fy25: 150573, noteRef: 'Filing', note: 'Minority equity interests in consolidated subsidiaries. Up +293.6% YTD.' },
-  { type: 'sub', cat: 'equity', name: 'Total Equity', q3: 309087581, fy25: 120666751 },
-  { type: 'tot', cat: 'all', name: 'TOTAL LIABILITIES AND EQUITY', q3: 391800038, fy25: 176107659 }
+const ERAS = [
+  {
+    id: 'e1', badge: 'emp', tag: '2000–2003',
+    title: 'Creditor Workout, Debt Swaps & 21:1 Capital Reduction',
+    metric: 'Debt ₩11.46T → ₩3.85T | Equity Trough ₩2.85T',
+    body: 'Following the 1999 LG Semiconductor merger and the 2000–2001 DRAM collapse, Hyundai Electronics (renamed Hynix Semiconductor in Mar 2001) entered Creditor Council joint management in Oct 2001 under the Corporate Restructuring Promotion Act. Two massive creditor debt exemptions and debt-to-equity swaps (₩2.99T in 2001, ₩1.86T in 2002), HYDIS divestment, and the Apr 2003 21:1 reverse split slashed total debt from ₩11.46T (FY00) to ₩3.85T (FY03), while accumulated deficit hit −₩11.35T and Total Equity bottomed at ₩2.85T (FY03).'
+  },
+  {
+    id: 'e2', badge: 'risk', tag: '2004–2011',
+    title: 'Post-Workout Turnaround, 2008 GFC Crash & K-IFRS Transition',
+    metric: 'Debt Low ₩1.89T (05) → GFC ₩7.75T (08) → K-IFRS (11)',
+    body: 'A strong 2004–2006 memory cycle and Wuxi fab JV launch enabled early workout exit in July 2005 and cut debt to a post-workout low of ₩1.89T. Heavy 2006–2007 fab capex (PP&E ₩12.37T) met the 2008 Global Financial Crisis and DRAM crash: a −₩4.74T net loss cut equity by 40.7% to ₩5.53T while debt spiked to ₩7.75T (140% D/E). A 2009 equity rescue (₩1.03T) stabilized liquidity, and SK hynix transitioned from K-GAAP to K-IFRS on Jan 1, 2011 (FY10 K-IFRS restated comparative: Assets ₩17.41T, Debt ₩6.05T, Equity ₩7.91T).'
+  },
+  {
+    id: 'e3', badge: 'reason', tag: '2012–2019',
+    title: 'SK Group Acquisition, 2015 Net Cash & 2017–2018 Cloud Supercycle',
+    metric: 'Equity ₩9.74T (12) → ₩47.94T (19) | Kioxia ₩4.18T',
+    body: 'SK Telecom acquired a 21.05% stake via a ₩2.33T primary share issuance in Mar 2012, lifting equity to ₩9.74T. Consolidation in DRAM drove SK hynix to net cash (+₩972.7B) in 2015. During the 2017–2018 cloud supercycle, Retained Earnings surged from ₩17.07T (2016) to ₩42.03T (2018), funding ₩4.18T into Bain-led Kioxia (SPC1 + SPC2) and ₩1.73T+ treasury buybacks. In 2019, cloud digestion and K-IFRS 1116 lease capitalization (₩1.67T) swung the balance sheet back to ₩8.20T net debt.'
+  },
+  {
+    id: 'e4', badge: 'forecast', tag: '2020–2023',
+    title: 'Solidigm ($8.8B Intel NAND) Acquisition & Historic 2023 Downturn',
+    metric: 'PP&E ₩60.23T (22) | Net Debt Trough −₩23.58T (23)',
+    body: 'After agreeing in Oct 2020 to acquire Intel\'s NAND/SSD unit (closing Dec 29, 2021 with $6.11B initial cash + deferred payments), PP&E jumped to ₩53.23T (2021) and ₩60.23T (2022) while inventories swelled +75% to ₩15.66T as PC/mobile demand collapsed. In FY2023, a −₩7.73T operating loss drove Gross Debt & Leases to an all-time nominal peak of ₩32.50T (Net Debt −₩23.58T, 60.7% D/E) and Equity dipped to ₩53.50T before HBM3E ignited the recovery.'
+  },
+  {
+    id: 'e5', badge: 'emp', tag: '2024–2026',
+    title: 'HBM Supercycle, Kioxia Monetization, Nasdaq ADR IPO & ₩100T Return',
+    metric: 'Net Cash +₩96.33T | Equity ₩309.09T (78.9% Eq)',
+    body: 'Explosive AI/HBM profitability generated ₩145.63T CFO in 9M26 alone, while the July 14, 2026 Nasdaq ADR IPO added ₩39.14T net proceeds and full conversion of $738.4M 2023 EBs wiped out ₩4.91T embedded derivatives. Kioxia SPC1 exited all equity (₩13.99T dividend) while SPC2 CBs appreciated to ~₩36.27T alongside ₩38.40T LT bond/fund purchases via MMT/Parent. Cash & ST Inv reached ₩114.46T (+₩96.33T Net Cash) and Equity hit ₩309.09T, backing ₩42.71T capex commitments and a ~₩100T FY26 shareholder return plan.'
+  }
 ];
 
-const openSections = new Set(); // All sections start collapsed for progressive disclosure
+const openSections = new Set();
 let openStmtNoteIdx = null;
 
 function renderHeroTelemetry() {
   document.getElementById('heroTelemetry').innerHTML = `
-    <div class="tele-item"><span class="tele-k">Assets</span><span class="tele-v">${fmt(391800038)}</span></div>
+    <div class="tele-item"><span class="tele-k">Assets (Q3'26)</span><span class="tele-v">${fmt(391800038)}</span></div>
     <div class="tele-item"><span class="tele-k">Net Cash</span><span class="tele-v emp">${fmt(96331841, true)}</span></div>
+    <div class="tele-item"><span class="tele-k">LT Inv (A5)</span><span class="tele-v" style="color:var(--accent-forecast)">${fmt(83998379)}</span></div>
     <div class="tele-item"><span class="tele-k">Equity</span><span class="tele-v">${fmt(309087581)}</span></div>
     <div class="tele-item"><span class="tele-k">Eq Ratio</span><span class="tele-v">78.9%</span></div>
   `;
@@ -1471,13 +1561,6 @@ function clearSelection() {
   document.getElementById('drawerBackdrop').classList.remove('open');
 }
 
-function findLineNote(label) {
-  const l = label.toLowerCase();
-  const match = BS_ROWS.find(r => r.note && (l.includes(r.name.toLowerCase().slice(0, 14)) || r.name.toLowerCase().includes(l.slice(0, 14))));
-  if (match) return { ref: match.noteRef, text: match.note };
-  return { ref: 'Filing Telemetry', text: `Derived directly from SK hynix Q3 2026 Consolidated Interim Statements of Financial Position (SEC Form 6-K, filed 2026-11-16).` };
-}
-
 function openDrawer(id) {
   const n = NODES[id];
   const badge = document.getElementById('drawerBadge');
@@ -1488,20 +1571,17 @@ function openDrawer(id) {
   const up = EDGES.filter(([, t]) => t === id).map(([s]) => s);
   const down = EDGES.filter(([s]) => s === id).map(([, t]) => t);
 
-  const rowsHtml = n.rows().map(([k, v], idx) => {
-    const info = findLineNote(k);
-    return `
-      <tr class="tele-row" data-ridx="${idx}">
-        <td><span class="tele-caret">&#9656;</span>${k}</td>
-        <td>${v}</td>
-      </tr>
-      <tr class="tele-note-row" id="tele-note-${idx}">
-        <td colspan="2" class="tele-note-cell">
-          <span class="tele-note-ref">${info.ref}</span><br>${info.text}
-        </td>
-      </tr>
-    `;
-  }).join('');
+  const rowsHtml = n.rows().map((r, idx) => `
+    <tr class="tele-row" data-ridx="${idx}">
+      <td><span class="tele-caret">&#9656;</span>${r.label}</td>
+      <td>${r.val}</td>
+    </tr>
+    <tr class="tele-note-row" id="tele-note-${idx}">
+      <td colspan="2" class="tele-note-cell">
+        ${renderFootnoteHtml(r.fnKey, r.custom)}
+      </td>
+    </tr>
+  `).join('');
 
   const body = document.getElementById('drawerBody');
   body.innerHTML = `
@@ -1509,8 +1589,9 @@ function openDrawer(id) {
     <h2 class="drawer-title">${n.title}</h2>
     <div class="drawer-metric-big" style="color:var(--accent-${n.tone === 'emp' ? 'empirical' : n.tone})">${n.metric()}</div>
     <p class="drawer-prose">${n.prose}</p>
-    <div class="hop-label" style="margin-bottom:4px;">Click any line item to inspect footnote</div>
+    <div class="hop-label" style="margin-bottom:4px;">Click any line item to expand exact Q3'26 sub-item schedule</div>
     <table class="tele-table">${rowsHtml}</table>
+    <div class="hop-label" style="margin-bottom:6px;">26-Year Historical Context (FY2000 &ndash; Q3 2026)</div>
     <div id="drawerChart" class="drawer-chart"></div>
     ${up.length ? `
       <div class="hop-section">
@@ -1548,41 +1629,54 @@ function openDrawer(id) {
   requestAnimationFrame(() => renderDrawerChart(n.chart));
 }
 
+function kgapShape(xList) {
+  if (xList.includes('FY10') && xList.includes('FY11')) {
+    return {
+      shapes: [{ type: 'line', x0: 'FY10', x1: 'FY10', y0: 0, y1: 1, yref: 'paper', line: { color: 'rgba(255,255,255,0.28)', width: 1, dash: 'dot' } }],
+      annotations: [{ x: 'FY10', y: 0.96, yref: 'paper', text: 'K-GAAP→K-IFRS', showarrow: false, font: { size: 9, color: 'rgba(240,240,250,0.55)' }, xanchor: 'left' }]
+    };
+  }
+  return { shapes: [], annotations: [] };
+}
+
 function renderDrawerChart(kind) {
   const el = document.getElementById('drawerChart');
   if (!el) return;
+  const xs = HIST_29.map(h => h.p);
+  const kg = kgapShape(xs);
   const base = {
     paper_bgcolor: 'rgba(0,0,0,0)',
     plot_bgcolor: 'rgba(0,0,0,0)',
-    font: { family: 'Roboto Mono, monospace', color: '#F0F0FA', size: 10 },
-    margin: { t: 14, r: 12, b: 32, l: 48 },
-    showlegend: false
+    font: { family: 'Roboto Mono, monospace', color: '#F0F0FA', size: 9.5 },
+    margin: { t: 14, r: 10, b: 36, l: 48 },
+    shapes: kg.shapes,
+    annotations: kg.annotations,
+    xaxis: { gridcolor: 'rgba(0,0,0,0)', tickangle: -45, nticks: 10 }
   };
 
   if (kind === 'netcash') {
+    const nc = HIST_29.map(h => conv(h.cash - h.debt));
     Plotly.newPlot(el, [
-      { x: HISTORY.map(h => h.p), y: HISTORY.map(h => conv(h.cash - h.debt)), type: 'bar', marker: { color: HISTORY.map(h => (h.cash - h.debt) >= 0 ? '#00C972' : '#FF3B4E') } }
-    ], { ...base, yaxis: { title: `Net Cash (${unitStr()})`, gridcolor: 'rgba(255,255,255,0.07)', zerolinecolor: 'rgba(255,255,255,0.25)' }, xaxis: { gridcolor: 'rgba(0,0,0,0)' } }, { responsive: true, displayModeBar: false });
+      { x: xs, y: nc, type: 'bar', name: 'Net Cash/(Debt)', marker: { color: nc.map(v => v >= 0 ? '#00C972' : '#FF3B4E') } }
+    ], { ...base, showlegend: false, yaxis: { title: `Net Cash (${unitStr()})`, gridcolor: 'rgba(255,255,255,0.07)', zerolinecolor: 'rgba(255,255,255,0.25)' } }, { responsive: true, displayModeBar: false });
   } else if (kind === 'wc') {
     Plotly.newPlot(el, [
-      { x: FULL_HIST.map(h => h.p), y: FULL_HIST.map(h => conv(h.recv)), name: 'Receivables', type: 'scatter', mode: 'lines+markers', line: { color: '#00C972', width: 2 } },
-      { x: FULL_HIST.map(h => h.p), y: FULL_HIST.map(h => conv(h.inv)), name: 'Inventories', type: 'scatter', mode: 'lines+markers', line: { color: '#3080FF', width: 2 } },
-      { x: FULL_HIST.map(h => h.p), y: FULL_HIST.map(h => conv(h.tax)), name: 'Curr Tax Liab', type: 'scatter', mode: 'lines+markers', line: { color: '#FF3B4E', width: 2 } }
-    ], { ...base, showlegend: true, legend: { orientation: 'h', y: -0.28 }, yaxis: { title: unitStr(), gridcolor: 'rgba(255,255,255,0.07)' } }, { responsive: true, displayModeBar: false });
+      { x: xs, y: HIST_29.map(h => conv(h.recv)), name: 'Receivables', type: 'scatter', mode: 'lines', line: { color: '#00C972', width: 2 } },
+      { x: xs, y: HIST_29.map(h => conv(h.inv)), name: 'Inventories', type: 'scatter', mode: 'lines', line: { color: '#3080FF', width: 2 } },
+      { x: xs, y: HIST_29.map(h => conv(h.taxLiab)), name: 'Curr Tax Liab', type: 'scatter', mode: 'lines+markers', marker: { size: 4 }, line: { color: '#FF3B4E', width: 2 } }
+    ], { ...base, showlegend: true, legend: { orientation: 'h', y: -0.34 }, yaxis: { title: unitStr(), gridcolor: 'rgba(255,255,255,0.07)' } }, { responsive: true, displayModeBar: false });
   } else if (kind === 'mix') {
     Plotly.newPlot(el, [
-      { name: 'Cash & ST', x: FULL_HIST.map(h => h.p), y: FULL_HIST.map(h => conv(h.cash)), type: 'bar', marker: { color: '#00C972' } },
-      { name: 'Net PP&E', x: FULL_HIST.map(h => h.p), y: FULL_HIST.map(h => conv(h.ppe)), type: 'bar', marker: { color: '#3080FF' } },
-      { name: 'LT Inv', x: FULL_HIST.map(h => h.p), y: FULL_HIST.map(h => conv(h.ltInv)), type: 'bar', marker: { color: '#FF640A' } },
-      { name: 'Other', x: FULL_HIST.map(h => h.p), y: FULL_HIST.map(h => conv(h.assets - h.cash - h.ppe - h.ltInv)), type: 'bar', marker: { color: '#454545' } }
-    ], { ...base, barmode: 'stack', showlegend: true, legend: { orientation: 'h', y: -0.28 }, yaxis: { title: unitStr(), gridcolor: 'rgba(255,255,255,0.07)' } }, { responsive: true, displayModeBar: false });
+      { name: 'Cash & ST', x: xs, y: HIST_29.map(h => conv(h.cash)), type: 'bar', marker: { color: '#00C972' } },
+      { name: 'Net PP&E', x: xs, y: HIST_29.map(h => conv(h.ppe)), type: 'bar', marker: { color: '#3080FF' } },
+      { name: 'LT Inv', x: xs, y: HIST_29.map(h => conv(h.ltInv)), type: 'bar', marker: { color: '#FF640A' } },
+      { name: 'Other', x: xs, y: HIST_29.map(h => conv(h.assets - h.cash - h.ppe - h.ltInv)), type: 'bar', marker: { color: '#454545' } }
+    ], { ...base, barmode: 'stack', showlegend: true, legend: { orientation: 'h', y: -0.34 }, yaxis: { title: unitStr(), gridcolor: 'rgba(255,255,255,0.07)' } }, { responsive: true, displayModeBar: false });
   } else {
     Plotly.newPlot(el, [{
-      x: HISTORY.map(h => h.p),
-      y: HISTORY.map(h => conv(h.eq)),
-      type: 'bar',
-      marker: { color: '#00C972' }
-    }], { ...base, yaxis: { title: `Equity (${unitStr()})`, gridcolor: 'rgba(255,255,255,0.07)' } }, { responsive: true, displayModeBar: false });
+      x: xs, y: HIST_29.map(h => conv(h.eq)), type: 'scatter', mode: 'lines+markers',
+      fill: 'tozeroy', line: { color: '#00C972', width: 2 }, marker: { size: 4 }
+    }], { ...base, showlegend: false, yaxis: { title: `Equity (${unitStr()})`, gridcolor: 'rgba(255,255,255,0.07)' } }, { responsive: true, displayModeBar: false });
   }
 }
 
@@ -1618,7 +1712,7 @@ function renderStatement() {
     const pct = r.fy25 !== 0 ? (diff / Math.abs(r.fy25)) * 100 : null;
     const share = (r.q3 / 391800038) * 100;
     const dc = diff > 0 ? 'pos' : (diff < 0 ? 'neg' : 'neu');
-    const hasNote = Boolean(r.note);
+    const hasNote = Boolean(r.fnKey);
     const noteOpen = openStmtNoteIdx === idx && isVisible;
     const rowCls = [
       r.type || '',
@@ -1627,7 +1721,7 @@ function renderStatement() {
     ].filter(Boolean).join(' ');
 
     html += `<tr class="${rowCls}" ${hasNote ? `data-note-idx="${idx}"` : ''}>
-      <td style="${hasNote ? 'padding-left:22px;' : ''}">${hasNote ? `<span class="tele-caret" style="transform:${noteOpen ? 'rotate(90deg)' : 'none'};">${'&#9656;'}</span>` : ''}${r.name}</td>
+      <td style="${hasNote ? 'padding-left:22px;' : ''}">${hasNote ? `<span class="tele-caret" style="transform:${noteOpen ? 'rotate(90deg)' : 'none'};">&#9656;</span>` : ''}${r.name}</td>
       <td>${fmt(r.q3)}</td>
       <td>${fmt(r.fy25)}</td>
       <td class="${dc}">${fmt(diff, true)}</td>
@@ -1637,9 +1731,7 @@ function renderStatement() {
 
     if (hasNote) {
       html += `<tr class="stmt-note-row ${noteOpen ? 'open' : ''}">
-        <td colspan="6">
-          <span class="tele-note-ref">${r.noteRef} // LINE-ITEM NOTE</span><br>${r.note}
-        </td>
+        <td colspan="6">${noteOpen ? renderFootnoteHtml(r.fnKey) : ''}</td>
       </tr>`;
     }
   });
@@ -1664,43 +1756,131 @@ function renderStatement() {
   });
 }
 
+function getFilteredHist() {
+  if (eraRange === 'workout') return HIST_29.filter(h => h.year <= 2012);
+  if (eraRange === 'sk') return HIST_29.filter(h => h.year >= 2012 && h.year <= 2022);
+  if (eraRange === 'ai') return HIST_29.filter(h => h.year >= 2022);
+  return HIST_29;
+}
+
 function renderLabCharts() {
+  const data = getFilteredHist();
+  const xs = data.map(h => h.p);
+  const kg = kgapShape(xs);
+
   const base = {
     paper_bgcolor: 'rgba(0,0,0,0)',
     plot_bgcolor: 'rgba(0,0,0,0)',
-    font: { family: 'Roboto Mono, monospace', color: '#F0F0FA', size: 11 },
-    margin: { t: 16, r: 16, b: 44, l: 56 },
-    legend: { orientation: 'h', y: -0.22 }
+    font: { family: 'Roboto Mono, monospace', color: '#F0F0FA', size: 10.5 },
+    margin: { t: 22, r: 16, b: 56, l: 60 },
+    legend: { orientation: 'h', y: -0.24 },
+    xaxis: { gridcolor: 'rgba(255,255,255,0.03)', tickangle: -45 }
   };
 
-  Plotly.newPlot('labHistoryChart', [
-    { name: 'Cash & ST Inv', x: HISTORY.map(h => h.p), y: HISTORY.map(h => conv(h.cash)), type: 'bar', marker: { color: '#00C972' } },
-    { name: 'Debt & Leases', x: HISTORY.map(h => h.p), y: HISTORY.map(h => conv(h.debt)), type: 'bar', marker: { color: '#FF3B4E' } },
-    { name: 'Net Cash / (Debt)', x: HISTORY.map(h => h.p), y: HISTORY.map(h => conv(h.cash - h.debt)), type: 'scatter', mode: 'lines+markers', line: { color: '#3080FF', width: 2.5 }, marker: { size: 7 } }
-  ], { ...base, barmode: 'group', yaxis: { title: unitStr(), gridcolor: 'rgba(255,255,255,0.07)', zerolinecolor: 'rgba(255,255,255,0.25)' } }, { responsive: true, displayModeBar: false });
+  // Chart A: Net Cash/(Debt), Cash & ST Inv, Total Debt
+  const milestoneAnnots = [];
+  const addAnn = (p, yVal, txt, col, ay=-26) => {
+    if (xs.includes(p)) {
+      milestoneAnnots.push({
+        x: p, y: conv(yVal), text: txt, showarrow: true, arrowhead: 0, ax: 0, ay,
+        font: { size: 9.5, color: col, family: 'Roboto Mono, monospace' }, arrowcolor: col
+      });
+    }
+  };
+  addAnn('FY00', -11143692, '2000 Debt Peak', '#FF3B4E', 28);
+  addAnn('FY03', -3220337, '2003 Workout', '#FF640A', 26);
+  addAnn('FY08', -7029244, '2008 GFC Peak', '#FF3B4E', 28);
+  addAnn('FY15', 972678, '2015 Net Cash', '#00C972', -28);
+  addAnn('FY23', -23577588, '2023 Trough', '#FF3B4E', 28);
+  addAnn('Q3\'26', 96331841, 'Q3\'26 Fortress', '#00C972', -24);
 
-  Plotly.newPlot('labStructChart', [
-    { name: 'Cash & ST', x: FULL_HIST.map(h => h.p), y: FULL_HIST.map(h => conv(h.cash)), type: 'bar', marker: { color: '#00C972' } },
-    { name: 'Net PP&E', x: FULL_HIST.map(h => h.p), y: FULL_HIST.map(h => conv(h.ppe)), type: 'bar', marker: { color: '#3080FF' } },
-    { name: 'LT Inv', x: FULL_HIST.map(h => h.p), y: FULL_HIST.map(h => conv(h.ltInv)), type: 'bar', marker: { color: '#FF640A' } },
-    { name: 'Receivables', x: FULL_HIST.map(h => h.p), y: FULL_HIST.map(h => conv(h.recv)), type: 'bar', marker: { color: '#AFAFAF' } },
-    { name: 'Inventories & Other', x: FULL_HIST.map(h => h.p), y: FULL_HIST.map(h => conv(h.assets - h.cash - h.ppe - h.ltInv - h.recv)), type: 'bar', marker: { color: '#454545' } }
-  ], { ...base, barmode: 'stack', yaxis: { title: `Total Assets (${unitStr()})`, gridcolor: 'rgba(255,255,255,0.07)' } }, { responsive: true, displayModeBar: false });
+  Plotly.newPlot('labNetCashChart', [
+    { name: 'Cash & ST Inv', x: xs, y: data.map(h => conv(h.cash)), type: 'bar', marker: { color: 'rgba(0,201,114,0.72)' } },
+    { name: 'Total Debt & Leases', x: xs, y: data.map(h => conv(h.debt)), type: 'bar', marker: { color: 'rgba(255,59,78,0.72)' } },
+    { name: 'Net Cash / (Debt)', x: xs, y: data.map(h => conv(h.cash - h.debt)), type: 'scatter', mode: 'lines+markers', line: { color: '#3080FF', width: 2.5 }, marker: { size: 6 } }
+  ], {
+    ...base,
+    barmode: 'group',
+    shapes: kg.shapes,
+    annotations: [...kg.annotations, ...milestoneAnnots],
+    yaxis: { title: unitStr(), gridcolor: 'rgba(255,255,255,0.07)', zerolinecolor: 'rgba(255,255,255,0.28)' }
+  }, { responsive: true, displayModeBar: false });
 
-  Plotly.newPlot('labMixChart', [{
-    type: 'pie',
-    labels: ['Cash & ST Inv', 'Net PP&E', 'LT Investments', 'Trade Receivables', 'Inventories', 'Other Assets'],
-    values: [114459602, 97211093, 83998379, 59115844, 19355772, 17659048].map(conv),
-    hole: 0.55,
-    textinfo: 'percent',
-    marker: { colors: ['#00C972', '#3080FF', '#FF640A', '#AFAFAF', '#5D5D5D', '#303030'] }
-  }], { ...base, margin: { t: 10, r: 10, b: 48, l: 10 } }, { responsive: true, displayModeBar: false });
+  // Chart B: Total Assets & Total Equity Compounding (Linear / Log toggle)
+  Plotly.newPlot('labCompoundingChart', [
+    { name: 'Total Assets', x: xs, y: data.map(h => conv(h.assets)), type: 'scatter', mode: 'lines+markers', line: { color: '#3080FF', width: 2.5 }, marker: { size: 5 } },
+    { name: 'Total Equity', x: xs, y: data.map(h => conv(h.eq)), type: 'scatter', mode: 'lines+markers', line: { color: '#00C972', width: 2.5 }, marker: { size: 5 }, fill: 'tozeroy', fillcolor: 'rgba(0,201,114,0.08)' }
+  ], {
+    ...base,
+    shapes: kg.shapes,
+    annotations: kg.annotations,
+    yaxis: { title: `${unitStr()} (${scaleMode})`, type: scaleMode, gridcolor: 'rgba(255,255,255,0.07)' }
+  }, { responsive: true, displayModeBar: false });
+
+  // Chart C: Asset Mix & Working Capital Evolution
+  Plotly.newPlot('labAssetMixChart', [
+    { name: 'Cash & ST Inv', x: xs, y: data.map(h => conv(h.cash)), type: 'bar', marker: { color: '#00C972' } },
+    { name: 'Net PP&E', x: xs, y: data.map(h => conv(h.ppe)), type: 'bar', marker: { color: '#3080FF' } },
+    { name: 'Receivables', x: xs, y: data.map(h => conv(h.recv)), type: 'bar', marker: { color: '#D0D0DC' } },
+    { name: 'Inventories', x: xs, y: data.map(h => conv(h.inv)), type: 'bar', marker: { color: '#787886' } },
+    { name: 'LT Investments', x: xs, y: data.map(h => conv(h.ltInv)), type: 'bar', marker: { color: '#FF640A' } },
+    { name: 'Other Assets', x: xs, y: data.map(h => conv(h.assets - h.cash - h.ppe - h.recv - h.inv - h.ltInv)), type: 'bar', marker: { color: '#34343A' } }
+  ], {
+    ...base,
+    barmode: 'stack',
+    shapes: kg.shapes,
+    annotations: kg.annotations,
+    yaxis: { title: `Assets (${unitStr()})`, gridcolor: 'rgba(255,255,255,0.07)' }
+  }, { responsive: true, displayModeBar: false });
+}
+
+function renderEraMilestones() {
+  const wrap = document.getElementById('eraMilestones');
+  wrap.innerHTML = ERAS.map(e => `
+    <div class="era-card" data-era-card="${e.id}">
+      <button class="era-head">
+        <div class="era-head-left">
+          <span class="tele-caret">&#9656;</span>
+          <span class="badge ${e.badge}">${e.tag}</span>
+          <span class="era-title">${e.title}</span>
+        </div>
+        <span class="era-metric">${e.metric}</span>
+      </button>
+      <div class="era-body">${e.body}</div>
+    </div>
+  `).join('');
+
+  wrap.querySelectorAll('.era-head').forEach(btn => {
+    btn.addEventListener('click', () => {
+      btn.parentElement.classList.toggle('open');
+    });
+  });
+}
+
+function renderHistTable() {
+  const tbody = document.getElementById('histTableBody');
+  tbody.innerHTML = HIST_29.map(h => {
+    const nc = h.cash - h.debt;
+    const ncCls = nc >= 0 ? 'pos' : 'neg';
+    return `<tr>
+      <td style="font-weight:600;color:#FFFFFF;" title="${h.era_note.replace(/"/g, '&quot;')}">${h.p}</td>
+      <td><span class="badge ${h.std === 'K-GAAP' ? 'forecast' : 'reason'}" style="font-size:10px;">${h.std}</span></td>
+      <td>${fmt(h.assets)}</td>
+      <td>${fmt(h.cash)}</td>
+      <td>${fmt(h.debt)}</td>
+      <td class="${ncCls}">${fmt(nc, true)}</td>
+      <td>${fmt(h.eq)}</td>
+      <td>${fmt(h.re)}</td>
+      <td><a class="src-link" href="${h.source_url}" target="_blank" rel="noopener noreferrer">Filing &nearr;</a></td>
+    </tr>`;
+  }).join('');
 }
 
 function refreshAll() {
   renderHeroTelemetry();
   renderNodes();
   renderStatement();
+  renderHistTable();
   if (document.getElementById('view-trajectory').classList.contains('active')) renderLabCharts();
   if (selectedId) openDrawer(selectedId);
 }
@@ -1749,6 +1929,36 @@ document.getElementById('stmtSearch').addEventListener('input', e => {
   renderStatement();
 });
 
+document.querySelectorAll('#eraFilters .filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#eraFilters .filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    eraRange = btn.dataset.era;
+    renderLabCharts();
+  });
+});
+
+[document.getElementById('btnScaleLinear'), document.getElementById('btnScaleLog')].forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.getElementById('btnScaleLinear').classList.remove('active');
+    document.getElementById('btnScaleLog').classList.remove('active');
+    btn.classList.add('active');
+    scaleMode = btn.dataset.scale;
+    renderLabCharts();
+  });
+});
+
+document.getElementById('toggleHistTable').addEventListener('click', () => {
+  const wrap = document.getElementById('histTableWrap');
+  const caret = document.getElementById('histTableCaret');
+  const hint = document.getElementById('histTableHint');
+  const open = wrap.style.display === 'none';
+  wrap.style.display = open ? 'block' : 'none';
+  caret.style.transform = open ? 'rotate(90deg)' : 'none';
+  caret.style.color = open ? 'var(--accent-reason)' : 'var(--ink-44)';
+  hint.textContent = open ? 'click to collapse' : 'click to expand DART / IR / SEC source links';
+});
+
 document.getElementById('hudClear').addEventListener('click', clearSelection);
 document.getElementById('btnClose').addEventListener('click', clearSelection);
 document.getElementById('drawerBackdrop').addEventListener('click', clearSelection);
@@ -1762,6 +1972,7 @@ document.addEventListener('keydown', e => {
 
 new ResizeObserver(() => requestAnimationFrame(drawWires)).observe(document.getElementById('mapShell'));
 
+renderEraMilestones();
 refreshAll();
 </script>
 </body>
