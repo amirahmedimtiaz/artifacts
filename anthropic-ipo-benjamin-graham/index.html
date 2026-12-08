@@ -1,0 +1,2213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anthropic’s IPO Week — A Benjamin Graham Audit (Facts → Reasonings → Conclusions)</title>
+<meta name="description" content="Strict Facts-to-Reasonings-to-Conclusions audit of Social Capital Research’s Dec 8, 2026 Anthropic IPO analysis through Benjamin Graham’s Security Analysis lens, with interactive dependency tracing and pricing/volume arithmetic simulator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+<style>
+  :root {
+    --paper: #F7F4EC;
+    --surface: #FFFFFF;
+    --surface-warm: #EFEAE0;
+    --surface-tint: #EAE4D7;
+    --ink: #191714;
+    --ink-secondary: #4A453D;
+    --ink-muted: #6C655B;
+    --rule: #D6CFC1;
+    --rule-strong: #9C9383;
+
+    /* Semantic Epistemic Palette */
+    --fact: #1B4D3E;
+    --fact-bg: #EBF3EF;
+    --fact-border: #B5D2C6;
+
+    --forecast: #825914;
+    --forecast-bg: #FAF3E3;
+    --forecast-border: #DEC897;
+
+    --gap: #8E2428;
+    --gap-bg: #FBF0F0;
+    --gap-border: #E0B6B8;
+
+    --reason: #1D3B66;
+    --reason-bg: #EDF2F8;
+    --reason-border: #B6C7DE;
+
+    --conclusion: #6E1A22;
+    --conclusion-bg: #F8ECEE;
+    --conclusion-border: #D9AEB2;
+
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --shadow-soft: 0 2px 10px rgba(25, 23, 20, 0.05);
+    --shadow-active: 0 8px 24px rgba(25, 23, 20, 0.11);
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--paper);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: #D9C9A8;
+    color: var(--ink);
+  }
+
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--surface-warm); }
+  ::-webkit-scrollbar-thumb { background: #BFB7A7; border-radius: 5px; border: 2px solid var(--surface-warm); }
+  ::-webkit-scrollbar-thumb:hover { background: #9C9383; }
+
+  body {
+    margin: 0;
+    font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--ink);
+    background: var(--paper);
+    font-variant-numeric: tabular-nums;
+  }
+
+  a {
+    color: var(--reason);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: color 0.15s ease;
+  }
+  a:hover { color: var(--conclusion); }
+
+  :focus-visible {
+    outline: 2px solid var(--reason);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  /* Top Navigation Bar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: rgba(247, 244, 236, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .topbar-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 11px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .brand-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink-secondary);
+    text-decoration: none;
+  }
+  .brand-link:hover { color: var(--ink); }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-secondary);
+    text-decoration: none;
+    padding: 3px 0;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+  .nav-links a:hover {
+    color: var(--ink);
+    border-bottom-color: var(--ink);
+  }
+
+  /* Active Trace Dock (appears when tracing an ID) */
+  .trace-dock {
+    position: sticky;
+    top: 47px;
+    z-index: 55;
+    background: #1C2636;
+    color: #F4F1EA;
+    border-bottom: 1px solid #30415C;
+    display: none;
+    box-shadow: 0 6px 20px rgba(25, 23, 20, 0.18);
+  }
+  .trace-dock.active { display: block; }
+  .trace-dock-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .trace-summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .trace-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #B4C6DF;
+  }
+  .trace-path {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    color: #FFFFFF;
+  }
+  .trace-reset {
+    background: transparent;
+    color: #F4F1EA;
+    border: 1px solid rgba(244, 241, 234, 0.45);
+    border-radius: var(--radius-sm);
+    padding: 5px 12px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .trace-reset:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: #FFFFFF;
+  }
+
+  /* Main Container */
+  .page {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 40px 24px 96px;
+  }
+
+  /* Editorial Masthead */
+  .masthead {
+    border-top: 3px solid var(--ink);
+    border-bottom: 1px solid var(--rule-strong);
+    padding: 28px 0 30px;
+    margin-bottom: 36px;
+  }
+  .masthead-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 24px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .masthead h1 {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: clamp(2.1rem, 4.1vw, 3.25rem);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    margin: 0 0 16px;
+    max-width: 24ch;
+    text-wrap: balance;
+    color: var(--ink);
+  }
+  .masthead-deck {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 1.24rem;
+    line-height: 1.5;
+    color: var(--ink-secondary);
+    max-width: 68ch;
+    margin: 0 0 24px;
+  }
+
+  /* Ledger Strip (key verified anchor numbers in classical table bar) */
+  .ledger-strip {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    border-top: 1px solid var(--rule-strong);
+    border-bottom: 1px solid var(--rule);
+    background: var(--surface);
+  }
+  .ledger-cell {
+    padding: 14px 16px;
+    border-right: 1px solid var(--rule);
+  }
+  .ledger-cell:last-child { border-right: none; }
+  .ledger-k {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 5px;
+  }
+  .ledger-v {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 1.48rem;
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--ink);
+  }
+  .ledger-v.neg { color: var(--conclusion); }
+  .ledger-sub {
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-top: 4px;
+    line-height: 1.35;
+  }
+
+  /* Graham Epigraph & Verdict Band */
+  .verdict-band {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 28px;
+    align-items: start;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-md);
+    padding: 26px 28px;
+    margin-bottom: 44px;
+    box-shadow: var(--shadow-soft);
+  }
+  .verdict-classification {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--conclusion);
+    background: var(--conclusion-bg);
+    border: 1px solid var(--conclusion-border);
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+    margin-top: 14px;
+  }
+  .verdict-band h2 {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 1.55rem;
+    font-weight: 600;
+    line-height: 1.25;
+    margin: 0 0 10px;
+    letter-spacing: -0.015em;
+  }
+  .verdict-band p {
+    margin: 0;
+    color: var(--ink-secondary);
+    font-size: 15px;
+    max-width: 62ch;
+  }
+  .graham-quote {
+    margin: 0;
+    padding: 18px 20px;
+    background: var(--surface-warm);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-sm);
+    font-family: 'Newsreader', Georgia, serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .graham-quote footer {
+    margin-top: 10px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-style: normal;
+    font-size: 11.5px;
+    color: var(--ink-muted);
+  }
+
+  /* Epistemic Chain Banner */
+  .chain-explainer {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 1fr;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 48px;
+    padding: 16px 20px;
+    background: var(--surface-warm);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-md);
+  }
+  .chain-step {
+    padding: 10px 14px;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-sm);
+  }
+  .chain-step-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .chain-step-title {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 700;
+    font-size: 13.5px;
+  }
+  .chain-step-count {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    color: var(--ink-muted);
+  }
+  .chain-step p {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--ink-secondary);
+    line-height: 1.45;
+  }
+  .chain-arrow {
+    color: var(--ink-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Section Headings (NO eyebrows above headings!) */
+  section {
+    margin-top: 56px;
+    scroll-margin-top: 110px;
+  }
+  .section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+  }
+  .section-head h2 {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: clamp(1.55rem, 2.6vw, 2.05rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.18;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .section-note {
+    font-size: 13.5px;
+    color: var(--ink-muted);
+    max-width: 56ch;
+    margin: 0 0 22px;
+  }
+
+  /* Filter Pills */
+  .filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .filter-btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--rule-strong);
+    background: var(--surface);
+    color: var(--ink-secondary);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .filter-btn:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+  .filter-btn.active {
+    background: var(--ink);
+    color: #FFFFFF;
+    border-color: var(--ink);
+  }
+
+  /* Epistemic Ledger Entries (Facts, Reasonings, Conclusions) */
+  .subhead {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-secondary);
+    margin: 28px 0 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .subhead.empirical { color: var(--fact); border-bottom-color: var(--fact-border); }
+  .subhead.forecast { color: var(--forecast); border-bottom-color: var(--forecast-border); }
+  .subhead.gap { color: var(--gap); border-bottom-color: var(--gap-border); }
+
+  .ledger-list {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--rule);
+  }
+
+  .entry {
+    display: grid;
+    grid-template-columns: 74px 1fr;
+    gap: 18px;
+    padding: 16px 16px;
+    border-bottom: 1px solid var(--rule);
+    background: var(--surface);
+    transition: opacity 0.22s var(--ease-out), background-color 0.22s var(--ease-out), box-shadow 0.22s var(--ease-out);
+    cursor: pointer;
+  }
+  .entry:hover {
+    background: #FCFBF8;
+  }
+  .entry.dimmed {
+    opacity: 0.24;
+  }
+  .entry.highlighted {
+    background: #FFFDF7;
+    box-shadow: inset 0 0 0 1.5px var(--ink);
+    position: relative;
+    z-index: 2;
+  }
+  .entry.selected-origin {
+    background: #F4F7FC;
+    box-shadow: inset 0 0 0 2px var(--reason);
+    position: relative;
+    z-index: 3;
+  }
+  .entry.hidden-by-filter {
+    display: none;
+  }
+
+  .entry-id-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding-top: 2px;
+  }
+  .id-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    line-height: 1.2;
+    user-select: none;
+  }
+  .id-tag.empirical { color: var(--fact); background: var(--fact-bg); border-color: var(--fact-border); }
+  .id-tag.forecast { color: var(--forecast); background: var(--forecast-bg); border-color: var(--forecast-border); }
+  .id-tag.gap { color: var(--gap); background: var(--gap-bg); border-color: var(--gap-border); }
+  .id-tag.reason { color: var(--reason); background: var(--reason-bg); border-color: var(--reason-border); }
+  .id-tag.conclusion { color: var(--conclusion); background: var(--conclusion-bg); border-color: var(--conclusion-border); }
+
+  .entry-kind {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink-muted);
+  }
+
+  .entry-body {
+    min-width: 0;
+  }
+  .entry-title-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+  .entry-title {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 0;
+  }
+  .entry-body p {
+    margin: 0 0 8px;
+    color: var(--ink-secondary);
+    max-width: 72ch;
+    font-size: 15px;
+  }
+  .entry-body p:last-child { margin-bottom: 0; }
+  .entry-body ul, .entry-body ol {
+    margin: 6px 0 8px;
+    padding-left: 20px;
+    color: var(--ink-secondary);
+    max-width: 70ch;
+    font-size: 14.5px;
+  }
+  .entry-body li { margin-bottom: 5px; }
+  .entry-body strong { color: var(--ink); font-weight: 600; }
+
+  .formula-line {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    background: var(--surface-warm);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-sm);
+    padding: 8px 12px;
+    margin: 8px 0 10px;
+    color: var(--ink);
+    overflow-x: auto;
+    max-width: 72ch;
+  }
+
+  .cite-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+  .cite-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-muted);
+    margin-right: 2px;
+  }
+  .cite-chip {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    font-weight: 500;
+    padding: 2px 7px;
+    border-radius: 3px;
+    border: 1px solid var(--rule-strong);
+    background: var(--surface-warm);
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.12s ease;
+  }
+  .cite-chip:hover {
+    background: var(--ink);
+    color: #FFFFFF;
+    border-color: var(--ink);
+  }
+  .cite-chip.empirical { border-color: var(--fact-border); background: var(--fact-bg); color: var(--fact); }
+  .cite-chip.forecast { border-color: var(--forecast-border); background: var(--forecast-bg); color: var(--forecast); }
+  .cite-chip.gap { border-color: var(--gap-border); background: var(--gap-bg); color: var(--gap); }
+  .cite-chip.reason { border-color: var(--reason-border); background: var(--reason-bg); color: var(--reason); }
+  .cite-chip.conclusion { border-color: var(--conclusion-border); background: var(--conclusion-bg); color: var(--conclusion); }
+
+  .source-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    margin-top: 8px;
+  }
+
+  /* Interactive Workbench & Charts */
+  .workbench {
+    background: var(--surface);
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-md);
+    padding: 26px 28px;
+    box-shadow: var(--shadow-soft);
+    margin-bottom: 28px;
+  }
+  .workbench-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .workbench-head h3 {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 1.38rem;
+    font-weight: 600;
+    margin: 0 0 4px;
+  }
+  .workbench-head p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--ink-muted);
+    max-width: 62ch;
+  }
+
+  .presets {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+  .preset-btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    padding: 6px 11px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--rule-strong);
+    background: var(--surface-warm);
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .preset-btn:hover, .preset-btn.active {
+    background: var(--reason);
+    color: #FFFFFF;
+    border-color: var(--reason);
+  }
+
+  .sim-grid {
+    display: grid;
+    grid-template-columns: 310px 1fr;
+    gap: 28px;
+    align-items: start;
+  }
+  .controls-col {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 18px;
+    background: var(--surface-warm);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-sm);
+  }
+  .control-group label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .control-val {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: var(--reason);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--reason);
+    cursor: pointer;
+    height: 6px;
+  }
+  .control-hint {
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    margin-top: 4px;
+  }
+
+  .sim-readout {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .readout-box {
+    padding: 12px 14px;
+    background: var(--surface-warm);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-sm);
+  }
+  .readout-k {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink-muted);
+  }
+  .readout-v {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-top: 3px;
+  }
+  .readout-v.warn { color: var(--conclusion); }
+  .readout-sub {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-secondary);
+    margin-top: 2px;
+  }
+
+  .charts-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 24px;
+  }
+  .chart-panel {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-md);
+    padding: 20px 22px;
+    box-shadow: var(--shadow-soft);
+  }
+  .chart-panel h3 {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 1.22rem;
+    font-weight: 600;
+    margin: 0 0 4px;
+  }
+  .chart-panel .chart-sub {
+    font-size: 13px;
+    color: var(--ink-muted);
+    margin: 0 0 14px;
+  }
+  .plot-box {
+    width: 100%;
+    height: 330px;
+  }
+  .plot-box.tall {
+    height: 360px;
+  }
+  .chart-caption {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-muted);
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--rule);
+    line-height: 1.45;
+  }
+
+  /* Epistemic Audit Matrix Table */
+  .matrix-wrap {
+    overflow-x: auto;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-soft);
+  }
+  .audit-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .audit-table th, .audit-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--rule);
+    border-right: 1px solid #EAE4D7;
+    text-align: left;
+    vertical-align: middle;
+  }
+  .audit-table th {
+    background: var(--surface-warm);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink-secondary);
+    white-space: nowrap;
+  }
+  .audit-table th.center, .audit-table td.center { text-align: center; }
+  .audit-table tr:last-child td { border-bottom: none; }
+  .audit-table tbody tr:hover { background: #FCFBF7; }
+  .dot-yes {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--reason);
+  }
+  .dot-yes.conc { background: var(--conclusion); }
+  .dot-no {
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #DCD5C7;
+  }
+
+  /* Checklist for Intelligent Investor */
+  .checklist {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px 18px;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .check-item:hover { border-color: var(--ink); }
+  .check-item input[type="checkbox"] {
+    margin-top: 4px;
+    width: 16px;
+    height: 16px;
+    accent-color: var(--fact);
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .check-item.checked {
+    background: var(--fact-bg);
+    border-color: var(--fact-border);
+  }
+  .check-title {
+    font-weight: 600;
+    font-size: 14.5px;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .check-desc {
+    font-size: 13.5px;
+    color: var(--ink-secondary);
+    line-height: 1.5;
+  }
+  .check-status {
+    margin-top: 14px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    color: var(--ink-secondary);
+    padding: 10px 14px;
+    background: var(--surface-warm);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-sm);
+  }
+
+  /* Sources Footer */
+  .sources-footer {
+    margin-top: 64px;
+    padding-top: 24px;
+    border-top: 2px solid var(--ink);
+    font-size: 13.5px;
+    color: var(--ink-secondary);
+  }
+  .sources-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 28px;
+    margin-top: 12px;
+    padding-left: 18px;
+  }
+  .sources-grid li { margin-bottom: 4px; }
+
+  /* Responsive */
+  @media (max-width: 960px) {
+    .ledger-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ledger-cell:nth-child(even) { border-right: none; }
+    .ledger-cell { border-bottom: 1px solid var(--rule); }
+    .verdict-band { grid-template-columns: 1fr; }
+    .chain-explainer { grid-template-columns: 1fr; }
+    .chain-arrow { transform: rotate(90deg); }
+    .sim-grid { grid-template-columns: 1fr; }
+    .charts-row { grid-template-columns: 1fr; }
+    .checklist { grid-template-columns: 1fr; }
+    .sources-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 760px) {
+    .topbar-inner { padding: 8px 16px; gap: 6px; flex-direction: column; align-items: flex-start; }
+    .nav-links { width: 100%; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; gap: 14px; padding-bottom: 2px; scrollbar-width: none; }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a { white-space: nowrap; font-size: 12.5px; }
+    .trace-dock { top: 68px; }
+  }
+  @media (max-width: 600px) {
+    .page { padding: 24px 16px 72px; }
+    .entry { grid-template-columns: 1fr; gap: 8px; padding: 14px 12px; }
+    .entry-id-col { flex-direction: row; align-items: center; }
+    .sim-readout { grid-template-columns: 1fr; }
+    .ledger-strip { grid-template-columns: 1fr; }
+    .ledger-cell { border-right: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand-link" href="../">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      All Research Artifacts
+    </a>
+    <nav class="nav-links" aria-label="Document sections">
+      <a href="#facts">1. Facts (F1–F14, G1–G5)</a>
+      <a href="#reasonings">2. Reasonings (R1–R7)</a>
+      <a href="#conclusions">3. Conclusions (C1–C4)</a>
+      <a href="#workbench">Arithmetic Workbench</a>
+      <a href="#audit-matrix">Traceability Matrix</a>
+      <a href="#burden-of-proof">Evidentiary Gate</a>
+    </nav>
+  </div>
+</header>
+
+<div id="trace-dock" class="trace-dock" role="status" aria-live="polite">
+  <div class="trace-dock-inner">
+    <div class="trace-summary">
+      <span class="trace-label">Epistemic Trace Active</span>
+      <span id="trace-path" class="trace-path"></span>
+    </div>
+    <button id="trace-reset" class="trace-reset" type="button">Clear Trace (Esc)</button>
+  </div>
+</div>
+
+<main class="page">
+
+  <!-- Masthead -->
+  <div class="masthead">
+    <div class="masthead-meta">
+      <span>AUDIT DATE: DEC 8, 2026 &middot; LENS: BENJAMIN GRAHAM (<em>SECURITY ANALYSIS</em>)</span>
+      <span>PRIMARY SOURCE: <a href="https://research.socialcapital.com/p/anthropic-s-ipo-week-a-sales-target-and-a-bigger-usage-target" target="_blank" rel="noopener">SOCIAL CAPITAL RESEARCH (DEC 8, 2026)</a></span>
+    </div>
+    <h1>Anthropic’s IPO Week: The Usage Target Behind the Sales Target</h1>
+    <p class="masthead-deck">
+      A strict epistemic audit separating verified empirical facts, attributed forecasts, and missing record gaps—applying Benjamin Graham’s quantitative reasoning solely to stated facts and deriving conclusions solely from those reasonings.
+    </p>
+
+    <div class="ledger-strip" aria-label="Key disclosed figures from the record">
+      <div class="ledger-cell">
+        <div class="ledger-k">IPO / Dec 7 Close</div>
+        <div class="ledger-v">$83 &rarr; $115.68</div>
+        <div class="ledger-sub">~$1.5T IPO &rarr; ~$2.09T implied (+39.4%)</div>
+      </div>
+      <div class="ledger-cell">
+        <div class="ledger-k">Q3 ’26 Sales Pace</div>
+        <div class="ledger-v">$68.0B/yr</div>
+        <div class="ledger-sub">$17.0B Q3 (+$5.4B QoQ); 30.7&times; Dec 7 cap</div>
+      </div>
+      <div class="ledger-cell">
+        <div class="ledger-k">Goldman 2027E Loss</div>
+        <div class="ledger-v neg">&minus;$40.4B</div>
+        <div class="ledger-sub">&minus;29.7% op. margin on $136B modeled sales</div>
+      </div>
+      <div class="ledger-cell">
+        <div class="ledger-k">Ramp Token Price</div>
+        <div class="ledger-v neg">&minus;44.4%</div>
+        <div class="ledger-sub">$0.90 &rarr; $0.50 / 1M tokens (~10 wks)</div>
+      </div>
+      <div class="ledger-cell">
+        <div class="ledger-k">Usage Hurdle (&minus;25% Px)</div>
+        <div class="ledger-v">2.7&times; / 30&times;</div>
+        <div class="ledger-sub">1-yr to $136B / 5-yr on Morningstar 47%</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Verdict Band -->
+  <div class="verdict-band">
+    <div>
+      <h2>At $115.68 (~$2.09T), price rests entirely on multi-year projections, not demonstrated earning power.</h2>
+      <p>
+        Every fact, reasoning step, and conclusion below is interactively linked. <strong>Click any entry</strong> (<code style="font-family:'IBM Plex Mono',monospace;font-size:13px;">F#</code>, <code style="font-family:'IBM Plex Mono',monospace;font-size:13px;">G#</code>, <code style="font-family:'IBM Plex Mono',monospace;font-size:13px;">R#</code>, or <code style="font-family:'IBM Plex Mono',monospace;font-size:13px;">C#</code>) to spotlight its complete upstream evidence and downstream logical dependencies.
+      </p>
+      <div class="verdict-classification">Graham Classification: Speculative Operation &middot; Margin of Safety Absent</div>
+    </div>
+    <blockquote class="graham-quote">
+      “An investment operation is one which, upon thorough analysis, promises safety of principal and an adequate return. Operations not meeting these requirements are speculative.”
+      <footer>— Benjamin Graham &amp; David Dodd, <em>Security Analysis</em></footer>
+    </blockquote>
+  </div>
+
+  <!-- Epistemic Architecture Strip -->
+  <div class="chain-explainer" aria-label="Three-stage epistemic rule">
+    <div class="chain-step">
+      <div class="chain-step-head">
+        <span class="chain-step-title" style="color:var(--fact);">Stage 1: Facts &amp; Record Gaps</span>
+        <span class="chain-step-count">14 Facts + 5 Gaps</span>
+      </div>
+      <p>Strictly separates measured disclosures (<code style="font-family:'IBM Plex Mono',monospace;">F1–F9</code>), attributed opinions/models (<code style="font-family:'IBM Plex Mono',monospace;">F10–F14</code>), and omitted Graham essentials (<code style="font-family:'IBM Plex Mono',monospace;">G1–G5</code>).</p>
+    </div>
+    <div class="chain-arrow" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+    </div>
+    <div class="chain-step">
+      <div class="chain-step-head">
+        <span class="chain-step-title" style="color:var(--reason);">Stage 2: Reasonings</span>
+        <span class="chain-step-count">R1–R7</span>
+      </div>
+      <p>Every analytical test operates <em>solely</em> on cited Stage 1 IDs. Zero unlisted facts or external consensus narratives smuggled in.</p>
+    </div>
+    <div class="chain-arrow" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+    </div>
+    <div class="chain-step">
+      <div class="chain-step-head">
+        <span class="chain-step-title" style="color:var(--conclusion);">Stage 3: Conclusions</span>
+        <span class="chain-step-count">C1–C4</span>
+      </div>
+      <p>Derived <em>solely</em> from cited Stage 2 Reasonings. Zero new facts, zero new calculations, explicit evidentiary stopping point.</p>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- STAGE 1: FACTS                                                        -->
+  <!-- ===================================================================== -->
+  <section id="facts">
+    <div class="section-head">
+      <h2>1. Verified Facts &amp; Record Gaps</h2>
+      <div class="filter-bar" role="group" aria-label="Filter facts by epistemic class">
+        <button class="filter-btn active" data-filter="all" type="button">All (19)</button>
+        <button class="filter-btn" data-filter="empirical" type="button">Empirical &amp; Disclosed (9)</button>
+        <button class="filter-btn" data-filter="forecast" type="button">Attributed Forecasts &amp; Opinions (5)</button>
+        <button class="filter-btn" data-filter="gap" type="button">Missing Record Gaps (5)</button>
+      </div>
+    </div>
+    <p class="section-note">
+      Forecasts, fair-value targets, and thought-experiment assumptions are recorded strictly as facts about what a named party stated or modeled—never as facts about future business reality. Click any row to trace where it enters the reasoning chain.
+    </p>
+
+    <div class="subhead empirical" data-group="empirical">
+      <span>A. Empirical &amp; Disclosed Facts (Markets, Prospectus 424B4, Measured Proxies)</span>
+      <span>F1 – F9</span>
+    </div>
+    <div class="ledger-list" data-group="empirical">
+      <article class="entry" id="node-F1" data-id="F1" data-category="empirical" tabindex="0">
+        <div class="entry-id-col">
+          <span class="id-tag empirical">F1</span>
+          <span class="entry-kind">Market</span>
+        </div>
+        <div class="entry-body">
+          <div class="entry-title-row"><h3 class="entry-title">IPO Valuation &amp; First-Month Share Price History</h3></div>
+          <p>Anthropic listed on November 19, 2026 at <strong>$83.00/share</strong>, valuing the company at <strong>~$1.5 trillion</strong>. Shares opened at <strong>$111.50</strong>, closed below $83 twice during its first week (including <strong>$81.91</strong> on Nov 24 and a second sub-$83 close on Nov 25; market closed Nov 26), rose to a record close of <strong>$126.00</strong> on December 4, and closed at <strong>$115.68</strong> on December 7.</p>
+          <div class="source-tag">Source: Article text &amp; Chart 1 (Nasdaq daily history; Anthropic 424B4; FT).</div>
+        </div>
+      </article>
+
+      <article class="entry" id="node-F2" data-id="F2" data-category="empirical" tabindex="0">
+        <div class="entry-id-col">
+          <span class="id-tag empirical">F2</span>
+          <span class="entry-kind">Index</span>
+        </div>
+        <div class="entry-body">
+          <div class="entry-title-row"><h3 class="entry-title">Nasdaq-100 Inclusion &amp; Estimated Passive Buying</h3></div>
+          <p>On December 3, Nasdaq announced Anthropic will join the Nasdaq-100 on December 21. J.P. Morgan estimates index-tracking funds will be required to buy <strong>$12.7 billion</strong> of the stock.</p>
+          <div class="source-tag">Source: CNBC (Dec 3, 2026); 24/7 Wall St. citing J.P. Morgan (Dec 4, 2026).</div>
+        </div>
+      </article>
+
+      <article class="entry" id="node-F3" data-id="F3" data-category="empirical" tabindex="0">
+        <div class="entry-id-col">
+          <span class="id-tag empirical">F3</span>
+          <span class="entry-kind">Filing</span>
+        </div>
+        <div class="entry-body">
+          <div class="entry-title-row"><h3 class="entry-title">Q2 to Q3 2026 Sales Bridge &amp; Price-Cut Impact</h3></div>
+          <p>Sales rose from <strong>$11.6 billion</strong> in Q2 2026 to <strong>$17.0 billion</strong> in Q3 2026 (a net sequential rise of <strong>$5.4 billion</strong>). Price reductions from new model versions and contractual discounts took <strong>~$600 million</strong> off Q3 sales. The remaining <strong>~$6.0 billion</strong> gross sequential rise is labeled <em>“Higher usage and the rest, net”</em> in Chart 3; the prospectus credits growth to <em>“new models and products, higher usage, expansion and broader adoption”</em> and does <strong>not</strong> state that price cuts caused the extra usage.</p>
+          <div class="source-tag">Source: Anthropic SEC Form 424B4 prospectus; Article Section 2 &amp; Chart 3.</div>
+        </div>
+      </article>
+
+      <article class="entry" id="node-F4" data-id="F4" data-category="empirical" tabindex="0">
+        <div class="entry-id-col">
+          <span class="id-tag empirical">F4</span>
+          <span class="entry-kind">Filing</span>
+        </div>
+        <div class="entry-body">
+          <div class="entry-title-row"><h3 class="entry-title">Historical Usage-Billed Revenue</h3></div>
+          <p>Sales billed by usage grew from <strong>$288 million</strong> in 2024 to <strong>$3.8 billion</strong> in 2025.</p>
+          <div class="source-tag">Source: Anthropic SEC Form 424B4 prospectus; Article Section 4.</div>
+        </div>
+      </article>
+
+      <article class="entry" id="node-F5" data-id="F5" data-category="empirical" tabindex="0">
+        <div class="entry-id-col">
+          <span class="id-tag empirical">F5</span>
+          <span class="entry-kind">Filing</span>
+        </div>
+        <div class="entry-body">
+          <div class="entry-title-row"><h3 class="entry-title">Disclosed Pricing Strategy &amp; Compute Commitments</h3></div>
+          <p>The prospectus states Anthropic may reduce the prices it charges for its models and that customers have generally expanded use after launches of more capable, cheaper-per-task models. The article also notes Anthropic has committed to buy computing power.</p>
+          <div class="source-tag">Source: Anthropic 424B4 prospectus; Article Intro &amp; Section 2.</div>
+        </div>
+      </article>
+
+      <article class="entry" id="node-F6" data-id="F6" data-category="empirical" tabindex="0">
+        <div class="entry-id-col">
+          <span class="id-tag empirical">F6</span>
+          <span class="entry-kind">Proxy</span>
+        </div>
+        <div class="entry-body">
+          <div class="entry-title-row"><h3 class="entry-title">Ramp Corporate-Card Pricing Sample &amp; Opus 5.5 Mix</h3></div>
+          <p>Among businesses tracked by Ramp, average spend per million Anthropic tokens fell from <strong>~$0.90</strong> in early September 2026 (<em>Fortune</em>) to <strong>$0.50</strong> in the week ending November 15, 2026 (Ramp AI Index)—a <strong>44.4%</strong> drop in ~10 weeks. Ramp’s lead economist reported on October 27 that Opus 5.5 accounted for <strong>63%</strong> of Ramp business spending on Anthropic.</p>
+          <div class="source-tag">Source: Fortune (Sep 9, 2026); Ramp AI Index (Nov 15, 2026); Ara Kharazian (Oct 27, 2026).</div>
+        </div>
+      </article>
+
+      <article class="entry" id="node-F7" data-id="F7" data-category="empirical" tabindex="0">
+        <div class="entry-id-col">
+          <span class="id-tag empirical">F7</span>
+          <span class="entry-kind">Peers</span>
+        </div>
+        <div class="entry-body">
+          <div class="entry-title-row"><h3 class="entry-title">Non-Anthropic Peer Token-Volume Disclosures</h3></div>
+          <ul>
+            <li><strong>Google (all products):</strong> 9.7 trillion tokens/month (May 2024) &rarr; 3.2 quadrillion tokens/month (May 2026); annual growth slowed from <strong>~50&times;</strong> in year 1 to <strong>~6.7&times;</strong> (reported as ~7&times;) in May 2025–May 2026.</li>
+            <li><strong>Microsoft Foundry APIs (FY 2025):</strong> token usage grew <strong>~7.0&times;</strong> in one year.</li>
+            <li><strong>Google Model APIs (Q3 2025–Q3 2026):</strong> token usage grew <strong>~4.6&times;</strong> in one year.</li>
+          </ul>
+          <div class="source-tag">Source: Google I/O 2025 &amp; 2026; Alphabet Q2/Q3 2025 &amp; Q3 2026 calls; Microsoft FY25 Q4 call (Charts 5–6).</div>
+        </div>
+      </article>
+
+      <article class="entry" id="node-F8" data-id="F8" data-category="empirical" tabindex="0">
+        <div class="entry-id-col">
+          <span class="id-tag empirical">F8</span>
+          <span class="entry-kind">Research</span>
+        </div>
+        <div class="entry-body">
+          <div class="entry-title-row"><h3 class="entry-title">METR Agent Task-Length Benchmark</h3></div>
+          <p>METR, an AI evaluation group, reported on November 20, 2026 that the length of task an AI agent can complete currently doubles roughly every <strong>3.6 months</strong>.</p>
+          <div class="source-tag">Source: METR Q4 2026 Capability Update (Nov 20, 2026).</div>
+        </div>
+      </article>
+
+      <article class="entry" id="node-F9" data-id="F9" data-category="empirical" tabindex="0">
+        <div class="entry-id-col">
+          <span class="id-tag empirical">F9</span>
+          <span class="entry-kind">Timing</span>
+        </div>
+        <div class="entry-body">
+          <div class="entry-title-row"><h3 class="entry-title">Q4 2026 Results Not Yet Reported</h3></div>
+          <p>Anthropic’s fourth-quarter 2026 results have not yet been reported; they will be the first financial results covering the weeks when Anthropic’s price on Ramp fell to $0.50 per million tokens.</p>
+          <div class="source-tag">Source: Article Closing Section.</div>
+        </div>
+      </article>
+    </div>
+
+    <div class="subhead forecast" data-group="forecast">
+      <span>B. Attributed Forecasts, Models, Opinions &amp; Thought-Experiment Assumptions</span>
+      <span>F10 – F14</span>
+    </div>
+    <div class="ledger-list" data-group="forecast">
+      <article class="entry" id="node-F10" data-id="F10" data-category="forecast" tabindex="0">
+        <div class="entry-id-col">
+          <span class="id-tag forecast">F10</span>
+          <span class="entry-kind">Bank Model</span>
+        </div>
+        <div class="entry-body">
+          <div class="entry-title-row"><h3 class="entry-title">Goldman Sachs IPO Financial Model</h3></div>
+          <p>Goldman Sachs—one of the banks that ran the IPO—modeled <strong>$136 billion</strong> of 2027 sales (~2&times; current annualized sales pace) and <strong>operating losses peaking at $40.4 billion in 2027</strong>. The article specifies this is Goldman’s estimate, not a target set by Anthropic.</p>
+          <div class="source-tag">Source: FT &amp; Bloomberg reporting on Goldman Sachs’s IPO model.</div>
+        </div>
+      </article>
+
+      <article class="entry" id="node-F11" data-id="F11" data-category="forecast" tabindex="0">
+        <div class="entry-id-col">
+          <span class="id-tag forecast">F11</span>
+          <span class="entry-kind">Valuation</span>
+        </div>
+        <div class="entry-body">
+          <div class="entry-title-row"><h3 class="entry-title">Morningstar Fair Value &amp; Five-Year Revenue Path</h3></div>
+          <p>Morningstar assigned a <strong>$92 fair value</strong> resting on five-year revenue growth of <strong>47% per year</strong> from 2027 to 2031.</p>
+          <div class="source-tag">Source: Morningstar Chart of the Week; Article Section 3 &amp; Chart 4.</div>
+        </div>
+      </article>
+
+      <article class="entry" id="node-F12" data-id="F12" data-category="forecast" tabindex="0">
+        <div class="entry-id-col">
+          <span class="id-tag forecast">F12</span>
+          <span class="entry-kind">Assumption</span>
+        </div>
+        <div class="entry-body">
+          <div class="entry-title-row"><h3 class="entry-title">Author’s Two Thought-Experiment Premises</h3></div>
+          <p>The author assumes (a) Anthropic reaches Goldman’s $136B 2027 sales forecast (2&times; current pace) and (b) average token prices fall <strong>25% per year</strong>—a figure chosen between the annualized Q3 prospectus price-cut pace (~19%) and Ramp’s 10-week drop (44%).</p>
+          <div class="source-tag">Source: Article Section 3 &amp; Chart 4 footnote.</div>
+        </div>
+      </article>
+
+      <article class="entry" id="node-F13" data-id="F13" data-category="forecast" tabindex="0">
+        <div class="entry-id-col">
+          <span class="id-tag forecast">F13</span>
+          <span class="entry-kind">Opinions</span>
+        </div>
+        <div class="entry-body">
+          <div class="entry-title-row"><h3 class="entry-title">Conflicting Economist Readings of Ramp Spending</h3></div>
+          <p>Anna Wong (Bloomberg Economics, Nov 19) wrote that if SMBs on Ramp spent less on Claude as prices fell (citing Peter Berezin, BCA Research), those firms want less of Anthropic’s AI at any price. Ara Kharazian (Ramp, Nov 24) wrote that competition pushes prices down while demand for top models rises, leaving spending flat.</p>
+          <div class="source-tag">Source: X posts by Anna Wong (Nov 19, 2026) &amp; Ara Kharazian (Nov 24, 2026).</div>
+        </div>
+      </article>
+
+      <article class="entry" id="node-F14" data-id="F14" data-category="forecast" tabindex="0">
+        <div class="entry-id-col">
+          <span class="id-tag forecast">F14</span>
+          <span class="entry-kind">Fund Thesis</span>
+        </div>
+        <div class="entry-body">
+          <div class="entry-title-row"><h3 class="entry-title">Situational Awareness Investor Letter Thesis</h3></div>
+          <p>In a November 24 investor letter, Situational Awareness stated it expects AI to move from “virtual interns” to “virtual departments” (hundreds of agents working for weeks under manager agents), lifting AI spend at high-value R&amp;D, engineering, and finance firms from <strong>~1%</strong> to <strong>&gt;50%</strong> of operating costs.</p>
+          <div class="source-tag">Source: Situational Awareness LP investor letter (Nov 24, 2026), cited in Article Section 3.</div>
+        </div>
+      </article>
+    </div>
+
+    <div class="subhead gap" data-group="gap">
+      <span>C. Material Facts Absent from the Record (Graham Evidentiary Gaps)</span>
+      <span>G1 – G5</span>
+    </div>
+    <div class="ledger-list" data-group="gap">
+      <article class="entry" id="node-G1" data-id="G1" data-category="gap" tabindex="0">
+        <div class="entry-id-col">
+          <span class="id-tag gap">G1</span>
+          <span class="entry-kind">Omission</span>
+        </div>
+        <div class="entry-body">
+          <div class="entry-title-row"><h3 class="entry-title">No Disclosed Anthropic Token Volume</h3></div>
+          <p>Anthropic does <strong>not</strong> disclose how many tokens it processes; its prospectus reports sales dollars, not physical token usage.</p>
+        </div>
+      </article>
+
+      <article class="entry" id="node-G2" data-id="G2" data-category="gap" tabindex="0">
+        <div class="entry-id-col">
+          <span class="id-tag gap">G2</span>
+          <span class="entry-kind">Omission</span>
+        </div>
+        <div class="entry-body">
+          <div class="entry-title-row"><h3 class="entry-title">No Gross Margin, Unit Cost, Net Income, or Free Cash Flow</h3></div>
+          <p>The record omits gross margins, marginal compute cost per million tokens, audited net income, cash flow from operations, and cash burn.</p>
+        </div>
+      </article>
+
+      <article class="entry" id="node-G3" data-id="G3" data-category="gap" tabindex="0">
+        <div class="entry-id-col">
+          <span class="id-tag gap">G3</span>
+          <span class="entry-kind">Omission</span>
+        </div>
+        <div class="entry-body">
+          <div class="entry-title-row"><h3 class="entry-title">No Balance Sheet or Compute Commitment Schedule</h3></div>
+          <p>Cash reserves, total debt, tangible book value, and the dollar size, maturities, and non-cancellable terms of Anthropic’s compute purchase commitments are absent.</p>
+        </div>
+      </article>
+
+      <article class="entry" id="node-G4" data-id="G4" data-category="gap" tabindex="0">
+        <div class="entry-id-col">
+          <span class="id-tag gap">G4</span>
+          <span class="entry-kind">Omission</span>
+        </div>
+        <div class="entry-body">
+          <div class="entry-title-row"><h3 class="entry-title">No Diluted Share Count or Dilution Schedule</h3></div>
+          <p>Fully diluted share count, stock-based compensation burden, and lock-up release schedules are omitted.</p>
+        </div>
+      </article>
+
+      <article class="entry" id="node-G5" data-id="G5" data-category="gap" tabindex="0">
+        <div class="entry-id-col">
+          <span class="id-tag gap">G5</span>
+          <span class="entry-kind">Omission</span>
+        </div>
+        <div class="entry-body">
+          <div class="entry-title-row"><h3 class="entry-title">No Customer Concentration or Sample Representativeness</h3></div>
+          <p>Enterprise versus SMB revenue mix, net dollar retention, and whether Ramp’s SMB-skewed corporate card sample reflects Anthropic’s enterprise book are undisclosed.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- STAGE 2: REASONINGS                                                   -->
+  <!-- ===================================================================== -->
+  <section id="reasonings">
+    <div class="section-head">
+      <h2>2. Reasonings (Applied Solely to Listed Facts)</h2>
+    </div>
+    <p class="section-note">
+      Every reasoning step applies Benjamin Graham’s quantitative tests exclusively to the Stage 1 Fact and Gap IDs cited in its footer chips. Click any reasoning or citation chip to inspect its exact evidentiary lineage.
+    </p>
+
+    <div class="ledger-list">
+      <article class="entry" id="node-R1" data-id="R1" data-category="reason" tabindex="0">
+        <div class="entry-id-col">
+          <span class="id-tag reason">R1</span>
+          <span class="entry-kind">Price vs Value</span>
+        </div>
+        <div class="entry-body">
+          <div class="entry-title-row"><h3 class="entry-title">Valuation Multiples Detached from Demonstrated Earning Power</h3></div>
+          <p>Q3 2026 sales of $17.0B annualize to <strong>$68.0B/year</strong>. At the $83 IPO price (~$1.5T), buyers paid <strong>~22.1&times;</strong> current annualized sales and <strong>~11.0&times;</strong> Goldman’s 2027 sales estimate ($136B). By December 7 ($115.68, up 39.4% vs. IPO, implying <strong>~$2.09T</strong> at constant share count), the stock traded at <strong>~30.7&times;</strong> annualized sales, <strong>~15.4&times;</strong> Goldman’s 2027 sales forecast, and <strong>25.7% above</strong> Morningstar’s $92 fair value.</p>
+          <div class="formula-line">Dec 7 Implied Value = $1.5T &times; ($115.68 / $83) &approx; $2.09T &nbsp;|&nbsp; 2027E Op Margin = &minus;$40.4B / $136B = &minus;29.7%</div>
+          <p>Even under the IPO underwriter’s own optimistic revenue doubling, operating losses are modeled to peak at <strong>&minus;$40.4B</strong> in 2027. With zero demonstrated profits and no disclosed balance-sheet or asset backing, there is no quantitative floor beneath the quoted market price.</p>
+          <div class="cite-row" data-cites="F1,F3,F10,F11,G2,G3,G4"></div>
+        </div>
+      </article>
+
+      <article class="entry" id="node-R2" data-id="R2" data-category="reason" tabindex="0">
+        <div class="entry-id-col">
+          <span class="id-tag reason">R2</span>
+          <span class="entry-kind">Mr. Market</span>
+        </div>
+        <div class="entry-body">
+          <div class="entry-title-row"><h3 class="entry-title">Quotations Driven by Index Mechanics, Not New Business Facts</h3></div>
+          <p>Between November 19 and December 7, the share price swung from $111.50 down to $81.91, up to $126.00, and back to $115.68—a <strong>53.8% trough-to-peak swing</strong>—without any new quarterly financial report. The rally to $126.00 immediately followed Nasdaq-100 inclusion news carrying an estimated $12.7B of mechanical index buying, which represents only <strong>~0.61%</strong> of the ~$2.09T December 7 market value. Technical flows reflect Mr. Market’s moods rather than added intrinsic earning power.</p>
+          <div class="cite-row" data-cites="F1,F2,F9"></div>
+        </div>
+      </article>
+
+      <article class="entry" id="node-R3" data-id="R3" data-category="reason" tabindex="0">
+        <div class="entry-id-col">
+          <span class="id-tag reason">R3</span>
+          <span class="entry-kind">Arithmetic</span>
+        </div>
+        <div class="entry-body">
+          <div class="entry-title-row"><h3 class="entry-title">The Compounding Volume Hurdle Under Deflating Unit Prices</h3></div>
+          <div class="formula-line">Required Token Multiple = Sales Multiple / (1 &minus; Price Decline)</div>
+          <ul>
+            <li><strong>Ramp’s 10-week cut (&minus;44.4%, $0.90 &rarr; $0.50):</strong> requires <strong>1.80&times;</strong> tokens (+80%) merely to keep revenue flat, and <strong>3.60&times;</strong> tokens to double sales.</li>
+            <li><strong>Author’s 1-year test (2&times; sales, &minus;25%/yr price):</strong> requires 2 / 0.75 = <strong>2.67&times;</strong> (~2.7&times;) tokens.</li>
+            <li><strong>Morningstar 5-year path (47%/yr sales = 6.86&times;; &minus;25%/yr price):</strong> requires (1.47 / 0.75)<sup>5</sup> = 1.96<sup>5</sup> = <strong>28.9&times;</strong> (~30&times;) tokens.</li>
+            <li><strong>Range sensitivity:</strong> Q3’s $600M price drag equaled 5.17% of Q2 sales, compounding to 1 &minus; (1 &minus; 0.0517)<sup>4</sup> = <strong>19.1%/yr</strong>. Thus 25%/yr is an illustrative midpoint, not a floor; mix shift toward Opus 5.5 (63% of Ramp spend) could cushion blended ASP, whereas sustained Ramp-pace price cuts would push the hurdle toward 3.6&times;/yr.</li>
+          </ul>
+          <div class="cite-row" data-cites="F3,F6,F10,F11,F12"></div>
+        </div>
+      </article>
+
+      <article class="entry" id="node-R4" data-id="R4" data-category="reason" tabindex="0">
+        <div class="entry-id-col">
+          <span class="id-tag reason">R4</span>
+          <span class="entry-kind">Audit Trail</span>
+        </div>
+        <div class="entry-body">
+          <div class="entry-title-row"><h3 class="entry-title">Strengths and Evidentiary Defects of the Revenue Record</h3></div>
+          <p>The filings document genuine rapid dollar growth: Q3 sales rose $5.4B QoQ (+46.6%) despite $600M of price cuts, and usage-billed revenue rose <strong>13.2&times;</strong> from 2024 to 2025. Yet four defects block extrapolating this as proven unit-price elasticity:</p>
+          <ol>
+            <li>Physical token volume is undisclosed; the $6.0B Q3 gross addition is an accounting residual (<em>“higher usage and the rest, net”</em>) blending usage, new products, and broader adoption.</li>
+            <li>The prospectus deliberately refrains from claiming that price cuts caused the higher usage.</li>
+            <li>Ramp’s sharper 44.4% drop occurred in September–November—<em>after</em> Q3 closed—and remains untested in reported financials until Q4.</li>
+            <li>Economists reading the same Ramp data disagree on whether spending is flat or shrinking, and Ramp’s representativeness for Anthropic’s enterprise book is unknown.</li>
+          </ol>
+          <div class="cite-row" data-cites="F3,F4,F6,F9,F13,G1,G5"></div>
+        </div>
+      </article>
+
+      <article class="entry" id="node-R5" data-id="R5" data-category="reason" tabindex="0">
+        <div class="entry-id-col">
+          <span class="id-tag reason">R5</span>
+          <span class="entry-kind">Projections</span>
+        </div>
+        <div class="entry-body">
+          <div class="entry-title-row"><h3 class="entry-title">Promotional Incentives &amp; Epistemic Fragility of Forward Anchors</h3></div>
+          <p>Every forward valuation pillar in the article is an unverified opinion rather than demonstrated earning power: Goldman Sachs’s $136B estimate comes from an IPO underwriter with an inherent promotional interest in the offering (and still models &minus;$40.4B of operating losses); Morningstar’s $92 fair value requires compounding 47%/yr for five consecutive years—and the market price ($115.68) already sits 25.7% above it; Situational Awareness’s “virtual departments” (&gt;50% of operating costs spent on AI) is a fund thesis, not observed corporate budget behavior.</p>
+          <div class="cite-row" data-cites="F10,F11,F12,F14"></div>
+        </div>
+      </article>
+
+      <article class="entry" id="node-R6" data-id="R6" data-category="reason" tabindex="0">
+        <div class="entry-id-col">
+          <span class="id-tag reason">R6</span>
+          <span class="entry-kind">Analogies</span>
+        </div>
+        <div class="entry-body">
+          <div class="entry-title-row"><h3 class="entry-title">Non-Comparability of Peer Token Growth &amp; Capability Proxies</h3></div>
+          <p>Using Google’s 2024–2026 token surge (330&times; in two years) or Microsoft’s FY25 Foundry API growth (7.0&times;) to reassure investors about Anthropic’s 2.7&times;–3.6&times; hurdle fails two Graham comparability rules:</p>
+          <ol>
+            <li><strong>Scope &amp; deceleration:</strong> Google’s 3.2-quadrillion figure spans <em>all Google products</em>, not solely paid enterprise APIs, and Google’s own annual multiple already decelerated sharply from ~50&times; to ~6.7&times; (while Google Model APIs grew 4.6&times;).</li>
+            <li><strong>Volume &ne; Profit:</strong> Even if METR’s 3.6-month task-length doubling raises token counts, higher token volume only builds shareholder value if realized revenue per token exceeds marginal compute cost—a figure absent from this record.</li>
+          </ol>
+          <div class="cite-row" data-cites="F7,F8,G1,G2"></div>
+        </div>
+      </article>
+
+      <article class="entry" id="node-R7" data-id="R7" data-category="reason" tabindex="0">
+        <div class="entry-id-col">
+          <span class="id-tag reason">R7</span>
+          <span class="entry-kind">Fixed Burden</span>
+        </div>
+        <div class="entry-body">
+          <div class="entry-title-row"><h3 class="entry-title">Downside Asymmetry from Fixed Compute Commitments &amp; Deep Losses</h3></div>
+          <p>Anthropic carries contractual compute purchase commitments alongside modeled operating losses peaking at &minus;$40.4B in 2027 even if sales double to $136B. Under Graham’s fixed-charge discipline, fixed purchase commitments paired with large operating losses behave like financial leverage: any shortfall in token pricing or usage growth hits directly against an already deep operating deficit while liquidity, debt, and contract cancellability remain undisclosed.</p>
+          <div class="cite-row" data-cites="F5,F10,G2,G3"></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- STAGE 3: CONCLUSIONS                                                  -->
+  <!-- ===================================================================== -->
+  <section id="conclusions">
+    <div class="section-head">
+      <h2>3. Conclusions (Derived Solely from Reasonings R1–R7)</h2>
+    </div>
+    <p class="section-note">
+      Every conclusion below introduces zero new facts and zero new arithmetic. Click any conclusion to spotlight the exact reasoning chain and underlying facts that support it.
+    </p>
+
+    <div class="ledger-list">
+      <article class="entry" id="node-C1" data-id="C1" data-category="conclusion" tabindex="0">
+        <div class="entry-id-col">
+          <span class="id-tag conclusion">C1</span>
+          <span class="entry-kind">Verdict</span>
+        </div>
+        <div class="entry-body">
+          <div class="entry-title-row"><h3 class="entry-title">Classification: Speculative Operation, Not Investment</h3></div>
+          <p>At both the $83 IPO valuation (~$1.5T) and the December 7 price of $115.68 (~$2.09T), purchasing Anthropic shares fails Benjamin Graham’s definition of investment. Market price is detached from demonstrated earning power (with $40.4B of projected 2027 operating losses), trades 25.7% above Morningstar’s aggressive $92 fair-value model, and relies on unproved multi-year hyper-growth and index-flow sentiment rather than safety of principal.</p>
+          <div class="cite-row" data-cites="R1,R2,R5,R7"></div>
+        </div>
+      </article>
+
+      <article class="entry" id="node-C2" data-id="C2" data-category="conclusion" tabindex="0">
+        <div class="entry-id-col">
+          <span class="id-tag conclusion">C2</span>
+          <span class="entry-kind">Margin</span>
+        </div>
+        <div class="entry-body">
+          <div class="entry-title-row"><h3 class="entry-title">Absence of Margin of Safety</h3></div>
+          <p>No discernible margin of safety exists in this record. Preserving principal at $115.68 requires not only hitting an underwriter’s $136B 2027 revenue estimate and compounding 47%/yr for five years, but also expanding token volume roughly <strong>2.7&times; to 3.6&times;</strong> in year one (and <strong>~30&times;</strong> over five years under &minus;25%/yr pricing) without eroding unit economics further—while carrying fixed compute commitments and massive operating losses. Any material miss on pricing or volume directly impairs principal.</p>
+          <div class="cite-row" data-cites="R1,R3,R5,R7"></div>
+        </div>
+      </article>
+
+      <article class="entry" id="node-C3" data-id="C3" data-category="conclusion" tabindex="0">
+        <div class="entry-id-col">
+          <span class="id-tag conclusion">C3</span>
+          <span class="entry-kind">Scope</span>
+        </div>
+        <div class="entry-body">
+          <div class="entry-title-row"><h3 class="entry-title">What the Source Article Proves—and Fails to Prove</h3></div>
+          <p>The article demonstrates a sound arithmetic identity: falling unit token prices inflate the physical usage growth required to achieve any dollar revenue target. However, neither its bullish counter-evidence (Google/Microsoft token growth, METR task-length doubling, Situational Awareness’s “virtual departments” thesis) nor its bearish counter-evidence (Ramp’s 10-week SMB pricing drop and economists’ disagreement) proves Anthropic’s actual token volume, enterprise price elasticity, or unit profitability.</p>
+          <div class="cite-row" data-cites="R3,R4,R6"></div>
+        </div>
+      </article>
+
+      <article class="entry" id="node-C4" data-id="C4" data-category="conclusion" tabindex="0">
+        <div class="entry-id-col">
+          <span class="id-tag conclusion">C4</span>
+          <span class="entry-kind">Stopping Rule</span>
+        </div>
+        <div class="entry-body">
+          <div class="entry-title-row"><h3 class="entry-title">Evidentiary Insufficiency: Refrain Until Primary Proof Exists</h3></div>
+          <p>On this evidentiary record alone, an intelligent investor cannot calculate intrinsic value and must withhold commitment. Revisiting the question requires primary filings—starting with the full 424B4 prospectus and Q4 2026 financial results—supplying verified figures on post-September realized pricing, gross margin and unit compute cost per token, balance-sheet liquidity and fixed compute commitment schedules, and direct enterprise volume/retention plus fully diluted share count.</p>
+          <div class="cite-row" data-cites="R1,R4,R6,R7"></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE ARITHMETIC WORKBENCH & VISUAL CHARTS                      -->
+  <!-- ===================================================================== -->
+  <section id="workbench">
+    <div class="section-head">
+      <h2>Graham Arithmetic Workbench &amp; Visual Evidence</h2>
+    </div>
+    <p class="section-note">
+      Verify the arithmetic behind <code style="font-family:'IBM Plex Mono',monospace;">R1</code>, <code style="font-family:'IBM Plex Mono',monospace;">R3</code>, <code style="font-family:'IBM Plex Mono',monospace;">R4</code>, and <code style="font-family:'IBM Plex Mono',monospace;">R6</code> directly. Adjust annual token price erosion and sales growth to stress-test the exact volume multiple required—and compare against disclosed (non-comparable) peer growth series.
+    </p>
+
+    <div class="workbench">
+      <div class="workbench-head">
+        <div>
+          <h3>Token-Volume Hurdle Simulator (V = S / (1 &minus; d))</h3>
+          <p>Tests how sharply required physical token volume accelerates as average price per token declines across 1-year and 5-year sales targets.</p>
+        </div>
+      </div>
+
+      <div class="presets" role="group" aria-label="Article scenario presets">
+        <button class="preset-btn" data-preset="prospectus" type="button">Q3 Prospectus Pace (&minus;19.1%/yr)</button>
+        <button class="preset-btn active" data-preset="author" type="button">Author Base Case (&minus;25%/yr, 2&times; Sales)</button>
+        <button class="preset-btn" data-preset="ramp" type="button">Ramp 10-Wk Drop (&minus;44.4%, 2&times; Sales)</button>
+        <button class="preset-btn" data-preset="opus" type="button">Opus 5.5 Mix Cushion (&minus;10%/yr)</button>
+      </div>
+
+      <div class="sim-grid">
+        <div class="controls-col">
+          <div class="control-group">
+            <label for="sl-price">
+              <span>Annual Token Price Decline (<em>d</em>)</span>
+              <span id="val-price" class="control-val">25.0%</span>
+            </label>
+            <input id="sl-price" type="range" min="0" max="60" step="0.5" value="25">
+            <div class="control-hint">Q3 annualized: 19.1% &middot; Author: 25% &middot; Ramp 10-wk: 44.4%</div>
+          </div>
+
+          <div class="control-group">
+            <label for="sl-sales1">
+              <span>1-Yr Sales Multiple (<em>S</em><sub>1</sub>)</span>
+              <span id="val-sales1" class="control-val">2.00&times; ($136B)</span>
+            </label>
+            <input id="sl-sales1" type="range" min="1.0" max="3.0" step="0.05" value="2.0">
+            <div class="control-hint">1.0&times; flat ($68B) &middot; 1.47&times; Morningstar &middot; 2.0&times; Goldman ($136B)</div>
+          </div>
+
+          <div class="control-group">
+            <label for="sl-cagr5">
+              <span>5-Year Annual Sales Growth (<em>g</em>)</span>
+              <span id="val-cagr5" class="control-val">47.0%/yr</span>
+            </label>
+            <input id="sl-cagr5" type="range" min="15" max="65" step="1" value="47">
+            <div class="control-hint">Morningstar $92 fair value assumes 47%/yr (2027–2031)</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="sim-readout">
+            <div class="readout-box">
+              <div class="readout-k">1-Year Usage Hurdle</div>
+              <div id="out-v1" class="readout-v">2.67&times;</div>
+              <div id="out-v1-sub" class="readout-sub">2.00 / (1 &minus; 0.25)</div>
+            </div>
+            <div class="readout-box">
+              <div class="readout-k">5-Year Sales Multiple</div>
+              <div id="out-s5" class="readout-v">6.86&times;</div>
+              <div id="out-s5-sub" class="readout-sub">~$466B run-rate at yr 5</div>
+            </div>
+            <div class="readout-box">
+              <div class="readout-k">5-Year Usage Hurdle</div>
+              <div id="out-v5" class="readout-v warn">28.9&times;</div>
+              <div id="out-v5-sub" class="readout-sub">1.96&times;/yr compounded</div>
+            </div>
+          </div>
+          <div id="chart-hurdle" class="plot-box"></div>
+          <div class="chart-caption">
+            Formula: Required Tokens = Sales Target / (1 &minus; Price Decline). Peer lines (Google Model APIs 4.6&times;, Google All Products 6.7&times;, Microsoft Foundry APIs 7.0&times;) are shown strictly for reference—per <strong>R6</strong>, they are non-comparable proxies and do not disclose Anthropic’s token volume (<strong>G1</strong>) or unit margin (<strong>G2</strong>).
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="charts-row">
+      <div class="chart-panel">
+        <h3>Price Quotations vs. Morningstar Fair Value &amp; Valuation Implied</h3>
+        <p class="chart-sub">First-month trading range (<strong>F1</strong>) vs. Morningstar’s $92 fair value (<strong>F11</strong>) and Goldman’s 2027 operating loss (<strong>F10</strong>).</p>
+        <div id="chart-valuation" class="plot-box"></div>
+        <div class="chart-caption">
+          At constant share count (~$1.5T at $83 IPO), $115.68 implies ~$2.09T (30.7&times; Q3 annualized sales; 15.4&times; Goldman 2027E sales). Operating margin in Goldman’s 2027 model is &minus;29.7% (&minus;$40.4B / $136B).
+        </div>
+      </div>
+
+      <div class="chart-panel">
+        <h3>Q2 &rarr; Q3 2026 Sales Bridge (Prospectus 424B4)</h3>
+        <p class="chart-sub">Exact dollar decomposition from <strong>F3</strong>: $5.4B net increase after &minus;$0.6B price cuts, leaving a $6.0B residual.</p>
+        <div id="chart-waterfall" class="plot-box"></div>
+        <div class="chart-caption">
+          Per <strong>R4</strong>, the +$6.0B bar is a net residual (“Higher usage and the rest, net”) combining volume, new products, and expansion—not a disclosed physical token count (<strong>G1</strong>)—and predates Ramp’s Sept–Nov price drop to $0.50 (<strong>F6, F9</strong>).
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- EPISTEMIC AUDIT MATRIX                                                -->
+  <!-- ===================================================================== -->
+  <section id="audit-matrix">
+    <div class="section-head">
+      <h2>Epistemic Traceability Matrix</h2>
+    </div>
+    <p class="section-note">
+      Complete audit ledger verifying one-way logical integrity: every Reasoning (<code style="font-family:'IBM Plex Mono',monospace;">R1–R7</code>) rests exclusively on explicit Stage 1 Facts/Gaps, and every Conclusion (<code style="font-family:'IBM Plex Mono',monospace;">C1–C4</code>) rests exclusively on Stage 2 Reasonings. Click any row header to activate full-page tracing.
+    </p>
+    <div class="matrix-wrap">
+      <table class="audit-table" id="matrix-table">
+        <thead>
+          <tr>
+            <th>Node</th>
+            <th>Core Proposition</th>
+            <th class="center">Stage 1 Dependencies (Facts &amp; Gaps)</th>
+            <th class="center">Feeds Conclusions</th>
+          </tr>
+        </thead>
+        <tbody id="matrix-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- EVIDENTIARY BURDEN OF PROOF CHECKLIST                                 -->
+  <!-- ===================================================================== -->
+  <section id="burden-of-proof">
+    <div class="section-head">
+      <h2>Graham Evidentiary Gate (Before Any Commitment)</h2>
+    </div>
+    <p class="section-note">
+      Under Benjamin Graham’s burden-of-proof rule (<code style="font-family:'IBM Plex Mono',monospace;">C4</code>), the investor demands verified primary-filing proof on each gap below before attempting an intrinsic-value calculation. Track which disclosures have been verified from primary filings:
+    </p>
+    <div class="checklist" id="graham-checklist">
+      <label class="check-item">
+        <input type="checkbox" data-gate="1">
+        <div>
+          <div class="check-title">1. Q4 2026 Realized Pricing &amp; Revenue Elasticity (F9, R4)</div>
+          <div class="check-desc">First financial report covering the Sept–Nov period when Ramp measured token prices falling 44.4% to $0.50/M tokens.</div>
+        </div>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" data-gate="2">
+        <div>
+          <div class="check-title">2. Gross Margin &amp; Compute Cost per Token (G2, R1, R6)</div>
+          <div class="check-desc">Audited unit profitability showing whether marginal compute cost drops as fast as or faster than realized token prices, plus path from &minus;$40.4B operating loss to positive FCF.</div>
+        </div>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" data-gate="3">
+        <div>
+          <div class="check-title">3. Balance Sheet &amp; Fixed Compute Commitments (G3, R1, R7)</div>
+          <div class="check-desc">Cash, debt, tangible book value, and the exact dollar schedule, maturities, and cancellability terms of contractual compute obligations.</div>
+        </div>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" data-gate="4">
+        <div>
+          <div class="check-title">4. Direct Token Volume, Retention &amp; Dilution (G1, G4, G5)</div>
+          <div class="check-desc">Disclosed physical token volume (replacing residuals), enterprise vs. SMB revenue mix and net retention, and fully diluted share count + SBC.</div>
+        </div>
+      </label>
+    </div>
+    <div id="check-status" class="check-status">0 of 4 required primary-filing gates verified &rarr; Graham Verdict: Refrain from commitment (Evidentiary insufficiency).</div>
+  </section>
+
+  <!-- Sources -->
+  <footer class="sources-footer">
+    <strong>Primary &amp; Cited Source Links (Audited December 8, 2026)</strong>
+    <ol class="sources-grid">
+      <li><a href="https://research.socialcapital.com/p/anthropic-s-ipo-week-a-sales-target-and-a-bigger-usage-target" target="_blank" rel="noopener">Social Capital Research — Anthropic’s IPO Week (Dec 8, 2026)</a></li>
+      <li><a href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm" target="_blank" rel="noopener">Anthropic PBC — SEC Form 424B4 Prospectus</a></li>
+      <li><a href="https://www.ft.com/content/149d497e-0567-4467-bcfb-269b8b8eb157" target="_blank" rel="noopener">Financial Times — Anthropic $1.5T IPO Valuation</a></li>
+      <li><a href="https://www.ft.com/content/fd209548-d2df-470c-ab9a-caadbec08b58" target="_blank" rel="noopener">Financial Times — Goldman Sachs 2027 Model ($136B sales / $40.4B loss)</a></li>
+      <li><a href="https://www.cnbc.com/2026/12/03/anthropic-will-join-the-nasdaq-100-on-dec-21.html" target="_blank" rel="noopener">CNBC — Anthropic Nasdaq-100 Inclusion (Dec 3, 2026)</a></li>
+      <li><a href="https://247wallst.com/investing/2026/12/04/anthropic-stock-hits-a-record-as-it-gets-fast-tracked-into-the-nasdaq-100/" target="_blank" rel="noopener">24/7 Wall St. — J.P. Morgan $12.7B Index Buying Estimate</a></li>
+      <li><a href="https://fortune.com/2026/09/09/ai-compute-tokens-cheaper-boom/" target="_blank" rel="noopener">Fortune — Ramp Early-September Token Pricing ($0.90/M)</a></li>
+      <li><a href="https://web.archive.org/web/20261119201519/https://ramp.com/data/ai-index" target="_blank" rel="noopener">Ramp AI Index (Archived Nov 19, 2026 — $0.50/M)</a></li>
+      <li><a href="https://www.morningstar.com.au/stocks/chart-week-anthropics-ipo-range-sits-below-our-fair-value" target="_blank" rel="noopener">Morningstar — $92 Fair Value &amp; 47% Five-Year Growth Model</a></li>
+      <li><a href="https://blog.google/innovation-and-ai/sundar-pichai-io-2026/" target="_blank" rel="noopener">Google I/O 2026 — Token Volume Disclosures</a></li>
+      <li><a href="https://www.microsoft.com/en-us/investor/events/fy-2025/earnings-fy-2025-q4" target="_blank" rel="noopener">Microsoft FY25 Q4 Earnings — Foundry API Growth</a></li>
+      <li><a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/" target="_blank" rel="noopener">METR — Q4 2026 Capability Update (3.6-Month Doubling)</a></li>
+    </ol>
+  </footer>
+
+</main>
+
+<script>
+(function () {
+  /* =====================================================================
+     1. EPISTEMIC GRAPH (Strict One-Way Dependency Map)
+     ===================================================================== */
+  const graph = {
+    R1: ['F1', 'F3', 'F10', 'F11', 'G2', 'G3', 'G4'],
+    R2: ['F1', 'F2', 'F9'],
+    R3: ['F3', 'F6', 'F10', 'F11', 'F12'],
+    R4: ['F3', 'F4', 'F6', 'F9', 'F13', 'G1', 'G5'],
+    R5: ['F10', 'F11', 'F12', 'F14'],
+    R6: ['F7', 'F8', 'G1', 'G2'],
+    R7: ['F5', 'F10', 'G2', 'G3'],
+    C1: ['R1', 'R2', 'R5', 'R7'],
+    C2: ['R1', 'R3', 'R5', 'R7'],
+    C3: ['R3', 'R4', 'R6'],
+    C4: ['R1', 'R4', 'R6', 'R7']
+  };
+
+  const nodeTitles = {
+    R1: 'Valuation multiples detached from demonstrated earning power',
+    R2: 'Quotations driven by index mechanics, not new business facts',
+    R3: 'Compounding volume hurdle under deflating unit prices',
+    R4: 'Strengths and evidentiary defects of the revenue record',
+    R5: 'Promotional incentives & fragility of forward anchors',
+    R6: 'Non-comparability of peer token growth & capability proxies',
+    R7: 'Downside asymmetry from fixed compute commitments & losses',
+    C1: 'Speculative operation, not investment',
+    C2: 'Absence of margin of safety',
+    C3: 'Proves arithmetic hurdle; fails to prove Anthropic unit economics',
+    C4: 'Evidentiary insufficiency — refrain until primary proof exists'
+  };
+
+  function getCategory(id) {
+    const el = document.getElementById('node-' + id);
+    return el ? el.dataset.category : 'empirical';
+  }
+
+  // Build reverse index (child -> parents and parent -> children)
+  const usedBy = {};
+  Object.keys(graph).forEach(target => {
+    graph[target].forEach(dep => {
+      if (!usedBy[dep]) usedBy[dep] = [];
+      usedBy[dep].push(target);
+    });
+  });
+
+  function getRelatedSet(originId) {
+    const set = new Set([originId]);
+    // Upstream (dependencies)
+    const upQueue = [originId];
+    while (upQueue.length) {
+      const cur = upQueue.shift();
+      (graph[cur] || []).forEach(dep => {
+        if (!set.has(dep)) {
+          set.add(dep);
+          upQueue.push(dep);
+        }
+      });
+    }
+    // Downstream (dependents)
+    const downQueue = [originId];
+    while (downQueue.length) {
+      const cur = downQueue.shift();
+      (usedBy[cur] || []).forEach(child => {
+        if (!set.has(child)) {
+          set.add(child);
+          downQueue.push(child);
+        }
+      });
+    }
+    return set;
+  }
+
+  // Populate inline citation chips inside R# and C# entries
+  document.querySelectorAll('.cite-row[data-cites]').forEach(row => {
+    const ids = row.dataset.cites.split(',');
+    const parentId = row.closest('.entry').dataset.id;
+    const isConc = parentId.startsWith('C');
+    const lbl = document.createElement('span');
+    lbl.className = 'cite-label';
+    lbl.textContent = isConc ? 'Derived strictly from:' : 'Applied strictly to:';
+    row.appendChild(lbl);
+
+    ids.forEach(id => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'cite-chip ' + getCategory(id);
+      btn.textContent = id;
+      btn.title = 'Jump to and trace ' + id;
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        activateTrace(id, true);
+      });
+      row.appendChild(btn);
+    });
+  });
+
+  // Also show downstream chips on Stage 1 Facts/Gaps so users see immediately where each fact is used
+  document.querySelectorAll('#facts .entry').forEach(entry => {
+    const id = entry.dataset.id;
+    const consumers = usedBy[id] || [];
+    const row = document.createElement('div');
+    row.className = 'cite-row';
+    const lbl = document.createElement('span');
+    lbl.className = 'cite-label';
+    lbl.textContent = consumers.length ? 'Used in reasonings:' : 'Unused gap (noted for completeness):';
+    row.appendChild(lbl);
+    consumers.forEach(rId => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'cite-chip reason';
+      btn.textContent = rId;
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        activateTrace(rId, true);
+      });
+      row.appendChild(btn);
+    });
+    entry.querySelector('.entry-body').appendChild(row);
+  });
+
+  // Trace UI controller
+  let activeOrigin = null;
+  const dock = document.getElementById('trace-dock');
+  const tracePathEl = document.getElementById('trace-path');
+  const allEntries = Array.from(document.querySelectorAll('.entry'));
+
+  function sortIds(arr) {
+    const order = { F: 1, G: 2, R: 3, C: 4 };
+    return arr.slice().sort((a, b) => {
+      if (order[a[0]] !== order[b[0]]) return order[a[0]] - order[b[0]];
+      return parseInt(a.slice(1), 10) - parseInt(b.slice(1), 10);
+    });
+  }
+
+  function clearTrace() {
+    activeOrigin = null;
+    dock.classList.remove('active');
+    allEntries.forEach(el => {
+      el.classList.remove('dimmed', 'highlighted', 'selected-origin');
+    });
+  }
+
+  function activateTrace(id, scrollToTarget = false) {
+    if (activeOrigin === id && !scrollToTarget) {
+      clearTrace();
+      return;
+    }
+    // Reset fact filter to 'all' so traced facts are never hidden
+    setFactFilter('all');
+
+    activeOrigin = id;
+    const related = getRelatedSet(id);
+
+    allEntries.forEach(el => {
+      const elId = el.dataset.id;
+      el.classList.remove('dimmed', 'highlighted', 'selected-origin');
+      if (elId === id) {
+        el.classList.add('selected-origin');
+      } else if (related.has(elId)) {
+        el.classList.add('highlighted');
+      } else {
+        el.classList.add('dimmed');
+      }
+    });
+
+    const facts = sortIds(Array.from(related).filter(x => x.startsWith('F') || x.startsWith('G')));
+    const reasons = sortIds(Array.from(related).filter(x => x.startsWith('R')));
+    const concs = sortIds(Array.from(related).filter(x => x.startsWith('C')));
+
+    const parts = [];
+    if (facts.length) parts.push('Facts/Gaps [' + facts.join(', ') + ']');
+    if (reasons.length) parts.push('Reasonings [' + reasons.join(', ') + ']');
+    if (concs.length) parts.push('Conclusions [' + concs.join(', ') + ']');
+
+    tracePathEl.textContent = 'Focus ' + id + '  —  ' + parts.join('  →  ');
+    dock.classList.add('active');
+
+    if (scrollToTarget) {
+      const target = document.getElementById('node-' + id);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+
+  allEntries.forEach(el => {
+    el.addEventListener('click', () => activateTrace(el.dataset.id, false));
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        activateTrace(el.dataset.id, false);
+      }
+    });
+  });
+
+  document.getElementById('trace-reset').addEventListener('click', clearTrace);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && activeOrigin) clearTrace();
+  });
+
+  /* =====================================================================
+     2. FACT CATEGORY FILTER
+     ===================================================================== */
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  function setFactFilter(cat) {
+    filterBtns.forEach(b => b.classList.toggle('active', b.dataset.filter === cat));
+    document.querySelectorAll('#facts [data-group]').forEach(el => {
+      el.style.display = (cat === 'all' || el.dataset.group === cat) ? '' : 'none';
+    });
+  }
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => setFactFilter(btn.dataset.filter));
+  });
+
+  /* =====================================================================
+     3. POPULATE EPISTEMIC AUDIT MATRIX
+     ===================================================================== */
+  const matrixBody = document.getElementById('matrix-body');
+  ['R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7'].forEach(rId => {
+    const tr = document.createElement('tr');
+    const deps = graph[rId];
+    const concs = usedBy[rId] || [];
+
+    const tdId = document.createElement('td');
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'cite-chip reason';
+    btn.textContent = rId;
+    btn.addEventListener('click', () => activateTrace(rId, true));
+    tdId.appendChild(btn);
+
+    const tdProp = document.createElement('td');
+    tdProp.textContent = nodeTitles[rId];
+    tdProp.style.fontWeight = '500';
+
+    const tdDeps = document.createElement('td');
+    deps.forEach(d => {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'cite-chip ' + getCategory(d);
+      chip.style.margin = '2px 4px 2px 0';
+      chip.textContent = d;
+      chip.addEventListener('click', () => activateTrace(d, true));
+      tdDeps.appendChild(chip);
+    });
+
+    const tdConcs = document.createElement('td');
+    concs.forEach(c => {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'cite-chip conclusion';
+      chip.style.margin = '2px 4px 2px 0';
+      chip.textContent = c;
+      chip.addEventListener('click', () => activateTrace(c, true));
+      tdConcs.appendChild(chip);
+    });
+
+    tr.appendChild(tdId);
+    tr.appendChild(tdProp);
+    tr.appendChild(tdDeps);
+    tr.appendChild(tdConcs);
+    matrixBody.appendChild(tr);
+  });
+
+  /* =====================================================================
+     4. INTERACTIVE GRAHAM ARITHMETIC SIMULATOR + PLOTLY CHARTS
+     ===================================================================== */
+  const slPrice = document.getElementById('sl-price');
+  const slSales1 = document.getElementById('sl-sales1');
+  const slCagr5 = document.getElementById('sl-cagr5');
+  const valPrice = document.getElementById('val-price');
+  const valSales1 = document.getElementById('val-sales1');
+  const valCagr5 = document.getElementById('val-cagr5');
+  const outV1 = document.getElementById('out-v1');
+  const outV1Sub = document.getElementById('out-v1-sub');
+  const outS5 = document.getElementById('out-s5');
+  const outS5Sub = document.getElementById('out-s5-sub');
+  const outV5 = document.getElementById('out-v5');
+  const outV5Sub = document.getElementById('out-v5-sub');
+
+  const plotFont = { family: 'IBM Plex Sans, sans-serif', color: '#191714', size: 12 };
+  const plotConfig = { displayModeBar: false, responsive: true };
+
+  function updateSimulator() {
+    const dPct = parseFloat(slPrice.value);
+    const d = dPct / 100;
+    const s1 = parseFloat(slSales1.value);
+    const gPct = parseFloat(slCagr5.value);
+    const g = gPct / 100;
+
+    valPrice.textContent = dPct.toFixed(1) + '%';
+    valSales1.textContent = s1.toFixed(2) + '× ($' + Math.round(68 * s1) + 'B)';
+    valCagr5.textContent = gPct.toFixed(0) + '%/yr';
+
+    const v1 = s1 / (1 - d);
+    const s5 = Math.pow(1 + g, 5);
+    const vAnnual5 = (1 + g) / (1 - d);
+    const v5 = Math.pow(vAnnual5, 5);
+
+    outV1.textContent = v1.toFixed(2) + '×';
+    outV1Sub.textContent = s1.toFixed(2) + ' / (1 − ' + d.toFixed(2) + ')';
+    outS5.textContent = s5.toFixed(2) + '×';
+    outS5Sub.textContent = '~$' + Math.round(68 * s5) + 'B run-rate at yr 5';
+    outV5.textContent = (v5 >= 100 ? v5.toFixed(0) : v5.toFixed(1)) + '×';
+    outV5Sub.textContent = vAnnual5.toFixed(2) + '×/yr compounded';
+
+    // Build curve across 0%..60% price cuts for 1-yr sales target
+    const xs = [];
+    const yTarget = [];
+    const yFlat = [];
+    for (let p = 0; p <= 60; p += 2) {
+      xs.push(p);
+      yTarget.push(s1 / (1 - p / 100));
+      yFlat.push(1 / (1 - p / 100));
+    }
+
+    const traces = [
+      {
+        x: xs,
+        y: yTarget,
+        mode: 'lines',
+        name: 'Required Tokens (' + s1.toFixed(2) + '× Sales)',
+        line: { color: '#1D3B66', width: 3 },
+        hovertemplate: 'Price cut: %{x}%<br>Required usage: <b>%{y:.2f}×</b><extra></extra>'
+      },
+      {
+        x: xs,
+        y: yFlat,
+        mode: 'lines',
+        name: 'Hold Revenue Flat (1.0× Sales)',
+        line: { color: '#9C9383', width: 2, dash: 'dot' },
+        hovertemplate: 'Price cut: %{x}%<br>Flat-sales usage: <b>%{y:.2f}×</b><extra></extra>'
+      },
+      {
+        x: [dPct],
+        y: [v1],
+        mode: 'markers+text',
+        name: 'Selected Scenario',
+        text: [' ' + v1.toFixed(2) + '×'],
+        textposition: 'top left',
+        textfont: { family: 'IBM Plex Mono, monospace', size: 12, color: '#6E1A22' },
+        marker: { color: '#6E1A22', size: 11, line: { color: '#FFFFFF', width: 2 } },
+        hovertemplate: 'Selected: −%{x:.1f}% price → <b>%{y:.2f}× tokens</b><extra></extra>'
+      }
+    ];
+
+    const layout = {
+      font: plotFont,
+      paper_bgcolor: '#FFFFFF',
+      plot_bgcolor: '#FFFFFF',
+      margin: { t: 24, r: 24, b: 48, l: 56 },
+      showlegend: true,
+      legend: { orientation: 'h', y: 1.13, x: 0, font: { size: 11.5 } },
+      xaxis: {
+        title: { text: 'Annual Token Price Decline (%)', standoff: 10 },
+        range: [-2, 62],
+        dtick: 10,
+        ticksuffix: '%',
+        gridcolor: '#EFEAE0',
+        zeroline: false
+      },
+      yaxis: {
+        title: { text: 'Required 1-Year Token Multiple', standoff: 8 },
+        range: [-0.3, Math.max(8.3, Math.ceil(v1 + 1.3))],
+        ticksuffix: '×',
+        gridcolor: '#EFEAE0',
+        zerolinecolor: '#D6CFC1'
+      },
+      shapes: [
+        { type: 'line', x0: 0, x1: 60, y0: 4.6, y1: 4.6, line: { color: '#825914', width: 1.2, dash: 'dash' } },
+        { type: 'line', x0: 0, x1: 60, y0: 7.0, y1: 7.0, line: { color: '#1B4D3E', width: 1.2, dash: 'dash' } },
+        { type: 'line', x0: 44.4, x1: 44.4, y0: 0, y1: Math.max(8.2, Math.ceil(v1 + 1.2)), line: { color: '#D9AEB2', width: 1.2, dash: 'dot' } }
+      ],
+      annotations: [
+        { x: 1, y: 4.65, xanchor: 'left', yanchor: 'bottom', text: 'Google Model APIs 4.6× (non-comparable peer)', showarrow: false, bgcolor: 'rgba(255,255,255,0.85)', font: { family: 'IBM Plex Mono, monospace', size: 10, color: '#825914' } },
+        { x: 1, y: 7.05, xanchor: 'left', yanchor: 'bottom', text: 'Microsoft Foundry APIs 7.0× (non-comparable peer)', showarrow: false, bgcolor: 'rgba(255,255,255,0.85)', font: { family: 'IBM Plex Mono, monospace', size: 10, color: '#1B4D3E' } },
+        { x: 43.8, y: 0.6, xanchor: 'right', text: 'Ramp 10-wk (−44.4%)', showarrow: false, bgcolor: 'rgba(255,255,255,0.88)', font: { family: 'IBM Plex Mono, monospace', size: 10, color: '#8E2428' } }
+      ]
+    };
+
+    Plotly.react('chart-hurdle', traces, layout, plotConfig);
+  }
+
+  const presetMap = {
+    prospectus: { price: 19.1, sales1: 2.0, cagr5: 47 },
+    author: { price: 25.0, sales1: 2.0, cagr5: 47 },
+    ramp: { price: 44.4, sales1: 2.0, cagr5: 47 },
+    opus: { price: 10.0, sales1: 2.0, cagr5: 47 }
+  };
+
+  const presetBtns = document.querySelectorAll('.preset-btn');
+  presetBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      presetBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const p = presetMap[btn.dataset.preset];
+      slPrice.value = p.price;
+      slSales1.value = p.sales1;
+      slCagr5.value = p.cagr5;
+      updateSimulator();
+    });
+  });
+
+  [slPrice, slSales1, slCagr5].forEach(el => {
+    el.addEventListener('input', () => {
+      presetBtns.forEach(b => b.classList.remove('active'));
+      updateSimulator();
+    });
+  });
+
+  // Chart 2: Valuation & Share Price Benchmarks
+  function renderValuationChart() {
+    const labels = ['IPO Price<br>(Nov 19)', 'First-Wk Low<br>(Nov 24 Close)', 'Morningstar<br>Fair Value', 'Dec 7 Close<br>(Latest)', 'Record Close<br>(Dec 4)'];
+    const prices = [83.00, 81.91, 92.00, 115.68, 126.00];
+    const colors = ['#4A453D', '#8E2428', '#1B4D3E', '#1D3B66', '#825914'];
+    const impliedT = prices.map(p => (1.5 * p / 83).toFixed(2));
+    const multiples = prices.map(p => ((1500 * p / 83) / 68).toFixed(1));
+
+    const trace = {
+      type: 'bar',
+      x: labels,
+      y: prices,
+      marker: { color: colors, line: { width: 0 } },
+      text: prices.map((p, i) => '$' + p.toFixed(2) + '<br>~$' + impliedT[i] + 'T'),
+      textposition: 'outside',
+      textfont: { family: 'IBM Plex Mono, monospace', size: 10.5, color: '#191714' },
+      customdata: multiples,
+      hovertemplate: '<b>%{x}</b><br>Price: $%{y:.2f}<br>Implied P/S (Q3 ann.): %{customdata}×<extra></extra>'
+    };
+
+    const layout = {
+      font: plotFont,
+      paper_bgcolor: '#FFFFFF',
+      plot_bgcolor: '#FFFFFF',
+      margin: { t: 30, r: 16, b: 56, l: 54 },
+      xaxis: { tickfont: { size: 11 } },
+      yaxis: { title: 'Share Price ($)', range: [0, 155], tickprefix: '$', gridcolor: '#EFEAE0' },
+      shapes: [
+        { type: 'line', x0: -0.5, x1: 4.5, y0: 92, y1: 92, line: { color: '#1B4D3E', width: 1.4, dash: 'dash' } }
+      ],
+      annotations: [
+        { xref: 'paper', yref: 'paper', x: 0.01, y: 0.99, xanchor: 'left', yanchor: 'top', text: '--- Dashed line: Morningstar Fair Value ($92)', showarrow: false, bgcolor: 'rgba(255,255,255,0.92)', bordercolor: '#B5D2C6', borderwidth: 1, borderpad: 4, font: { family: 'IBM Plex Mono, monospace', size: 10, color: '#1B4D3E' } }
+      ]
+    };
+
+    Plotly.newPlot('chart-valuation', [trace], layout, plotConfig);
+  }
+
+  // Chart 3: Q2 -> Q3 2026 Sales Waterfall (Prospectus 424B4)
+  function renderWaterfallChart() {
+    const trace = {
+      type: 'waterfall',
+      orientation: 'v',
+      measure: ['absolute', 'relative', 'relative', 'total'],
+      x: ['Q2 2026<br>Sales', 'Price Cuts &<br>Discounts', 'Higher Usage &<br>the Rest (Net)', 'Q3 2026<br>Sales'],
+      y: [11.6, -0.6, 6.0, 0],
+      text: ['$11.6B', '−$0.6B', '+$6.0B', '$17.0B'],
+      textposition: 'outside',
+      textfont: { family: 'IBM Plex Mono, monospace', size: 11, color: '#191714' },
+      connector: { line: { color: '#BFB7A7', width: 1, dash: 'dot' } },
+      decreasing: { marker: { color: '#8E2428' } },
+      increasing: { marker: { color: '#1B4D3E' } },
+      totals: { marker: { color: '#1D3B66' } },
+      hovertemplate: '<b>%{x}</b><br>%{text}<extra></extra>'
+    };
+
+    const layout = {
+      font: plotFont,
+      paper_bgcolor: '#FFFFFF',
+      plot_bgcolor: '#FFFFFF',
+      margin: { t: 30, r: 16, b: 56, l: 54 },
+      xaxis: { tickfont: { size: 11 } },
+      yaxis: { title: 'Quarterly Sales ($B)', range: [0, 21], tickprefix: '$', ticksuffix: 'B', gridcolor: '#EFEAE0' }
+    };
+
+    Plotly.newPlot('chart-waterfall', [trace], layout, plotConfig);
+  }
+
+  /* =====================================================================
+     5. EVIDENTIARY GATE CHECKLIST
+     ===================================================================== */
+  const checks = document.querySelectorAll('#graham-checklist input[type="checkbox"]');
+  const statusEl = document.getElementById('check-status');
+
+  function updateChecklist() {
+    let count = 0;
+    checks.forEach(c => {
+      c.closest('.check-item').classList.toggle('checked', c.checked);
+      if (c.checked) count++;
+    });
+    if (count === 0) {
+      statusEl.textContent = '0 of 4 required primary-filing gates verified → Graham Verdict: Refrain from commitment (Evidentiary insufficiency).';
+    } else if (count < 4) {
+      statusEl.textContent = count + ' of 4 required primary-filing gates verified → Record still incomplete; withhold intrinsic-value conclusion until all 4 are verified.';
+    } else {
+      statusEl.textContent = '4 of 4 primary-filing gates verified → Eligible to compute demonstrated earning power and test whether market price affords an adequate Margin of Safety.';
+    }
+  }
+  checks.forEach(c => c.addEventListener('change', updateChecklist));
+
+  // Initial render
+  updateSimulator();
+  renderValuationChart();
+  renderWaterfallChart();
+})();
+</script>
+</body>
+</html>
