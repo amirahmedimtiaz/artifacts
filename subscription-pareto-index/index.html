@@ -4,62 +4,69 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Subscription Pareto Index — AI Intelligence vs. Subscription Cost per Task</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23050608'/%3E%3Cpath d='M7 23 L13 15 L19 11 L26 8' stroke='%2338bdf8' stroke-width='2.5' fill='none' stroke-dasharray='3 2'/%3E%3Ccircle cx='13' cy='15' r='2.5' fill='%2310b981'/%3E%3Ccircle cx='26' cy='8' r='2.5' fill='%23f9fafb'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
   <style>
     :root {
-      --bg: #050608;
-      --bg-elev: #0b0d12;
-      --bg-card: #11141c;
-      --bg-hover: #171b26;
-      --border: rgba(255, 255, 255, 0.09);
-      --border-strong: rgba(255, 255, 255, 0.18);
-      --text: #f3f5f8;
-      --text-dim: #9aa3b2;
-      --text-muted: #667085;
+      --bg: #000000;
+      --bg-glow: radial-gradient(ellipse 75% 38% at 50% -6%, rgba(56, 189, 248, 0.07), transparent);
+      --bg-elev: #080a0e;
+      --bg-card: #101319;
+      --bg-hover: #171b24;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f9fafb;
+      --text-dim: #9ca3af;
+      --text-muted: #6b7280;
       --accent: #38bdf8;
       --accent-2: #10b981;
       --accent-soft: rgba(56, 189, 248, 0.12);
       --emerald-soft: rgba(16, 185, 129, 0.12);
       --amber: #f59e0b;
       --rose: #fb7185;
-      --pareto-line: #e2f5ff;
-      --grid: rgba(255, 255, 255, 0.06);
-      --zero-line: rgba(255, 255, 255, 0.14);
-      --tooltip-bg: #0d1017;
-      --shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+      --pareto-line: #f8fafc;
+      --grid: rgba(255, 255, 255, 0.055);
+      --zero-line: rgba(255, 255, 255, 0.12);
+      --tooltip-bg: #0c0f15;
+      --label-bg: rgba(8, 10, 14, 0.86);
+      --arrow-col: rgba(255, 255, 255, 0.28);
     }
 
     [data-theme="light"] {
-      --bg: #f6f8fb;
+      --bg: #fafafa;
+      --bg-glow: radial-gradient(ellipse 75% 38% at 50% -6%, rgba(2, 132, 199, 0.06), transparent);
       --bg-elev: #ffffff;
-      --bg-card: #ffffff;
-      --bg-hover: #f1f5f9;
-      --border: rgba(15, 23, 42, 0.10);
-      --border-strong: rgba(15, 23, 42, 0.22);
-      --text: #0f172a;
-      --text-dim: #475569;
-      --text-muted: #64748b;
+      --bg-card: #f4f4f5;
+      --bg-hover: #e4e4e7;
+      --border: rgba(9, 9, 11, 0.10);
+      --border-strong: rgba(9, 9, 11, 0.22);
+      --text: #09090b;
+      --text-dim: #52525b;
+      --text-muted: #71717a;
       --accent: #0284c7;
       --accent-2: #059669;
       --accent-soft: rgba(2, 132, 199, 0.10);
       --emerald-soft: rgba(5, 150, 105, 0.10);
       --amber: #d97706;
       --rose: #e11d48;
-      --pareto-line: #0f172a;
-      --grid: rgba(15, 23, 42, 0.07);
-      --zero-line: rgba(15, 23, 42, 0.18);
+      --pareto-line: #09090b;
+      --grid: rgba(9, 9, 11, 0.065);
+      --zero-line: rgba(9, 9, 11, 0.16);
       --tooltip-bg: #ffffff;
-      --shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+      --label-bg: rgba(255, 255, 255, 0.90);
+      --arrow-col: rgba(9, 9, 11, 0.28);
     }
 
     * { box-sizing: border-box; }
     html, body {
       margin: 0;
       padding: 0;
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image: var(--bg-glow);
+      background-repeat: no-repeat;
       color: var(--text);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 14px;
@@ -73,27 +80,19 @@
     }
 
     .wrap {
-      max-width: 1440px;
+      max-width: 1340px;
       margin: 0 auto;
-      padding: 20px 24px 64px;
+      padding: 28px 28px 72px;
     }
 
-    /* Top Telemetry Header */
+    /* Editorial Header */
     .topbar {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
-      gap: 14px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 20px;
-    }
-
-    .brand-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+      gap: 16px;
+      margin-bottom: 24px;
     }
 
     .eyebrow {
@@ -104,104 +103,95 @@
       font-size: 11px;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--accent);
+      color: var(--text-dim);
+      margin-bottom: 8px;
     }
 
     .pulse-dot {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background: var(--accent-2);
-      box-shadow: 0 0 10px var(--accent-2);
+      box-shadow: 0 0 8px var(--accent-2);
       display: inline-block;
     }
 
     h1 {
-      margin: 0;
+      margin: 0 0 8px;
       font-family: 'Space Grotesk', 'Inter', sans-serif;
-      font-size: clamp(22px, 2.8vw, 32px);
+      font-size: clamp(24px, 3vw, 34px);
       font-weight: 600;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
+      letter-spacing: -0.035em;
+      line-height: 1.12;
+      color: var(--text);
     }
 
     .subtitle {
       margin: 0;
       color: var(--text-dim);
-      font-size: 13.5px;
-      max-width: 820px;
+      font-size: 14px;
+      max-width: 780px;
+      line-height: 1.55;
     }
 
     .top-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
+      gap: 8px;
+      flex-shrink: 0;
     }
 
-    .back-link, .theme-btn {
+    .nav-pill {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      height: 34px;
+      gap: 6px;
+      height: 32px;
       padding: 0 12px;
-      border-radius: 7px;
+      border-radius: 999px;
       border: 1px solid var(--border);
-      background: var(--bg-card);
-      color: var(--text);
+      background: var(--bg-elev);
+      color: var(--text-dim);
       font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
-      letter-spacing: 0.04em;
+      font-size: 11px;
+      letter-spacing: 0.03em;
       text-decoration: none;
       cursor: pointer;
-      transition: border-color 0.15s, background 0.15s;
+      transition: border-color 0.15s, color 0.15s, background 0.15s;
     }
 
-    .back-link:hover, .theme-btn:hover {
+    .nav-pill:hover {
       border-color: var(--border-strong);
-      background: var(--bg-hover);
+      color: var(--text);
+      background: var(--bg-card);
     }
 
-    /* KPI Telemetry Strip */
-    .kpi-grid {
+    /* Hairline 4-Cell KPI Telemetry Strip */
+    .kpi-strip {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .kpi-card {
       background: var(--bg-elev);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      position: relative;
+      margin-bottom: 20px;
       overflow: hidden;
     }
 
-    .kpi-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, var(--accent), transparent);
-      opacity: 0.65;
+    .kpi-cell {
+      padding: 15px 18px;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
     }
 
-    .kpi-card.emerald::before {
-      background: linear-gradient(90deg, var(--accent-2), transparent);
-    }
+    .kpi-cell:last-child { border-right: none; }
 
     .kpi-label {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 10.5px;
+      font-size: 10px;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.11em;
       color: var(--text-muted);
     }
 
@@ -209,10 +199,13 @@
       font-family: 'Space Grotesk', sans-serif;
       font-size: 24px;
       font-weight: 600;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
       font-variant-numeric: tabular-nums;
       color: var(--text);
+      line-height: 1.2;
     }
+
+    .kpi-val.emerald { color: var(--accent-2); }
 
     .kpi-sub {
       font-size: 12px;
@@ -222,30 +215,80 @@
       text-overflow: ellipsis;
     }
 
-    /* Control Deck */
+    /* Main Panel */
     .panel {
       background: var(--bg-elev);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 16px 18px;
-      margin-bottom: 18px;
-      box-shadow: var(--shadow);
+      padding: 20px 22px;
+      margin-bottom: 24px;
     }
 
-    .controls-stack {
+    /* Unified Clean Control Deck */
+    .ctrl-deck {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 10px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
     }
 
-    .ctrl-row {
+    .ctrl-primary {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 12px 18px;
+      justify-content: space-between;
+      gap: 10px 14px;
     }
 
-    .ctrl-group {
+    .seg-group {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 2px;
+      flex-wrap: wrap;
+    }
+
+    .seg-btn {
+      height: 28px;
+      padding: 0 11px;
+      border-radius: 5px;
+      border: none;
+      background: transparent;
+      color: var(--text-dim);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .seg-btn:hover { color: var(--text); }
+
+    .seg-btn.active {
+      background: var(--bg-hover);
+      color: var(--text);
+      box-shadow: inset 0 0 0 1px var(--border-strong);
+    }
+
+    .seg-btn.active.accent {
+      background: var(--accent-soft);
+      color: var(--accent);
+      box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.35);
+    }
+
+    .ctrl-secondary {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+    }
+
+    .toggle-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -254,71 +297,60 @@
 
     .ctrl-lbl {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 10.5px;
+      font-size: 10px;
       text-transform: uppercase;
-      letter-spacing: 0.09em;
+      letter-spacing: 0.1em;
       color: var(--text-muted);
       margin-right: 4px;
     }
 
-    .seg-btn, .pill-btn, .toggle-chip {
-      height: 31px;
-      padding: 0 11px;
+    .toggle-chip {
+      height: 28px;
+      padding: 0 10px;
       border-radius: 6px;
       border: 1px solid var(--border);
-      background: var(--bg-card);
+      background: transparent;
       color: var(--text-dim);
-      font-size: 12.5px;
+      font-size: 11.5px;
       font-weight: 500;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: all 0.14s ease;
+      transition: 0.12s;
+      white-space: nowrap;
     }
 
-    .seg-btn:hover, .pill-btn:hover, .toggle-chip:hover {
+    .toggle-chip:hover {
       border-color: var(--border-strong);
       color: var(--text);
     }
 
-    .seg-btn.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--text);
-    }
-
-    .pill-btn.active {
-      background: var(--emerald-soft);
-      border-color: var(--accent-2);
-      color: var(--text);
-    }
-
     .toggle-chip.active {
-      background: var(--bg-hover);
-      border-color: var(--accent);
+      background: var(--bg-card);
+      border-color: var(--border-strong);
       color: var(--text);
     }
 
-    .toggle-dot {
-      width: 6px;
-      height: 6px;
+    .dot {
+      width: 5px;
+      height: 5px;
       border-radius: 50%;
       background: var(--text-muted);
     }
 
-    .toggle-chip.active .toggle-dot {
+    .toggle-chip.active .dot {
       background: var(--accent);
-      box-shadow: 0 0 8px var(--accent);
+      box-shadow: 0 0 6px var(--accent);
     }
 
-    /* Slider Strip */
+    /* Dynamic Mode Sliders */
     .dynamic-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 16px 24px;
-      padding: 11px 14px;
+      gap: 12px 22px;
+      padding: 10px 14px;
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -328,7 +360,7 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      flex: 1 1 340px;
+      flex: 1 1 320px;
     }
 
     .slider-box input[type="range"] {
@@ -339,29 +371,32 @@
 
     .slider-readout {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--accent);
       min-width: 96px;
       text-align: right;
     }
 
-    .provider-row {
+    /* Collapsible Provider Drawer */
+    .provider-drawer {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 6px;
-      padding-top: 4px;
-      border-top: 1px solid var(--border);
+      padding: 10px 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
     }
 
     .prov-chip {
-      height: 26px;
-      padding: 0 9px;
+      height: 25px;
+      padding: 0 8px;
       border-radius: 5px;
       border: 1px solid var(--border);
       background: transparent;
       color: var(--text-dim);
-      font-size: 11.5px;
+      font-size: 11px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -370,60 +405,95 @@
     }
 
     .prov-chip.active {
-      background: var(--bg-card);
+      background: var(--bg-elev);
       border-color: var(--border-strong);
       color: var(--text);
     }
 
-    .prov-swatch {
+    .swatch {
       width: 7px;
       height: 7px;
       border-radius: 50%;
       display: inline-block;
+      flex-shrink: 0;
     }
 
-    /* Chart Headers */
-    .section-head {
+    /* Clean Provider Legend Strip above Chart */
+    .chart-header {
       display: flex;
       flex-wrap: wrap;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 10px;
+      margin: 16px 0 8px;
     }
 
     .section-title {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 600;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.015em;
       margin: 0;
     }
 
     .section-meta {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--text-muted);
+    }
+
+    .legend-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 14px;
+      margin-bottom: 6px;
+      min-height: 24px;
+    }
+
+    .leg-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--text-dim);
+      background: none;
+      border: none;
+      padding: 2px 0;
+      cursor: pointer;
+      transition: opacity 0.12s, color 0.12s;
+    }
+
+    .leg-item:hover { color: var(--text); }
+    .leg-item.muted { opacity: 0.32; }
+
+    .leg-line-sample {
+      width: 14px;
+      height: 0;
+      border-top: 2px dotted var(--pareto-line);
+      display: inline-block;
     }
 
     #mainChart {
       width: 100%;
-      height: 620px;
+      height: 580px;
     }
 
     #secondaryChart {
       width: 100%;
-      height: 410px;
+      height: 470px;
     }
 
-    .chart-note {
-      margin-top: 8px;
-      font-size: 12px;
-      color: var(--text-dim);
+    .chart-footer {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
-      gap: 8px 18px;
-      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      font-size: 11.5px;
+      color: var(--text-muted);
     }
 
     .badge {
@@ -433,26 +503,27 @@
       padding: 2px 7px;
       border-radius: 4px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 10.5px;
+      font-size: 10px;
+      letter-spacing: 0.03em;
       border: 1px solid var(--border);
       background: var(--bg-card);
       color: var(--text-dim);
     }
 
     .badge.pareto {
-      border-color: rgba(56, 189, 248, 0.45);
+      border-color: rgba(56, 189, 248, 0.4);
       background: var(--accent-soft);
       color: var(--accent);
     }
 
     .badge.wokey {
-      border-color: rgba(16, 185, 129, 0.45);
+      border-color: rgba(16, 185, 129, 0.4);
       background: var(--emerald-soft);
       color: var(--accent-2);
     }
 
     .badge.modeled {
-      border-color: rgba(245, 158, 11, 0.4);
+      border-color: rgba(245, 158, 11, 0.35);
       background: rgba(245, 158, 11, 0.1);
       color: var(--amber);
     }
@@ -464,24 +535,23 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 12px;
+      margin: 12px 0;
     }
 
     .search-input {
-      height: 34px;
-      min-width: 260px;
-      padding: 0 12px;
+      height: 32px;
+      width: 280px;
+      max-width: 100%;
+      padding: 0 11px;
       border-radius: 7px;
       border: 1px solid var(--border);
       background: var(--bg-card);
       color: var(--text);
-      font-size: 13px;
+      font-size: 12.5px;
       outline: none;
     }
 
-    .search-input:focus {
-      border-color: var(--accent);
-    }
+    .search-input:focus { border-color: var(--accent); }
 
     .table-wrap {
       overflow-x: auto;
@@ -497,14 +567,12 @@
     }
 
     thead th {
-      position: sticky;
-      top: 0;
       background: var(--bg-elev);
       border-bottom: 1px solid var(--border-strong);
-      padding: 10px 11px;
+      padding: 9px 10px;
       text-align: left;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 10.5px;
+      font-size: 10px;
       text-transform: uppercase;
       letter-spacing: 0.07em;
       color: var(--text-muted);
@@ -521,22 +589,24 @@
       transition: background 0.1s;
     }
 
+    tbody tr:last-child { border-bottom: none; }
     tbody tr:hover { background: var(--bg-hover); }
+
     tbody td {
-      padding: 9px 11px;
+      padding: 8px 10px;
       white-space: nowrap;
     }
 
     .model-cell {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
 
     .effort-tag {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 10.5px;
-      padding: 1px 6px;
+      font-size: 10px;
+      padding: 1px 5px;
       border-radius: 4px;
       border: 1px solid var(--border);
       color: var(--text-dim);
@@ -545,10 +615,19 @@
     .savings-pos { color: var(--accent-2); font-weight: 500; }
     .savings-neg { color: var(--rose); font-weight: 500; }
 
-    /* Footer / Methodology */
+    .table-pager {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 4px 0;
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    /* Methodology */
     .method-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 14px;
       margin-top: 12px;
     }
@@ -557,11 +636,11 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 14px 16px;
+      padding: 15px 16px;
     }
 
     .method-card h3 {
-      margin: 0 0 6px;
+      margin: 0 0 8px;
       font-family: 'Space Grotesk', sans-serif;
       font-size: 14px;
       font-weight: 600;
@@ -575,11 +654,11 @@
     }
 
     .method-card ul {
-      margin: 6px 0 0;
+      margin: 0;
       padding-left: 16px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 6px;
     }
 
     .method-card a {
@@ -589,94 +668,108 @@
 
     .method-card a:hover { text-decoration: underline; }
 
-    @media (max-width: 980px) {
-      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 1040px) {
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kpi-cell:nth-child(2) { border-right: none; }
+      .kpi-cell:nth-child(1), .kpi-cell:nth-child(2) { border-bottom: 1px solid var(--border); }
+      .method-grid { grid-template-columns: 1fr; }
       #mainChart { height: 500px; }
     }
 
-    @media (max-width: 600px) {
-      .wrap { padding: 14px 12px 48px; }
-      .kpi-grid { grid-template-columns: 1fr; }
-      #mainChart { height: 430px; }
+    @media (max-width: 640px) {
+      .wrap { padding: 16px 14px 48px; }
+      .kpi-strip { grid-template-columns: 1fr; }
+      .kpi-cell { border-right: none; border-bottom: 1px solid var(--border); }
+      .kpi-cell:last-child { border-bottom: none; }
+      #mainChart { height: 420px; }
     }
   </style>
 </head>
 <body>
 <div class="wrap">
   <header class="topbar">
-    <div class="brand-group">
+    <div>
       <div class="eyebrow"><span class="pulse-dot"></span>SUBSCRIPTION PARETO TELEMETRY &middot; AA INTELLIGENCE INDEX V5.0.2 &middot; DEC 2026</div>
       <h1>Intelligence Index vs. Subscription Cost per Task</h1>
       <p class="subtitle">
-        Artificial Analysis&rsquo;s flagship Pareto frontier rebuilt for flat-rate AI subscriptions&mdash;mapping <strong>140 model&times;effort configurations</strong> across <strong>72 verified subscription plans</strong> using empirical quota multipliers, Wokey real-world telemetry, and volume-amortized monthly economics.
+        Artificial Analysis&rsquo;s Pareto frontier rebuilt for flat-rate AI subscriptions&mdash;combining empirical quota multipliers, Wokey real-world burn telemetry, and monthly volume amortization across 72 verified plans.
       </p>
     </div>
     <div class="top-actions">
-      <a class="back-link" href="../">&larr; Artifacts Index</a>
-      <button type="button" class="theme-btn" id="themeToggle">Obsidian / Light</button>
+      <a class="nav-pill" href="../">&larr; Artifacts</a>
+      <button type="button" class="nav-pill" id="themeToggle">Obsidian / Light</button>
     </div>
   </header>
 
-  <!-- KPI Strip -->
-  <section class="kpi-grid" aria-label="Telemetry summary">
-    <div class="kpi-card">
+  <!-- Hairline 4-Cell KPI Strip -->
+  <section class="kpi-strip" aria-label="Telemetry summary">
+    <div class="kpi-cell">
       <div class="kpi-label">Frontier Peak Score</div>
       <div class="kpi-val" id="kpiPeakScore">&mdash;</div>
       <div class="kpi-sub" id="kpiPeakSub">&mdash;</div>
     </div>
-    <div class="kpi-card emerald">
-      <div class="kpi-label">Best-Value Pareto Pick (&ge;55 AA)</div>
-      <div class="kpi-val" id="kpiValueCost">&mdash;</div>
+    <div class="kpi-cell">
+      <div class="kpi-label">Best-Value Pareto (&ge;55 AA)</div>
+      <div class="kpi-val emerald" id="kpiValueCost">&mdash;</div>
       <div class="kpi-sub" id="kpiValueSub">&mdash;</div>
     </div>
-    <div class="kpi-card">
+    <div class="kpi-cell">
       <div class="kpi-label">Peak Subsidy Multiple</div>
       <div class="kpi-val" id="kpiMaxMult">&mdash;</div>
       <div class="kpi-sub" id="kpiMultSub">&mdash;</div>
     </div>
-    <div class="kpi-card">
+    <div class="kpi-cell">
       <div class="kpi-label">Active Frontier Points</div>
       <div class="kpi-val" id="kpiFrontierCount">&mdash;</div>
       <div class="kpi-sub" id="kpiFrontierSub">&mdash;</div>
     </div>
   </section>
 
-  <!-- Main Controls + Pareto Chart -->
+  <!-- Main Interactive Pareto Panel -->
   <section class="panel">
-    <div class="controls-stack">
-      <div class="ctrl-row">
-        <div class="ctrl-group" role="group" aria-label="Cost mode">
-          <span class="ctrl-lbl">Cost Mode</span>
-          <button type="button" class="seg-btn active" data-mode="sat">Subscription (Max Saturation)</button>
-          <button type="button" class="seg-btn" data-mode="real">Subscription (Real-World Telemetry)</button>
-          <button type="button" class="seg-btn" data-mode="volume">Your Monthly Volume (Tasks/mo)</button>
-          <button type="button" class="seg-btn" data-mode="api">Raw API Cost (AA Baseline)</button>
+    <div class="ctrl-deck">
+      <div class="ctrl-primary">
+        <div class="seg-group" role="group" aria-label="Cost mode">
+          <button type="button" class="seg-btn active accent" data-mode="sat">Max Saturation</button>
+          <button type="button" class="seg-btn" data-mode="real">Real-World Telemetry</button>
+          <button type="button" class="seg-btn" data-mode="volume">Monthly Volume (N)</button>
+          <button type="button" class="seg-btn" data-mode="api">Raw API Baseline</button>
         </div>
 
-        <div class="ctrl-group" role="group" aria-label="Monthly budget cap">
-          <span class="ctrl-lbl">Budget Cap</span>
-          <button type="button" class="pill-btn active" data-budget="Infinity">All Plans</button>
-          <button type="button" class="pill-btn" data-budget="20">&le; $20/mo</button>
-          <button type="button" class="pill-btn" data-budget="100">&le; $100/mo</button>
-          <button type="button" class="pill-btn" data-budget="200">&le; $200/mo</button>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+          <div class="seg-group" role="group" aria-label="Budget cap">
+            <button type="button" class="seg-btn active" data-budget="Infinity">All Plans</button>
+            <button type="button" class="seg-btn" data-budget="20">&le; $20</button>
+            <button type="button" class="seg-btn" data-budget="100">&le; $100</button>
+            <button type="button" class="seg-btn" data-budget="200">&le; $200</button>
+          </div>
+
+          <div class="seg-group" role="group" aria-label="Release scope">
+            <button type="button" class="seg-btn active" data-scope="frontier">Frontier 28</button>
+            <button type="button" class="seg-btn" data-scope="all">All 69 Releases</button>
+          </div>
         </div>
       </div>
 
-      <div class="ctrl-row">
-        <div class="ctrl-group" role="group" aria-label="Chart overlays">
-          <span class="ctrl-lbl">Overlays</span>
-          <button type="button" class="toggle-chip active" id="togFallback"><span class="toggle-dot"></span>Include API Fallback</button>
-          <button type="button" class="toggle-chip active" id="togPareto"><span class="toggle-dot"></span>Pareto Line</button>
-          <button type="button" class="toggle-chip active" id="togEffort"><span class="toggle-dot"></span>Connect Effort Curves</button>
-          <button type="button" class="toggle-chip" id="togIsolate"><span class="toggle-dot"></span>Isolate Pareto Only</button>
-          <button type="button" class="toggle-chip" id="togShift"><span class="toggle-dot"></span>Show API &rarr; Sub Shift</button>
+      <div class="ctrl-secondary">
+        <div class="toggle-row" role="group" aria-label="Chart overlays">
+          <span class="ctrl-lbl">View</span>
+          <button type="button" class="toggle-chip active" id="togFallback"><span class="dot"></span>API Fallback</button>
+          <button type="button" class="toggle-chip active" id="togPareto"><span class="dot"></span>Pareto Line</button>
+          <button type="button" class="toggle-chip active" id="togEffort"><span class="dot"></span>Effort Curves</button>
+          <button type="button" class="toggle-chip" id="togIsolate"><span class="dot"></span>Pareto Only</button>
+          <button type="button" class="toggle-chip" id="togShift"><span class="dot"></span>API &rarr; Sub Shift</button>
+        </div>
+
+        <div class="toggle-row">
+          <button type="button" class="toggle-chip" id="togProvDrawer"><span class="dot"></span><span id="provDrawerLabel">Providers (All 24)</span> &#9662;</button>
         </div>
       </div>
 
       <!-- Mode-specific interactive sliders -->
       <div class="dynamic-bar" id="dynamicBar" style="display:none;">
         <div class="slider-box" id="utilBox" style="display:none;">
-          <span class="ctrl-lbl">Non-Wokey Plan Utilization</span>
+          <span class="ctrl-lbl">Non-Wokey Utilization</span>
           <input type="range" id="utilSlider" min="10" max="100" step="5" value="50" />
           <span class="slider-readout" id="utilVal">50% cap</span>
         </div>
@@ -685,47 +778,49 @@
           <input type="range" id="tasksSlider" min="0" max="14" step="1" value="6" />
           <span class="slider-readout" id="tasksVal">100 tasks/mo</span>
         </div>
-        <div class="ctrl-group" id="creditsBox" style="display:none;">
-          <button type="button" class="toggle-chip" id="togCredits"><span class="toggle-dot"></span>Net Separate API Credits (Max 5x $100 / Ultra $200)</button>
+        <div class="toggle-row" id="creditsBox" style="display:none;">
+          <button type="button" class="toggle-chip" id="togCredits"><span class="dot"></span>Net Separate API Credits (Max 5x $100 / Ultra $200)</button>
         </div>
         <span class="badge modeled" id="modeBadge" style="display:none;"></span>
       </div>
 
-      <div class="provider-row" id="providerRow">
-        <span class="ctrl-lbl">Providers</span>
-        <button type="button" class="prov-chip active" id="provAll">All</button>
-        <button type="button" class="prov-chip" id="provTop">Frontier Labs Only</button>
+      <!-- Collapsible Provider Drawer -->
+      <div class="provider-drawer" id="providerDrawer" style="display:none;">
+        <span class="ctrl-lbl">Filter Labs</span>
+        <button type="button" class="prov-chip active" id="provAll">All 24</button>
+        <button type="button" class="prov-chip" id="provTop">Frontier Labs</button>
       </div>
     </div>
 
-    <div class="section-head" style="margin-top:16px;">
+    <div class="chart-header">
       <h2 class="section-title">Capability vs. Cost per Task Pareto Frontier</h2>
-      <div class="section-meta" id="chartModeMeta">LOG X-AXIS (USD / AA BENCHMARK TASK) &middot; Y-AXIS AA INTELLIGENCE INDEX V5.0.2</div>
+      <div class="section-meta" id="chartModeMeta">LOG X-AXIS (USD / AA TASK) &middot; COLLISION-FREE LABELS</div>
     </div>
+
+    <!-- Clean Interactive Provider Legend Strip -->
+    <div class="legend-strip" id="legendStrip"></div>
 
     <div id="mainChart"></div>
 
-    <div class="chart-note">
-      <span class="badge pareto">Dotted Line = Pareto Frontier</span>
-      <span class="badge">Solid Curves = Same Model Release Across Effort Settings (low &rarr; max)</span>
-      <span class="badge wokey">Wokey Telemetry = Empirical Weekly Burn (Claude Pro/Max/Ultra, ChatGPT Plus/Pro 20x)</span>
-      <span class="badge">Top-Left Translucent Zone = Optimal High-Intelligence / Low-Cost Quadrant</span>
+    <div class="chart-footer">
+      <div>Dotted line = strictly non-dominated Pareto frontier &middot; Solid curves = reasoning effort progression (low &rarr; max) &middot; Open diamonds = API fallback</div>
+      <div class="mono" id="labelStatsMeta">&mdash;</div>
     </div>
   </section>
 
   <!-- Workload Table -->
   <section class="panel">
-    <div class="section-head">
+    <div class="chart-header" style="margin-top:0;">
       <h2 class="section-title">Best Plan for Your Workload</h2>
       <div class="section-meta" id="tableMeta">&mdash;</div>
     </div>
     <div class="table-tools">
-      <div class="ctrl-group">
-        <input type="search" class="search-input" id="tableSearch" placeholder="Filter model, plan, or provider (e.g. Fable, Ultra, Astra, Pro)..." />
-        <button type="button" class="toggle-chip" id="togTablePareto"><span class="toggle-dot"></span>Pareto Frontier Only</button>
+      <div class="toggle-row">
+        <input type="search" class="search-input" id="tableSearch" placeholder="Filter model, plan, or provider..." />
+        <button type="button" class="toggle-chip" id="togTablePareto"><span class="dot"></span>Pareto Frontier Only</button>
       </div>
-      <div class="ctrl-group" id="tableTasksInline">
-        <span class="ctrl-lbl">Monthly Bill Preview:</span>
+      <div class="toggle-row">
+        <span class="ctrl-lbl">Monthly Bill Basis:</span>
         <span class="mono" id="tableVolumeLabel" style="font-size:12px; color:var(--accent);">100 tasks/mo</span>
       </div>
     </div>
@@ -738,27 +833,30 @@
             <th data-sort="model">Model &amp; Effort</th>
             <th data-sort="provider">Provider</th>
             <th class="num" data-sort="aa_index">AA Index</th>
-            <th data-sort="planName">Optimal Payment Route</th>
-            <th class="num" data-sort="planMonthly">Plan $/mo</th>
-            <th class="num" data-sort="effCost">Effective $/Task</th>
+            <th data-sort="planName">Optimal Route</th>
+            <th class="num" data-sort="effCost">Sub $/Task</th>
             <th class="num" data-sort="apiCost">API $/Task</th>
             <th class="num" data-sort="mult">Subsidy</th>
-            <th class="num" data-sort="monthlyBill">Est. Monthly Bill</th>
+            <th class="num" data-sort="monthlyBill">Monthly Bill</th>
             <th class="num" data-sort="savings">vs. API Savings</th>
           </tr>
         </thead>
         <tbody id="tableBody"></tbody>
       </table>
     </div>
+    <div class="table-pager">
+      <span id="pagerInfo" class="mono">&mdash;</span>
+      <button type="button" class="toggle-chip" id="togTableAll" style="display:none;">Show all</button>
+    </div>
   </section>
 
-  <!-- Secondary Chart: Theoretical Max Saturation vs. Wokey Real-World -->
+  <!-- Secondary Chart: Horizontal Max Saturation vs Wokey Real-World -->
   <section class="panel">
-    <div class="section-head">
-      <h2 class="section-title">Theoretical Max Saturation vs. Wokey Real-World Subsidy Multipliers (&times;)</h2>
-      <div class="section-meta">API-EQUIVALENT VALUE PER $1 OF SUBSCRIPTION FEE</div>
+    <div class="chart-header" style="margin-top:0;">
+      <h2 class="section-title">Theoretical Max Saturation vs. Wokey Real-World Multipliers (&times;)</h2>
+      <div class="section-meta">API-EQUIVALENT VALUE PER $1 SUBSCRIPTION FEE</div>
     </div>
-    <p class="subtitle" style="margin-bottom:12px;">
+    <p class="subtitle" style="margin-bottom:14px; font-size:13px;">
       Comparing 100% theoretical token-cap saturation (<a href="https://realapipricing.com/" target="_blank" rel="noreferrer" style="color:var(--accent);">Real API Pricing</a> / <a href="https://mypriors.com/subsidies" target="_blank" rel="noreferrer" style="color:var(--accent);">Priors</a> median &amp; peak model multipliers) against real-world subscriber telemetry (<a href="https://wokey.ai/claude-vs-codex-limits" target="_blank" rel="noreferrer" style="color:var(--accent);">Wokey</a>, Dec 7, 2026) and published dollar credit pools (<a href="https://github.com/features/copilot/plans" target="_blank" rel="noreferrer" style="color:var(--accent);">GitHub Copilot</a>).
     </p>
     <div id="secondaryChart"></div>
@@ -766,34 +864,34 @@
 
   <!-- Methodology & Sources -->
   <section class="panel">
-    <div class="section-head">
+    <div class="chart-header" style="margin-top:0;">
       <h2 class="section-title">Methodology, Economics &amp; Verified Sources</h2>
-      <div class="section-meta">SNAPSHOT VERIFIED 2026-12-08</div>
+      <div class="section-meta">VERIFIED 2026-12-08</div>
     </div>
     <div class="method-grid">
       <div class="method-card">
         <h3>1. Effective Cost Formulas</h3>
         <ul>
-          <li><strong>Max Saturation:</strong> <span class="mono">API $/task &divide; k_sat</span>, where <span class="mono">k_sat</span> is the monthly API-equivalent allowance divided by plan fee (97% cache read / 2.5% input / 0.5% output workload normalization in Real API Pricing).</li>
-          <li><strong>Real-World Telemetry:</strong> Uses <span class="mono">Wokey</span> median empirical multipliers (<span class="mono">36.85&times;</span> Claude Pro, <span class="mono">34.0&times;</span> Max 5x, <span class="mono">34.46&times;</span> Ultra, <span class="mono">11.4&times;</span> ChatGPT Plus, <span class="mono">23.73&times;</span> Pro 20x) scaled by relative model pool drain (preserving Fable&rsquo;s 50% weekly cap), plus a user-adjustable modeled utilization factor (default 50%) on unmeasured plans.</li>
+          <li><strong>Max Saturation:</strong> <span class="mono">API $/task &divide; k_sat</span> (97% cache read / 2.5% input / 0.5% output workload normalization in Real API Pricing).</li>
+          <li><strong>Real-World Telemetry:</strong> Uses <span class="mono">Wokey</span> median empirical multipliers (<span class="mono">36.85&times;</span> Claude Pro, <span class="mono">34.0&times;</span> Max 5x, <span class="mono">34.46&times;</span> Ultra, <span class="mono">11.4&times;</span> ChatGPT Plus, <span class="mono">23.73&times;</span> Pro 20x) scaled by relative model pool drain (preserving Fable&rsquo;s 50% weekly cap), plus an adjustable utilization slider (default 50%) on unmeasured plans.</li>
           <li><strong>Monthly Volume (N):</strong> <span class="mono">(fee_net + max(0, N &times; api - fee &times; k_sat)) &divide; N</span>, optionally netting separate Anthropic API credits ($100 Max 5x, $200 Ultra).</li>
         </ul>
       </div>
       <div class="method-card">
         <h3>2. Key Economic Caveats</h3>
         <ul>
-          <li><strong>Subsidy Asymmetry:</strong> <a href="https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x" target="_blank" rel="noreferrer">SemiAnalysis (Oct 5, 2026)</a> found subscriptions represent ~10% of Anthropic revenue while consuming &gt;40% of inference compute, with silent A/B quota tests (~20% lower limits on some accounts) and sub-caps on top models (Fable 5.1/5.2 capped at 50% of weekly pool).</li>
-          <li><strong>Consumer vs. API Accuracy Gap:</strong> <a href="https://arxiv.org/abs/2609.08861" target="_blank" rel="noreferrer">Stanford (arXiv:2609.08861, Sep 2026)</a> measured a <strong>&minus;3.4 pp</strong> accuracy drop and &minus;2.1 pp test&ndash;retest consistency drop in web/subscription interfaces vs. raw API endpoints across 7 systems and 9 benchmarks.</li>
-          <li><strong>Unused Cap Penalty:</strong> If your monthly usage falls below break-even (e.g. &lt;$20 API value on a $20 plan), pay-as-you-go API beats flat subscriptions.</li>
+          <li><strong>Subsidy Asymmetry:</strong> <a href="https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x" target="_blank" rel="noreferrer">SemiAnalysis (Oct 5, 2026)</a> found subscriptions are ~10% of Anthropic revenue while consuming &gt;40% of inference compute, with silent A/B quota tests (~20% lower limits) and sub-caps on top models (Fable capped at 50% of weekly pool).</li>
+          <li><strong>Consumer vs. API Accuracy Gap:</strong> <a href="https://arxiv.org/abs/2609.08861" target="_blank" rel="noreferrer">Stanford (arXiv:2609.08861, Sep 2026)</a> measured a <strong>&minus;3.4 pp</strong> accuracy drop and &minus;2.1 pp consistency drop in web/subscription apps vs. raw API endpoints across 7 systems and 9 benchmarks.</li>
+          <li><strong>Unused Cap Penalty:</strong> Below monthly break-even usage, pay-as-you-go API beats flat subscriptions.</li>
         </ul>
       </div>
       <div class="method-card">
-        <h3>3. Primary Live Data Sources</h3>
+        <h3>3. Verified Live Sources</h3>
         <ul>
           <li><a href="https://vladpr.com/" target="_blank" rel="noreferrer">Pareto/AI (vladpr.com)</a> &mdash; AA Intelligence Index v5.0.2 &amp; matched plan multipliers (2026-11-30)</li>
-          <li><a href="https://realapipricing.com/" target="_blank" rel="noreferrer">Real API Pricing (realapipricing.com)</a> &mdash; 413 plan&times;model allowances &amp; normalized token caps (2026-12-08)</li>
-          <li><a href="https://mypriors.com/subsidies" target="_blank" rel="noreferrer">Priors Subsidies (mypriors.com/subsidies)</a> &mdash; Median &amp; per-model API-value multipliers (2026-12-08)</li>
-          <li><a href="https://wokey.ai/claude-vs-codex-limits" target="_blank" rel="noreferrer">Wokey Usage Limits (wokey.ai)</a> &mdash; Empirical 5h/weekly burn telemetry across Claude &amp; Codex (2026-12-07)</li>
+          <li><a href="https://realapipricing.com/" target="_blank" rel="noreferrer">Real API Pricing (realapipricing.com)</a> &mdash; 413 plan&times;model allowances (2026-12-08)</li>
+          <li><a href="https://mypriors.com/subsidies" target="_blank" rel="noreferrer">Priors Subsidies (mypriors.com/subsidies)</a> &mdash; Median &amp; per-model multipliers (2026-12-08)</li>
+          <li><a href="https://wokey.ai/claude-vs-codex-limits" target="_blank" rel="noreferrer">Wokey Usage Limits (wokey.ai)</a> &mdash; Empirical Claude &amp; Codex burn (2026-12-07)</li>
           <li><a href="https://github.com/features/copilot/plans" target="_blank" rel="noreferrer">GitHub Copilot Plans</a> &mdash; Published $15 / $70 / $200 AI Credit pools (2026-12-08)</li>
         </ul>
       </div>
@@ -808,13 +906,14 @@ const SUB_DATA = {"metadata":{"generated_at":"2026-12-08","index_name":"Artifici
   const TASK_STEPS = [5, 10, 20, 35, 50, 75, 100, 150, 200, 300, 500, 750, 1000, 1500, 2000];
   const EFFORT_ORDER = { low: 1, medium: 2, default: 3, high: 4, xhigh: 5, max: 6 };
   const FRONTIER_LABS = new Set(['Anthropic', 'OpenAI', 'Google', 'SpaceXAI', 'DeepSeek', 'Alibaba', 'Kimi', 'MiniMax', 'Z AI', 'Mistral']);
+  const LOG_TICKS = [0.0001, 0.0002, 0.0005, 0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 25, 50];
 
   const PROVIDER_COLORS = {
     Anthropic: '#f97316',
     OpenAI: '#38bdf8',
     Google: '#22c55e',
-    SpaceXAI: '#e2e8f0',
-    DeepSeek: '#6366f1',
+    SpaceXAI: '#e5e7eb',
+    DeepSeek: '#818cf8',
     Alibaba: '#f59e0b',
     Kimi: '#ec4899',
     MiniMax: '#ef4444',
@@ -827,15 +926,28 @@ const SUB_DATA = {"metadata":{"generated_at":"2026-12-08","index_name":"Artifici
     InclusionAI: '#06b6d4',
     Meta: '#3b82f6',
     Cohere: '#d946ef',
-    Baidu: '#2563eb'
+    Baidu: '#60a5fa',
+    'Thinking Machines': '#94a3b8'
   };
 
   function getProviderColor(prov, fallback) {
+    if (prov === 'SpaceXAI' && document.documentElement.getAttribute('data-theme') === 'light') return '#18181b';
     return PROVIDER_COLORS[prov] || fallback || '#94a3b8';
   }
 
-  // Pre-index plans by release_group and compute each plan's median sat multiplier
-  const planMatchMap = new Map(); // release_group -> Array<{ plan, match, planMedSat, separateCredits }>
+  // Curated top 28 active (non-deprecated) release groups by max AA score
+  const rgPeak = new Map();
+  SUB_DATA.models.forEach((m) => {
+    if (m.deprecated) return;
+    const prev = rgPeak.get(m.release_group) || -Infinity;
+    if (m.aa_index > prev) rgPeak.set(m.release_group, m.aa_index);
+  });
+  const TOP_28_RELEASE_GROUPS = new Set(
+    [...rgPeak.entries()].sort((a, b) => b[1] - a[1]).slice(0, 28).map(([rg]) => rg)
+  );
+
+  // Pre-index plans by release_group
+  const planMatchMap = new Map();
   SUB_DATA.plans.forEach((plan) => {
     const ks = plan.model_matches.map((mm) => mm.subsidy_k_sat).filter((v) => v > 0).sort((a, b) => a - b);
     const planMedSat = ks.length ? ks[Math.floor(ks.length / 2)] : 1;
@@ -855,25 +967,28 @@ const SUB_DATA = {"metadata":{"generated_at":"2026-12-08","index_name":"Artifici
 
   const state = {
     theme: 'dark',
-    mode: 'sat', // 'sat' | 'real' | 'volume' | 'api'
+    mode: 'sat',
     budgetCap: Infinity,
+    scope: 'frontier', // 'frontier' (Top 28 active) | 'all' (All 69)
     includeApiFallback: true,
     showPareto: true,
     connectEffort: true,
     isolatePareto: false,
     showShift: false,
     utilPct: 50,
-    tasksIdx: 6, // 100 tasks/mo
+    tasksIdx: 6,
     netCredits: false,
     activeProviders: new Set(allProviders),
+    drawerOpen: false,
     search: '',
     tableParetoOnly: false,
+    tableShowAll: false,
     sortKey: 'aa_index',
     sortDir: 'desc'
   };
 
-  // Build provider filter chips
-  const provRow = document.getElementById('providerRow');
+  // Build provider chips inside drawer
+  const provDrawer = document.getElementById('providerDrawer');
   const provAllBtn = document.getElementById('provAll');
   const provTopBtn = document.getElementById('provTop');
   const provChips = new Map();
@@ -884,22 +999,24 @@ const SUB_DATA = {"metadata":{"generated_at":"2026-12-08","index_name":"Artifici
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'prov-chip active';
-    btn.innerHTML = `<span class="prov-swatch" style="background:${col}"></span>${prov}`;
-    btn.addEventListener('click', () => {
-      if (state.activeProviders.has(prov) && state.activeProviders.size === allProviders.length) {
-        state.activeProviders = new Set([prov]);
-      } else if (state.activeProviders.has(prov)) {
-        state.activeProviders.delete(prov);
-        if (state.activeProviders.size === 0) state.activeProviders = new Set(allProviders);
-      } else {
-        state.activeProviders.add(prov);
-      }
-      syncProviderUI();
-      renderAll();
-    });
-    provRow.appendChild(btn);
+    btn.innerHTML = `<span class="swatch" style="background:${col}"></span>${prov}`;
+    btn.addEventListener('click', () => toggleProvider(prov));
+    provDrawer.appendChild(btn);
     provChips.set(prov, btn);
   });
+
+  function toggleProvider(prov) {
+    if (state.activeProviders.has(prov) && state.activeProviders.size === allProviders.length) {
+      state.activeProviders = new Set([prov]);
+    } else if (state.activeProviders.has(prov)) {
+      state.activeProviders.delete(prov);
+      if (state.activeProviders.size === 0) state.activeProviders = new Set(allProviders);
+    } else {
+      state.activeProviders.add(prov);
+    }
+    syncProviderUI();
+    renderAll();
+  }
 
   function syncProviderUI() {
     const isAll = state.activeProviders.size === allProviders.length;
@@ -910,6 +1027,9 @@ const SUB_DATA = {"metadata":{"generated_at":"2026-12-08","index_name":"Artifici
     provChips.forEach((btn, prov) => {
       btn.classList.toggle('active', state.activeProviders.has(prov));
     });
+    document.getElementById('provDrawerLabel').textContent = isAll
+      ? `Providers (All ${allProviders.length})`
+      : `Providers (${state.activeProviders.size}/${allProviders.length})`;
   }
 
   provAllBtn.addEventListener('click', () => {
@@ -933,10 +1053,21 @@ const SUB_DATA = {"metadata":{"generated_at":"2026-12-08","index_name":"Artifici
     return '$' + v.toFixed(4);
   }
 
+  function fmtTick(v) {
+    if (v >= 1) return '$' + v.toFixed(0);
+    if (v >= 0.01) return '$' + Number(v.toFixed(2));
+    return '$' + Number(v.toFixed(4));
+  }
+
   function fmtMult(v) {
     if (v === Infinity) return 'Net $0';
     if (!Number.isFinite(v) || v <= 0) return '1.0×';
     return v >= 10 ? v.toFixed(1) + '×' : v.toFixed(2) + '×';
+  }
+
+  function shortLabel(m) {
+    const name = m.release_name.replace(/^Claude /, '');
+    return m.effort && m.effort !== 'default' ? `${name} (${m.effort})` : name;
   }
 
   function computePoint(m) {
@@ -978,7 +1109,6 @@ const SUB_DATA = {"metadata":{"generated_at":"2026-12-08","index_name":"Artifici
         tag = `100% Cap (${match.confidence})`;
       } else if (state.mode === 'real') {
         if (plan.subsidy_k_real != null) {
-          // Scale Wokey/Copilot plan-level multiplier proportionally to model's relative pool weight, capped at kSat
           const scaleRatio = Math.min(1, plan.subsidy_k_real / planMedSat);
           kEff = kSat * scaleRatio;
           isWokey = plan.vendor !== 'GitHub';
@@ -992,7 +1122,6 @@ const SUB_DATA = {"metadata":{"generated_at":"2026-12-08","index_name":"Artifici
         const feeNet = state.netCredits ? Math.max(0, plan.monthly_usd - separateCredits) : plan.monthly_usd;
         const overflow = Math.max(0, N * m.api_cost_per_task - plan.monthly_usd * kSat);
         cost = (feeNet + overflow) / N;
-        kEff = cost > 0 ? m.api_cost_per_task / cost : Infinity;
         tag = overflow > 0
           ? 'Plan + API Overage'
           : (feeNet === 0 && separateCredits > 0 ? `Credited ($0 Net) · ${N} Tasks` : `Within ${N} Tasks Cap`);
@@ -1020,7 +1149,7 @@ const SUB_DATA = {"metadata":{"generated_at":"2026-12-08","index_name":"Artifici
         plotCost: m.api_cost_per_task,
         apiCost: m.api_cost_per_task,
         plan: null,
-        planName: 'API Fallback (No Qualifying Plan)',
+        planName: 'API Fallback',
         planMonthly: 0,
         mult: 1,
         sourceTag: 'API List Price',
@@ -1031,7 +1160,6 @@ const SUB_DATA = {"metadata":{"generated_at":"2026-12-08","index_name":"Artifici
       };
     }
 
-    // If API is actually cheaper (e.g. low volume N or very low utilization)
     if (state.includeApiFallback && m.api_cost_per_task < best.effCost) {
       return {
         model: m,
@@ -1039,7 +1167,7 @@ const SUB_DATA = {"metadata":{"generated_at":"2026-12-08","index_name":"Artifici
         plotCost: m.api_cost_per_task,
         apiCost: m.api_cost_per_task,
         plan: null,
-        planName: 'API Fallback (Cheaper Than Plan)',
+        planName: 'API Fallback (Cheaper)',
         planMonthly: 0,
         mult: 1,
         sourceTag: 'API Wins at Workload',
@@ -1072,6 +1200,7 @@ const SUB_DATA = {"metadata":{"generated_at":"2026-12-08","index_name":"Artifici
   function computeDataset() {
     const pts = [];
     for (const m of SUB_DATA.models) {
+      if (state.scope === 'frontier' && !TOP_28_RELEASE_GROUPS.has(m.release_group)) continue;
       if (!state.activeProviders.has(m.provider)) continue;
       const pt = computePoint(m);
       if (pt && Number.isFinite(pt.effCost) && pt.plotCost > 0) {
@@ -1080,7 +1209,6 @@ const SUB_DATA = {"metadata":{"generated_at":"2026-12-08","index_name":"Artifici
       }
     }
 
-    // Strict Pareto frontier: lower effCost, higher aa_index
     const byCost = [...pts].sort((a, b) => a.effCost - b.effCost || b.model.aa_index - a.model.aa_index);
     const frontier = [];
     let bestScore = -Infinity;
@@ -1097,25 +1225,24 @@ const SUB_DATA = {"metadata":{"generated_at":"2026-12-08","index_name":"Artifici
   function updateKPIs(pts, frontier) {
     if (!pts.length) {
       document.getElementById('kpiPeakScore').textContent = '—';
-      document.getElementById('kpiPeakSub').textContent = 'No points match current filters';
+      document.getElementById('kpiPeakSub').textContent = 'No points match active filters';
       document.getElementById('kpiValueCost').textContent = '—';
       document.getElementById('kpiValueSub').textContent = '—';
       document.getElementById('kpiMaxMult').textContent = '—';
       document.getElementById('kpiMultSub').textContent = '—';
       document.getElementById('kpiFrontierCount').textContent = '0 / 0';
-      document.getElementById('kpiFrontierSub').textContent = 'Adjust budget or provider filters';
+      document.getElementById('kpiFrontierSub').textContent = 'Adjust filters';
       return;
     }
 
     const peak = [...pts].sort((a, b) => b.model.aa_index - a.model.aa_index)[0];
     document.getElementById('kpiPeakScore').textContent = peak.model.aa_index.toFixed(2);
-    document.getElementById('kpiPeakSub').textContent = `${peak.model.model} · ${peak.planName} (${fmtUsd(peak.effCost)}/task)`;
+    document.getElementById('kpiPeakSub').textContent = `${shortLabel(peak.model)} · ${peak.planName} (${fmtUsd(peak.effCost)}/task)`;
 
-    // Best-value Pareto pick: cheapest frontier point with AA >= 55 (or highest score if none >=55)
     const highQual = frontier.filter((p) => p.model.aa_index >= 55);
     const valuePick = highQual.length ? highQual[0] : frontier[frontier.length - 1];
     document.getElementById('kpiValueCost').textContent = `${fmtUsd(valuePick.effCost)} / task`;
-    document.getElementById('kpiValueSub').textContent = `${valuePick.model.model} (AA ${valuePick.model.aa_index.toFixed(1)}) · ${valuePick.planName}`;
+    document.getElementById('kpiValueSub').textContent = `${shortLabel(valuePick.model)} (AA ${valuePick.model.aa_index.toFixed(1)}) · ${valuePick.planName}`;
 
     const finiteMultPts = pts.filter((p) => Number.isFinite(p.mult));
     const maxMultPt = (finiteMultPts.length ? finiteMultPts : pts).sort((a, b) => b.mult - a.mult)[0];
@@ -1124,10 +1251,197 @@ const SUB_DATA = {"metadata":{"generated_at":"2026-12-08","index_name":"Artifici
 
     document.getElementById('kpiFrontierCount').textContent = `${frontier.length} / ${pts.length}`;
     const coveredBySub = pts.filter((p) => p.plan !== null).length;
-    document.getElementById('kpiFrontierSub').textContent = `${coveredBySub} covered by active sub plans`;
+    document.getElementById('kpiFrontierSub').textContent = `${coveredBySub} covered by subscription plans`;
+  }
+
+  function renderLegendStrip(displayPts) {
+    const strip = document.getElementById('legendStrip');
+    const presentProvs = [...new Set(displayPts.map((p) => p.model.provider))];
+    presentProvs.sort((a, b) => {
+      const maxA = Math.max(...displayPts.filter((p) => p.model.provider === a).map((p) => p.model.aa_index));
+      const maxB = Math.max(...displayPts.filter((p) => p.model.provider === b).map((p) => p.model.aa_index));
+      return maxB - maxA;
+    });
+
+    const items = presentProvs.map((prov) => {
+      const sample = displayPts.find((p) => p.model.provider === prov);
+      const col = getProviderColor(prov, sample ? sample.model.color : null);
+      return `<button type="button" class="leg-item" data-prov="${prov}"><span class="swatch" style="background:${col}"></span>${prov}</button>`;
+    });
+    if (state.showPareto) {
+      items.unshift('<span class="leg-item" style="cursor:default;"><span class="leg-line-sample"></span>Pareto Frontier</span>');
+    }
+    strip.innerHTML = items.join('');
+    strip.querySelectorAll('[data-prov]').forEach((btn) => {
+      btn.addEventListener('click', () => toggleProvider(btn.dataset.prov));
+    });
+  }
+
+  // Deterministic 2D pixel bounding-box collision solver for zero-overlap Plotly annotations
+  function buildCollisionFreeAnnotations(displayPts, frontier, logMinX, logMaxX, yMin, yMax, margin, chartEl) {
+    const isDark = state.theme === 'dark';
+    const css = getComputedStyle(document.documentElement);
+    const textCol = css.getPropertyValue('--text').trim();
+    const labelBg = css.getPropertyValue('--label-bg').trim();
+    const arrowCol = css.getPropertyValue('--arrow-col').trim();
+
+    const totalW = chartEl.clientWidth || 1240;
+    const totalH = chartEl.clientHeight || 580;
+    const plotW = Math.max(320, totalW - margin.l - margin.r);
+    const plotH = Math.max(240, totalH - margin.t - margin.b);
+
+    const toPx = (p) => ({
+      px: ((Math.log10(p.plotCost) - logMinX) / (logMaxX - logMinX)) * plotW,
+      py: ((yMax - p.model.aa_index) / (yMax - yMin)) * plotH
+    });
+
+    // Reserve bounding boxes around all plotted markers + top-left quadrant label
+    const placedBoxes = [
+      { x0: 4, y0: 4, x1: 270, y1: 30 } // Reserve top-left Optimal Quadrant badge area
+    ];
+    displayPts.forEach((p) => {
+      const { px, py } = toPx(p);
+      const r = p.pareto ? 8 : 6;
+      placedBoxes.push({ x0: px - r, y0: py - r, x1: px + r, y1: py + r, owner: p.model.model_id });
+    });
+
+    function overlaps(box, ownerId) {
+      const PAD = 6;
+      for (const b of placedBoxes) {
+        if (b.owner && b.owner === ownerId) continue;
+        if (
+          box.x0 < b.x1 + PAD &&
+          box.x1 + PAD > b.x0 &&
+          box.y0 < b.y1 + PAD &&
+          box.y1 + PAD > b.y0
+        ) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    // Prioritize candidates: 1) Pareto frontier (highest AA first), 2) top non-frontier flagship release peaks
+    const seenIds = new Set();
+    const candidates = [];
+    [...frontier].sort((a, b) => b.model.aa_index - a.model.aa_index).forEach((p) => {
+      seenIds.add(p.model.model_id);
+      candidates.push(p);
+    });
+
+    // Add highest-scoring point of top 12 release groups if not already on frontier
+    const byRgPeak = new Map();
+    displayPts.forEach((p) => {
+      const cur = byRgPeak.get(p.model.release_group);
+      if (!cur || p.model.aa_index > cur.model.aa_index) byRgPeak.set(p.model.release_group, p);
+    });
+    [...byRgPeak.values()]
+      .sort((a, b) => b.model.aa_index - a.model.aa_index)
+      .slice(0, 12)
+      .forEach((p) => {
+        if (!seenIds.has(p.model.model_id)) {
+          seenIds.add(p.model.model_id);
+          candidates.push(p);
+        }
+      });
+
+    // 10 candidate offset vectors (ax, ay) with anchors pushing label away from dot
+    const OFFSETS = [
+      { ax: -14, ay: -20, xanchor: 'right', yanchor: 'bottom' },
+      { ax: 14, ay: -20, xanchor: 'left', yanchor: 'bottom' },
+      { ax: -16, ay: 20, xanchor: 'right', yanchor: 'top' },
+      { ax: 16, ay: 20, xanchor: 'left', yanchor: 'top' },
+      { ax: -22, ay: 0, xanchor: 'right', yanchor: 'middle' },
+      { ax: 22, ay: 0, xanchor: 'left', yanchor: 'middle' },
+      { ax: -12, ay: -38, xanchor: 'right', yanchor: 'bottom' },
+      { ax: 12, ay: -38, xanchor: 'left', yanchor: 'bottom' },
+      { ax: -14, ay: 38, xanchor: 'right', yanchor: 'top' },
+      { ax: 14, ay: 38, xanchor: 'left', yanchor: 'top' }
+    ];
+
+    const annotations = [
+      {
+        xref: 'paper',
+        yref: 'paper',
+        x: 0.012,
+        y: 0.975,
+        xanchor: 'left',
+        yanchor: 'top',
+        text: 'OPTIMAL QUADRANT · HIGH AA / LOW $/TASK',
+        showarrow: false,
+        font: {
+          size: 10,
+          family: 'JetBrains Mono, monospace',
+          color: isDark ? 'rgba(52, 211, 153, 0.8)' : 'rgba(5, 150, 105, 0.85)'
+        }
+      }
+    ];
+
+    let placedLabels = 0;
+    for (const p of candidates) {
+      const { px, py } = toPx(p);
+      const label = shortLabel(p.model);
+      const w = label.length * 6.3 + 12;
+      const h = 18;
+
+      let chosen = null;
+      for (const off of OFFSETS) {
+        const anchorX = px + off.ax;
+        const anchorY = py + off.ay;
+        let x0, x1, y0, y1;
+        if (off.xanchor === 'right') { x1 = anchorX; x0 = anchorX - w; }
+        else if (off.xanchor === 'left') { x0 = anchorX; x1 = anchorX + w; }
+        else { x0 = anchorX - w / 2; x1 = anchorX + w / 2; }
+
+        if (off.yanchor === 'bottom') { y1 = anchorY; y0 = anchorY - h; }
+        else if (off.yanchor === 'top') { y0 = anchorY; y1 = anchorY + h; }
+        else { y0 = anchorY - h / 2; y1 = anchorY + h / 2; }
+
+        if (x0 < 6 || x1 > plotW - 6 || y0 < 6 || y1 > plotH - 6) continue;
+        const box = { x0, y0, x1, y1 };
+        if (!overlaps(box, p.model.model_id)) {
+          chosen = { off, box };
+          break;
+        }
+      }
+
+      if (chosen) {
+        placedBoxes.push(chosen.box);
+        placedLabels++;
+        annotations.push({
+          xref: 'x',
+          yref: 'y',
+          x: Math.log10(p.plotCost),
+          y: p.model.aa_index,
+          text: p.pareto ? `<b>${label}</b>` : label,
+          showarrow: true,
+          arrowhead: 0,
+          arrowwidth: 1,
+          arrowcolor: arrowCol,
+          ax: chosen.off.ax,
+          ay: chosen.off.ay,
+          xanchor: chosen.off.xanchor,
+          yanchor: chosen.off.yanchor,
+          bgcolor: labelBg,
+          bordercolor: p.pareto ? (isDark ? 'rgba(255,255,255,0.2)' : 'rgba(9,9,11,0.2)') : 'rgba(0,0,0,0)',
+          borderwidth: p.pareto ? 1 : 0,
+          borderpad: 2,
+          font: {
+            size: p.pareto ? 10.5 : 10,
+            family: 'JetBrains Mono, monospace',
+            color: p.pareto ? textCol : css.getPropertyValue('--text-dim').trim()
+          }
+        });
+      }
+    }
+
+    document.getElementById('labelStatsMeta').textContent =
+      `Showing ${placedLabels} collision-free labels (${displayPts.length} points · hover any dot for full telemetry)`;
+    return annotations;
   }
 
   function renderMainChart(pts, frontier) {
+    const chartEl = document.getElementById('mainChart');
     const isDark = state.theme === 'dark';
     const css = getComputedStyle(document.documentElement);
     const textCol = css.getPropertyValue('--text').trim();
@@ -1139,15 +1453,13 @@ const SUB_DATA = {"metadata":{"generated_at":"2026-12-08","index_name":"Artifici
     const tooltipBg = css.getPropertyValue('--tooltip-bg').trim();
 
     const displayPts = state.isolatePareto ? frontier : pts;
+    renderLegendStrip(displayPts);
+
     const traces = [];
 
-    // 1. Optional API -> Sub shift vectors for Pareto points
+    // 1. API -> Sub Shift vectors
     if (state.showShift && state.mode !== 'api') {
-      const vecX = [];
-      const vecY = [];
-      const apiOrigX = [];
-      const apiOrigY = [];
-      const apiOrigText = [];
+      const vecX = [], vecY = [], apiOrigX = [], apiOrigY = [], apiOrigText = [];
       frontier.forEach((p) => {
         if (p.apiCost > p.plotCost * 1.02) {
           vecX.push(p.apiCost, p.plotCost, null);
@@ -1163,18 +1475,16 @@ const SUB_DATA = {"metadata":{"generated_at":"2026-12-08","index_name":"Artifici
           mode: 'lines',
           x: vecX,
           y: vecY,
-          name: 'API → Sub Shift',
-          line: { color: isDark ? 'rgba(56,189,248,0.42)' : 'rgba(2,132,199,0.42)', width: 1.4, dash: 'dash' },
+          line: { color: isDark ? 'rgba(56,189,248,0.42)' : 'rgba(2,132,199,0.42)', width: 1.3, dash: 'dash' },
           hoverinfo: 'skip',
-          showlegend: true
+          showlegend: false
         });
         traces.push({
           type: 'scatter',
           mode: 'markers',
           x: apiOrigX,
           y: apiOrigY,
-          name: 'API Origin',
-          marker: { size: 7, color: 'rgba(0,0,0,0)', line: { color: isDark ? 'rgba(148,163,184,0.7)' : 'rgba(71,85,105,0.7)', width: 1.5 } },
+          marker: { size: 6, color: 'rgba(0,0,0,0)', line: { color: isDark ? 'rgba(156,163,175,0.65)' : 'rgba(82,82,91,0.65)', width: 1.4 } },
           text: apiOrigText,
           hovertemplate: '%{text}<extra>API Baseline</extra>',
           showlegend: false
@@ -1182,7 +1492,7 @@ const SUB_DATA = {"metadata":{"generated_at":"2026-12-08","index_name":"Artifici
       }
     }
 
-    // 2. Connected reasoning-effort curves by release_group
+    // 2. Effort curves
     if (state.connectEffort) {
       const groups = new Map();
       displayPts.forEach((p) => {
@@ -1192,7 +1502,7 @@ const SUB_DATA = {"metadata":{"generated_at":"2026-12-08","index_name":"Artifici
       });
       groups.forEach((arr) => {
         if (arr.length < 2) return;
-        arr.sort((a, b) => (EFFORT_ORDER[a.model.effort] || 3) - (EFFORT_ORDER[b.model.effort] || 3) || a.effCost - b.effCost);
+        arr.sort((a, b) => (EFFORT_ORDER[a.model.effort] || 3) - (EFFORT_ORDER[b.model.effort] || 3) || a.plotCost - b.plotCost);
         const col = getProviderColor(arr[0].model.provider, arr[0].model.color);
         traces.push({
           type: 'scatter',
@@ -1200,45 +1510,36 @@ const SUB_DATA = {"metadata":{"generated_at":"2026-12-08","index_name":"Artifici
           x: arr.map((p) => p.plotCost),
           y: arr.map((p) => p.model.aa_index),
           line: { color: col, width: 1.4 },
-          opacity: 0.35,
+          opacity: 0.34,
           hoverinfo: 'skip',
           showlegend: false
         });
       });
     }
 
-    // 3. Points grouped by provider
+    // 3. Markers only (labels rendered cleanly via collision-avoided annotations)
     const byProv = new Map();
     displayPts.forEach((p) => {
       if (!byProv.has(p.model.provider)) byProv.set(p.model.provider, []);
       byProv.get(p.model.provider).push(p);
     });
 
-    const sortedProvs = [...byProv.keys()].sort((a, b) => {
-      const maxA = Math.max(...byProv.get(a).map((p) => p.model.aa_index));
-      const maxB = Math.max(...byProv.get(b).map((p) => p.model.aa_index));
-      return maxB - maxA;
-    });
-
-    sortedProvs.forEach((prov) => {
+    [...byProv.keys()].forEach((prov) => {
       const arr = byProv.get(prov);
       const col = getProviderColor(prov, arr[0].model.color);
       traces.push({
         type: 'scatter',
-        mode: 'markers+text',
+        mode: 'markers',
         name: prov,
         x: arr.map((p) => p.plotCost),
         y: arr.map((p) => p.model.aa_index),
-        text: arr.map((p) => (p.pareto ? p.model.model : '')),
-        textposition: arr.map((p, idx) => (idx % 2 === 0 ? 'top left' : 'middle left')),
-        textfont: { size: 10.5, family: 'JetBrains Mono, monospace', color: textCol },
         marker: {
-          size: arr.map((p) => (p.pareto ? 11 : 7)),
+          size: arr.map((p) => (p.pareto ? 10.5 : 7)),
           symbol: arr.map((p) => (p.plan ? 'circle' : 'diamond-open')),
           color: col,
-          opacity: arr.map((p) => (p.pareto ? 0.98 : 0.62)),
+          opacity: arr.map((p) => (p.pareto ? 0.98 : 0.68)),
           line: {
-            color: arr.map((p) => (p.pareto ? paretoCol : 'rgba(0,0,0,0.4)')),
+            color: arr.map((p) => (p.pareto ? paretoCol : 'rgba(0,0,0,0.45)')),
             width: arr.map((p) => (p.pareto ? 1.8 : 0.6))
           }
         },
@@ -1260,7 +1561,8 @@ const SUB_DATA = {"metadata":{"generated_at":"2026-12-08","index_name":"Artifici
           'Best Route: <b>%{customdata[3]}</b> (%{customdata[4]})<br>' +
           'Effective $/Task: <b>%{customdata[5]}</b> vs API %{customdata[6]} (<b>%{customdata[7]}</b>)<br>' +
           'Task Time: %{customdata[8]} · <i>%{customdata[9]}</i>' +
-          '<extra></extra>'
+          '<extra></extra>',
+        showlegend: false
       });
     });
 
@@ -1272,89 +1574,87 @@ const SUB_DATA = {"metadata":{"generated_at":"2026-12-08","index_name":"Artifici
         name: 'Pareto Frontier',
         x: frontier.map((p) => p.plotCost),
         y: frontier.map((p) => p.model.aa_index),
-        line: { color: paretoCol, width: 2.3, dash: 'dot' },
+        line: { color: paretoCol, width: 2.1, dash: 'dot' },
         hoverinfo: 'skip',
-        showlegend: true
+        showlegend: false
       });
     }
 
+    // Compute exact axis bounds for deterministic collision avoidance
     const xs = displayPts.map((p) => p.plotCost);
-    const minX = xs.length ? Math.min(...xs) : 0.001;
-    const maxX = xs.length ? Math.max(...xs) : 10;
-    const optRight = Math.min(maxX, Math.max(minX * 10, 0.15));
+    const ys = displayPts.map((p) => p.model.aa_index);
+    const rawMinX = xs.length ? Math.min(...xs) : 0.001;
+    const rawMaxX = xs.length ? Math.max(...xs) : 10;
+    const rawMinY = ys.length ? Math.min(...ys) : 15;
+    const rawMaxY = ys.length ? Math.max(...ys) : 65;
+
+    const logMinX = Math.log10(rawMinX * 0.55);
+    const logMaxX = Math.log10(Math.max(rawMaxX * 1.65, rawMinX * 20));
+    const yMin = Math.max(0, Math.floor((rawMinY - 5) / 5) * 5);
+    const yMax = Math.ceil((rawMaxY + 4) / 5) * 5;
+
+    const tickVals = LOG_TICKS.filter((t) => Math.log10(t) >= logMinX && Math.log10(t) <= logMaxX);
+    const tickText = tickVals.map(fmtTick);
+
+    const margin = { t: 18, r: 24, b: 54, l: 58 };
+    const annotations = buildCollisionFreeAnnotations(displayPts, frontier, logMinX, logMaxX, yMin, yMax, margin, chartEl);
+    const optRight = Math.min(Math.pow(10, logMaxX), Math.max(rawMinX * 12, 0.15));
 
     const layout = {
       paper_bgcolor: 'rgba(0,0,0,0)',
       plot_bgcolor: bgElev,
-      margin: { t: 24, r: 24, b: 64, l: 64 },
+      margin,
       hovermode: 'closest',
       hoverlabel: {
         bgcolor: tooltipBg,
         bordercolor: isDark ? 'rgba(56,189,248,0.45)' : 'rgba(2,132,199,0.45)',
         font: { color: textCol, family: 'Inter, sans-serif', size: 12 }
       },
-      legend: {
-        orientation: 'h',
-        y: -0.17,
-        x: 0,
-        font: { size: 11, color: dimCol, family: 'Inter, sans-serif' },
-        bgcolor: 'rgba(0,0,0,0)'
-      },
       xaxis: {
         type: 'log',
+        range: [logMinX, logMaxX],
+        tickvals: tickVals,
+        ticktext: tickText,
         title: {
           text: state.mode === 'api'
             ? 'API Cost per AA Benchmark Task (USD, log scale)'
             : 'Effective Subscription Cost per AA Benchmark Task (USD, log scale)',
-          font: { size: 12, color: dimCol, family: 'JetBrains Mono, monospace' },
+          font: { size: 11.5, color: dimCol, family: 'JetBrains Mono, monospace' },
           standoff: 12
         },
         gridcolor: gridCol,
         zerolinecolor: zeroCol,
-        tickfont: { color: dimCol, family: 'JetBrains Mono, monospace', size: 11 },
-        tickprefix: '$',
-        automargin: true
+        tickfont: { color: dimCol, family: 'JetBrains Mono, monospace', size: 10.5 }
       },
       yaxis: {
+        range: [yMin, yMax],
         title: {
           text: 'AA Intelligence Index v5.0.2',
-          font: { size: 12, color: dimCol, family: 'JetBrains Mono, monospace' },
+          font: { size: 11.5, color: dimCol, family: 'JetBrains Mono, monospace' },
           standoff: 10
         },
         gridcolor: gridCol,
         zerolinecolor: zeroCol,
-        tickfont: { color: dimCol, family: 'JetBrains Mono, monospace', size: 11 },
-        range: [10, 69]
+        tickfont: { color: dimCol, family: 'JetBrains Mono, monospace', size: 10.5 }
       },
       shapes: [
         {
           type: 'rect',
           xref: 'x',
           yref: 'y',
-          x0: minX * 0.65,
+          x0: Math.pow(10, logMinX),
           x1: optRight,
-          y0: 55,
-          y1: 68,
-          fillcolor: isDark ? 'rgba(16, 185, 129, 0.06)' : 'rgba(5, 150, 105, 0.06)',
-          line: { color: isDark ? 'rgba(16, 185, 129, 0.25)' : 'rgba(5, 150, 105, 0.25)', width: 1, dash: 'dot' },
+          y0: Math.max(yMin, 55),
+          y1: yMax,
+          fillcolor: isDark ? 'rgba(16, 185, 129, 0.045)' : 'rgba(5, 150, 105, 0.05)',
+          line: { color: isDark ? 'rgba(16, 185, 129, 0.2)' : 'rgba(5, 150, 105, 0.2)', width: 1, dash: 'dot' },
           layer: 'below'
         }
       ],
-      annotations: [
-        {
-          xref: 'x',
-          yref: 'y',
-          x: Math.log10(minX * 0.8),
-          y: 66.8,
-          xanchor: 'left',
-          text: 'OPTIMAL QUADRANT (HIGH AA · LOW $/TASK)',
-          showarrow: false,
-          font: { size: 10, family: 'JetBrains Mono, monospace', color: isDark ? 'rgba(52,211,153,0.75)' : 'rgba(5,150,105,0.85)' }
-        }
-      ]
+      annotations
     };
 
-    Plotly.react('mainChart', traces, layout, { responsive: true, displaylogo: false });
+    Plotly.react(chartEl, traces, layout, { responsive: true, displaylogo: false });
   }
 
   function renderTable(pts) {
@@ -1383,25 +1683,37 @@ const SUB_DATA = {"metadata":{"generated_at":"2026-12-08","index_name":"Artifici
       return ((a[k] || 0) - (b[k] || 0)) * dir;
     });
 
-    document.getElementById('tableMeta').textContent = `${rows.length} CONFIGURATIONS SHOWN · CLICK COLUMN HEADERS TO SORT`;
+    const limit = state.tableShowAll ? rows.length : Math.min(25, rows.length);
+    document.getElementById('tableMeta').textContent = `${rows.length} CONFIGURATIONS · CLICK HEADERS TO SORT`;
+    document.getElementById('pagerInfo').textContent = `Showing ${limit} of ${rows.length} matching configurations`;
+
+    const allBtn = document.getElementById('togTableAll');
+    if (rows.length > 25) {
+      allBtn.style.display = 'inline-flex';
+      allBtn.textContent = state.tableShowAll ? 'Show Top 25' : `Show all ${rows.length}`;
+    } else {
+      allBtn.style.display = 'none';
+    }
 
     const tbody = document.getElementById('tableBody');
-    tbody.innerHTML = rows.slice(0, 140).map((p) => {
+    tbody.innerHTML = rows.slice(0, limit).map((p) => {
       const col = getProviderColor(p.model.provider, p.model.color);
       const statusBadge = p.pareto
         ? '<span class="badge pareto">PARETO</span>'
         : (p.isWokey ? '<span class="badge wokey">WOKEY</span>' : '<span class="badge">STD</span>');
+      const routeFee = p.plan
+        ? ` <span class="mono" style="color:var(--text-muted);font-size:11px;">$${p.planMonthly.toFixed(p.planMonthly % 1 === 0 ? 0 : 2)}/mo</span>`
+        : '';
       const savCls = p.savings >= 0 ? 'savings-pos' : 'savings-neg';
       const savTxt = p.savings >= 0
         ? `Save ${fmtUsd(p.savings)}/mo`
         : `+${fmtUsd(Math.abs(p.savings))}/mo`;
       return `<tr>
         <td>${statusBadge}</td>
-        <td><div class="model-cell"><span class="prov-swatch" style="background:${col}"></span><strong>${p.model.release_name}</strong><span class="effort-tag">${p.model.effort}</span></div></td>
+        <td><div class="model-cell"><span class="swatch" style="background:${col}"></span><strong>${p.model.release_name}</strong><span class="effort-tag">${p.model.effort}</span></div></td>
         <td>${p.model.provider}</td>
         <td class="num mono">${p.model.aa_index.toFixed(2)}</td>
-        <td>${p.planName}</td>
-        <td class="num mono">${p.plan ? '$' + p.planMonthly.toFixed(p.planMonthly % 1 === 0 ? 0 : 2) : 'API'}</td>
+        <td>${p.planName}${routeFee}</td>
         <td class="num mono"><strong>${fmtUsd(p.effCost)}</strong></td>
         <td class="num mono" style="color:var(--text-dim)">${fmtUsd(p.apiCost)}</td>
         <td class="num mono">${fmtMult(p.mult)}</td>
@@ -1439,47 +1751,50 @@ const SUB_DATA = {"metadata":{"generated_at":"2026-12-08","index_name":"Artifici
     const byId = new Map(SUB_DATA.plans.map((p) => [p.plan_id, p]));
     const rgs = new Set(SUB_DATA.models.map((m) => m.release_group));
 
-    const names = [];
-    const medSat = [];
-    const peakSat = [];
-    const realVals = [];
-
+    // Reverse order so top plan appears at top of horizontal bar chart
+    const rows = [];
     flagshipIds.forEach((id) => {
       const p = byId.get(id);
       if (!p) return;
       const ks = p.model_matches.filter((mm) => rgs.has(mm.release_group)).map((mm) => mm.subsidy_k_sat).sort((a, b) => a - b);
       if (!ks.length) return;
-      names.push(`${p.name} ($${p.monthly_usd % 1 === 0 ? p.monthly_usd.toFixed(0) : p.monthly_usd.toFixed(2)})`);
-      medSat.push(ks[Math.floor(ks.length / 2)]);
-      peakSat.push(ks[ks.length - 1]);
-      realVals.push(p.subsidy_k_real != null ? p.subsidy_k_real : null);
+      rows.push({
+        label: `${p.name} ($${p.monthly_usd % 1 === 0 ? p.monthly_usd.toFixed(0) : p.monthly_usd.toFixed(2)})`,
+        medSat: ks[Math.floor(ks.length / 2)],
+        peakSat: ks[ks.length - 1],
+        realVal: p.subsidy_k_real != null ? p.subsidy_k_real : null
+      });
     });
+    rows.reverse();
 
+    const names = rows.map((r) => r.label);
     const traces = [
       {
         type: 'bar',
+        orientation: 'h',
         name: 'Max Saturation Median (Priors / Real API Pricing)',
-        x: names,
-        y: medSat,
-        marker: { color: isDark ? 'rgba(56, 189, 248, 0.78)' : 'rgba(2, 132, 199, 0.8)' },
-        hovertemplate: '<b>%{x}</b><br>Max Sat Median: <b>%{y:.1f}×</b><extra></extra>'
+        y: names,
+        x: rows.map((r) => r.medSat),
+        marker: { color: isDark ? 'rgba(56, 189, 248, 0.72)' : 'rgba(2, 132, 199, 0.78)' },
+        hovertemplate: '<b>%{y}</b><br>Max Sat Median: <b>%{x:.1f}×</b><extra></extra>'
       },
       {
         type: 'bar',
-        name: 'Real-World Telemetry (Wokey) / Published Credits (Copilot)',
-        x: names,
-        y: realVals,
+        orientation: 'h',
+        name: 'Wokey Telemetry / Published Credits',
+        y: names,
+        x: rows.map((r) => r.realVal),
         marker: { color: isDark ? 'rgba(16, 185, 129, 0.88)' : 'rgba(5, 150, 105, 0.88)' },
-        hovertemplate: '<b>%{x}</b><br>Real-World Measured: <b>%{y:.1f}×</b><extra></extra>'
+        hovertemplate: '<b>%{y}</b><br>Measured / Published: <b>%{x:.1f}×</b><extra></extra>'
       },
       {
         type: 'scatter',
         mode: 'markers',
         name: 'Peak Model Saturation (Max ×)',
-        x: names,
-        y: peakSat,
+        y: names,
+        x: rows.map((r) => r.peakSat),
         marker: { size: 9, symbol: 'diamond', color: '#f59e0b', line: { color: textCol, width: 1 } },
-        hovertemplate: '<b>%{x}</b><br>Peak Model Saturation: <b>%{y:.1f}×</b><extra></extra>'
+        hovertemplate: '<b>%{y}</b><br>Peak Model Saturation: <b>%{x:.1f}×</b><extra></extra>'
       }
     ];
 
@@ -1487,19 +1802,20 @@ const SUB_DATA = {"metadata":{"generated_at":"2026-12-08","index_name":"Artifici
       barmode: 'group',
       paper_bgcolor: 'rgba(0,0,0,0)',
       plot_bgcolor: bgElev,
-      margin: { t: 16, r: 20, b: 110, l: 56 },
+      margin: { t: 38, r: 28, b: 46, l: 215 },
       hoverlabel: { bgcolor: tooltipBg, font: { color: textCol, size: 12 } },
-      legend: { orientation: 'h', y: 1.12, x: 0, font: { size: 11, color: dimCol } },
+      legend: { orientation: 'h', y: 1.09, x: 0, font: { size: 11, color: dimCol } },
       xaxis: {
-        tickangle: -25,
+        title: { text: 'API-Equivalent Value Multiplier (×)', font: { size: 11.5, color: dimCol, family: 'JetBrains Mono, monospace' } },
+        gridcolor: gridCol,
         tickfont: { size: 10.5, color: dimCol, family: 'JetBrains Mono, monospace' },
-        gridcolor: gridCol
+        ticksuffix: '×',
+        rangemode: 'tozero'
       },
       yaxis: {
-        title: { text: 'API-Value Multiplier (×)', font: { size: 11.5, color: dimCol, family: 'JetBrains Mono, monospace' } },
-        gridcolor: gridCol,
-        tickfont: { size: 11, color: dimCol, family: 'JetBrains Mono, monospace' },
-        ticksuffix: '×'
+        tickfont: { size: 11, color: textCol, family: 'JetBrains Mono, monospace' },
+        gridcolor: 'rgba(0,0,0,0)',
+        automargin: true
       }
     };
 
@@ -1544,7 +1860,11 @@ const SUB_DATA = {"metadata":{"generated_at":"2026-12-08","index_name":"Artifici
   document.querySelectorAll('[data-mode]').forEach((btn) => {
     btn.addEventListener('click', () => {
       state.mode = btn.dataset.mode;
-      document.querySelectorAll('[data-mode]').forEach((b) => b.classList.toggle('active', b === btn));
+      document.querySelectorAll('[data-mode]').forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle('active', on);
+        b.classList.toggle('accent', on);
+      });
       renderAll();
     });
   });
@@ -1553,6 +1873,14 @@ const SUB_DATA = {"metadata":{"generated_at":"2026-12-08","index_name":"Artifici
     btn.addEventListener('click', () => {
       state.budgetCap = btn.dataset.budget === 'Infinity' ? Infinity : Number(btn.dataset.budget);
       document.querySelectorAll('[data-budget]').forEach((b) => b.classList.toggle('active', b === btn));
+      renderAll();
+    });
+  });
+
+  document.querySelectorAll('[data-scope]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.scope = btn.dataset.scope;
+      document.querySelectorAll('[data-scope]').forEach((b) => b.classList.toggle('active', b === btn));
       renderAll();
     });
   });
@@ -1573,6 +1901,18 @@ const SUB_DATA = {"metadata":{"generated_at":"2026-12-08","index_name":"Artifici
   bindToggle('togShift', 'showShift');
   bindToggle('togCredits', 'netCredits');
   bindToggle('togTablePareto', 'tableParetoOnly');
+
+  document.getElementById('togProvDrawer').addEventListener('click', () => {
+    state.drawerOpen = !state.drawerOpen;
+    document.getElementById('togProvDrawer').classList.toggle('active', state.drawerOpen);
+    provDrawer.style.display = state.drawerOpen ? 'flex' : 'none';
+  });
+
+  document.getElementById('togTableAll').addEventListener('click', () => {
+    state.tableShowAll = !state.tableShowAll;
+    const { pts } = computeDataset();
+    renderTable(pts);
+  });
 
   document.getElementById('utilSlider').addEventListener('input', (ev) => {
     state.utilPct = Number(ev.target.value);
@@ -1612,7 +1952,15 @@ const SUB_DATA = {"metadata":{"generated_at":"2026-12-08","index_name":"Artifici
     renderSecondaryChart();
   });
 
-  // Initial render
+  let resizeTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      renderAll();
+      renderSecondaryChart();
+    }, 150);
+  });
+
   renderAll();
   renderSecondaryChart();
 })();
