@@ -3,635 +3,1758 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SK hynix (000660.KS) — Consolidated Balance Sheet Breakdown (Q3 2026)</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<title>SK hynix (000660.KS) — Q3 2026 Balance Sheet Architecture</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
 <style>
   :root {
-    --bg: #0b0f17;
-    --surface: #121826;
-    --surface-2: #182032;
-    --border: #243047;
-    --text: #e2e8f0;
-    --muted: #94a3b8;
-    --accent: #38bdf8;
-    --green: #34d399;
-    --amber: #fbbf24;
-    --rose: #fb7185;
-    --purple: #a78bfa;
+    --void: #000000;
+    --bg-base: #0A0A0A;
+    --bg-l1: #121212;
+    --bg-l2: #181818;
+    --bg-l3: #212121;
+    --bg-l4: #2A2A2A;
+    --ink-100: #F0F0FA;
+    --ink-80: rgba(240, 240, 250, 0.80);
+    --ink-60: rgba(240, 240, 250, 0.60);
+    --ink-44: rgba(240, 240, 250, 0.44);
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --border-default: rgba(255, 255, 255, 0.14);
+    --border-strong: rgba(255, 255, 255, 0.30);
+    --accent-empirical: #00C972;
+    --accent-forecast: #FF640A;
+    --accent-reason: #3080FF;
+    --accent-risk: #FF3B4E;
+    --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-sweep: cubic-bezier(0.19, 1, 0.22, 1);
+    --ease-std: cubic-bezier(0.2, 0, 0, 1);
   }
+
   * { box-sizing: border-box; }
-  body {
+  html, body {
     margin: 0;
+    padding: 0;
+    background: var(--void);
+    color: var(--ink-100);
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.55;
+    font-feature-settings: "liga" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
-  .container {
-    max-width: 1240px;
-    margin: 0 auto;
-    padding: 36px 24px 64px;
+
+  /* Dot-grid obsidian canvas */
+  .dot-grid {
+    background-color: var(--void);
+    background-image: radial-gradient(rgba(240, 240, 250, 0.09) 1px, transparent 1px);
+    background-size: 24px 24px;
   }
-  header {
+
+  /* Top HUD Navigation */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    height: 60px;
+    padding: 0 24px;
+    background: rgba(10, 10, 10, 0.82);
+    backdrop-filter: blur(20px) saturate(160%);
+    border-bottom: 1px solid var(--border-subtle);
     display: flex;
-    flex-wrap: wrap;
+    align-items: center;
     justify-content: space-between;
-    align-items: flex-end;
     gap: 16px;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 20px;
-    margin-bottom: 28px;
   }
-  .eyebrow {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    color: var(--accent);
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  .brand-tag {
+    font-family: 'Barlow', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.09em;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin-bottom: 6px;
+    color: var(--ink-100);
+    white-space: nowrap;
   }
-  h1 {
-    margin: 0;
-    font-size: 28px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
+  .brand-sep {
+    color: var(--ink-44);
+    font-family: 'Roboto Mono', monospace;
+    font-size: 12px;
   }
-  .subtitle {
-    color: var(--muted);
-    font-size: 14px;
-    margin: 6px 0 0;
+  .brand-sub {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-60);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
-  .unit-toggle {
+  .nav-tabs {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    height: 100%;
+  }
+  .nav-tab {
+    background: none;
+    border: none;
+    height: 100%;
+    padding: 0 2px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ink-100);
+    opacity: 0.42;
+    cursor: pointer;
+    position: relative;
+    transition: opacity 0.2s var(--ease-std);
+    white-space: nowrap;
+  }
+  .nav-tab:hover { opacity: 0.8; }
+  .nav-tab.active { opacity: 1; }
+  .nav-tab.active::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 1.5px;
+    background: #FFFFFF;
+  }
+  .unit-pill {
     display: inline-flex;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 4px;
-    gap: 4px;
+    background: var(--bg-l1);
+    border: 1px solid var(--border-default);
+    border-radius: 999px;
+    padding: 2px;
+    gap: 2px;
   }
   .unit-btn {
     background: transparent;
     border: none;
-    color: var(--muted);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    padding: 6px 12px;
-    border-radius: 7px;
+    color: var(--ink-60);
+    font-family: 'Roboto Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 5px 10px;
+    border-radius: 999px;
     cursor: pointer;
-    transition: 0.15s;
+    transition: all 0.18s var(--ease-std);
   }
   .unit-btn.active {
-    background: var(--accent);
-    color: #0b0f17;
+    background: #FFFFFF;
+    color: #0A0A0A;
+    font-weight: 700;
+  }
+
+  /* Compact Hero Strip */
+  .hero-strip {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 20px 24px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .headline {
+    margin: 0;
+    font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    color: #FFFFFF;
+  }
+  .headline span {
+    color: var(--ink-60);
+    font-weight: 400;
+  }
+  .telemetry-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  .tele-item {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+  .tele-k { color: var(--ink-44); text-transform: uppercase; font-size: 10px; letter-spacing: 0.06em; }
+  .tele-v { color: var(--ink-100); font-weight: 600; }
+  .tele-v.emp { color: var(--accent-empirical); }
+
+  /* Views */
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* Spatial Map Canvas */
+  .map-shell {
+    position: relative;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 8px 24px 96px;
+    min-height: calc(100dvh - 140px);
+  }
+  .wire-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: visible;
+  }
+  .wire-path {
+    fill: none;
+    stroke: rgba(240, 240, 250, 0.09);
+    stroke-width: 1.25;
+    transition: stroke 0.18s var(--ease-std), stroke-opacity 0.18s var(--ease-std), stroke-width 0.18s var(--ease-std);
+  }
+  .wire-path.dimmed { stroke-opacity: 0.03; }
+  .wire-path.hover-lit { stroke: rgba(240, 240, 250, 0.36); stroke-width: 1.6; }
+  .wire-path.active-emp { stroke: var(--accent-empirical); stroke-opacity: 0.9; stroke-width: 2; }
+  .wire-path.active-reason { stroke: var(--accent-reason); stroke-opacity: 0.92; stroke-width: 2; }
+  .wire-path.active-forecast { stroke: var(--accent-forecast); stroke-opacity: 0.9; stroke-width: 2; }
+  .wire-path.active-risk { stroke: var(--accent-risk); stroke-opacity: 0.9; stroke-width: 2; }
+
+  .columns {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1.15fr 1fr 0.95fr;
+    gap: 56px;
+    align-items: start;
+  }
+  @media (max-width: 980px) {
+    .columns { grid-template-columns: 1fr; gap: 28px; }
+    .wire-layer { display: none; }
+  }
+
+  .col-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .col-title {
+    font-family: 'Barlow', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ink-80);
+  }
+  .col-count {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-44);
+  }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .filter-btn {
+    background: var(--bg-l1);
+    border: 1px solid var(--border-subtle);
+    color: var(--ink-60);
+    font-family: 'Roboto Mono', monospace;
+    font-size: 11px;
+    padding: 4px 9px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.18s var(--ease-std);
+  }
+  .filter-btn:hover { border-color: var(--border-strong); color: var(--ink-100); }
+  .filter-btn.active {
+    background: var(--ink-100);
+    color: var(--void);
+    border-color: var(--ink-100);
     font-weight: 600;
   }
-  .kpi-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 14px;
-    margin-bottom: 28px;
+
+  .node-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
   }
-  .kpi {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 18px;
+
+  /* Compact Telemetry Node */
+  .node {
+    position: relative;
+    background: var(--bg-l2);
+    border: 1px solid var(--border-default);
+    border-radius: 10px;
+    padding: 11px 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    text-align: left;
+    width: 100%;
+    color: inherit;
+    transition: transform 0.18s var(--ease-std), background 0.18s var(--ease-std), border-color 0.18s var(--ease-std), opacity 0.18s var(--ease-std);
   }
-  .kpi-label {
+  .node:hover {
+    background: var(--bg-l3);
+    border-color: var(--border-strong);
+    transform: translateY(-1px);
+  }
+  .node:focus-visible {
+    outline: 2px solid var(--accent-reason);
+    outline-offset: 2px;
+  }
+  .node.dimmed { opacity: 0.18; }
+  .node.selected {
+    background: var(--bg-l3);
+    border-color: #FFFFFF;
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.22);
+  }
+  .node.hidden-node { display: none; }
+
+  .node-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .badge {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 6px;
+    border-radius: 4px;
+    flex-shrink: 0;
+    border: 1px solid transparent;
+  }
+  .badge.emp { color: var(--accent-empirical); background: rgba(0, 201, 114, 0.10); border-color: rgba(0, 201, 114, 0.28); }
+  .badge.forecast { color: var(--accent-forecast); background: rgba(255, 100, 10, 0.10); border-color: rgba(255, 100, 10, 0.28); }
+  .badge.reason { color: var(--accent-reason); background: rgba(48, 128, 255, 0.12); border-color: rgba(48, 128, 255, 0.30); }
+  .badge.risk { color: var(--accent-risk); background: rgba(255, 59, 78, 0.10); border-color: rgba(255, 59, 78, 0.28); }
+
+  .node-title {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--ink-100);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .node-metric {
+    font-family: 'Roboto Mono', monospace;
     font-size: 12px;
-    color: var(--muted);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-80);
+    flex-shrink: 0;
+    text-align: right;
+  }
+  .node-metric.emp { color: var(--accent-empirical); }
+  .node-metric.forecast { color: var(--accent-forecast); }
+  .node-metric.reason { color: var(--accent-reason); }
+  .node-metric.risk { color: var(--accent-risk); }
+
+  /* Floating Specular Glass HUD Dock */
+  .hud-dock {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(90px);
+    z-index: 45;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: rgba(34, 34, 36, 0.72);
+    backdrop-filter: blur(28px) saturate(160%);
+    box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.26), 0 12px 32px rgba(0, 0, 0, 0.55), inset 0 0.55px 0 rgba(255, 255, 255, 0.20);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.36s var(--ease-spring), opacity 0.24s var(--ease-std);
+    max-width: calc(100vw - 32px);
+  }
+  .hud-dock.visible {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .hud-trace {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-100);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .hud-clear {
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(240, 240, 250, 0.35);
+    color: var(--ink-100);
+    font-family: 'Barlow', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.35s var(--ease-sweep), color 0.35s var(--ease-sweep);
+    flex-shrink: 0;
+  }
+  .hud-clear:hover {
+    background: var(--ink-100);
+    color: var(--void);
+  }
+
+  /* Inspector Drawer */
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 48;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s var(--ease-std);
+  }
+  .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+
+  .drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100dvh;
+    width: min(520px, 100vw);
+    background: var(--bg-l1);
+    border-left: 1px solid var(--border-default);
+    z-index: 50;
+    transform: translateX(100%);
+    transition: transform 0.38s var(--ease-spring);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .drawer.open { transform: translateX(0); }
+
+  .drawer-head {
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--bg-base);
+  }
+  .drawer-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .icon-btn {
+    background: var(--bg-l2);
+    border: 1px solid var(--border-default);
+    color: var(--ink-100);
+    font-family: 'Roboto Mono', monospace;
+    font-size: 11px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.18s var(--ease-std);
+  }
+  .icon-btn:hover:not(:disabled) { background: var(--ink-100); color: var(--void); border-color: var(--ink-100); }
+  .icon-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+  .drawer-body {
+    padding: 22px;
+    overflow-y: auto;
+    flex: 1;
+  }
+  .drawer-kicker {
+    font-family: 'Barlow', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ink-44);
+    margin-bottom: 6px;
+  }
+  .drawer-title {
+    margin: 0 0 8px;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: #FFFFFF;
+  }
+  .drawer-metric-big {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 26px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 16px;
+  }
+  .drawer-prose {
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--ink-80);
+    margin: 0 0 18px;
+  }
+
+  /* SpaceX Telemetry Table inside Drawer — Interactive Drill-Down Rows */
+  .tele-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 12.5px;
+    font-variant-numeric: tabular-nums;
+  }
+  .tele-table tr.tele-row {
+    border-bottom: 1px solid rgba(240, 240, 250, 0.16);
+    cursor: pointer;
+    transition: background 0.15s var(--ease-std);
+  }
+  .tele-table tr.tele-row:hover {
+    background: rgba(255, 255, 255, 0.04);
+  }
+  .tele-table tr.tele-row td {
+    padding: 10px 4px;
+  }
+  .tele-table tr.tele-row td:first-child {
+    color: var(--ink-80);
+    text-transform: uppercase;
+    font-size: 11px;
     letter-spacing: 0.04em;
+  }
+  .tele-table tr.tele-row td:last-child {
+    text-align: right;
+    color: var(--ink-100);
+    font-weight: 600;
+  }
+  .tele-caret {
+    display: inline-block;
+    width: 14px;
+    color: var(--ink-44);
+    transition: transform 0.18s var(--ease-std);
+  }
+  .tele-row.expanded .tele-caret {
+    transform: rotate(90deg);
+    color: var(--accent-reason);
+  }
+  .tele-note-row {
+    display: none;
+    background: var(--bg-base);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .tele-note-row.open {
+    display: table-row;
+  }
+  .tele-note-cell {
+    padding: 10px 12px 12px 20px !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 12.5px !important;
+    line-height: 1.55 !important;
+    color: var(--ink-60) !important;
+    text-transform: none !important;
+    text-align: left !important;
+    font-weight: 400 !important;
+    white-space: normal !important;
+  }
+  .tele-note-ref {
+    display: inline-block;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 10.5px;
+    color: var(--accent-reason);
+    margin-bottom: 4px;
+  }
+
+  /* Collapsible Statement Rows */
+  .stmt-table tr.sec {
+    cursor: pointer;
+    user-select: none;
+  }
+  .stmt-table tr.sec:hover td {
+    background: rgba(255, 255, 255, 0.08);
+  }
+  .stmt-table tr.item-row {
+    cursor: pointer;
+    transition: background 0.15s var(--ease-std);
+  }
+  .stmt-table tr.item-row:hover td {
+    background: rgba(255, 255, 255, 0.04);
+  }
+  .stmt-table tr.item-hidden {
+    display: none;
+  }
+  .stmt-note-row {
+    display: none;
+    background: var(--bg-base);
+  }
+  .stmt-note-row.open {
+    display: table-row;
+  }
+  .stmt-note-row td {
+    text-align: left !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 12.5px !important;
+    color: var(--ink-80) !important;
+    padding: 12px 16px 14px 28px !important;
+    white-space: normal !important;
+    line-height: 1.6;
+    border-left: 2px solid var(--accent-reason);
+  }
+
+  .drawer-chart {
+    width: 100%;
+    height: 220px;
+    background: var(--bg-base);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+
+  .hop-section {
+    margin-bottom: 16px;
+  }
+  .hop-label {
+    font-family: 'Barlow', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-44);
     margin-bottom: 8px;
   }
-  .kpi-val {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 24px;
-    font-weight: 700;
-    color: #fff;
+  .hop-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
   }
-  .kpi-sub {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    margin-top: 6px;
+  .hop-chip {
+    background: var(--bg-l2);
+    border: 1px solid var(--border-default);
+    color: var(--ink-100);
+    font-family: 'Roboto Mono', monospace;
+    font-size: 11.5px;
+    padding: 5px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.18s var(--ease-std);
   }
-  .pos { color: var(--green); }
-  .neg { color: var(--rose); }
-  .neu { color: var(--muted); }
-  .charts-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 18px;
-    margin-bottom: 22px;
+  .hop-chip:hover {
+    border-color: #FFFFFF;
+    background: var(--bg-l3);
   }
-  @media (max-width: 900px) {
-    .charts-grid { grid-template-columns: 1fr; }
+
+  .source-box {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border-subtle);
+    font-family: 'Roboto Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-44);
   }
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 20px;
-    margin-bottom: 22px;
+
+  /* Full Statement & Trajectory Views */
+  .panel-wrap {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 16px 24px 64px;
   }
-  .card h2 {
-    margin: 0 0 4px;
-    font-size: 17px;
-    font-weight: 700;
+  .panel-card {
+    background: var(--bg-l1);
+    border: 1px solid var(--border-default);
+    border-radius: 16px;
+    padding: 22px;
+    margin-bottom: 20px;
   }
-  .card-sub {
-    font-size: 13px;
-    color: var(--muted);
-    margin: 0 0 14px;
-  }
-  .chart-box {
-    width: 100%;
-    height: 360px;
-  }
-  .chart-box-tall {
-    width: 100%;
-    height: 390px;
-  }
-  .insights-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 14px;
-    margin-bottom: 24px;
-  }
-  .insight {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-left: 3px solid var(--accent);
-    border-radius: 10px;
-    padding: 14px 16px;
-  }
-  .insight.green { border-left-color: var(--green); }
-  .insight.amber { border-left-color: var(--amber); }
-  .insight.purple { border-left-color: var(--purple); }
-  .insight h3 {
-    margin: 0 0 6px;
-    font-size: 14px;
-    font-weight: 700;
-    color: #fff;
-  }
-  .insight p {
-    margin: 0;
-    font-size: 13px;
-    color: var(--muted);
-  }
-  .table-controls {
+  .panel-head {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: 12px;
-    margin-bottom: 14px;
+    margin-bottom: 16px;
   }
-  .filter-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .tab-btn {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    color: var(--muted);
-    font-size: 12px;
+  .panel-title {
+    margin: 0;
+    font-size: 17px;
     font-weight: 600;
-    padding: 6px 12px;
-    border-radius: 8px;
-    cursor: pointer;
-  }
-  .tab-btn.active {
-    background: rgba(56, 189, 248, 0.15);
-    border-color: var(--accent);
-    color: var(--accent);
+    letter-spacing: -0.01em;
   }
   .search-input {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    color: var(--text);
-    padding: 7px 12px;
+    background: var(--bg-base);
+    border: 1px solid var(--border-default);
+    color: var(--ink-100);
+    font-family: 'Roboto Mono', monospace;
+    font-size: 12px;
+    padding: 8px 12px;
     border-radius: 8px;
-    font-size: 13px;
-    min-width: 220px;
+    min-width: 240px;
   }
-  .table-wrap {
-    overflow-x: auto;
-  }
-  table {
+  .table-scroll { overflow-x: auto; }
+  .stmt-table {
     width: 100%;
     border-collapse: collapse;
     font-size: 13px;
   }
-  th {
+  .stmt-table th {
     text-align: right;
     padding: 10px 12px;
-    border-bottom: 1px solid var(--border);
-    color: var(--muted);
-    font-family: 'JetBrains Mono', monospace;
+    border-bottom: 1px solid var(--border-strong);
+    color: var(--ink-44);
+    font-family: 'Roboto Mono', monospace;
     font-size: 11px;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.05em;
     white-space: nowrap;
   }
-  th:first-child { text-align: left; }
-  td {
+  .stmt-table th:first-child { text-align: left; }
+  .stmt-table td {
     text-align: right;
     padding: 9px 12px;
-    border-bottom: 1px solid rgba(36, 48, 71, 0.6);
-    font-family: 'JetBrains Mono', monospace;
+    border-bottom: 1px solid var(--border-subtle);
+    font-family: 'Roboto Mono', monospace;
+    font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
-  td:first-child {
+  .stmt-table td:first-child {
     text-align: left;
     font-family: 'Inter', sans-serif;
     white-space: normal;
   }
-  tr.section-row td {
-    background: rgba(56, 189, 248, 0.08);
-    color: var(--accent);
+  .stmt-table tr.sec td {
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--ink-80);
+    font-family: 'Barlow', sans-serif;
     font-weight: 700;
-    font-family: 'Inter', sans-serif;
+    font-size: 11.5px;
+    letter-spacing: 0.09em;
     text-transform: uppercase;
-    font-size: 11px;
-    letter-spacing: 0.06em;
   }
-  tr.subtotal-row td {
-    background: rgba(255, 255, 255, 0.03);
+  .stmt-table tr.sub td {
+    background: rgba(255, 255, 255, 0.025);
+    font-weight: 600;
+    color: #FFFFFF;
+    border-top: 1px solid var(--border-default);
+  }
+  .stmt-table tr.tot td {
+    background: rgba(0, 201, 114, 0.08);
     font-weight: 700;
-    color: #fff;
-    border-top: 1px solid var(--border);
+    color: #FFFFFF;
+    border-top: 1.5px solid var(--border-strong);
+    border-bottom: 1.5px solid var(--border-strong);
   }
-  tr.total-row td {
-    background: rgba(52, 211, 153, 0.1);
-    font-weight: 800;
-    color: #fff;
-    border-top: 2px solid var(--border);
-    border-bottom: 2px solid var(--border);
+  .pos { color: var(--accent-empirical); }
+  .neg { color: var(--accent-risk); }
+  .neu { color: var(--ink-60); }
+
+  .lab-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
   }
-  footer {
-    margin-top: 32px;
-    padding-top: 18px;
-    border-top: 1px solid var(--border);
-    font-size: 12px;
-    color: var(--muted);
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 12px;
+  @media (max-width: 900px) {
+    .lab-grid { grid-template-columns: 1fr; }
+    .topbar { padding: 0 14px; }
+    .brand-sub, .brand-sep { display: none; }
   }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
+  .lab-chart { width: 100%; height: 340px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
 </style>
 </head>
-<body>
-<div class="container">
-  <header>
-    <div>
-      <div class="eyebrow">SK hynix Inc. &amp; Subsidiaries &bull; KRX: 000660.KS &bull; NASDAQ: SKHY</div>
-      <h1>Consolidated Balance Sheet Breakdown</h1>
-      <p class="subtitle">As of September 30, 2026 (Q3 2026 Unaudited) vs. December 31, 2025 &mdash; K-IFRS Consolidated</p>
-    </div>
-    <div class="unit-toggle" role="group" aria-label="Display currency unit">
-      <button class="unit-btn active" data-unit="KRW_T">₩ Trillions</button>
-      <button class="unit-btn" data-unit="USD_B">$ Billions</button>
-      <button class="unit-btn" data-unit="KRW_M">₩ Millions</button>
-    </div>
-  </header>
+<body class="dot-grid">
 
-  <section class="kpi-grid" id="kpiGrid"></section>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-tag">SK HYNIX // 000660.KS</span>
+    <span class="brand-sep">/</span>
+    <span class="brand-sub">Q3 2026 BALANCE SHEET MAP</span>
+  </div>
+  <nav class="nav-tabs" role="tablist">
+    <button class="nav-tab active" data-view="map" role="tab">Spatial Map</button>
+    <button class="nav-tab" data-view="statement" role="tab">Full Statement</button>
+    <button class="nav-tab" data-view="trajectory" role="tab">2020&ndash;2026 Lab</button>
+  </nav>
+  <div class="unit-pill" role="group" aria-label="Unit selector">
+    <button class="unit-btn active" data-unit="KRW_T">₩T</button>
+    <button class="unit-btn" data-unit="USD_B">$B</button>
+    <button class="unit-btn" data-unit="KRW_M">₩M</button>
+  </div>
+</header>
 
-  <section class="insights-grid">
-    <div class="insight green">
-      <h3>₩96.3T Net Cash Fortress</h3>
-      <p>Cash, short-term financial instruments, and short-term investments surged +227.6% YTD to ₩114.46T, while total debt &amp; leases fell &minus;26.8% to ₩18.13T&mdash;turning a ₩23.6T net debt position in FY23 into ₩96.33T net cash.</p>
-    </div>
-    <div class="insight">
-      <h3>Working Capital &amp; Tax Accruals</h3>
-      <p>Trade receivables more than tripled (+224.8% to ₩59.12T) alongside supercycle revenue scale, while current tax liabilities jumped +292.5% to ₩27.57T and other non-trade payables rose +179.3% to ₩17.55T.</p>
-    </div>
-    <div class="insight purple">
-      <h3>₩84.0T Long-Term Investments</h3>
-      <p>Long-term investment assets expanded +477.4% from ₩14.55T to ₩84.00T (21.4% of total assets), making financial/strategic investments nearly as large as Net PP&amp;E (₩97.21T / 24.8%).</p>
-    </div>
-    <div class="insight amber">
-      <h3>Equity Surge &amp; Buybacks</h3>
-      <p>Total equity rose +156.2% to ₩309.09T (78.9% equity ratio) driven by ₩281.51T retained earnings and ₩51.34T capital surplus (post-ADS IPO), partially offset by &minus;₩27.61T in other equity (treasury shares prior to Nov 5 cancellation).</p>
-    </div>
-  </section>
+<section class="hero-strip">
+  <h1 class="headline">Consolidated Balance Sheet Architecture <span>&mdash; click any node to trace drivers &amp; drill down</span></h1>
+  <div class="telemetry-strip" id="heroTelemetry"></div>
+</section>
 
-  <section class="charts-grid">
-    <div class="card">
-      <h2>Balance Sheet Structure (Q3 2026 vs FY 2025)</h2>
-      <p class="card-sub">Assets vs. Liabilities &amp; Equity composition</p>
-      <div id="structureChart" class="chart-box"></div>
-    </div>
-    <div class="card">
-      <h2>Asset Mix as of September 30, 2026</h2>
-      <p class="card-sub">Total Assets: ₩391.80T (~$291.9B at ₩1,342.18/USD)</p>
-      <div id="assetMixChart" class="chart-box"></div>
-    </div>
-  </section>
-
-  <section class="card">
-    <h2>Multi-Year Balance Sheet Transformation (FY2020 &ndash; Q3 2026)</h2>
-    <p class="card-sub">Cash &amp; Short-Term Investments vs. Total Debt (Borrowings + Leases) and Net Cash / (Debt)</p>
-    <div id="historyChart" class="chart-box-tall"></div>
-  </section>
-
-  <section class="card">
-    <div class="table-controls">
+<!-- VIEW 1: SPATIAL VISUAL MAP -->
+<main id="view-map" class="view active">
+  <div class="map-shell" id="mapShell">
+    <svg class="wire-layer" id="wireLayer" aria-hidden="true"></svg>
+    <div class="columns">
+      <!-- STAGE 01 -->
       <div>
-        <h2>Full Consolidated Statement of Financial Position</h2>
-        <p class="card-sub" style="margin-bottom:0;">Source: SEC Form 6-K (Q3 2026 Business Report, filed Nov 16, 2026). FX reference: ₩1,342.18/USD.</p>
+        <div class="col-header">
+          <span class="col-title">Stage 01 // Balance Sheet Pillars</span>
+          <span class="col-count">10 NODES</span>
+        </div>
+        <div class="filter-bar" id="stage1Filters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="assets">Assets</button>
+          <button class="filter-btn" data-filter="liab">Liabilities</button>
+          <button class="filter-btn" data-filter="equity">Equity</button>
+        </div>
+        <div class="node-stack" id="col1"></div>
       </div>
-      <input type="text" id="searchInput" class="search-input" placeholder="Filter line items...">
-    </div>
-    <div class="filter-tabs" id="filterTabs" style="margin-bottom:14px;">
-      <button class="tab-btn active" data-cat="all">All</button>
-      <button class="tab-btn" data-cat="current_assets">Current Assets</button>
-      <button class="tab-btn" data-cat="noncurrent_assets">Non-Current Assets</button>
-      <button class="tab-btn" data-cat="current_liab">Current Liabilities</button>
-      <button class="tab-btn" data-cat="noncurrent_liab">Non-Current Liabilities</button>
-      <button class="tab-btn" data-cat="equity">Equity</button>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Line Item</th>
-            <th>Sep 30, 2026</th>
-            <th>Dec 31, 2025</th>
-            <th>YTD &Delta;</th>
-            <th>YTD &Delta; %</th>
-            <th>% of Assets (Q3&rsquo;26)</th>
-          </tr>
-        </thead>
-        <tbody id="bsTableBody"></tbody>
-      </table>
-    </div>
-  </section>
 
-  <footer>
-    <div>Primary Source: SK hynix Inc. SEC Form 6-K (Q3 2026 Business Report, filed 2026-11-16) &amp; FY2021&ndash;FY2025 Consolidated Audit Reports.</div>
-    <div><a href="../">&larr; Back to Research Artifacts</a></div>
-  </footer>
+      <!-- STAGE 02 -->
+      <div>
+        <div class="col-header">
+          <span class="col-title">Stage 02 // Structural Ratios &amp; Drivers</span>
+          <span class="col-count">5 NODES</span>
+        </div>
+        <div class="node-stack" id="col2" style="margin-top: 38px;"></div>
+      </div>
+
+      <!-- STAGE 03 -->
+      <div>
+        <div class="col-header">
+          <span class="col-title">Stage 03 // Owner Conclusions</span>
+          <span class="col-count">3 NODES</span>
+        </div>
+        <div class="node-stack" id="col3" style="margin-top: 38px;"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- VIEW 2: FULL STATEMENT -->
+<section id="view-statement" class="view">
+  <div class="panel-wrap">
+    <div class="panel-card">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">Consolidated Interim Statements of Financial Position</h2>
+          <div style="font-family:'Roboto Mono',monospace;font-size:11.5px;color:var(--ink-44);margin-top:4px;">
+            Sep 30, 2026 (Unaudited) vs. Dec 31, 2025 &bull; SEC Form 6-K (filed 2026-11-16) &bull; FX ₩1,342.18/USD
+          </div>
+        </div>
+        <input type="text" id="stmtSearch" class="search-input" placeholder="Filter line items...">
+      </div>
+      <div class="filter-bar" id="stmtFilters" style="margin-bottom:14px;">
+        <button class="filter-btn active" data-cat="all">All</button>
+        <button class="filter-btn" data-cat="current_assets">Current Assets</button>
+        <button class="filter-btn" data-cat="noncurrent_assets">Non-Current Assets</button>
+        <button class="filter-btn" data-cat="current_liab">Current Liabilities</button>
+        <button class="filter-btn" data-cat="noncurrent_liab">Non-Current Liabilities</button>
+        <button class="filter-btn" data-cat="equity">Equity</button>
+      </div>
+      <div class="table-scroll">
+        <table class="stmt-table">
+          <thead>
+            <tr>
+              <th>Line Item</th>
+              <th>Sep 30, 2026</th>
+              <th>Dec 31, 2025</th>
+              <th>YTD &Delta;</th>
+              <th>YTD &Delta; %</th>
+              <th>% Assets</th>
+            </tr>
+          </thead>
+          <tbody id="stmtBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIEW 3: 2020-2026 TRAJECTORY LAB -->
+<section id="view-trajectory" class="view">
+  <div class="panel-wrap">
+    <div class="panel-card">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">Multi-Year Deleveraging &amp; Net Cash Inflection (FY2020 &ndash; Q3 2026)</h2>
+          <div style="font-family:'Roboto Mono',monospace;font-size:11.5px;color:var(--ink-44);margin-top:4px;">
+            From ₩23.58T Net Debt at the FY2023 trough to ₩96.33T Net Cash in Q3 2026
+          </div>
+        </div>
+      </div>
+      <div id="labHistoryChart" class="lab-chart"></div>
+    </div>
+    <div class="lab-grid">
+      <div class="panel-card">
+        <h2 class="panel-title" style="margin-bottom:12px;">Balance Sheet Structure (FY25 vs Q3&rsquo;26)</h2>
+        <div id="labStructChart" class="lab-chart"></div>
+      </div>
+      <div class="panel-card">
+        <h2 class="panel-title" style="margin-bottom:12px;">Q3 2026 Asset Composition</h2>
+        <div id="labMixChart" class="lab-chart"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLOATING SPECULAR GLASS HUD DOCK -->
+<div class="hud-dock" id="hudDock" role="status" aria-live="polite">
+  <span class="hud-trace" id="hudTrace"></span>
+  <button class="hud-clear" id="hudClear">Clear (Esc)</button>
 </div>
 
+<!-- INSPECTOR DRAWER -->
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="drawer" id="drawer" aria-label="Node Inspector">
+  <div class="drawer-head">
+    <div class="drawer-nav">
+      <button class="icon-btn" id="btnBack" disabled>&larr; Back</button>
+      <span id="drawerBadge" class="badge emp">A1</span>
+    </div>
+    <button class="icon-btn" id="btnClose">Close &times;</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+</aside>
+
 <script>
-const FX = 1342.18; // KRW per USD (Nov 24, 2026 reference)
+const FX = 1342.18;
 let currentUnit = 'KRW_T';
-let currentCat = 'all';
-let searchTerm = '';
+let stage1Filter = 'all';
+let stmtCat = 'all';
+let stmtQuery = '';
+let selectedId = null;
+let navHistory = [];
 
-// All raw values in KRW millions
-const BS_ROWS = [
-  { type: 'section', cat: 'current_assets', name: 'Current Assets' },
-  { cat: 'current_assets', name: 'Cash and cash equivalents', q3: 38324414, fy25: 14923766 },
-  { cat: 'current_assets', name: 'Short-term financial instruments', q3: 37925282, fy25: 14679719 },
-  { cat: 'current_assets', name: 'Short-term investment assets', q3: 38209906, fy25: 5338768 },
-  { cat: 'current_assets', name: 'Trade receivables, net', q3: 59115844, fy25: 18199078 },
-  { cat: 'current_assets', name: 'Loans and other receivables, net', q3: 770462, fy25: 386343 },
-  { cat: 'current_assets', name: 'Other financial assets', q3: 5349, fy25: 195259 },
-  { cat: 'current_assets', name: 'Inventories, net', q3: 19355772, fy25: 14289390 },
-  { cat: 'current_assets', name: 'Current tax assets', q3: 24813, fy25: 67715 },
-  { cat: 'current_assets', name: 'Other current assets', q3: 2210084, fy25: 1378035 },
-  { type: 'subtotal', cat: 'current_assets', name: 'Total Current Assets', q3: 195941926, fy25: 69458073 },
-
-  { type: 'section', cat: 'noncurrent_assets', name: 'Non-Current Assets' },
-  { cat: 'noncurrent_assets', name: 'Investments in associates and joint ventures', q3: 1233382, fy25: 1320927 },
-  { cat: 'noncurrent_assets', name: 'Long-term investment assets', q3: 83998379, fy25: 14547099 },
-  { cat: 'noncurrent_assets', name: 'Loans and other receivables, net', q3: 304142, fy25: 420036 },
-  { cat: 'noncurrent_assets', name: 'Other financial assets', q3: 3516600, fy25: 1114462 },
-  { cat: 'noncurrent_assets', name: 'Property, plant and equipment, net', q3: 97211093, fy25: 77502704 },
-  { cat: 'noncurrent_assets', name: 'Right-of-use assets, net', q3: 2268801, fy25: 2336457 },
-  { cat: 'noncurrent_assets', name: 'Intangible assets, net', q3: 4274063, fy25: 4049402 },
-  { cat: 'noncurrent_assets', name: 'Investment property, net', q3: 179, fy25: 188 },
-  { cat: 'noncurrent_assets', name: 'Deferred tax assets', q3: 1059702, fy25: 3660493 },
-  { cat: 'noncurrent_assets', name: 'Employee benefit assets', q3: 1706260, fy25: 1552888 },
-  { cat: 'noncurrent_assets', name: 'Other non-current assets', q3: 285511, fy25: 144930 },
-  { type: 'subtotal', cat: 'noncurrent_assets', name: 'Total Non-Current Assets', q3: 195858112, fy25: 106649586 },
-  { type: 'total', cat: 'all', name: 'TOTAL ASSETS', q3: 391800038, fy25: 176107659 },
-
-  { type: 'section', cat: 'current_liab', name: 'Current Liabilities' },
-  { cat: 'current_liab', name: 'Trade payables', q3: 2733840, fy25: 2848455 },
-  { cat: 'current_liab', name: 'Other payables', q3: 8833440, fy25: 6434144 },
-  { cat: 'current_liab', name: 'Other non-trade payables', q3: 17550507, fy25: 6283111 },
-  { cat: 'current_liab', name: 'Borrowings (Current)', q3: 4555314, fy25: 8161757 },
-  { cat: 'current_liab', name: 'Other financial liabilities', q3: 504, fy25: 4913879 },
-  { cat: 'current_liab', name: 'Provisions', q3: 130956, fy25: 228937 },
-  { cat: 'current_liab', name: 'Current tax liabilities', q3: 27571406, fy25: 7023813 },
-  { cat: 'current_liab', name: 'Lease liabilities (Current)', q3: 465357, fy25: 547296 },
-  { cat: 'current_liab', name: 'Other current liabilities', q3: 1062150, fy25: 937607 },
-  { type: 'subtotal', cat: 'current_liab', name: 'Total Current Liabilities', q3: 62903474, fy25: 37378999 },
-
-  { type: 'section', cat: 'noncurrent_liab', name: 'Non-Current Liabilities' },
-  { cat: 'noncurrent_liab', name: 'Long-term other payables', q3: 312421, fy25: 375141 },
-  { cat: 'noncurrent_liab', name: 'Other non-trade payables', q3: 32316, fy25: 19970 },
-  { cat: 'noncurrent_liab', name: 'Borrowings (Non-current)', q3: 11244276, fy25: 14086148 },
-  { cat: 'noncurrent_liab', name: 'Other financial liabilities', q3: 855, fy25: 2487 },
-  { cat: 'noncurrent_liab', name: 'Defined benefit liabilities, net', q3: 76411, fy25: 66144 },
-  { cat: 'noncurrent_liab', name: 'Deferred tax liabilities', q3: 5728690, fy25: 248395 },
-  { cat: 'noncurrent_liab', name: 'Lease liabilities (Non-current)', q3: 1862814, fy25: 1962647 },
-  { cat: 'noncurrent_liab', name: 'Other non-current liabilities', q3: 551200, fy25: 1300977 },
-  { type: 'subtotal', cat: 'noncurrent_liab', name: 'Total Non-Current Liabilities', q3: 19808983, fy25: 18061909 },
-  { type: 'subtotal', cat: 'all', name: 'Total Liabilities', q3: 82712457, fy25: 55440908 },
-
-  { type: 'section', cat: 'equity', name: 'Equity' },
-  { cat: 'equity', name: 'Capital stock', q3: 3746602, fy25: 3657652 },
-  { cat: 'equity', name: 'Capital surplus', q3: 51340802, fy25: 8953714 },
-  { cat: 'equity', name: 'Other equity (incl. treasury stock)', q3: -27606348, fy25: -1348598 },
-  { cat: 'equity', name: 'Accumulated other comprehensive income', q3: -492779, fy25: 2676862 },
-  { cat: 'equity', name: 'Retained earnings', q3: 281506662, fy25: 106576548 },
-  { type: 'subtotal', cat: 'equity', name: 'Equity attributable to owners of Parent', q3: 308494939, fy25: 120516178 },
-  { cat: 'equity', name: 'Non-controlling interests', q3: 592642, fy25: 150573 },
-  { type: 'subtotal', cat: 'equity', name: 'Total Equity', q3: 309087581, fy25: 120666751 },
-  { type: 'total', cat: 'all', name: 'TOTAL LIABILITIES AND EQUITY', q3: 391800038, fy25: 176107659 }
-];
-
-const TOTAL_ASSETS_Q3 = 391800038;
-
-const HISTORY = [
-  { period: 'FY2020', cash: 4948000, debt: 11251648 + 1643716, equity: 51909097 },
-  { period: 'FY2021', cash: 8670000, debt: 17623809 + 1525762, equity: 62191058 },
-  { period: 'FY2022', cash: 6408992, debt: 22994604 + 1797081, equity: 63290542 },
-  { period: 'FY2023', cash: 8920918, debt: 29468632 + 3029874, equity: 53503752 },
-  { period: 'FY2024', cash: 14156363, debt: 22683733 + 2768376, equity: 73915704 },
-  { period: 'FY2025', cash: 34942253, debt: 22247905 + 2509943, equity: 120666751 },
-  { period: 'Q3 2026', cash: 114459602, debt: 15799590 + 2328171, equity: 309087581 }
-];
-
-function convert(valM) {
+function conv(valM) {
   if (currentUnit === 'KRW_T') return valM / 1e6;
   if (currentUnit === 'USD_B') return (valM / FX) / 1e3;
   return valM;
 }
-
 function fmt(valM, signed = false) {
-  const v = convert(valM);
-  const sign = signed && v > 0 ? '+' : '';
-  if (currentUnit === 'KRW_T') return `${sign}₩${v.toFixed(2)}T`;
-  if (currentUnit === 'USD_B') return `${sign}$${v.toFixed(2)}B`;
-  return `${sign}₩${Math.round(v).toLocaleString('en-US')}M`;
+  const v = conv(valM);
+  const s = signed && v > 0 ? '+' : '';
+  if (currentUnit === 'KRW_T') return `${s}₩${v.toFixed(2)}T`;
+  if (currentUnit === 'USD_B') return `${s}$${v.toFixed(2)}B`;
+  return `${s}₩${Math.round(v).toLocaleString('en-US')}M`;
+}
+function unitStr() {
+  return currentUnit === 'KRW_T' ? '₩T' : (currentUnit === 'USD_B' ? '$B' : '₩M');
 }
 
-function unitLabel() {
-  if (currentUnit === 'KRW_T') return '₩ Trillions';
-  if (currentUnit === 'USD_B') return '$ Billions';
-  return '₩ Millions';
+const HISTORY = [
+  { p: 'FY20', cash: 4948000, debt: 12895364, eq: 51909097 },
+  { p: 'FY21', cash: 8670000, debt: 19149571, eq: 62191058 },
+  { p: 'FY22', cash: 6408992, debt: 24791685, eq: 63290542 },
+  { p: 'FY23', cash: 8920918, debt: 32498506, eq: 53503752 },
+  { p: 'FY24', cash: 14156363, debt: 25452109, eq: 73915704 },
+  { p: 'FY25', cash: 34942253, debt: 24757848, eq: 120666751 },
+  { p: 'Q3\'26', cash: 114459602, debt: 18127761, eq: 309087581 }
+];
+
+const NODES = {
+  // STAGE 1: BALANCE SHEET PILLARS
+  A1: {
+    id: 'A1', stage: 1, group: 'assets', tone: 'emp',
+    title: 'Cash & ST Investments',
+    metric: () => fmt(114459602),
+    kicker: 'Current Assets // Liquidity',
+    prose: 'Combined cash & cash equivalents (₩38.32T), short-term financial instruments (₩37.93T), and short-term investment assets (₩38.21T) more than tripled (+227.6% YTD), representing 29.2% of total assets.',
+    rows: () => [
+      ['Cash & cash equivalents', fmt(38324414)],
+      ['Short-term financial instruments', fmt(37925282)],
+      ['Short-term investment assets', fmt(38209906)],
+      ['Total Liquid Cash (Q3\'26)', fmt(114459602)],
+      ['FY 2025 Comparable', fmt(34942253)]
+    ],
+    chart: 'netcash',
+    source: 'SEC Form 6-K (Q3 2026), Consolidated Statement of Financial Position, Notes 5 & 6.'
+  },
+  A2: {
+    id: 'A2', stage: 1, group: 'assets', tone: 'emp',
+    title: 'Trade Receivables, Net',
+    metric: () => fmt(59115844),
+    kicker: 'Current Assets // Working Capital',
+    prose: 'Trade receivables jumped +224.8% YTD from ₩18.20T to ₩59.12T (15.1% of total assets), reflecting the rapid ramp in quarterly revenue scale (3Q26 revenue reached ₩104.62T).',
+    rows: () => [
+      ['Sep 30, 2026', fmt(59115844)],
+      ['Dec 31, 2025', fmt(18199078)],
+      ['YTD Change', fmt(59115844 - 18199078, true)],
+      ['% of Total Assets', '15.1%']
+    ],
+    chart: 'wc',
+    source: 'SEC Form 6-K (Q3 2026), Notes 5, 6, 7 & 28.'
+  },
+  A3: {
+    id: 'A3', stage: 1, group: 'assets', tone: 'emp',
+    title: 'Inventories, Net',
+    metric: () => fmt(19355772),
+    kicker: 'Current Assets // Working Capital',
+    prose: 'Inventories rose a disciplined +35.5% YTD to ₩19.36T—far slower than revenue and receivables—keeping inventory share at just 4.9% of total assets.',
+    rows: () => [
+      ['Sep 30, 2026', fmt(19355772)],
+      ['Dec 31, 2025', fmt(14289390)],
+      ['YTD Change', fmt(19355772 - 14289390, true)],
+      ['% of Total Assets', '4.9%']
+    ],
+    chart: 'wc',
+    source: 'SEC Form 6-K (Q3 2026), Note 8.'
+  },
+  A4: {
+    id: 'A4', stage: 1, group: 'assets', tone: 'emp',
+    title: 'Property, Plant & Equipment',
+    metric: () => fmt(97211093),
+    kicker: 'Non-Current Assets // Fab Capacity',
+    prose: 'Net PP&E expanded +25.4% YTD to ₩97.21T (24.8% of total assets) as 9M26 PP&E capex reached ₩31.00T to fund HBM and leading-edge DRAM fab capacity.',
+    rows: () => [
+      ['Net PP&E (Sep 30, 2026)', fmt(97211093)],
+      ['Net PP&E (Dec 31, 2025)', fmt(77502704)],
+      ['9M 2026 PP&E Capex', fmt(30998642)],
+      ['% of Total Assets', '24.8%']
+    ],
+    chart: 'mix',
+    source: 'SEC Form 6-K (Q3 2026), Notes 11 & 29.'
+  },
+  A5: {
+    id: 'A5', stage: 1, group: 'assets', tone: 'forecast',
+    title: 'Long-Term Investments',
+    metric: () => fmt(83998379),
+    kicker: 'Non-Current Assets // Strategic & Financial',
+    prose: 'Long-term investment assets surged +477.4% YTD from ₩14.55T to ₩84.00T (21.4% of total assets), making non-operating financial/strategic holdings nearly as large as Net PP&E.',
+    rows: () => [
+      ['Sep 30, 2026', fmt(83998379)],
+      ['Dec 31, 2025', fmt(14547099)],
+      ['YTD Change', fmt(83998379 - 14547099, true)],
+      ['% of Total Assets', '21.4%']
+    ],
+    chart: 'mix',
+    source: 'SEC Form 6-K (Q3 2026), Notes 5 & 6.'
+  },
+  A6: {
+    id: 'A6', stage: 1, group: 'assets', tone: 'emp',
+    title: 'Intangibles & Other Assets',
+    metric: () => fmt(17659048),
+    kicker: 'Assets // Residual',
+    prose: 'Includes net intangible assets (₩4.27T), non-current other financial assets (₩3.52T), ROU assets (₩2.27T), other current assets (₩2.21T), employee benefit assets (₩1.71T), associates/JVs (₩1.23T), and deferred tax assets (₩1.06T).',
+    rows: () => [
+      ['Intangible assets, net', fmt(4274063)],
+      ['Other financial assets (NC)', fmt(3516600)],
+      ['Right-of-use assets, net', fmt(2268801)],
+      ['Other current & non-current', fmt(7599584)]
+    ],
+    chart: 'mix',
+    source: 'SEC Form 6-K (Q3 2026), Notes 9, 10, 12, 13, 17 & 18.'
+  },
+  L1: {
+    id: 'L1', stage: 1, group: 'liab', tone: 'risk',
+    title: 'Borrowings & Leases',
+    metric: () => fmt(18127761),
+    kicker: 'Total Financial Debt',
+    prose: 'Total borrowings (₩15.80T) plus lease liabilities (₩2.33T) declined −26.8% YTD from ₩24.76T and are down −44.2% from the FY2023 trough peak of ₩32.50T.',
+    rows: () => [
+      ['Current borrowings', fmt(4555314)],
+      ['Non-current borrowings', fmt(11244276)],
+      ['Total lease liabilities', fmt(2328171)],
+      ['Total Debt & Leases (Q3\'26)', fmt(18127761)],
+      ['FY 2025 Comparable', fmt(24757848)]
+    ],
+    chart: 'netcash',
+    source: 'SEC Form 6-K (Q3 2026), Notes 12, 14 & 29.'
+  },
+  L2: {
+    id: 'L2', stage: 1, group: 'liab', tone: 'risk',
+    title: 'Current Tax Liabilities',
+    metric: () => fmt(27571406),
+    kicker: 'Current Liabilities // Tax Accrual',
+    prose: 'Current income tax liabilities jumped +292.5% YTD from ₩7.02T to ₩27.57T (plus ₩5.73T in deferred tax liabilities), representing a major near-term cash outflow as 2026 supercycle profits are settled.',
+    rows: () => [
+      ['Current tax liabilities (Q3\'26)', fmt(27571406)],
+      ['Current tax liabilities (FY25)', fmt(7023813)],
+      ['Deferred tax liabilities (Q3\'26)', fmt(5728690)],
+      ['% of Total Liabilities', '33.3% (Current)']
+    ],
+    chart: 'wc',
+    source: 'SEC Form 6-K (Q3 2026), Consolidated Statement of Financial Position.'
+  },
+  L3: {
+    id: 'L3', stage: 1, group: 'liab', tone: 'risk',
+    title: 'Payables & Other Liab.',
+    metric: () => fmt(37013290),
+    kicker: 'Operating & Deferred Liabilities',
+    prose: 'Comprises other non-trade payables (₩17.55T, +179.3% YTD), other payables (₩8.83T), deferred tax liabilities (₩5.73T), trade payables (₩2.73T), and other operating accruals (₩2.17T).',
+    rows: () => [
+      ['Other non-trade payables', fmt(17550507)],
+      ['Other payables (Current)', fmt(8833440)],
+      ['Deferred tax liabilities', fmt(5728690)],
+      ['Trade payables', fmt(2733840)]
+    ],
+    chart: 'wc',
+    source: 'SEC Form 6-K (Q3 2026), Notes 15, 16, 20 & 28.'
+  },
+  E1: {
+    id: 'E1', stage: 1, group: 'equity', tone: 'emp',
+    title: 'Total Equity',
+    metric: () => fmt(309087581),
+    kicker: 'Shareholders\' Equity // 78.9% of Assets',
+    prose: 'Total equity expanded +156.2% YTD to ₩309.09T on ₩281.51T retained earnings and ₩51.34T capital surplus (post-ADS IPO), partially offset by −₩27.61T in other equity from 2026 treasury stock buybacks.',
+    rows: () => [
+      ['Retained earnings', fmt(281506662)],
+      ['Capital surplus', fmt(51340802)],
+      ['Capital stock', fmt(3746602)],
+      ['Other equity (incl. treasury)', fmt(-27606348)],
+      ['Total Equity (Q3\'26)', fmt(309087581)]
+    ],
+    chart: 'equity',
+    source: 'SEC Form 6-K (Q3 2026), Notes 19, 20 & 31.'
+  },
+
+  // STAGE 2: STRUCTURAL RATIOS & DRIVERS
+  R1: {
+    id: 'R1', stage: 2, tone: 'reason',
+    title: 'Net Cash Fortress',
+    metric: () => fmt(96331841, true),
+    kicker: 'Liquidity Reasoning // A1 − L1',
+    prose: 'Subtracting total borrowings and lease liabilities (₩18.13T) from liquid cash and short-term investments (₩114.46T) yields +₩96.33T in net cash—an 845.9% increase over FY2025 (+₩10.18T).',
+    rows: () => [
+      ['Cash & ST Investments (A1)', fmt(114459602)],
+      ['Less: Debt & Leases (L1)', fmt(-18127761)],
+      ['Net Cash (Q3 2026)', fmt(96331841, true)],
+      ['Net Cash (FY 2025)', fmt(10184405, true)],
+      ['Net Debt (FY 2023 Trough)', fmt(-23577588)]
+    ],
+    chart: 'netcash',
+    source: 'Derived from A1 and L1 (SEC Form 6-K, Q3 2026).'
+  },
+  R2: {
+    id: 'R2', stage: 2, tone: 'reason',
+    title: 'Working Capital & Tax Lag',
+    metric: () => '3.11× CR',
+    kicker: 'Liquidity Ratio // Current Assets / Current Liab.',
+    prose: 'Current assets (₩195.94T) cover current liabilities (₩62.90T) by 3.11× (up from 1.86× in FY25). However, ₩59.12T of trade receivables and ₩27.57T of accrued current taxes mean cash timing will swing sharply across quarters.',
+    rows: () => [
+      ['Total Current Assets', fmt(195941926)],
+      ['Total Current Liabilities', fmt(62903474)],
+      ['Current Ratio (Q3\'26 vs FY25)', '3.11× vs 1.86×'],
+      ['Quick Ratio (ex-Inventories)', '2.81×']
+    ],
+    chart: 'wc',
+    source: 'Derived from A1, A2, A3, L2, L3.'
+  },
+  R3: {
+    id: 'R3', stage: 2, tone: 'reason',
+    title: 'Asset Mix Pivot',
+    metric: () => '21.4% LT Inv',
+    kicker: 'Capital Intensity Shift // A4 vs A5',
+    prose: 'Historically a pure fab-heavy balance sheet, SK hynix\'s Net PP&E share fell from 44.0% of total assets in FY25 to 24.8% in Q3\'26 as Cash & ST Investments (29.2%) and Long-Term Investments (21.4%) swelled.',
+    rows: () => [
+      ['Cash & ST Inv % Assets', '29.2% (FY25: 19.8%)'],
+      ['Net PP&E % Assets', '24.8% (FY25: 44.0%)'],
+      ['LT Investments % Assets', '21.4% (FY25: 8.3%)'],
+      ['Receivables + Inv % Assets', '20.0% (FY25: 18.4%)']
+    ],
+    chart: 'mix',
+    source: 'Derived from A1–A6.'
+  },
+  R4: {
+    id: 'R4', stage: 2, tone: 'reason',
+    title: 'Deleveraging Cycle',
+    metric: () => '5.9% D/E',
+    kicker: 'Solvency // L1 / E1',
+    prose: 'Gross Debt-to-Equity plunged from 60.7% at the FY2023 memory downturn trough to 20.5% in FY2025 and just 5.9% as of September 30, 2026.',
+    rows: () => [
+      ['Debt & Leases / Equity (Q3\'26)', '5.9%'],
+      ['Debt & Leases / Equity (FY25)', '20.5%'],
+      ['Debt & Leases / Equity (FY23)', '60.7%'],
+      ['Equity / Total Assets', '78.9%']
+    ],
+    chart: 'netcash',
+    source: 'Derived from L1 and E1.'
+  },
+  R5: {
+    id: 'R5', stage: 2, tone: 'reason',
+    title: 'IPO & Buyback Flows',
+    metric: () => fmt(-27606348),
+    kicker: 'Capital Allocation // Capital Surplus vs Treasury',
+    prose: 'In 9M26, SK hynix raised ₩39.14T in ADS IPO proceeds (lifting capital surplus to ₩51.34T) while deploying ₩28.84T into treasury share acquisitions (reflected in −₩27.61T other equity before the Nov 5 cancellation of 23.69M shares).',
+    rows: () => [
+      ['Capital surplus (Q3\'26)', fmt(51340802)],
+      ['9M26 IPO proceeds', fmt(39142782)],
+      ['9M26 Treasury acquisitions', fmt(28841739)],
+      ['Other equity (Q3\'26)', fmt(-27606348)]
+    ],
+    chart: 'equity',
+    source: 'SEC Form 6-K (Q3 2026) & SK_hynix_Financial_Spine_2020_2026Q3.json.'
+  },
+
+  // STAGE 3: OWNER CONCLUSIONS
+  C1: {
+    id: 'C1', stage: 3, tone: 'emp',
+    title: 'Zero Insolvency Risk',
+    metric: () => '78.9% Eq',
+    kicker: 'Conclusion 01 // Downside Protection',
+    prose: 'With ₩96.33T in net cash, 5.9% gross Debt/Equity, and a 78.9% equity ratio, SK hynix can self-fund multi-year fab capex through a severe memory downcycle without distressed financing or dilution.',
+    rows: () => [
+      ['Net Cash Buffer', fmt(96331841, true)],
+      ['Gross Debt / Equity', '5.9%'],
+      ['Equity Ratio', '78.9%'],
+      ['Current Ratio', '3.11×']
+    ],
+    chart: 'netcash',
+    source: 'Synthesized from R1 and R4.'
+  },
+  C2: {
+    id: 'C2', stage: 3, tone: 'forecast',
+    title: 'Supercycle Cash & Tax Lag',
+    metric: () => fmt(59115844 + 27571406),
+    kicker: 'Conclusion 02 // Working Capital Watch',
+    prose: 'Trade receivables (₩59.12T) and current tax liabilities (₩27.57T) are both at historic highs. Owners should expect large cash-tax payments in upcoming quarters and monitor receivable days if memory pricing normalizes.',
+    rows: () => [
+      ['Trade Receivables (A2)', fmt(59115844)],
+      ['Current Tax Liabilities (L2)', fmt(27571406)],
+      ['Other Non-Trade Payables', fmt(17550507)],
+      ['Current Ratio Buffer', '3.11×']
+    ],
+    chart: 'wc',
+    source: 'Synthesized from R2.'
+  },
+  C3: {
+    id: 'C3', stage: 3, tone: 'reason',
+    title: 'Non-Operating Asset Weight',
+    metric: () => fmt(114459602 + 83998379),
+    kicker: 'Conclusion 03 // Enterprise Value Bridge',
+    prose: 'Combined Cash & ST Investments (₩114.46T) plus Long-Term Investment Assets (₩84.00T) total ₩198.46T—50.7% of total assets. Valuation must explicitly separate core memory operating earnings from non-operating cash and investments.',
+    rows: () => [
+      ['Cash & ST Investments (A1)', fmt(114459602)],
+      ['Long-Term Investments (A5)', fmt(83998379)],
+      ['Combined Cash + LT Inv', fmt(198457981)],
+      ['Share of Total Assets', '50.7%']
+    ],
+    chart: 'mix',
+    source: 'Synthesized from R1, R3 and R5.'
+  }
+};
+
+const EDGES = [
+  ['A1', 'R1'], ['L1', 'R1'],
+  ['A1', 'R2'], ['A2', 'R2'], ['A3', 'R2'], ['L2', 'R2'], ['L3', 'R2'],
+  ['A4', 'R3'], ['A5', 'R3'], ['A6', 'R3'],
+  ['L1', 'R4'], ['E1', 'R4'],
+  ['E1', 'R5'], ['A1', 'R5'],
+  ['R1', 'C1'], ['R4', 'C1'],
+  ['R2', 'C2'],
+  ['R1', 'C3'], ['R3', 'C3'], ['R5', 'C3']
+];
+
+const BS_ROWS = [
+  { type: 'sec', cat: 'current_assets', name: 'Current Assets', q3: 195941926, fy25: 69458073 },
+  { cat: 'current_assets', name: 'Cash and cash equivalents', q3: 38324414, fy25: 14923766, noteRef: 'Notes 5, 6', note: 'Unrestricted bank deposits and highly liquid short-term instruments with original maturities of 3 months or less. Jumped +156.8% YTD on 9M26 operating cash flow (₩145.63T) and ADS IPO proceeds (₩39.14T).' },
+  { cat: 'current_assets', name: 'Short-term financial instruments', q3: 37925282, fy25: 14679719, noteRef: 'Notes 5, 6', note: 'Time deposits and money-market instruments with maturities between 3 and 12 months. Expanded +158.4% YTD as excess cash was laddered into yield-bearing short-term deposits.' },
+  { cat: 'current_assets', name: 'Short-term investment assets', q3: 38209906, fy25: 5338768, noteRef: 'Notes 5, 6', note: 'Marketable short-term securities and liquid debt/fund instruments. Surged +615.7% YTD (+₩32.87T), forming the third equal pillar of SK hynix\'s ₩114.46T liquid cash fortress.' },
+  { cat: 'current_assets', name: 'Trade receivables, net', q3: 59115844, fy25: 18199078, noteRef: 'Notes 5, 6, 7, 28', note: 'Amounts due from hyperscaler, OEM, and module customers, net of expected credit loss allowances. Tripled (+224.8% YTD) alongside 3Q26 quarterly revenue reaching ₩104.62T; key working-capital item to monitor if memory pricing normalizes.' },
+  { cat: 'current_assets', name: 'Loans and other receivables, net', q3: 770462, fy25: 386343, noteRef: 'Notes 5, 6, 7, 28', note: 'Short-term non-trade receivables, accrued interest income, and employee/affiliate loans. Rose +99.4% YTD primarily on higher accrued interest from the expanded cash balance.' },
+  { cat: 'current_assets', name: 'Other financial assets', q3: 5349, fy25: 195259, noteRef: 'Notes 5, 6, 18', note: 'Short-term derivative assets (FX forwards/swaps) and other current financial contracts. Declined −97.3% YTD as prior-year derivative positions settled.' },
+  { cat: 'current_assets', name: 'Inventories, net', q3: 19355772, fy25: 14289390, noteRef: 'Note 8', note: 'Raw materials, work-in-process wafers, and finished DRAM/HBM/NAND goods carried at lower of cost or NRV. Grew only +35.5% YTD despite >3× revenue growth, signaling tight fab inventory discipline.' },
+  { cat: 'current_assets', name: 'Current tax assets', q3: 24813, fy25: 67715, noteRef: 'Tax', note: 'Prepaid or refundable corporate income taxes at certain foreign subsidiaries. Immaterial at <0.01% of total assets.' },
+  { cat: 'current_assets', name: 'Other current assets', q3: 2210084, fy25: 1378035, noteRef: 'Note 9', note: 'Prepaid expenses, advance payments to suppliers, and VAT receivables. Rose +60.4% YTD in line with higher fab operating scale.' },
+  { type: 'sub', cat: 'current_assets', name: 'Total Current Assets', q3: 195941926, fy25: 69458073 },
+
+  { type: 'sec', cat: 'noncurrent_assets', name: 'Non-Current Assets', q3: 195858112, fy25: 106649586 },
+  { cat: 'noncurrent_assets', name: 'Investments in associates and joint ventures', q3: 1233382, fy25: 1320927, noteRef: 'Note 10', note: 'Equity-method investments in semiconductor ecosystem affiliates and joint ventures. Slightly down −6.6% YTD.' },
+  { cat: 'noncurrent_assets', name: 'Long-term investment assets', q3: 83998379, fy25: 14547099, noteRef: 'Notes 5, 6', note: 'Long-term financial and strategic equity/fund investments (including FVTPL/FVOCI holdings). Surged +477.4% (+₩69.45T) YTD to 21.4% of total assets—nearly matching Net PP&E.' },
+  { cat: 'noncurrent_assets', name: 'Loans and other receivables, net', q3: 304142, fy25: 420036, noteRef: 'Notes 5, 6, 7, 28', note: 'Long-term deposits, guarantee deposits, and non-current loans receivable. Declined −27.6% YTD.' },
+  { cat: 'noncurrent_assets', name: 'Other financial assets', q3: 3516600, fy25: 1114462, noteRef: 'Notes 5, 6, 18', note: 'Non-current derivative instruments and long-term restricted/structured financial assets. Increased +215.5% YTD.' },
+  { cat: 'noncurrent_assets', name: 'Property, plant and equipment, net', q3: 97211093, fy25: 77502704, noteRef: 'Notes 11, 29', note: 'Semiconductor fabs (Icheon, Cheongju, Yongin, Wuxi, Dalian), EUV/lithography machinery, and construction-in-progress net of depreciation. Expanded +25.4% YTD on ₩31.00T of 9M26 PP&E capex.' },
+  { cat: 'noncurrent_assets', name: 'Right-of-use assets, net', q3: 2268801, fy25: 2336457, noteRef: 'Notes 12, 28', note: 'Capitalized K-IFRS 1116 operating leases for industrial gases, facilities, and equipment. Stable at −2.9% YTD.' },
+  { cat: 'noncurrent_assets', name: 'Intangible assets, net', q3: 4274063, fy25: 4049402, noteRef: 'Note 13', note: 'Goodwill (primarily Solidigm/Intel NAND), semiconductor patents, software, and IP licenses. Up +5.5% YTD on ₩0.96T intangible capex.' },
+  { cat: 'noncurrent_assets', name: 'Investment property, net', q3: 179, fy25: 188, noteRef: 'Filing', note: 'Residual leased land/buildings held for rental income; immaterial.' },
+  { cat: 'noncurrent_assets', name: 'Deferred tax assets', q3: 1059702, fy25: 3660493, noteRef: 'Tax', note: 'Future deductible temporary differences and tax-loss carryforwards. Dropped −71.1% YTD as prior downturn tax credits were fully utilized against 2026 supercycle profits.' },
+  { cat: 'noncurrent_assets', name: 'Employee benefit assets', q3: 1706260, fy25: 1552888, noteRef: 'Note 17', note: 'Net defined-benefit pension plan surplus (plan assets exceeding present value of obligations). Up +9.9% YTD.' },
+  { cat: 'noncurrent_assets', name: 'Other non-current assets', q3: 285511, fy25: 144930, noteRef: 'Note 9', note: 'Long-term prepaid expenses and advance payments for fab infrastructure.' },
+  { type: 'sub', cat: 'noncurrent_assets', name: 'Total Non-Current Assets', q3: 195858112, fy25: 106649586 },
+  { type: 'tot', cat: 'all', name: 'TOTAL ASSETS', q3: 391800038, fy25: 176107659 },
+
+  { type: 'sec', cat: 'current_liab', name: 'Current Liabilities', q3: 62903474, fy25: 37378999 },
+  { cat: 'current_liab', name: 'Trade payables', q3: 2733840, fy25: 2848455, noteRef: 'Notes 5, 6, 28', note: 'Amounts owed to wafer, chemical, and raw-material suppliers. Slightly down −4.0% YTD, showing prompt supplier settlement.' },
+  { cat: 'current_liab', name: 'Other payables', q3: 8833440, fy25: 6434144, noteRef: 'Notes 5, 6, 20, 28', note: 'Payables for fab equipment/capex vendors and accrued dividends. Up +37.3% YTD alongside accelerated 2026 capex.' },
+  { cat: 'current_liab', name: 'Other non-trade payables', q3: 17550507, fy25: 6283111, noteRef: 'Notes 5, 6, 28', note: 'Accrued employee profit-sharing bonuses, payroll, and operating accruals. Jumped +179.3% YTD reflecting record 2026 operating profit accruals.' },
+  { cat: 'current_liab', name: 'Borrowings (Current)', q3: 4555314, fy25: 8161757, noteRef: 'Notes 5, 6, 14, 29', note: 'Short-term bank loans and current portion of corporate bonds maturing within 12 months. Paid down −44.2% YTD.' },
+  { cat: 'current_liab', name: 'Other financial liabilities', q3: 504, fy25: 4913879, noteRef: 'Notes 5, 6, 18', note: 'Short-term derivative and embedded-derivative liabilities (including prior exchangeable bond liabilities). Virtually eliminated (−100.0% YTD).' },
+  { cat: 'current_liab', name: 'Provisions', q3: 130956, fy25: 228937, noteRef: 'Note 16', note: 'Warranty and product-return provisions. Down −42.8% YTD.' },
+  { cat: 'current_liab', name: 'Current tax liabilities', q3: 27571406, fy25: 7023813, noteRef: 'Tax', note: 'Accrued corporate income taxes payable within 12 months. Surged +292.5% (+₩20.55T) YTD on ₩181.49T of 9M26 operating profit—a major upcoming cash outflow.' },
+  { cat: 'current_liab', name: 'Lease liabilities (Current)', q3: 465357, fy25: 547296, noteRef: 'Notes 5, 6, 12, 28', note: 'Current portion of K-IFRS 1116 lease obligations. Down −15.0% YTD.' },
+  { cat: 'current_liab', name: 'Other current liabilities', q3: 1062150, fy25: 937607, noteRef: 'Note 15', note: 'Customer advances, unearned revenue, and withholdings. Up +13.3% YTD.' },
+  { type: 'sub', cat: 'current_liab', name: 'Total Current Liabilities', q3: 62903474, fy25: 37378999 },
+
+  { type: 'sec', cat: 'noncurrent_liab', name: 'Non-Current Liabilities', q3: 19808983, fy25: 18061909 },
+  { cat: 'noncurrent_liab', name: 'Long-term other payables', q3: 312421, fy25: 375141, noteRef: 'Notes 5, 6', note: 'Long-term deferred equipment and IP license payables. Down −16.7% YTD.' },
+  { cat: 'noncurrent_liab', name: 'Other non-trade payables', q3: 32316, fy25: 19970, noteRef: 'Notes 5, 6', note: 'Long-term accrued employee and non-trade obligations.' },
+  { cat: 'noncurrent_liab', name: 'Borrowings (Non-current)', q3: 11244276, fy25: 14086148, noteRef: 'Notes 5, 6, 14, 29', note: 'Long-term corporate bonds and syndicated bank facilities maturing beyond 12 months. Reduced −20.2% YTD as SK hynix deleverages.' },
+  { cat: 'noncurrent_liab', name: 'Other financial liabilities', q3: 855, fy25: 2487, noteRef: 'Notes 5, 6, 18', note: 'Long-term derivative liabilities; immaterial.' },
+  { cat: 'noncurrent_liab', name: 'Defined benefit liabilities, net', q3: 76411, fy25: 66144, noteRef: 'Note 17', note: 'Unfunded defined-benefit obligations at select overseas subsidiaries.' },
+  { cat: 'noncurrent_liab', name: 'Deferred tax liabilities', q3: 5728690, fy25: 248395, noteRef: 'Tax', note: 'Taxable temporary differences (notably unrealized fair-value gains on long-term investments and accelerated tax depreciation). Rose 23× YTD to ₩5.73T.' },
+  { cat: 'noncurrent_liab', name: 'Lease liabilities (Non-current)', q3: 1862814, fy25: 1962647, noteRef: 'Notes 5, 6, 12, 28', note: 'Long-term portion of K-IFRS 1116 lease obligations. Down −5.1% YTD.' },
+  { cat: 'noncurrent_liab', name: 'Other non-current liabilities', q3: 551200, fy25: 1300977, noteRef: 'Note 15', note: 'Long-term customer deposits and deferred government grants. Down −57.6% YTD.' },
+  { type: 'sub', cat: 'noncurrent_liab', name: 'Total Non-Current Liabilities', q3: 19808983, fy25: 18061909 },
+  { type: 'sub', cat: 'all', name: 'Total Liabilities', q3: 82712457, fy25: 55440908 },
+
+  { type: 'sec', cat: 'equity', name: 'Equity', q3: 309087581, fy25: 120666751 },
+  { cat: 'equity', name: 'Capital stock', q3: 3746602, fy25: 3657652, noteRef: 'Note 19', note: 'Par value of issued common shares (₩5,000 par). Increased slightly (+2.4% YTD) from new share issuance in the 2026 ADS IPO.' },
+  { cat: 'equity', name: 'Capital surplus', q3: 51340802, fy25: 8953714, noteRef: 'Note 19', note: 'Additional paid-in capital above par value. Jumped +₩42.39T (+473.4% YTD) primarily from 2026 Nasdaq ADS IPO proceeds (₩39.14T).' },
+  { cat: 'equity', name: 'Other equity (incl. treasury stock)', q3: -27606348, fy25: -1348598, noteRef: 'Notes 19, 31', note: 'Contra-equity account capturing ₩28.84T of 9M26 treasury share repurchases held as of Sep 30, 2026 (23.69M treasury shares were subsequently cancelled on Nov 5, 2026).' },
+  { cat: 'equity', name: 'Accumulated other comprehensive income', q3: -492779, fy25: 2676862, noteRef: 'Note 19', note: 'Foreign currency translation adjustments and FVOCI valuation reserves. Swung negative on KRW/USD FX translation movements.' },
+  { cat: 'equity', name: 'Retained earnings', q3: 281506662, fy25: 106576548, noteRef: 'Note 20', note: 'Cumulative undistributed net profits. Surged +₩174.93T (+164.1% YTD) on 9M26 parent net income of ₩173.68T minus ₩1.87T cash dividends paid.' },
+  { type: 'sub', cat: 'equity', name: 'Equity attributable to owners of Parent', q3: 308494939, fy25: 120516178 },
+  { cat: 'equity', name: 'Non-controlling interests', q3: 592642, fy25: 150573, noteRef: 'Filing', note: 'Minority equity interests in consolidated subsidiaries. Up +293.6% YTD.' },
+  { type: 'sub', cat: 'equity', name: 'Total Equity', q3: 309087581, fy25: 120666751 },
+  { type: 'tot', cat: 'all', name: 'TOTAL LIABILITIES AND EQUITY', q3: 391800038, fy25: 176107659 }
+];
+
+const openSections = new Set(); // All sections start collapsed for progressive disclosure
+let openStmtNoteIdx = null;
+
+function renderHeroTelemetry() {
+  document.getElementById('heroTelemetry').innerHTML = `
+    <div class="tele-item"><span class="tele-k">Assets</span><span class="tele-v">${fmt(391800038)}</span></div>
+    <div class="tele-item"><span class="tele-k">Net Cash</span><span class="tele-v emp">${fmt(96331841, true)}</span></div>
+    <div class="tele-item"><span class="tele-k">Equity</span><span class="tele-v">${fmt(309087581)}</span></div>
+    <div class="tele-item"><span class="tele-k">Eq Ratio</span><span class="tele-v">78.9%</span></div>
+  `;
 }
 
-function renderKPIs() {
-  const cashQ3 = 114459602, cashFY25 = 34942253;
-  const debtQ3 = 15799590 + 2328171, debtFY25 = 22247905 + 2509943;
-  const netCashQ3 = cashQ3 - debtQ3, netCashFY25 = cashFY25 - debtFY25;
-  const eqQ3 = 309087581, eqFY25 = 120666751;
-  const assetsQ3 = 391800038, assetsFY25 = 176107659;
-  const eqRatioQ3 = (eqQ3 / assetsQ3) * 100;
-  const eqRatioFY25 = (eqFY25 / assetsFY25) * 100;
-  const currRatioQ3 = 195941926 / 62903474;
+function renderNodes() {
+  const c1 = document.getElementById('col1');
+  const c2 = document.getElementById('col2');
+  const c3 = document.getElementById('col3');
+  c1.innerHTML = ''; c2.innerHTML = ''; c3.innerHTML = '';
 
-  const kpis = [
-    { label: 'Total Assets', val: fmt(assetsQ3), sub: `+122.5% vs FY25 (${fmt(assetsFY25)})`, cls: 'pos' },
-    { label: 'Cash & ST Investments', val: fmt(cashQ3), sub: `+227.6% vs FY25 (${fmt(cashFY25)})`, cls: 'pos' },
-    { label: 'Total Debt & Leases', val: fmt(debtQ3), sub: `-26.8% vs FY25 (${fmt(debtFY25)})`, cls: 'pos' },
-    { label: 'Net Cash', val: fmt(netCashQ3), sub: `+845.9% vs FY25 (${fmt(netCashFY25)})`, cls: 'pos' },
-    { label: 'Total Equity', val: fmt(eqQ3), sub: `+156.2% vs FY25 (${fmt(eqFY25)})`, cls: 'pos' },
-    { label: 'Equity / Current Ratio', val: `${eqRatioQ3.toFixed(1)}% / ${currRatioQ3.toFixed(2)}x`, sub: `FY25: ${eqRatioFY25.toFixed(1)}% / 1.86x`, cls: 'neu' }
-  ];
+  Object.values(NODES).forEach(n => {
+    const btn = document.createElement('button');
+    btn.className = 'node';
+    btn.id = `node-${n.id}`;
+    btn.dataset.id = n.id;
+    if (n.stage === 1 && stage1Filter !== 'all' && n.group !== stage1Filter) {
+      btn.classList.add('hidden-node');
+    }
+    btn.innerHTML = `
+      <div class="node-left">
+        <span class="badge ${n.tone}">${n.id}</span>
+        <span class="node-title">${n.title}</span>
+      </div>
+      <span class="node-metric ${n.tone}">${n.metric()}</span>
+    `;
+    btn.addEventListener('click', () => selectNode(n.id, true));
+    btn.addEventListener('mouseenter', () => hoverNode(n.id));
+    btn.addEventListener('mouseleave', () => hoverNode(null));
 
-  document.getElementById('kpiGrid').innerHTML = kpis.map(k => `
-    <div class="kpi">
-      <div class="kpi-label">${k.label}</div>
-      <div class="kpi-val">${k.val}</div>
-      <div class="kpi-sub ${k.cls}">${k.sub}</div>
-    </div>
-  `).join('');
-}
-
-function renderCharts() {
-  const layoutBase = {
-    paper_bgcolor: 'rgba(0,0,0,0)',
-    plot_bgcolor: 'rgba(0,0,0,0)',
-    font: { family: 'Inter, sans-serif', color: '#cbd5e1', size: 12 },
-    margin: { t: 16, r: 16, b: 44, l: 56 },
-    legend: { orientation: 'h', y: -0.22, x: 0 }
-  };
-
-  // 1. Structure Chart
-  const structTraces = [
-    { name: 'Cash & ST Inv', x: ['FY25 Assets', 'Q3\'26 Assets', 'FY25 L+E', 'Q3\'26 L+E'], y: [convert(34942253), convert(114459602), 0, 0], type: 'bar', marker: { color: '#34d399' } },
-    { name: 'Receivables & Inv', x: ['FY25 Assets', 'Q3\'26 Assets', 'FY25 L+E', 'Q3\'26 L+E'], y: [convert(18199078 + 14289390), convert(59115844 + 19355772), 0, 0], type: 'bar', marker: { color: '#38bdf8' } },
-    { name: 'Net PP&E', x: ['FY25 Assets', 'Q3\'26 Assets', 'FY25 L+E', 'Q3\'26 L+E'], y: [convert(77502704), convert(97211093), 0, 0], type: 'bar', marker: { color: '#6366f1' } },
-    { name: 'LT Investments', x: ['FY25 Assets', 'Q3\'26 Assets', 'FY25 L+E', 'Q3\'26 L+E'], y: [convert(14547099), convert(83998379), 0, 0], type: 'bar', marker: { color: '#a78bfa' } },
-    { name: 'Other Assets', x: ['FY25 Assets', 'Q3\'26 Assets', 'FY25 L+E', 'Q3\'26 L+E'], y: [convert(176107659 - 34942253 - 18199078 - 14289390 - 77502704 - 14547099), convert(391800038 - 114459602 - 59115844 - 19355772 - 97211093 - 83998379), 0, 0], type: 'bar', marker: { color: '#64748b' } },
-    { name: 'Debt & Leases', x: ['FY25 Assets', 'Q3\'26 Assets', 'FY25 L+E', 'Q3\'26 L+E'], y: [0, 0, convert(24757848), convert(18127761)], type: 'bar', marker: { color: '#fb7185' } },
-    { name: 'Other Liabilities', x: ['FY25 Assets', 'Q3\'26 Assets', 'FY25 L+E', 'Q3\'26 L+E'], y: [0, 0, convert(55440908 - 24757848), convert(82712457 - 18127761)], type: 'bar', marker: { color: '#fbbf24' } },
-    { name: 'Total Equity', x: ['FY25 Assets', 'Q3\'26 Assets', 'FY25 L+E', 'Q3\'26 L+E'], y: [0, 0, convert(120666751), convert(309087581)], type: 'bar', marker: { color: '#2dd4bf' } }
-  ];
-  Plotly.newPlot('structureChart', structTraces, {
-    ...layoutBase,
-    barmode: 'stack',
-    yaxis: { title: unitLabel(), gridcolor: '#1e293b' },
-    xaxis: { gridcolor: 'rgba(0,0,0,0)' }
-  }, { responsive: true, displayModeBar: false });
-
-  // 2. Asset Mix Donut
-  const assetLabels = ['Cash & ST Investments', 'Net PP&E', 'Long-Term Investments', 'Trade Receivables', 'Inventories', 'Other Assets'];
-  const assetVals = [114459602, 97211093, 83998379, 59115844, 19355772, 391800038 - 114459602 - 97211093 - 83998379 - 59115844 - 19355772].map(convert);
-  Plotly.newPlot('assetMixChart', [{
-    type: 'pie',
-    labels: assetLabels,
-    values: assetVals,
-    hole: 0.52,
-    textinfo: 'percent',
-    hovertemplate: '<b>%{label}</b><br>%{value:,.2f} ' + unitLabel() + ' (%{percent})<extra></extra>',
-    marker: { colors: ['#34d399', '#6366f1', '#a78bfa', '#38bdf8', '#fbbf24', '#64748b'] }
-  }], {
-    ...layoutBase,
-    margin: { t: 10, r: 10, b: 50, l: 10 },
-    legend: { orientation: 'h', y: -0.15, x: 0 }
-  }, { responsive: true, displayModeBar: false });
-
-  // 3. History Chart
-  const periods = HISTORY.map(h => h.period);
-  Plotly.newPlot('historyChart', [
-    { name: 'Cash & ST Investments', x: periods, y: HISTORY.map(h => convert(h.cash)), type: 'bar', marker: { color: '#34d399' } },
-    { name: 'Total Debt & Leases', x: periods, y: HISTORY.map(h => convert(h.debt)), type: 'bar', marker: { color: '#fb7185' } },
-    { name: 'Net Cash / (Debt)', x: periods, y: HISTORY.map(h => convert(h.cash - h.debt)), type: 'scatter', mode: 'lines+markers', line: { color: '#38bdf8', width: 3 }, marker: { size: 8 } }
-  ], {
-    ...layoutBase,
-    barmode: 'group',
-    yaxis: { title: unitLabel(), gridcolor: '#1e293b', zerolinecolor: '#475569' },
-    xaxis: { gridcolor: 'rgba(0,0,0,0)' },
-    legend: { orientation: 'h', y: -0.18, x: 0 }
-  }, { responsive: true, displayModeBar: false });
-}
-
-function renderTable() {
-  const tbody = document.getElementById('bsTableBody');
-  const q = searchTerm.trim().toLowerCase();
-
-  const filtered = BS_ROWS.filter(r => {
-    if (currentCat !== 'all' && r.cat !== currentCat) return false;
-    if (q && r.type !== 'section' && !r.name.toLowerCase().includes(q)) return false;
-    return true;
+    if (n.stage === 1) c1.appendChild(btn);
+    else if (n.stage === 2) c2.appendChild(btn);
+    else c3.appendChild(btn);
   });
 
-  tbody.innerHTML = filtered.map(r => {
-    if (r.type === 'section') {
-      return `<tr class="section-row"><td colspan="6">${r.name}</td></tr>`;
-    }
-    const diff = r.q3 - r.fy25;
-    const pct = r.fy25 !== 0 ? (diff / Math.abs(r.fy25)) * 100 : null;
-    const pctAssets = (r.q3 / TOTAL_ASSETS_Q3) * 100;
-    const cls = r.type === 'total' ? 'total-row' : (r.type === 'subtotal' ? 'subtotal-row' : '');
-    const diffCls = diff > 0 ? 'pos' : (diff < 0 ? 'neg' : 'neu');
+  requestAnimationFrame(drawWires);
+}
+
+function getTransitive(id) {
+  const up = new Set(), down = new Set();
+  const qUp = [id], qDown = [id];
+  while (qUp.length) {
+    const cur = qUp.shift();
+    EDGES.forEach(([s, t]) => { if (t === cur && !up.has(s)) { up.add(s); qUp.push(s); } });
+  }
+  while (qDown.length) {
+    const cur = qDown.shift();
+    EDGES.forEach(([s, t]) => { if (s === cur && !down.has(t)) { down.add(t); qDown.push(t); } });
+  }
+  return { up, down, all: new Set([id, ...up, ...down]) };
+}
+
+function drawWires() {
+  const svg = document.getElementById('wireLayer');
+  const shell = document.getElementById('mapShell');
+  if (!svg || !shell) return;
+  const sRect = shell.getBoundingClientRect();
+  svg.setAttribute('viewBox', `0 0 ${sRect.width} ${sRect.height}`);
+  svg.innerHTML = '';
+
+  EDGES.forEach(([s, t]) => {
+    const elS = document.getElementById(`node-${s}`);
+    const elT = document.getElementById(`node-${t}`);
+    if (!elS || !elT || elS.classList.contains('hidden-node') || elT.classList.contains('hidden-node')) return;
+    const rS = elS.getBoundingClientRect();
+    const rT = elT.getBoundingClientRect();
+    const x1 = rS.right - sRect.left;
+    const y1 = rS.top + rS.height / 2 - sRect.top;
+    const x2 = rT.left - sRect.left;
+    const y2 = rT.top + rT.height / 2 - sRect.top;
+    const dx = Math.max(40, (x2 - x1) * 0.48);
+
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`);
+    path.setAttribute('class', 'wire-path');
+    path.dataset.from = s;
+    path.dataset.to = t;
+    svg.appendChild(path);
+  });
+
+  if (selectedId) applySelectionStyles();
+}
+
+function hoverNode(id) {
+  if (selectedId) return;
+  document.querySelectorAll('.wire-path').forEach(p => {
+    p.classList.toggle('hover-lit', id && (p.dataset.from === id || p.dataset.to === id));
+  });
+}
+
+function applySelectionStyles() {
+  const { all } = getTransitive(selectedId);
+  const selTone = NODES[selectedId].tone;
+
+  document.querySelectorAll('.node').forEach(el => {
+    const id = el.dataset.id;
+    el.classList.toggle('selected', id === selectedId);
+    el.classList.toggle('dimmed', !all.has(id));
+  });
+
+  document.querySelectorAll('.wire-path').forEach(p => {
+    const active = all.has(p.dataset.from) && all.has(p.dataset.to);
+    p.classList.remove('hover-lit', 'active-emp', 'active-reason', 'active-forecast', 'active-risk');
+    p.classList.toggle('dimmed', !active);
+    if (active) p.classList.add(`active-${selTone}`);
+  });
+
+  const traceArr = Array.from(all).sort((a, b) => NODES[a].stage - NODES[b].stage);
+  document.getElementById('hudTrace').textContent = `TRACE [${selectedId}] // ${traceArr.join(' → ')}`;
+  document.getElementById('hudDock').classList.add('visible');
+}
+
+function selectNode(id, pushHist = true) {
+  if (pushHist && selectedId && selectedId !== id) navHistory.push(selectedId);
+  selectedId = id;
+  applySelectionStyles();
+  openDrawer(id);
+}
+
+function clearSelection() {
+  selectedId = null;
+  navHistory = [];
+  document.querySelectorAll('.node').forEach(el => el.classList.remove('selected', 'dimmed'));
+  document.querySelectorAll('.wire-path').forEach(p => p.classList.remove('dimmed', 'hover-lit', 'active-emp', 'active-reason', 'active-forecast', 'active-risk'));
+  document.getElementById('hudDock').classList.remove('visible');
+  document.getElementById('drawer').classList.remove('open');
+  document.getElementById('drawerBackdrop').classList.remove('open');
+}
+
+function findLineNote(label) {
+  const l = label.toLowerCase();
+  const match = BS_ROWS.find(r => r.note && (l.includes(r.name.toLowerCase().slice(0, 14)) || r.name.toLowerCase().includes(l.slice(0, 14))));
+  if (match) return { ref: match.noteRef, text: match.note };
+  return { ref: 'Filing Telemetry', text: `Derived directly from SK hynix Q3 2026 Consolidated Interim Statements of Financial Position (SEC Form 6-K, filed 2026-11-16).` };
+}
+
+function openDrawer(id) {
+  const n = NODES[id];
+  const badge = document.getElementById('drawerBadge');
+  badge.className = `badge ${n.tone}`;
+  badge.textContent = n.id;
+  document.getElementById('btnBack').disabled = navHistory.length === 0;
+
+  const up = EDGES.filter(([, t]) => t === id).map(([s]) => s);
+  const down = EDGES.filter(([s]) => s === id).map(([, t]) => t);
+
+  const rowsHtml = n.rows().map(([k, v], idx) => {
+    const info = findLineNote(k);
     return `
-      <tr class="${cls}">
-        <td>${r.name}</td>
-        <td>${fmt(r.q3)}</td>
-        <td>${fmt(r.fy25)}</td>
-        <td class="${diffCls}">${fmt(diff, true)}</td>
-        <td class="${diffCls}">${pct === null ? '—' : (pct > 0 ? '+' : '') + pct.toFixed(1) + '%'}</td>
-        <td>${pctAssets.toFixed(1)}%</td>
+      <tr class="tele-row" data-ridx="${idx}">
+        <td><span class="tele-caret">&#9656;</span>${k}</td>
+        <td>${v}</td>
+      </tr>
+      <tr class="tele-note-row" id="tele-note-${idx}">
+        <td colspan="2" class="tele-note-cell">
+          <span class="tele-note-ref">${info.ref}</span><br>${info.text}
+        </td>
       </tr>
     `;
   }).join('');
+
+  const body = document.getElementById('drawerBody');
+  body.innerHTML = `
+    <div class="drawer-kicker">${n.kicker}</div>
+    <h2 class="drawer-title">${n.title}</h2>
+    <div class="drawer-metric-big" style="color:var(--accent-${n.tone === 'emp' ? 'empirical' : n.tone})">${n.metric()}</div>
+    <p class="drawer-prose">${n.prose}</p>
+    <div class="hop-label" style="margin-bottom:4px;">Click any line item to inspect footnote</div>
+    <table class="tele-table">${rowsHtml}</table>
+    <div id="drawerChart" class="drawer-chart"></div>
+    ${up.length ? `
+      <div class="hop-section">
+        <div class="hop-label">Depends On (Upstream)</div>
+        <div class="hop-chips">${up.map(u => `<button class="hop-chip" data-hop="${u}">${u} · ${NODES[u].title}</button>`).join('')}</div>
+      </div>` : ''}
+    ${down.length ? `
+      <div class="hop-section">
+        <div class="hop-label">Feeds Into (Downstream)</div>
+        <div class="hop-chips">${down.map(d => `<button class="hop-chip" data-hop="${d}">${d} · ${NODES[d].title}</button>`).join('')}</div>
+      </div>` : ''}
+    <div class="source-box">SOURCE // ${n.source}</div>
+  `;
+
+  body.querySelectorAll('.tele-row').forEach(tr => {
+    tr.addEventListener('click', () => {
+      const idx = tr.dataset.ridx;
+      const noteRow = document.getElementById(`tele-note-${idx}`);
+      const wasOpen = noteRow.classList.contains('open');
+      body.querySelectorAll('.tele-row').forEach(r => r.classList.remove('expanded'));
+      body.querySelectorAll('.tele-note-row').forEach(r => r.classList.remove('open'));
+      if (!wasOpen) {
+        tr.classList.add('expanded');
+        noteRow.classList.add('open');
+      }
+    });
+  });
+
+  body.querySelectorAll('.hop-chip').forEach(btn => {
+    btn.addEventListener('click', () => selectNode(btn.dataset.hop, true));
+  });
+
+  document.getElementById('drawer').classList.add('open');
+  document.getElementById('drawerBackdrop').classList.add('open');
+  requestAnimationFrame(() => renderDrawerChart(n.chart));
 }
 
-function renderAll() {
-  renderKPIs();
-  renderCharts();
-  renderTable();
+function renderDrawerChart(kind) {
+  const el = document.getElementById('drawerChart');
+  if (!el) return;
+  const base = {
+    paper_bgcolor: 'rgba(0,0,0,0)',
+    plot_bgcolor: 'rgba(0,0,0,0)',
+    font: { family: 'Roboto Mono, monospace', color: '#F0F0FA', size: 10 },
+    margin: { t: 14, r: 12, b: 32, l: 48 },
+    showlegend: false
+  };
+
+  if (kind === 'netcash') {
+    Plotly.newPlot(el, [
+      { x: HISTORY.map(h => h.p), y: HISTORY.map(h => conv(h.cash - h.debt)), type: 'bar', marker: { color: HISTORY.map(h => (h.cash - h.debt) >= 0 ? '#00C972' : '#FF3B4E') } }
+    ], { ...base, yaxis: { title: `Net Cash (${unitStr()})`, gridcolor: 'rgba(255,255,255,0.07)', zerolinecolor: 'rgba(255,255,255,0.25)' }, xaxis: { gridcolor: 'rgba(0,0,0,0)' } }, { responsive: true, displayModeBar: false });
+  } else if (kind === 'wc') {
+    Plotly.newPlot(el, [
+      { x: ['FY25', 'Q3\'26'], y: [conv(18199078), conv(59115844)], name: 'Receivables', type: 'bar', marker: { color: '#00C972' } },
+      { x: ['FY25', 'Q3\'26'], y: [conv(14289390), conv(19355772)], name: 'Inventories', type: 'bar', marker: { color: '#3080FF' } },
+      { x: ['FY25', 'Q3\'26'], y: [conv(7023813), conv(27571406)], name: 'Curr Tax Liab', type: 'bar', marker: { color: '#FF3B4E' } }
+    ], { ...base, barmode: 'group', showlegend: true, legend: { orientation: 'h', y: -0.25 }, yaxis: { title: unitStr(), gridcolor: 'rgba(255,255,255,0.07)' } }, { responsive: true, displayModeBar: false });
+  } else if (kind === 'mix') {
+    Plotly.newPlot(el, [{
+      type: 'pie',
+      labels: ['Cash & ST', 'Net PP&E', 'LT Inv', 'Receiv.', 'Inv.', 'Other'],
+      values: [114459602, 97211093, 83998379, 59115844, 19355772, 17659048].map(conv),
+      hole: 0.55,
+      textinfo: 'percent',
+      marker: { colors: ['#00C972', '#3080FF', '#FF640A', '#8F8F8F', '#5D5D5D', '#303030'] }
+    }], { ...base, margin: { t: 8, r: 8, b: 8, l: 8 }, showlegend: true, legend: { orientation: 'v', x: 1.02, y: 0.5, font: { size: 10 } } }, { responsive: true, displayModeBar: false });
+  } else {
+    Plotly.newPlot(el, [{
+      x: ['Retained', 'Cap Surplus', 'Other Eq', 'Total Eq'],
+      y: [281506662, 51340802, -27606348, 309087581].map(conv),
+      type: 'bar',
+      marker: { color: ['#00C972', '#3080FF', '#FF3B4E', '#F0F0FA'] }
+    }], { ...base, yaxis: { title: unitStr(), gridcolor: 'rgba(255,255,255,0.07)', zerolinecolor: 'rgba(255,255,255,0.25)' } }, { responsive: true, displayModeBar: false });
+  }
 }
+
+function renderStatement() {
+  const tbody = document.getElementById('stmtBody');
+  const q = stmtQuery.trim().toLowerCase();
+  const forceOpen = Boolean(q) || stmtCat !== 'all';
+
+  let html = '';
+  BS_ROWS.forEach((r, idx) => {
+    if (stmtCat !== 'all' && r.cat !== stmtCat) return;
+    if (q && r.type !== 'sec' && r.type !== 'tot' && !r.name.toLowerCase().includes(q)) return;
+
+    if (r.type === 'sec') {
+      const isOpen = forceOpen || openSections.has(r.cat);
+      const diff = r.q3 - r.fy25;
+      const pct = (diff / Math.abs(r.fy25)) * 100;
+      const share = (r.q3 / 391800038) * 100;
+      const dc = diff > 0 ? 'pos' : (diff < 0 ? 'neg' : 'neu');
+      html += `<tr class="sec" data-toggle-sec="${r.cat}">
+        <td><span class="tele-caret" style="transform:${isOpen ? 'rotate(90deg)' : 'none'};color:var(--ink-80);">&#9656;</span>${r.name} <span style="font-weight:400;color:var(--ink-44);font-size:10px;margin-left:6px;">(${isOpen ? 'collapse' : 'click to expand'})</span></td>
+        <td>${fmt(r.q3)}</td>
+        <td>${fmt(r.fy25)}</td>
+        <td class="${dc}">${fmt(diff, true)}</td>
+        <td class="${dc}">${(pct > 0 ? '+' : '') + pct.toFixed(1)}%</td>
+        <td>${share.toFixed(1)}%</td>
+      </tr>`;
+      return;
+    }
+
+    const isVisible = r.type === 'tot' || r.cat === 'all' || forceOpen || openSections.has(r.cat);
+    const diff = r.q3 - r.fy25;
+    const pct = r.fy25 !== 0 ? (diff / Math.abs(r.fy25)) * 100 : null;
+    const share = (r.q3 / 391800038) * 100;
+    const dc = diff > 0 ? 'pos' : (diff < 0 ? 'neg' : 'neu');
+    const hasNote = Boolean(r.note);
+    const noteOpen = openStmtNoteIdx === idx && isVisible;
+    const rowCls = [
+      r.type || '',
+      hasNote ? 'item-row' : '',
+      !isVisible ? 'item-hidden' : ''
+    ].filter(Boolean).join(' ');
+
+    html += `<tr class="${rowCls}" ${hasNote ? `data-note-idx="${idx}"` : ''}>
+      <td style="${hasNote ? 'padding-left:22px;' : ''}">${hasNote ? `<span class="tele-caret" style="transform:${noteOpen ? 'rotate(90deg)' : 'none'};">${'&#9656;'}</span>` : ''}${r.name}</td>
+      <td>${fmt(r.q3)}</td>
+      <td>${fmt(r.fy25)}</td>
+      <td class="${dc}">${fmt(diff, true)}</td>
+      <td class="${dc}">${pct === null ? '—' : (pct > 0 ? '+' : '') + pct.toFixed(1) + '%'}</td>
+      <td>${share.toFixed(1)}%</td>
+    </tr>`;
+
+    if (hasNote) {
+      html += `<tr class="stmt-note-row ${noteOpen ? 'open' : ''}">
+        <td colspan="6">
+          <span class="tele-note-ref">${r.noteRef} // LINE-ITEM NOTE</span><br>${r.note}
+        </td>
+      </tr>`;
+    }
+  });
+
+  tbody.innerHTML = html;
+
+  tbody.querySelectorAll('tr[data-toggle-sec]').forEach(tr => {
+    tr.addEventListener('click', () => {
+      const cat = tr.dataset.toggleSec;
+      if (openSections.has(cat)) openSections.delete(cat);
+      else openSections.add(cat);
+      renderStatement();
+    });
+  });
+
+  tbody.querySelectorAll('tr[data-note-idx]').forEach(tr => {
+    tr.addEventListener('click', () => {
+      const idx = Number(tr.dataset.noteIdx);
+      openStmtNoteIdx = (openStmtNoteIdx === idx) ? null : idx;
+      renderStatement();
+    });
+  });
+}
+
+function renderLabCharts() {
+  const base = {
+    paper_bgcolor: 'rgba(0,0,0,0)',
+    plot_bgcolor: 'rgba(0,0,0,0)',
+    font: { family: 'Roboto Mono, monospace', color: '#F0F0FA', size: 11 },
+    margin: { t: 16, r: 16, b: 44, l: 56 },
+    legend: { orientation: 'h', y: -0.22 }
+  };
+
+  Plotly.newPlot('labHistoryChart', [
+    { name: 'Cash & ST Inv', x: HISTORY.map(h => h.p), y: HISTORY.map(h => conv(h.cash)), type: 'bar', marker: { color: '#00C972' } },
+    { name: 'Debt & Leases', x: HISTORY.map(h => h.p), y: HISTORY.map(h => conv(h.debt)), type: 'bar', marker: { color: '#FF3B4E' } },
+    { name: 'Net Cash / (Debt)', x: HISTORY.map(h => h.p), y: HISTORY.map(h => conv(h.cash - h.debt)), type: 'scatter', mode: 'lines+markers', line: { color: '#3080FF', width: 2.5 }, marker: { size: 7 } }
+  ], { ...base, barmode: 'group', yaxis: { title: unitStr(), gridcolor: 'rgba(255,255,255,0.07)', zerolinecolor: 'rgba(255,255,255,0.25)' } }, { responsive: true, displayModeBar: false });
+
+  Plotly.newPlot('labStructChart', [
+    { name: 'Cash & ST', x: ['FY25 A', 'Q3\'26 A', 'FY25 L+E', 'Q3\'26 L+E'], y: [conv(34942253), conv(114459602), 0, 0], type: 'bar', marker: { color: '#00C972' } },
+    { name: 'PP&E', x: ['FY25 A', 'Q3\'26 A', 'FY25 L+E', 'Q3\'26 L+E'], y: [conv(77502704), conv(97211093), 0, 0], type: 'bar', marker: { color: '#3080FF' } },
+    { name: 'LT Inv', x: ['FY25 A', 'Q3\'26 A', 'FY25 L+E', 'Q3\'26 L+E'], y: [conv(14547099), conv(83998379), 0, 0], type: 'bar', marker: { color: '#FF640A' } },
+    { name: 'Other A', x: ['FY25 A', 'Q3\'26 A', 'FY25 L+E', 'Q3\'26 L+E'], y: [conv(49115603), conv(96130964), 0, 0], type: 'bar', marker: { color: '#5D5D5D' } },
+    { name: 'Debt', x: ['FY25 A', 'Q3\'26 A', 'FY25 L+E', 'Q3\'26 L+E'], y: [0, 0, conv(24757848), conv(18127761)], type: 'bar', marker: { color: '#FF3B4E' } },
+    { name: 'Other L', x: ['FY25 A', 'Q3\'26 A', 'FY25 L+E', 'Q3\'26 L+E'], y: [0, 0, conv(30683060), conv(64584696)], type: 'bar', marker: { color: '#8F8F8F' } },
+    { name: 'Equity', x: ['FY25 A', 'Q3\'26 A', 'FY25 L+E', 'Q3\'26 L+E'], y: [0, 0, conv(120666751), conv(309087581)], type: 'bar', marker: { color: '#F0F0FA' } }
+  ], { ...base, barmode: 'stack', yaxis: { title: unitStr(), gridcolor: 'rgba(255,255,255,0.07)' } }, { responsive: true, displayModeBar: false });
+
+  Plotly.newPlot('labMixChart', [{
+    type: 'pie',
+    labels: ['Cash & ST Inv', 'Net PP&E', 'LT Investments', 'Trade Receivables', 'Inventories', 'Other Assets'],
+    values: [114459602, 97211093, 83998379, 59115844, 19355772, 17659048].map(conv),
+    hole: 0.55,
+    textinfo: 'percent',
+    marker: { colors: ['#00C972', '#3080FF', '#FF640A', '#AFAFAF', '#5D5D5D', '#303030'] }
+  }], { ...base, margin: { t: 10, r: 10, b: 48, l: 10 } }, { responsive: true, displayModeBar: false });
+}
+
+function refreshAll() {
+  renderHeroTelemetry();
+  renderNodes();
+  renderStatement();
+  if (document.getElementById('view-trajectory').classList.contains('active')) renderLabCharts();
+  if (selectedId) openDrawer(selectedId);
+}
+
+// Event wiring
+document.querySelectorAll('.nav-tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.getElementById(`view-${btn.dataset.view}`).classList.add('active');
+    if (btn.dataset.view === 'map') requestAnimationFrame(drawWires);
+    if (btn.dataset.view === 'trajectory') requestAnimationFrame(renderLabCharts);
+  });
+});
 
 document.querySelectorAll('.unit-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.unit-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     currentUnit = btn.dataset.unit;
-    renderAll();
+    refreshAll();
   });
 });
 
-document.querySelectorAll('.tab-btn').forEach(btn => {
+document.querySelectorAll('#stage1Filters .filter-btn').forEach(btn => {
   btn.addEventListener('click', () => {
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('#stage1Filters .filter-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
-    currentCat = btn.dataset.cat;
-    renderTable();
+    stage1Filter = btn.dataset.filter;
+    renderNodes();
   });
 });
 
-document.getElementById('searchInput').addEventListener('input', e => {
-  searchTerm = e.target.value;
-  renderTable();
+document.querySelectorAll('#stmtFilters .filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#stmtFilters .filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    stmtCat = btn.dataset.cat;
+    renderStatement();
+  });
 });
 
-renderAll();
+document.getElementById('stmtSearch').addEventListener('input', e => {
+  stmtQuery = e.target.value;
+  renderStatement();
+});
+
+document.getElementById('hudClear').addEventListener('click', clearSelection);
+document.getElementById('btnClose').addEventListener('click', clearSelection);
+document.getElementById('drawerBackdrop').addEventListener('click', clearSelection);
+document.getElementById('btnBack').addEventListener('click', () => {
+  if (navHistory.length) selectNode(navHistory.pop(), false);
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') clearSelection();
+});
+
+new ResizeObserver(() => requestAnimationFrame(drawWires)).observe(document.getElementById('mapShell'));
+
+refreshAll();
 </script>
 </body>
 </html>
