@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SK hynix — Form 424B4 Risk Factors Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --void: #000000;
+    --bg-base: #0A0A0A;
+    --bg-l1: #111111;
+    --bg-l2: #171717;
+    --bg-l3: #202020;
+    --bg-l4: #2A2A2A;
+    --ink-100: #FFFFFF;
+    --ink-90: #F0F0FA;
+    --ink-68: rgba(240, 240, 250, 0.68);
+    --ink-50: rgba(240, 240, 250, 0.50);
+    --ink-36: rgba(240, 240, 250, 0.36);
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --border-default: rgba(255, 255, 255, 0.14);
+    --border-strong: rgba(255, 255, 255, 0.28);
+    --accent-critical: #FF3B4E;
+    --accent-elevated: #FF640A;
+    --accent-structural: #3080FF;
+    --accent-ok: #00C972;
+    --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-std: cubic-bezier(0.2, 0, 0, 1);
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background: var(--void);
+    color: var(--ink-90);
+    font-family: var(--font-sans);
+    font-feature-settings: "liga" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Subtle OpenAI/SpaceX dot-grid backdrop */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+    background-size: 28px 28px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Header */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    height: 64px;
+    background: rgba(10, 10, 10, 0.78);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .header-inner {
+    max-width: 1440px;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .brand-mark {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    border: 1px solid var(--border-strong);
+    display: grid;
+    place-items: center;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-100);
+    background: var(--bg-l2);
+    flex-shrink: 0;
+  }
+
+  .brand-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink-100);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
+  .brand-sub {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-50);
+    border-left: 1px solid var(--border-default);
+    padding-left: 12px;
+    white-space: nowrap;
+  }
+
+  .header-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .view-switch {
+    display: inline-flex;
+    background: var(--bg-l1);
+    border: 1px solid var(--border-subtle);
+    border-radius: 999px;
+    padding: 3px;
+  }
+
+  .view-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--ink-50);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.18s var(--ease-std);
+  }
+
+  .view-btn.active {
+    background: var(--ink-100);
+    color: var(--void);
+  }
+
+  .search-wrap {
+    position: relative;
+    width: 240px;
+  }
+
+  .search-input {
+    width: 100%;
+    height: 36px;
+    background: var(--bg-l1);
+    border: 1px solid var(--border-default);
+    border-radius: 999px;
+    padding: 0 38px 0 14px;
+    color: var(--ink-100);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.18s var(--ease-std), background 0.18s var(--ease-std);
+  }
+
+  .search-input::placeholder { color: var(--ink-36); }
+  .search-input:focus { border-color: var(--border-strong); background: var(--bg-l2); }
+
+  .search-kbd {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--ink-50);
+    border: 1px solid var(--border-subtle);
+    border-radius: 4px;
+    padding: 1px 5px;
+    pointer-events: none;
+  }
+
+  .sec-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border-default);
+    color: var(--ink-90);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.18s var(--ease-std);
+    white-space: nowrap;
+  }
+
+  .sec-pill:hover {
+    background: var(--ink-100);
+    color: var(--void);
+    border-color: var(--ink-100);
+  }
+
+  /* Main container */
+  main {
+    position: relative;
+    z-index: 1;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 40px 24px 96px;
+  }
+
+  /* Hero */
+  .hero {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 32px;
+    align-items: end;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border-subtle);
+    margin-bottom: 28px;
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-50);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .eyebrow-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent-critical);
+  }
+
+  h1 {
+    font-size: clamp(2rem, 3.6vw, 3.25rem);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    color: var(--ink-100);
+    text-wrap: balance;
+  }
+
+  h1 .muted {
+    color: var(--ink-50);
+    font-weight: 400;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+
+  .stat-box {
+    background: var(--bg-l1);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 14px 14px 12px;
+  }
+
+  .stat-val {
+    font-family: var(--font-mono);
+    font-size: 22px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-100);
+    line-height: 1.1;
+    margin-bottom: 4px;
+  }
+
+  .stat-lbl {
+    font-size: 11px;
+    color: var(--ink-50);
+    line-height: 1.3;
+  }
+
+  /* Filter bar */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .filter-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-36);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-right: 4px;
+  }
+
+  .pill {
+    appearance: none;
+    background: transparent;
+    border: 1px solid var(--border-subtle);
+    color: var(--ink-68);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.16s var(--ease-std);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .pill:hover {
+    border-color: var(--border-strong);
+    color: var(--ink-100);
+  }
+
+  .pill.active {
+    background: var(--ink-100);
+    color: var(--void);
+    border-color: var(--ink-100);
+  }
+
+  .sev-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .sev-critical { background: var(--accent-critical); }
+  .sev-elevated { background: var(--accent-elevated); }
+  .sev-structural { background: var(--accent-structural); }
+
+  .count-meta {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-50);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Overview Grid */
+  .section-block {
+    margin-bottom: 36px;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .section-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink-100);
+    letter-spacing: -0.01em;
+  }
+
+  .section-count {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-50);
+  }
+
+  .risk-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 12px;
+  }
+
+  .risk-card {
+    background: var(--bg-l1);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 16px 18px;
+    cursor: pointer;
+    transition: transform 0.18s var(--ease-std), border-color 0.18s var(--ease-std), background 0.18s var(--ease-std);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: left;
+    outline: none;
+  }
+
+  .risk-card:hover, .risk-card:focus-visible {
+    background: var(--bg-l2);
+    border-color: var(--border-strong);
+    transform: translateY(-2px);
+  }
+
+  .risk-card.selected {
+    background: var(--bg-l3);
+    border-color: var(--ink-100);
+  }
+
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .card-id-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ink-50);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .card-page {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-36);
+  }
+
+  .card-title {
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    color: var(--ink-100);
+  }
+
+  .card-bottom {
+    margin-top: auto;
+    padding-top: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .metric-badge {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-90);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-subtle);
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-variant-numeric: tabular-nums;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .channel-dots {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+
+  .chan-mini {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--ink-50);
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  /* Spatial Impact Map View */
+  #mapView {
+    display: none;
+    position: relative;
+  }
+  #mapView.active { display: block; }
+  #gridView.hidden { display: none; }
+
+  .map-intro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+    font-size: 13px;
+    color: var(--ink-68);
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .map-stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: 240px 1fr 240px;
+    gap: 56px;
+    align-items: start;
+    padding: 24px;
+    background: rgba(17, 17, 17, 0.72);
+    border: 1px solid var(--border-subtle);
+    border-radius: 20px;
+    min-height: 620px;
+  }
+
+  #mapSvg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .map-col {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .map-col-title {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-50);
+    margin-bottom: 6px;
+  }
+
+  .map-mid-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .map-node {
+    background: var(--bg-l2);
+    border: 1px solid var(--border-default);
+    border-radius: 12px;
+    padding: 12px 14px;
+    cursor: pointer;
+    transition: opacity 0.18s var(--ease-std), border-color 0.18s var(--ease-std), background 0.18s var(--ease-std);
+    text-align: left;
+  }
+
+  .map-node:hover {
+    border-color: var(--border-strong);
+    background: var(--bg-l3);
+  }
+
+  .map-node.dimmed { opacity: 0.18; }
+  .map-node.highlighted {
+    border-color: var(--ink-100);
+    background: var(--bg-l3);
+    opacity: 1;
+  }
+
+  .map-node-id {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--ink-50);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 4px;
+  }
+
+  .map-node-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-100);
+    line-height: 1.25;
+  }
+
+  .map-node-sub {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--ink-50);
+    margin-top: 5px;
+  }
+
+  /* Inspector Drawer */
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.52);
+    backdrop-filter: blur(4px);
+    z-index: 60;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s var(--ease-std);
+  }
+  .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+
+  .drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: min(560px, 100vw);
+    height: 100dvh;
+    background: var(--bg-l1);
+    border-left: 1px solid var(--border-default);
+    z-index: 70;
+    transform: translateX(100%);
+    transition: transform 0.38s var(--ease-spring);
+    display: flex;
+    flex-direction: column;
+  }
+  .drawer.open { transform: translateX(0); }
+
+  .drawer-head {
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  .drawer-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .icon-btn {
+    appearance: none;
+    height: 32px;
+    padding: 0 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border-default);
+    background: var(--bg-l2);
+    color: var(--ink-90);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.16s var(--ease-std);
+  }
+  .icon-btn:hover:not(:disabled) { background: var(--ink-100); color: var(--void); border-color: var(--ink-100); }
+  .icon-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+  .drawer-body {
+    padding: 24px;
+    overflow-y: auto;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .drawer-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .tag-pill {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border-default);
+    color: var(--ink-90);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .drawer-title {
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    color: var(--ink-100);
+  }
+
+  .official-quote {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--ink-68);
+    padding: 12px 14px;
+    background: var(--bg-l2);
+    border-left: 2px solid var(--border-strong);
+    border-radius: 0 10px 10px 0;
+  }
+
+  .drawer-section-lbl {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-50);
+    margin-bottom: 8px;
+  }
+
+  .drawer-summary {
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--ink-90);
+  }
+
+  .facts-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .facts-list li {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink-68);
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .facts-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--ink-50);
+  }
+
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .hop-chip {
+    appearance: none;
+    background: var(--bg-l2);
+    border: 1px solid var(--border-default);
+    color: var(--ink-90);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.16s var(--ease-std);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .hop-chip:hover { background: var(--ink-100); color: var(--void); border-color: var(--ink-100); }
+  .hop-chip code { font-family: var(--font-mono); font-size: 11px; opacity: 0.7; }
+
+  details.excerpt-box {
+    background: var(--bg-base);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  details.excerpt-box summary {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-68);
+    cursor: pointer;
+    user-select: none;
+  }
+  details.excerpt-box p {
+    margin-top: 10px;
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--ink-50);
+  }
+
+  .drawer-foot {
+    padding: 16px 24px;
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-shrink: 0;
+    background: var(--bg-base);
+  }
+
+  .source-link {
+    color: var(--ink-100);
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .source-link:hover { text-decoration: underline; }
+
+  /* Floating Telemetry Dock (for Map Trace) */
+  .trace-dock {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(90px);
+    background: rgba(34, 34, 34, 0.82);
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), inset 0 0.5px 0 rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    padding: 8px 14px 8px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    z-index: 50;
+    transition: transform 0.28s var(--ease-spring);
+  }
+  .trace-dock.visible { transform: translateX(-50%) translateY(0); }
+  .trace-text {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-90);
+    white-space: nowrap;
+  }
+
+  footer {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 24px;
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-36);
+    position: relative;
+    z-index: 1;
+  }
+
+  footer a { color: var(--ink-68); text-decoration: none; }
+  footer a:hover { color: var(--ink-100); }
+
+  .empty-state {
+    padding: 56px 24px;
+    text-align: center;
+    border: 1px dashed var(--border-default);
+    border-radius: 16px;
+    color: var(--ink-50);
+    font-size: 14px;
+  }
+
+  @media (max-width: 1024px) {
+    .hero { grid-template-columns: 1fr; gap: 20px; }
+    .map-stage { grid-template-columns: 1fr; gap: 24px; }
+    #mapSvg { display: none; }
+    .brand-sub { display: none; }
+  }
+
+  @media (max-width: 680px) {
+    .header-inner { padding: 0 14px; }
+    .search-wrap { display: none; }
+    .sec-pill { display: none; }
+    main { padding: 24px 14px 72px; }
+    .hero-stats { grid-template-columns: repeat(2, 1fr); }
+    .map-mid-grid { grid-template-columns: 1fr; }
+    .drawer {
+      top: auto;
+      bottom: 0;
+      width: 100vw;
+      height: 86dvh;
+      border-left: none;
+      border-top: 1px solid var(--border-default);
+      border-radius: 20px 20px 0 0;
+      transform: translateY(100%);
+    }
+    .drawer.open { transform: translateY(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-mark">SK</div>
+      <div class="brand-title">SK hynix Risk Factors</div>
+      <div class="brand-sub">Form 424B4 · Jul 10, 2026 · pp. 18–49</div>
+    </div>
+    <div class="header-controls">
+      <div class="view-switch" role="tablist" aria-label="View Mode">
+        <button class="view-btn active" id="btnGrid" role="tab" aria-selected="true">Index (54)</button>
+        <button class="view-btn" id="btnMap" role="tab" aria-selected="false">Impact Map</button>
+      </div>
+      <div class="search-wrap">
+        <input type="text" id="searchInput" class="search-input" placeholder="Filter risks, metrics..." aria-label="Search risk factors">
+        <span class="search-kbd">/</span>
+      </div>
+      <a class="sec-pill" href="https://www.sec.gov/Archives/edgar/data/2120882/000119312526299963/d32785d424b4.htm" target="_blank" rel="noopener">SEC 424B4 ↗</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div>
+      <div class="eyebrow"><span class="eyebrow-dot"></span> PRIMARY FILING INTELLIGENCE · NASDAQ: SKHY / KRX: 000660</div>
+      <h1>Every disclosed risk, <span class="muted">mapped to revenue, margins, and cash flow.</span></h1>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-box">
+        <div class="stat-val">54</div>
+        <div class="stat-lbl">Total SEC Risk Factors</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">28</div>
+        <div class="stat-lbl">Business &amp; Industry</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">3</div>
+        <div class="stat-lbl">Korea Macro &amp; Geopolitics</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">23</div>
+        <div class="stat-lbl">ADSs &amp; Offering</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="filter-bar" aria-label="Filters">
+    <div class="filter-group" id="catFilters">
+      <span class="filter-label">Section</span>
+      <button class="pill active" data-cat="all">All 54</button>
+      <button class="pill" data-cat="business">Business &amp; Industry (28)</button>
+      <button class="pill" data-cat="korea">Korea (3)</button>
+      <button class="pill" data-cat="ads">ADSs &amp; Offering (23)</button>
+    </div>
+
+    <div class="filter-group" id="chanFilters">
+      <span class="filter-label">Channel</span>
+      <button class="pill active" data-chan="all">All</button>
+      <button class="pill" data-chan="Revenue">Revenue</button>
+      <button class="pill" data-chan="Margins">Margins</button>
+      <button class="pill" data-chan="Cash Flow">Cash Flow</button>
+      <button class="pill" data-chan="Governance & Equity">Equity</button>
+    </div>
+
+    <div class="filter-group" id="sevFilters">
+      <span class="filter-label">Tier</span>
+      <button class="pill active" data-sev="all">All</button>
+      <button class="pill" data-sev="critical"><span class="sev-dot sev-critical"></span>Critical</button>
+      <button class="pill" data-sev="elevated"><span class="sev-dot sev-elevated"></span>Elevated</button>
+      <button class="pill" data-sev="structural"><span class="sev-dot sev-structural"></span>Structural</button>
+    </div>
+
+    <div class="count-meta" id="resultCount">Showing 54 of 54</div>
+  </section>
+
+  <!-- View 1: Progressive-Disclosure Index Grid -->
+  <section id="gridView"></section>
+
+  <!-- View 2: Spatial Causal Impact Map -->
+  <section id="mapView">
+    <div class="map-intro">
+      <span>Click any <strong>Category</strong>, <strong>Critical Risk</strong>, or <strong>Financial Channel</strong> to trace dependencies. Click a risk node again to inspect full filing details.</span>
+      <span class="count-meta" id="mapHint">Showing 14 highest-impact risks · All 54 available in Index</span>
+    </div>
+    <div class="map-stage" id="mapStage">
+      <svg id="mapSvg" aria-hidden="true"></svg>
+      <div class="map-col" id="colLeft">
+        <div class="map-col-title">01 · Risk Domains</div>
+      </div>
+      <div class="map-col" id="colMid">
+        <div class="map-col-title">02 · Key Disclosed Risks</div>
+        <div class="map-mid-grid" id="mapMidGrid"></div>
+      </div>
+      <div class="map-col" id="colRight">
+        <div class="map-col-title">03 · Financial Channels</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Floating Trace Dock -->
+<div class="trace-dock" id="traceDock">
+  <span class="trace-text" id="traceText">Trace active</span>
+  <button class="icon-btn" id="clearTraceBtn">Clear (Esc)</button>
+</div>
+
+<!-- Drill-Down Inspector Drawer -->
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+  <div class="drawer-head">
+    <div class="drawer-nav">
+      <button class="icon-btn" id="btnBack" disabled>← Back</button>
+      <button class="icon-btn" id="btnPrev" title="Previous risk (Left arrow)">↑ Prev</button>
+      <button class="icon-btn" id="btnNext" title="Next risk (Right arrow)">↓ Next</button>
+    </div>
+    <button class="icon-btn" id="btnClose">Close (Esc)</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot">
+    <span class="count-meta" id="drawerFooterPage">Form 424B4 · p. 18</span>
+    <a class="source-link" href="https://www.sec.gov/Archives/edgar/data/2120882/000119312526299963/d32785d424b4.htm" target="_blank" rel="noopener">Open Official SEC Filing ↗</a>
+  </div>
+</aside>
+
+<footer>
+  <span>Source: SK hynix Inc. Form 424B4 Prospectus (SEC Reg. No. 333-296987), filed July 10, 2026, printed pages 18–49.</span>
+  <span>Click any card to inspect verified facts &amp; verbatim filing headings · <a href="https://www.sec.gov/Archives/edgar/data/2120882/000119312526299963/d32785d424b4.htm" target="_blank" rel="noopener">SEC EDGAR ↗</a></span>
+</footer>
+
+<script>
+const RISKS = [{"id": "RF-01", "num": 1, "page": 18, "catKey": "business", "catLabel": "Business & Industry", "short": "Memory Cyclicality & Oversupply", "officialTitle": "The memory semiconductor industry is subject to cyclical fluctuations, including recurring periods of oversupply, which may result in volatility in our operating results, which in turn may adversely affect our financial position and cash flows.", "metric": "77.3% DRAM · 22.0% NAND", "severity": "critical", "channels": ["Revenue", "Margins", "Cash Flow"], "summary": "Nearly all revenue comes from DRAM (77.3% in 1Q26; 77.1% in FY25) and NAND (22.0% in 1Q26; 21.3% in FY25). Industry-wide wafer additions and bit-per-wafer scaling repeatedly overshoot end-market demand, swinging ASPs, margins, and operating cash flow sharply.", "facts": ["DRAM accounted for 77.3% of total sales in 1Q26 (77.1% in 2025); NAND accounted for 22.0% in 1Q26 (21.3% in 2025).", "Supply additions from new fabs, node shrinks, and advanced stacking can outpace PC, smartphone, and server demand.", "Downturns compress selling prices rapidly while fixed depreciation stays high, stressing cash flows."], "related": ["RF-02", "RF-03", "RF-09"], "excerpt": "Our DRAM products accounted for 77.3% of our total sales in the first quarter of 2026 and 77.1% in 2025 and our NAND flash memory products accounted for 22.0% of our total sales in the first quarter of 2026 and 21.3% in 2025. Accordingly, our business is affected by market conditions in the highly cyclical memory semiconductor industry. The industry’s cyclical demand cycles are due, in large part, to fluctuations in demand for the end products that use memory semiconductors. The largest end product industries that use memory semiconductors are the information and technology industry and the consumer electronics industry, which are sensitive to general macroeconomic conditions impacting the global economy. Uncertainties in the global economy have increased in recent years, with global financial and capital markets experiencing substantial volatility. A prolonged period of high interest...", "wordCount": 712}, {"id": "RF-02", "num": 2, "page": 19, "catKey": "business", "catLabel": "Business & Industry", "short": "Intense Oligopoly & China Rivalry", "officialTitle": "The memory semiconductor industry is highly competitive and our failure to successfully compete would adversely affect our business.", "metric": "Samsung · Micron · CXMT", "severity": "critical", "channels": ["Revenue", "Margins"], "summary": "SK hynix competes head-to-head against Samsung Electronics, Micron Technology, and emerging Chinese memory makers such as CXMT in a market defined by secular price erosion and short product cycles. State-backed subsidies and customer in-house memory initiatives could further erode pricing power.", "facts": ["Primary DRAM competitors cited: Samsung Electronics, Micron Technology, and ChangXin Memory Technologies (CXMT).", "Storage-solution firms and large customers developing in-house memory solutions add competitive pressure.", "Government industrial policies in major economies are subsidizing rival semiconductor capacity."], "related": ["RF-01", "RF-06", "RF-10"], "excerpt": "We operate in an intensely competitive market, which has been characterized by the erosion of selling prices, frequent product enhancements from changes in technology and relatively short product life cycles. During the past decade, the memory semiconductor industry has experienced consolidation as well as the formation of strategic alliances. Our major competitors in the DRAM market include Samsung Electronics Co., Ltd. (“Samsung Electronics”), Micron Technology, Inc. (“Micron Technology”) and ChangXin Memory Technologies (“CXMT”). Our major competitors in the NAND flash memory market include Samsung Electronics, KIOXIA Holdings Corporation (“Kioxia” and formerly Toshiba Memory Corporation), Micron Technology and Sandisk Corporation (“Sandisk”). The competitiveness of our principal product lines are based on the following factors: pricing; manufacturing costs, yields and product...", "wordCount": 485}, {"id": "RF-03", "num": 3, "page": 20, "catKey": "business", "catLabel": "Business & Industry", "short": "Capacity Expansion & Capex Execution", "officialTitle": "Our future long-term growth depends to a significant extent on our ability to increase production capacity.", "metric": "M15X · Yongin · Indiana", "severity": "critical", "channels": ["Revenue", "Cash Flow"], "summary": "Long-term bit growth requires massive multi-year fab investments—including M15X in Cheongju (wafer input started 1Q26) and the Yongin semiconductor cluster (construction started Feb 2025). Cost overruns, delays, or mistimed ramps against a cycle downturn would depress returns on invested capital.", "facts": ["M15X cleanroom in Cheongju opened Oct 2025; wafer input began in 1Q26 for next-gen DRAM/HBM.", "Construction of the first fab at the Yongin integrated industrial complex began in Feb 2025.", "Execution depends on securing customer orders, financing, utilities, and equipment on budget and schedule."], "related": ["RF-01", "RF-04", "RF-08"], "excerpt": "Our future long-term growth will be dependent on our ability to continue to expand our production capacity and total output beyond current levels. As part of our efforts to reduce unit manufacturing costs, improve manufacturing yields and enhance our profitability, we periodically phase out the operations of our older fabs or upgrade them to new fabs that implement more advanced processing technologies. In addition to regular maintenance and enhancement of existing fabs, in October 2025, we opened the cleanroom of a new extension fab called “M15X” in Cheongju, which we plan to utilize to further increase our production capacity of next-generation DRAMs such as HBM. We began wafer input at the M15X in the first quarter of 2026 and expect to gradually ramp up our production volume. As part of our efforts to ensure our long-term competitiveness, we have also announced initiatives to...", "wordCount": 549}, {"id": "RF-04", "num": 4, "page": 21, "catKey": "business", "catLabel": "Business & Industry", "short": "Supply Chain, Utilities & BIS Controls", "officialTitle": "Our revenue and profitability may decline if we are unable to obtain adequate supplies of raw materials, purified water, electricity and equipment in a timely manner and at reasonable prices.", "metric": "KR · JP · US Sourcing", "severity": "critical", "channels": ["Revenue", "Margins"], "summary": "Advanced HBM manufacturing requires more wafer input, specialized packaging materials, purified water, electricity, and leading-edge equipment sourced across Korea, Japan, and the U.S. U.S. BIS export controls restricting advanced chip equipment to China directly constrain SK hynix's China fabs.", "facts": ["HBM is materially more complex and wafer/material-intensive than conventional DRAM.", "Key wafers, chemicals, and tools are sourced from Korea, Japan, and the United States.", "Oct 2022 U.S. BIS export controls and subsequent updates restrict semiconductor equipment transfers into China."], "related": ["RF-03", "RF-10", "RF-11"], "excerpt": "We require timely and adequate supplies of raw materials, purified water, electricity and equipment in order to manufacture our products. We source most of our raw materials, including wafers, from suppliers in Korea, Japan and the United States. We are not dependent on any one supplier for a substantial portion of our raw material requirements for fabrication and packaging, and we believe that we generally have access to alternative sources of supply for our principal raw materials. However, from time to time, we and other semiconductor manufacturers have experienced shortages and increases in lead times for the delivery of raw materials, which in turn have resulted in interruptions in production and delivery of products from time to time. In particular, the manufacture of advanced memory products such as HBM is more complex and resource-intensive than traditional DRAM products and...", "wordCount": 833}, {"id": "RF-05", "num": 5, "page": 22, "catKey": "business", "catLabel": "Business & Industry", "short": "Manufacturing Yield & Fab Disruptions", "officialTitle": "The complexity of memory semiconductor production makes us highly susceptible to potential manufacturing issues.", "metric": "Yield Sensitivity", "severity": "elevated", "channels": ["Margins", "Cash Flow"], "summary": "Memory fabrication and advanced packaging demand ultra-clean tolerances; tiny impurities, mask defects, or new packaging materials can ruin entire wafer lots. Fires, floods, or power interruptions at a fab can immediately halt output and inflate unit costs.", "facts": ["Minor raw-material impurities or lithography/mask defects can cause high wafer rejection rates.", "New packaging materials in assembly and test introduce ramp-up yield risks.", "Physical disruptions (fire, flood, power loss) can cause prolonged fab downtime."], "related": ["RF-04", "RF-06", "RF-18"], "excerpt": "Manufacturing memory semiconductors is a highly complex and precise process, requiring production in a tightly controlled, clean environment. Even very small impurities in raw materials, flaws in the wafer fabrication process, defects in the masks used to print circuits on a wafer or other factors can cause a substantial percentage of wafers to be rejected or numerous chips on each wafer to be nonfunctional. We may experience problems in achieving an acceptable yield rate in the manufacture of chips and memory module products, and the likelihood of facing such difficulties is higher in connection with the transition to new manufacturing methods. From time to time, we have experienced minor disruptions in our manufacturing process as a result of temporary power outages. We may also experience manufacturing problems in our assembly and test operations as a result of the introduction of...", "wordCount": 243}, {"id": "RF-06", "num": 6, "page": 23, "catKey": "business", "catLabel": "Business & Industry", "short": "Process Technology & Node Migration", "officialTitle": "Our long-term profitability depends on our ability to respond to rapid technological changes in the manufacturing process in a timely and cost-effective manner.", "metric": "Secular ASP Decline", "severity": "critical", "channels": ["Margins", "Cash Flow"], "summary": "Memory ASPs decline structurally over time, so sustaining margins requires relentless cost-per-bit reduction through EUV/node shrinks, HBM TSV stacking, and multi-layer 3D NAND transitions. Falling behind rivals by even one generation erodes both market share and unit economics.", "facts": ["Temporary launch-price premiums fade quickly without continuous process-cost reductions.", "Next-gen HBM relies on complex through-silicon via (TSV) and base logic die integration.", "NAND competitiveness depends on vertical multi-layer stacking transitions."], "related": ["RF-02", "RF-05", "RF-07"], "excerpt": "The average selling prices of memory semiconductors have declined in general and are expected to continually decline with time irrespective of industry-wide cyclical fluctuations and seasonality, as a result of, among other factors, technological advancements and cost reductions in the memory semiconductor manufacturing process. We may be able to take advantage of temporary higher selling prices typically associated with the launch of new products or the emergence of external factors that increase demand, but such prices will likely decline over time, and in certain cases, very rapidly. If the average per-bit selling price for DRAM and NAND flash memory products that we produce decreases faster than the pace at which we are able to reduce our per-bit manufacturing costs, our gross margins would decrease. Accordingly, our ability to respond to rapid technological changes in the...", "wordCount": 398}, {"id": "RF-07", "num": 7, "page": 23, "catKey": "business", "catLabel": "Business & Industry", "short": "Evolving AI & Compression Tech (TurboQuant)", "officialTitle": "Requirements of the customers in the information and technology industry and the consumer electronics industry are continually and rapidly evolving, and our success depends on our ability to anticipate and respond to these changes and trends.", "metric": "Mar 2026 TurboQuant", "severity": "elevated", "channels": ["Revenue", "Margins"], "summary": "Customer architectures and software algorithms evolve rapidly—creating both customization costs and demand-efficiency risks. Notably, the filing flags Google's March 2026 TurboQuant quantization algorithms, which could allow GPUs to process far more LLM data with the same physical memory.", "facts": ["Explicitly cites Google's March 2026 unveiling of TurboQuant LLM/vector compression algorithms.", "Greater memory efficiency per GPU could reduce physical HBM/DRAM bit demand per workload.", "Customers increasingly require application-specific memory optimized for AI servers, PCs, and mobile."], "related": ["RF-06", "RF-09", "RF-20"], "excerpt": "Memory semiconductors are becoming increasingly diversified in terms of specifications, with customers demanding solutions that are optimized for their particular needs to manufacture specific electronic devices, including PCs, servers, graphics cards, mobile devices such as smartphones and tablets, and other consumer electronics products. In addition, technologies that impact demand for memory semiconductors are continually and rapidly evolving. For example, in March 2026, Google unveiled TurboQuant, advanced and theoretically grounded quantization algorithms that potentially enable massive compression for LLMs and vector search engines, which may allow high-performance GPUs to process significantly more data with the same amount of physical memory. We are continually developing higher-density DRAM modules, SSDs and other advanced DRAM and NAND flash memory products that respond to the...", "wordCount": 381}, {"id": "RF-08", "num": 8, "page": 24, "catKey": "business", "catLabel": "Business & Industry", "short": "Tight Supply Allocation & Scrutiny", "officialTitle": "If demand for our products exceeds our available supply, the necessity of allocating our finite supply among customers may adversely impact customer relationships, and we may accordingly face heightened political , legal and regulatory scrutiny.", "metric": "Demand > Supply", "severity": "elevated", "channels": ["Revenue", "Governance & Equity"], "summary": "In recent quarters, demand for SK hynix's memory has exceeded available capacity, forcing allocation choices across customers and end markets. Rationing supply can strain customer relationships and attract political, antitrust, or regulatory inquiries into pricing and capacity decisions.", "facts": ["Discloses that aggregate demand exceeded available manufacturing capacity in recent quarters.", "Allocation decisions across AI, consumer, and automotive buyers risk alienating key accounts.", "Customer advocacy over perceived shortages has already triggered political and regulatory scrutiny."], "related": ["RF-03", "RF-10", "RF-21"], "excerpt": "Demand for memory semiconductors is driven by diverse and rapidly evolving end markets, including AI and data center infrastructure, consumer electronics, automotive, telecommunications, medical devices and industrial applications. Periods in which aggregate demand for our products materially exceeds our available manufacturing capacity may require us to make allocation decisions among customers, product lines and end markets. In recent quarters, demand for our products has exceeded our available supply. Customers whose supply requirements are not sufficiently met may seek alternative sources, redesign products to use competing technologies or reduce their reliance on our products, which could adversely impact our customer relationships, competitive position and market share. See “— Our future long-term growth depends to a significant extent on our ability to increase production...", "wordCount": 332}, {"id": "RF-09", "num": 9, "page": 24, "catKey": "business", "catLabel": "Business & Industry", "short": "AI Infrastructure Capex Slowdown", "officialTitle": "A slowdown in demand for our products from AI infrastructure investment could adversely affect our results of operations.", "metric": "Hyperscaler Driven", "severity": "critical", "channels": ["Revenue", "Margins", "Cash Flow"], "summary": "Recent revenue and profit expansion has been heavily propelled by hyperscaler AI capex for HBM and server DRAM. Any pause, reprioritization, or inventory digestion among hyperscale cloud providers would sharply reverse earnings momentum.", "facts": ["Identifies hyperscaler AI data-center capex as a primary driver of recent HBM and server DRAM growth.", "Warns that current order trends may partly reflect customer inventory accumulation rather than end demand.", "Emerging AI architectures could alter required memory specs or lower memory intensity."], "related": ["RF-01", "RF-07", "RF-10"], "excerpt": "Recent growth in our revenue and profitability has been driven in significant part by strong demand for our memory products, including HBM and server DRAM products, from the expansion of AI infrastructure, such as AI accelerators and data centers. Demand for AI infrastructure has been driven in large part by significant capital expenditures by hyperscale cloud service providers and other large technology companies. If such customers reduce, delay or reprioritize their capital expenditures, including as a result of macroeconomic conditions, changes in business priorities, concerns regarding returns on investment or a sudden correction following a period of elevated spending, demand for AI infrastructure and related components could slow down materially, which in turn would decrease the demand for our products. In addition, customers may place orders in anticipation of future demand or...", "wordCount": 301}, {"id": "RF-10", "num": 10, "page": 25, "catKey": "business", "catLabel": "Business & Industry", "short": "Customer & Geographic Concentration", "officialTitle": "We sell a substantial portion of our products to a select group of key customers in the United States and China, and any significant decrease in their order levels will negatively affect our business.", "metric": "64.7% US · 24.3% China", "severity": "critical", "channels": ["Revenue", "Cash Flow"], "summary": "Sales are heavily concentrated in a handful of U.S. and Chinese buyers: the top two customers generated 27.2% of 1Q26 revenue (14.8% and 12.4%), while the single largest customer was 23.9% of FY25 revenue. Any order cut, loss of qualification, or U.S.-China trade barrier hits revenue immediately.", "facts": ["Top two customers represented 14.8% and 12.4% of total revenue in 1Q26; #1 customer was 23.9% in FY25.", "Geographic concentration is heavily weighted to the United States (64.7% / 68.8%) and China (24.3% / 19.7%).", "U.S. CHIPS Act subsidies could strengthen domestic U.S. memory competitors over time."], "related": ["RF-04", "RF-09", "RF-11"], "excerpt": "A substantial portion of our sales is attributable to a limited number of customers located in the United States and China. Our two largest customers represented 14.8% and 12.4%, respectively, of our total revenue in the first quarter of 2026 and our largest customer represented 23.9% of our total revenue in 2025. See note 4 of the notes to the Interim Financial Statements and note 4 of the notes to the Audited Financial Statements, respectively. We cannot provide any assurance that our key customers will continue to place orders with us in the future at the same levels as in prior periods, or at all. The supply arrangements for our products are designed to take into consideration our ongoing partnerships with key customers. Specific quantities and pricing are typically determined through mutual agreement at the time of purchase, taking into account market conditions and demand. Key...", "wordCount": 1111}, {"id": "RF-11", "num": 11, "page": 26, "catKey": "business", "catLabel": "Business & Industry", "short": "Tariffs, Duties & Trade Barriers", "officialTitle": "Impositions of anti-dumping duties, safeguard duties, countervailing duties, quotas or tariffs may have an adverse impact on our export sales.", "metric": "15% Sec. 122 Tariff", "severity": "critical", "channels": ["Revenue", "Margins"], "summary": "Because SK hynix exports substantially all of its output outside Korea, trade remedies and tariffs pose direct earnings risk. The filing flags the U.S. Section 122 tariff (raised from 10% to 15%, effective Feb 24, 2026 for 150 days, currently exempting semiconductors) and potential semiconductor-specific tariffs.", "facts": ["Substantially all SK hynix products are sold outside Korea.", "Cites the Feb 24, 2026 U.S. Section 122 tariff (increased from 10% to 15% for 150 days; semiconductors currently exempted).", "Warns that exemptions could lapse or new anti-dumping/countervailing/100% tariffs could be imposed."], "related": ["RF-04", "RF-10", "RF-29"], "excerpt": "We sell substantially all of our products outside Korea. We continue to carefully monitor developments with respect to trade remedy policies, including anti-dumping duties, safeguard duties, countervailing duties, quotas or tariffs, in all major markets in which we sell our products and seek to mitigate the related risks by adjusting supply and export arrangements as necessary and entering into trade agreements and, where necessary, vigorously defend our rights. However, there can be no assurance that the trade agreements between Korea and its major trading partners will not be amended or that anti-dumping duties, safeguard duties, countervailing duties, quotas or tariffs will not be imposed on our sales of products outside Korea in the future. The occurrence of any such events, including those described below, may have a material adverse impact on our business, financial condition and...", "wordCount": 654}, {"id": "RF-12", "num": 12, "page": 27, "catKey": "business", "catLabel": "Business & Industry", "short": "FX Mismatch (KRW / USD / CNY)", "officialTitle": "Fluctuations in exchange rates may have a material adverse effect on our financial condition and results of operations.", "metric": "USD Sales · KRW/CNY Cost", "severity": "elevated", "channels": ["Revenue", "Margins"], "summary": "Export revenues are predominantly denominated in U.S. dollars while manufacturing and operating costs are heavily incurred in Korean Won and Chinese Yuan. Won appreciation reduces KRW-translated revenue and compresses operating margins.", "facts": ["Substantial USD export revenue vs. KRW domestic cost base and CNY China fab expenses.", "China fab sales are USD-denominated while local operating costs are increasingly in CNY.", "Won appreciation directly lowers KRW revenue and weakens USD price competitiveness."], "related": ["RF-11", "RF-29", "RF-45"], "excerpt": "There has been considerable volatility in exchange rates in recent years, including exchange rates between the Won and the U.S. dollar. To the extent that we incur costs in one currency and make sales in another, our profit margins may be affected by changes in the exchange rates between the two currencies. In particular, our investments in manufacturing facilities in China have increased the proportion of our expenses that are incurred in Chinese Yuan, while our sales in China are denominated in U.S. dollars. Accordingly, an unhedged increase in the value of the Chinese Yuan would increase our construction and manufacturing costs and adversely impact our profitability. Changes in exchange rates can also affect the Won value of sales proceeds and operating and non-operating costs that are denominated in foreign currencies. We are unable to increase the prices of our products to adjust...", "wordCount": 382}, {"id": "RF-13", "num": 13, "page": 28, "catKey": "business", "catLabel": "Business & Industry", "short": "Acquisition Integration (Intel NAND / Solidigm)", "officialTitle": "We may not be able to realize the anticipated benefits of our acquisitions, which could harm our business, financial condition and results of operations.", "metric": "US$8.8B Intel NAND", "severity": "elevated", "channels": ["Margins", "Cash Flow"], "summary": "Integrating large acquisitions—most notably the US$8.8B Intel NAND/SSD business acquisition (US$6.6B first closing in 2021 + US$2.2B second closing in 2025, including the Dalian fab)—carries regulatory conditions, integration costs, and potential impairment risk.", "facts": ["Intel NAND deal totaled US$8.8B (US$6.6B initial closing + US$2.2B final closing) including Dalian, China fab.", "Subject to ongoing regulatory conditions, including pricing and production commitments.", "Management notes limited historical M&A integration experience; future deals may dilute or add debt."], "related": ["RF-14", "RF-15", "RF-04"], "excerpt": "Our success will depend, in part, on our ability to expand our product offerings, and grow our business in response to changing technologies, consumer demands and competitive pressures. In some circumstances, we may determine to do so through the acquisition of complementary businesses and technologies rather than through internal development. For example, in October 2020, we agreed to acquire the NAND flash memory and storage business of Intel, including the NAND flash memory manufacturing facility in Dalian, China, NAND flash memory and SSD-related intellectual property and research and development personnel. As consideration for the Intel NAND Business Acquisition, we paid US$6.6 billion in December 2021 and US$2.2 billion in March 2025. We created a subsidiary in the United States to operate the acquired business under the brand name “Solidigm.” The Chinese State Administration for...", "wordCount": 610}, {"id": "RF-14", "num": 14, "page": 29, "catKey": "business", "catLabel": "Business & Industry", "short": "Strategic Investment Volatility (Kioxia)", "officialTitle": "Our investments and acquisitions may not be successful, which may adversely affect our competitive position and impair our ability to achieve our business objectives.", "metric": "W20.2T Kioxia Stake", "severity": "elevated", "channels": ["Margins", "Cash Flow"], "summary": "SK hynix holds massive mark-to-market financial exposure to Kioxia through the Bain Consortium SPCs (W6,616B equity SPC 1 + W13,609B convertible bond SPC 2 as of Mar 31, 2026). Because these are carried at fair value through profit or loss (FVTPL), valuation swings directly hit net income.", "facts": ["Invested W2,637B in June 2018 alongside Bain Capital consortium in Kioxia.", "As of Mar 31, 2026: SPC 1 book value W6,616B; SPC 2 convertible bond W13,609B (total W20,225B).", "Measured at FVTPL—any decline in Kioxia's fair value flows directly into earnings."], "related": ["RF-13", "RF-01"], "excerpt": "We continually seek out opportunities to further our strategic objectives, including by making investments and acquisitions, to further solidify our market position as a leading semiconductor company in the world. Such strategic initiatives have increased in response to the growing diversity and complexity of memory semiconductors and applications, demand for technological enhancements and increasing costs associated with keeping pace with industry developments. We believe that such strategic initiatives will not only assist in maintaining and growing our presence in existing markets but also provide us with a cost-effective means of accessing new markets, products and technologies. From time to time, we have acquired minority equity stakes in other industry players to further strengthen our business relationships and may do so again in the future. For example, in June 2018, we...", "wordCount": 462}, {"id": "RF-15", "num": 15, "page": 30, "catKey": "business", "catLabel": "Business & Industry", "short": "Diversification Execution (Foundry / CIS)", "officialTitle": "We may not be able to successfully execute our diversification strategy.", "metric": "W576B SK keyfoundry", "severity": "structural", "channels": ["Revenue", "Margins"], "summary": "Efforts to diversify beyond DRAM and NAND—such as acquiring 8-inch foundry SK keyfoundry (W576B in Aug 2022) and expanding into CMOS image sensors (CIS)—may fail to achieve scale, synergies, or acceptable returns.", "facts": ["Acquired SK keyfoundry in August 2022 for W576 billion to expand 8-inch foundry capacity.", "Non-memory initiatives (e.g., CIS) face entrenched competitors and talent requirements.", "Capital allocated to diversification may yield lower returns than core HBM/DRAM."], "related": ["RF-13", "RF-06"], "excerpt": "As part of our overall strategy, we have been striving to diversify our business to areas other than DRAM and NAND flash memory semiconductors in recent years, and some of our diversification efforts may not succeed. As part of our efforts to expand our foundry business and 8-inch foundry capacity, we acquired SK keyfoundry in August 2022 for W 576 billion. In addition, from time to time, we have expanded our product portfolio into non-memory semiconductors, including CISs that are used to perform the role of electronic film in digital photographing devices such as smartphones, tablets, PC laptops and surveillance cameras. In March 2025, we decided to integrate our CIS business unit into our AI memory operations as part of our strategy to strengthen our competitiveness. The success of our diversification strategy will depend, in part, on our ability to realize the growth opportunities...", "wordCount": 218}, {"id": "RF-16", "num": 16, "page": 30, "catKey": "business", "catLabel": "Business & Industry", "short": "IP Protection & ITC Patent Litigation", "officialTitle": "We may be unable to adequately protect our intellectual property rights or successfully defend against third-party infringement claims, which could impair our operations and competitiveness and harm our business and future prospects.", "metric": "21,503 Patents · ITC 2027", "severity": "elevated", "channels": ["Revenue", "Margins"], "summary": "Despite holding 21,503 standalone patents globally, rapid obsolescence and frequent industry patent disputes expose SK hynix to exclusion orders and damages. The U.S. ITC instituted a Section 337 investigation in March 2026 (MonolithIC complaint) with a target completion date of Aug 30, 2027.", "facts": ["Owned 4,823 Korean patents and 16,680 foreign patents (standalone) as of March 31, 2026.", "On March 26, 2026, U.S. ITC instituted a Section 337 investigation (MonolithIC) seeking an exclusion order.", "ITC target completion date is August 30, 2027; adverse rulings could block U.S. imports or force royalties."], "related": ["RF-17", "RF-10"], "excerpt": "We develop and acquire significant intellectual property and own the related intellectual property rights around the world that support our products, research and development, and other activities and assets. As of March 31, 2026, on a standalone basis, we owned 4,823 patents, 130 trademarks, 18 copyrights and seven design rights in Korea and 16,680 patents, 263 trademarks, one copyright and four design rights outside Korea. Because of the fast pace of innovation and product development, our products are often obsolete before the patents related to them expire, and in some cases our products may be obsolete before the patents are granted. While our intellectual property rights are important to our success, our business as a whole is not significantly dependent on any single patent, copyright or other intellectual property right. Our ability to compete successfully also depends on our...", "wordCount": 549}, {"id": "RF-17", "num": 17, "page": 31, "catKey": "business", "catLabel": "Business & Industry", "short": "Third-Party Tech Licensing Dependency", "officialTitle": "We rely on technology provided by third parties, and our business may suffer if we are unable to renew our licensing arrangements with them.", "metric": "Cross-License Renewal", "severity": "structural", "channels": ["Margins"], "summary": "SK hynix relies on third-party patent licenses and cross-licenses to manufacture key memory products. Failure to renew agreements—or rivals securing better terms—could raise royalty costs or block production.", "facts": ["Cross-licensing arrangements are essential to operate in memory manufacturing.", "Renewal negotiations may increase licensing fees and royalty outflows.", "Loss of a critical license could legally bar manufacturing or selling specific products."], "related": ["RF-16", "RF-06"], "excerpt": "We have entered into technology license and cross-license agreements with third parties that give those parties the right to use patents and other technologies developed by us, as well as provide us with the right to use patents and other technologies developed by them. We anticipate that we will continue to enter into various licensing and cross-licensing arrangements in the future, which may increase our payments of licensing fees and royalties. If we are unable to enter into or renew technology licensing arrangements on acceptable terms, we may lose the legal right to use certain of the technologies we employ in manufacturing our products, which may prevent us from manufacturing and selling key products. In addition, we could be disadvantaged if our competitors obtain licenses for important technologies on more favorable terms than us. In the future, we may also need to obtain...", "wordCount": 174}, {"id": "RF-18", "num": 18, "page": 31, "catKey": "business", "catLabel": "Business & Industry", "short": "Product Defects, Recalls & Warranties", "officialTitle": "Products that do not meet customer specifications, contain or are perceived to contain defects or are otherwise incompatible with their intended uses could impose significant costs on us.", "metric": "Multi-Year Warranty", "severity": "elevated", "channels": ["Margins", "Cash Flow"], "summary": "Complex HBM and DRAM products shipped to hyperscalers carry multi-year warranties and strict qualification specs. Undetected field defects could trigger costly replacements, inventory write-downs, liability claims, and loss of key customer trust.", "facts": ["Standard sales terms include multi-year repair, replacement, or refund warranties.", "Defects discovered post-shipment can force material inventory write-downs and customer claims.", "Reputational damage in high-reliability AI data centers can cause lasting share loss."], "related": ["RF-05", "RF-10"], "excerpt": "The design and production processes for our products, including DRAMs and HBMs, are highly complex. We may produce products that do not meet customer specifications, contain or are perceived to contain defects or are otherwise incompatible with their intended uses. Under our general terms and conditions of sale and in accordance with industry practice, we provide a multi-year warranty that is usually limited to repair or replacement of defective items or return of, or a credit with respect to, amounts paid for such items. From time to time, we may provide more extensive warranty coverage to certain customers. We may incur substantial costs in remedying defects in our products, which could include material inventory write-downs. Moreover, if actual or perceived problems with nonconforming, defective or incompatible products occur after we have shipped our products, we may not only have...", "wordCount": 177}, {"id": "RF-19", "num": 19, "page": 32, "catKey": "business", "catLabel": "Business & Industry", "short": "Cybersecurity, IP Theft & Catastrophes", "officialTitle": "Breaches of our security systems or products, systems failures, interruptions, delays in service, catastrophic events and resulting interruptions in the availability of our systems or those of our customers, suppliers or business partners could expose us to losses.", "metric": "Trade Secret & IT Risk", "severity": "elevated", "channels": ["Revenue", "Margins"], "summary": "Nation-state actors, malicious insiders, or cyberattacks targeting SK hynix's proprietary chip designs, fab control systems, or customer/supplier networks could cause operational halts, IP leakage, and legal liability.", "facts": ["Stores sensitive proprietary fab designs, customer data, and employee records across global IT networks.", "Explicitly cites threats from nation states, former employees, and malware.", "System outages at suppliers or customers can cascade into production and delivery delays."], "related": ["RF-05", "RF-16", "RF-20"], "excerpt": "We maintain a system of controls over the physical security of our facilities. We also manage and store various proprietary information and confidential data relating to our operations. In addition, we process, store and transmit data relating to our customers, suppliers and employees, including sensitive personal information. Unauthorized persons, employees, former employees, nation states or other parties may gain access to our facilities or technology infrastructure and systems through fraudulent means and may steal trade secrets or other proprietary information, compromise confidential information, create system disruptions or have other impacts. This risk is exacerbated as competitors for talent, particularly engineering talent, attempt to hire our employees. Through cyberattacks on technology infrastructure and systems, unauthorized parties may obtain access to our computer...", "wordCount": 830}, {"id": "RF-20", "num": 20, "page": 33, "catKey": "business", "catLabel": "Business & Industry", "short": "Internal AI Adoption & Regulatory Risks", "officialTitle": "We may be adversely impacted by uncertainties and outcomes associated with the use and evolution of AI.", "metric": "AI Dev & IP Risk", "severity": "structural", "channels": ["Margins", "Governance & Equity"], "summary": "Integrating AI into SK hynix's own R&D and fab operations entails high upfront investment, flawed/biased outputs, potential leakage of proprietary IP, and evolving AI regulations.", "facts": ["Company is actively embedding AI into technology development and operations.", "Flawed training data or algorithms could cause engineering errors or costly failed deployments.", "AI use in R&D creates novel intellectual property ownership and compliance uncertainties."], "related": ["RF-07", "RF-19"], "excerpt": "We are increasingly incorporating AI capabilities into the development of technologies and our business operations. AI technology is complex and rapidly evolving, and may expose us to significant competitive, legal, regulatory and other risks. The implementation of AI can be costly and there is no guarantee that our use of AI will enhance our technologies, benefit our business operations, or produce products and services that are preferred by our customers. AI will continue to increase or change the competitive environment in our markets. Our competitors may be more successful in their AI strategy or they may have access to greater AI resources or technology and develop superior products and services. AI algorithms or training methodologies may be flawed, and datasets may contain irrelevant, insufficient or biased information, which can cause errors in outputs. The use of AI in the...", "wordCount": 225}, {"id": "RF-21", "num": 21, "page": 34, "catKey": "business", "catLabel": "Business & Industry", "short": "Antitrust & Price-Fixing Investigations", "officialTitle": "Sanctions against us and other memory semiconductor producers for allegedly anti-competitive practices may have a direct or indirect material adverse impact on our operations.", "metric": "DOJ & Class Action History", "severity": "elevated", "channels": ["Margins", "Cash Flow"], "summary": "The concentrated DRAM industry has a history of U.S. DOJ antitrust probes and direct/indirect purchaser class actions. New regulatory sanctions or settlements—especially during tight supply periods—could impose heavy fines and legal costs.", "facts": ["Notes prior U.S. DOJ Antitrust Division investigations and federal/state class actions against DRAM makers.", "Lawsuits have included both direct buyers and indirect consumer-product purchasers.", "Tight supply allocation periods heighten antitrust scrutiny."], "related": ["RF-08", "RF-27"], "excerpt": "From time to time, we may become subject to investigations by government authorities as well as legal proceedings related to alleged involvement in anti-competitive practices. In the past, we and other DRAM manufacturers were investigated by the Antitrust Division of the U.S. Department of Justice, and class action lawsuits have been filed against us and other DRAM manufacturers in various federal district courts and state courts alleging violations of U.S. antitrust laws, unfair competition laws and other related laws. Generally, such class action cases are filed on behalf of classes of individuals and entities who purchased DRAM directly or indirectly from the various DRAM suppliers. The “indirect purchaser” plaintiffs include purchasers of consumer products, such as computers, in which DRAM is a component, and other purchasers that did not purchase DRAM directly from a manufacturer....", "wordCount": 185}, {"id": "RF-22", "num": 22, "page": 34, "catKey": "business", "catLabel": "Business & Industry", "short": "Severe Health Epidemics & Pandemics", "officialTitle": "Severe health epidemics (such as the global COVID-19 pandemic and any possible occurrences of other types of widespread infectious diseases) could materially and adversely affect our business, results of operations or financial condition.", "metric": "Fab & Demand Shock", "severity": "structural", "channels": ["Revenue", "Cash Flow"], "summary": "Widespread infectious disease outbreaks (such as COVID-19) can simultaneously disrupt fab staffing, global logistics, and consumer/enterprise electronics spending.", "facts": ["Cites COVID-19 (declared pandemic March 2020) as a precedent for global economic and supply disruption.", "Outbreaks near Korea/China fabs or key customer hubs could halt shipments or depress end demand."], "related": ["RF-04", "RF-19"], "excerpt": "If severe health epidemics were to occur in the future in any area where any of our assets, suppliers or customers are located, our business, results of operations or financial condition could be adversely affected. For example, COVID-19, an infectious disease caused by severe acute respiratory syndrome coronavirus 2, was declared a “pandemic” by the World Health Organization in March 2020. The global outbreak of COVID-19 led to global economic and financial disruptions and adversely affected our business operations. Risks associated with COVID-19 or other types of widespread infectious diseases include: disruption in the normal operations of our business resulting from contraction of infectious diseases by our employees, which may necessitate our employees to be quarantined and/or our manufacturing facilities or offices to be temporarily shut down; fluctuations of the Won against major...", "wordCount": 312}, {"id": "RF-23", "num": 23, "page": 35, "catKey": "business", "catLabel": "Business & Industry", "short": "Semiconductor Talent Retention", "officialTitle": "We may be unable to operate our business successfully if we are unable to retain and recruit qualified personnel.", "metric": "No Non-Competes", "severity": "elevated", "channels": ["Margins"], "summary": "SK hynix relies heavily on specialized R&D and process engineers in an intensely competitive global hiring market, yet employees are generally not bound by non-competition agreements.", "facts": ["Employees are generally not bound by employment or non-competition agreements.", "Losing key HBM/DRAM R&D leaders to global rivals could slow technology roadmaps."], "related": ["RF-06", "RF-24"], "excerpt": "Our success depends to a significant extent on the continued services of our senior management and research and development, engineering and other specialized personnel, and on our ability to continue to attract, retain and motivate such key employees. Generally, our employees are not bound by employment or non-competition agreements and competition within the memory semiconductor industry for highly qualified employees is intense. There can be no assurance that we will not experience difficulty in recruiting and retaining qualified employees. Our business could suffer if we lose the services of any of our key personnel and cannot adequately replace them in a timely", "wordCount": 103}, {"id": "RF-24", "num": 24, "page": 35, "catKey": "business", "catLabel": "Business & Industry", "short": "Labor Unions & 10% Profit-Sharing", "officialTitle": "Work stoppages and other labor-related issues may adversely affect our operations.", "metric": "15,684 Union · 10% OP", "severity": "elevated", "channels": ["Margins", "Cash Flow"], "summary": "Two major labor unions represent 15,684 employees under collective bargaining agreements (2-year term from April 2024) with annual retroactive wage talks and a profit-sharing plan tied to 10% of K-IFRS operating profit. Labor disputes or strikes could halt continuous 24/7 fab operations.", "facts": ["Collective bargaining agreements with 3 unions; top 2 unions represent 15,684 employees (as of Mar 31, 2026).", "Profit-sharing incentive program allocates 10% of K-IFRS operating profit.", "Annual wage negotiations apply retroactively; any strike could disrupt fab output."], "related": ["RF-23", "RF-05"], "excerpt": "As of March 31, 2026, we had collective bargaining agreements with three labor unions, the two largest of which represented a total of 15,684 employees. Our latest collective bargaining agreements with such labor unions came into effect in April 2024 for a two-year term. We also engage in wage negotiations each year, which are retroactively applied for that year. In addition, we operate a profit-sharing incentive program linked to our operating results, which utilizes 10% of our operating profit as determined under the Korean International Financial Reporting Standards (“K-IFRS”). We have not experienced a strike or other material work stoppage in recent years. However, there can be no assurance that our relationship with our employees will not deteriorate in the future and any labor unrest, work stoppages or strikes could prevent our production facilities from continuing normal...", "wordCount": 156}, {"id": "RF-25", "num": 25, "page": 35, "catKey": "business", "catLabel": "Business & Industry", "short": "Environmental, Chemical & ESG Rules", "officialTitle": "We are subject to strict environmental, health and safety regulations, and we may become subject to penalties or restrictions that could cause our operations to be interrupted or result in significant compliance expenses.", "metric": "KR & China EHS", "severity": "structural", "channels": ["Margins", "Cash Flow"], "summary": "Semiconductor fabs in Korea and China handle hazardous chemicals and generate wastewater and industrial waste under strict environmental laws. Tightening climate/ESG rules and material restrictions raise compliance capex and operating costs.", "facts": ["Manufacturing uses regulated chemicals and produces chemical waste and wastewater in Korea and China.", "Stricter environmental/carbon rules increase costs for SK hynix, suppliers, and customers.", "ESG scrutiny can affect investor sentiment and financing terms."], "related": ["RF-26", "RF-04"], "excerpt": "We have manufacturing facilities in Korea and China. Our operations involve the use of chemicals and generate chemical waste, wastewater and other industrial waste at various stages in the manufacturing process, and we are subject to a variety of environmental, health and safety laws and regulations of local or national governments relating to the use, storage, discharge and disposal of such chemical by-products and waste substances. We are also subject to restrictions on using certain raw materials in our manufacturing process in fabs located in certain locations. We have installed various types of anti-pollution equipment, consistent with industry standards, for the treatment of chemical waste and equipment for the recycling of treated water and other industrial waste at our various facilities. Our ESG Management Committee, chaired by our Chief Executive Officer, serves as the core...", "wordCount": 465}, {"id": "RF-26", "num": 26, "page": 36, "catKey": "business", "catLabel": "Business & Industry", "short": "Korean Safety Law (SAPA Criminal Liability)", "officialTitle": "We are subject to safety regulations, and our operations could expose us to substantial liabilities.", "metric": "SAPA Criminal Penalty", "severity": "elevated", "channels": ["Margins", "Governance & Equity"], "summary": "Korea's Serious Accident Punishment Act (SAPA) imposes criminal liability on executives and corporations for severe industrial or public safety accidents, creating legal, operational, and reputational exposure.", "facts": ["SAPA covers both workplace accidents at fabs/construction sites and public product-defect disasters.", "Imposes direct criminal liability on responsible business owners/officers and punitive damages on entities."], "related": ["RF-25", "RF-05"], "excerpt": "The Serious Accident Punishment Act of Korea (the “SAPA”) imposes criminal liability on individuals and entities responsible for “serious accidents.” Under the SAPA, the term “serious accident” encompasses not only accidents at industrial sites, such as factories or construction sites, but also “public” disasters caused by defects in the design, manufacture, installation and management of products, product ingredients or public facilities or transportation. The SAPA imposes criminal liability against (i) business owners or executives (as defined by the law) who fail to ensure the safety of their business operations and (ii) businesses or institutions that fail their supervisory duties. In case of willful misconduct or gross negligence, the SAPA also imposes punitive damages of up to five times the actual damages. Our operational activities involve inherent risks that may result in...", "wordCount": 311}, {"id": "RF-27", "num": 27, "page": 36, "catKey": "business", "catLabel": "Business & Industry", "short": "Chaebol Related-Party Scrutiny (KFTC)", "officialTitle": "Related party transactions that we engage in are subject to scrutiny by the Korea Fair Trade Commission and the Korean tax authorities.", "metric": "SK Group Affiliates", "severity": "structural", "channels": ["Governance & Equity", "Margins"], "summary": "Transactions with SK Group subsidiaries and affiliates face continuous oversight from the Korea Fair Trade Commission (KFTC) and Korean tax authorities for undue intra-group support or transfer-pricing issues.", "facts": ["Subject to KFTC scrutiny under Korea's Monopoly Regulation and Fair Trade Act.", "Adverse KFTC or tax rulings could bring fines, back taxes, or reputational harm."], "related": ["RF-28", "RF-31"], "excerpt": "Our business relationships and transactions with our subsidiaries, affiliates and other related parties are subject to ongoing scrutiny by the Korea Fair Trade Commission as to, among other things, whether such relationships and transactions constitute undue financial support among companies of the same business group. We engage in various transactions with our subsidiaries and affiliates on an arm’s-length basis. See “Certain Relationships and Related Party Transactions.” We are also subject to fair trade regulations limiting guarantees of debt and cross-shareholdings among member companies of the SK Group. In addition, our material business transactions with our subsidiaries, affiliates and other related parties, including member companies of the SK Group, are subject to approval by the Board pursuant to the Korean Commercial Code (the “KCC”) and the Monopoly Regulation and Fair Trade...", "wordCount": 290}, {"id": "RF-28", "num": 28, "page": 37, "catKey": "business", "catLabel": "Business & Industry", "short": "Subsidiary Spin-Offs & Value Leakage", "officialTitle": "We may pursue spin-offs or initial public offerings of, or selling portions of our interests in, our subsidiaries, which could dilute our ownership interest and reduce the benefits we receive from those subsidiaries.", "metric": "Mar 2026 KR Rules", "severity": "structural", "channels": ["Governance & Equity"], "summary": "SK hynix may spin off, IPO, or sell stakes in subsidiaries, diluting its share of subsidiary cash flows and potentially causing a parent-company holding discount. Korea also announced plans in March 2026 to tighten spin-off listing regulations.", "facts": ["Subsidiary IPOs or partial sales reduce SK hynix's share of future subsidiary earnings.", "Publicly listing a subsidiary can shift valuation away from parent common shares and ADSs.", "Korean government announced intent in March 2026 to introduce new spin-off regulations in 1H26."], "related": ["RF-27", "RF-31"], "excerpt": "We may, from time to time, explore the possibility of spinning off or conducting an initial public offering of, or selling portions of our interests in, one or more of our subsidiaries. If a subsidiary were to conduct a public offering or issue additional equity securities to third parties after a spin-off, or if we were to dispose of a portion of our ownership interest in such subsidiary, our ownership interest in that subsidiary could be diluted. As a result, our share of that subsidiary’s future earnings and cash flows may decrease, and we may have reduced control over its operations and strategic decisions. In addition, investors may attribute a portion of the value of such subsidiary directly to its publicly traded securities rather than to our common shares and the ADSs, which could adversely affect the market price of such securities. In March 2026, the Government announced its...", "wordCount": 204}, {"id": "RF-29", "num": 29, "page": 37, "catKey": "korea", "catLabel": "Korea Macro & Geopolitics", "short": "South Korean Macroeconomic Deterioration", "officialTitle": "If economic conditions in Korea deteriorate, our current business and future growth could be materially and adversely affected.", "metric": "KR Domicile & Assets", "severity": "elevated", "channels": ["Revenue", "Cash Flow"], "summary": "As a Korean-incorporated company with most core fabs and assets in Korea, SK hynix is exposed to domestic economic slowdowns, interest-rate shifts, financial-market stress, and export-partner trade shocks.", "facts": ["Substantial majority of manufacturing assets and headquarters are located in South Korea.", "Korean economic indicators have shown mixed growth and sensitivity to China/US/EU/Japan trade.", "Domestic credit tightening or FX stress can raise local funding costs."], "related": ["RF-12", "RF-30", "RF-31"], "excerpt": "We are incorporated in Korea and a significant portion of our assets are located in Korea. As a result, we are subject to political, economic, legal and regulatory risks specific to Korea, and our performance and successful execution of our operational strategies are dependent on the overall Korean economy. The economic indicators in Korea in recent years have shown mixed signs of growth and uncertainty, and future growth of the Korean economy is subject to many factors beyond our control, including developments in the global economy. Following a period of deterioration due to the debilitating effects of the COVID-19 pandemic on the Korean economy as well as on the economies of Korea’s major trading partners in 2020, the overall Korean economy showed signs of recovery in 2021. However, adverse conditions and volatility in the worldwide financial markets, fluctuations in oil and...", "wordCount": 1034}, {"id": "RF-30", "num": 30, "page": 39, "catKey": "korea", "catLabel": "Korea Macro & Geopolitics", "short": "North Korea Geopolitical & Military Risk", "officialTitle": "Escalations in tensions with North Korea could have an adverse effect on us and the market value of our common shares and the ADSs.", "metric": "Peninsula Tail Risk", "severity": "critical", "channels": ["Revenue", "Governance & Equity"], "summary": "Heightened military provocations, nuclear/ballistic missile programs, or armed conflict on the Korean Peninsula could severely disrupt SK hynix's Korean fabs and depress valuation multiples for Korean equities.", "facts": ["Cites North Korea's ongoing nuclear, ballistic missile, and satellite programs and hostile actions.", "Escalation could disrupt operations, supply chains, and foreign investor appetite for Korean assets."], "related": ["RF-29", "RF-31"], "excerpt": "Relations between Korea and North Korea have been tense throughout Korea’s modern history. The level of tension between Korea and North Korea has fluctuated and may increase abruptly as a result of current and future events. In particular, there have been heightened security concerns in recent years stemming from North Korea’s nuclear weapon, ballistic missile and satellite programs as well as its hostile military actions against Korea. North Korea renounced its obligations under the Nuclear Non-Proliferation Treaty in January 2003 and has conducted six rounds of nuclear tests since October 2006, including claimed detonations of hydrogen bombs and warheads that can be mounted on ballistic missiles. Over the years, North Korea has continued to conduct a series of missile tests, including missiles launched from submarines and intercontinental ballistic missiles that it claims can reach...", "wordCount": 367}, {"id": "RF-31", "num": 31, "page": 40, "catKey": "korea", "catLabel": "Korea Macro & Geopolitics", "short": "Korean Capital Controls & Legal Regime", "officialTitle": "There are special risks involved with investing in securities of Korean companies.", "metric": "FX Emergency Powers", "severity": "structural", "channels": ["Governance & Equity", "Cash Flow"], "summary": "Under Korea's Foreign Exchange Transactions Act, the government holds emergency powers to freeze foreign-currency remittances, capital transactions, or cross-border securities flows during severe FX or national crises.", "facts": ["Government may suspend or restrict FX payments/transfers during severe economic or armed emergencies.", "Corporate governance norms and legal protections in Korea differ materially from U.S. standards."], "related": ["RF-29", "RF-39", "RF-53"], "excerpt": "As we are a Korean company and operate in a business and cultural environment that is different from that of other countries, there are risks associated with investing in our securities that are not typical for investments in securities of companies in other jurisdictions. Under the Foreign Exchange Transactions Act of Korea and the decree, rules and regulations promulgated thereunder, if the Government deems that certain emergency circumstances, including sudden fluctuations in interest rates or exchange rates, extreme difficulty in stabilizing the balance of payments or substantial disturbance in the Korean financial and capital markets, are likely to occur, it may impose any necessary restriction such as requiring Korean or foreign investors to obtain prior approval from the Minister of Finance and Economy for the acquisition of Korean securities or for the repatriation of interest,...", "wordCount": 280}, {"id": "RF-32", "num": 32, "page": 40, "catKey": "ads", "catLabel": "ADSs & Offering", "short": "Post-Offering Stock & ADS Volatility", "officialTitle": "The trading prices for our common shares and the ADSs may fluctuate significantly after the offering.", "metric": "Semiconductor Beta", "severity": "elevated", "channels": ["Governance & Equity"], "summary": "Trading prices of SK hynix common shares and Nasdaq-listed ADSs may swing widely due to semiconductor sector sentiment, macro shifts, or market technicals unrelated to underlying operating results.", "facts": ["Semiconductor equities historically exhibit high price and volume volatility.", "Mentions US$7 billion scale context alongside offering/market liquidity dynamics."], "related": ["RF-35", "RF-46", "RF-52"], "excerpt": "Volatility in the market price of our common shares and the ADSs may prevent investors from selling their securities at or above the price that they paid for them. The market price and market liquidity of our common shares and the ADSs may be adversely affected by a number of factors, including, but not limited to, the extent of investor interest in us, the attractiveness of our common shares and the ADSs in comparison to other equity securities (for instance, shares issued by a company with a longer operating history in our industry), our financial performance and general market conditions. Certain additional factors that could negatively affect, or result in fluctuations in, the price of our common shares and the ADSs include: actual or anticipated variations in our results of operations; potential differences between our actual financial and results of operations and those expected...", "wordCount": 484}, {"id": "RF-33", "num": 33, "page": 41, "catKey": "ads", "catLabel": "ADSs & Offering", "short": "Analyst Coverage & Downgrade Risk", "officialTitle": "If securities or industry analysts do not publish research reports about our business, or publish negative reports about our business, the prices or trading volumes of our common shares and the ADSs could decline.", "metric": "Research Coverage", "severity": "structural", "channels": ["Governance & Equity"], "summary": "Market liquidity and valuation for the newly listed ADSs depend partly on sell-side analyst coverage; sparse coverage, dropped coverage, or negative reports could pressure trading prices.", "facts": ["Lack of analyst coverage or downgrades could reduce institutional interest and trading volume."], "related": ["RF-32", "RF-35"], "excerpt": "The trading market for our common shares and the ADSs will depend in part on the research and reports that securities or industry analysts publish about us, our business, our market or our competitors. If no securities or industry analysts covers us, the trading price for our common shares and the ADSs may be negatively impacted. If one or more of the analysts who covers us downgrades us or releases negative publicity about our common shares and ADSs, our share price would likely decline. If one or more of these analysts ceases to cover us or fails to regularly publish reports on us, interest in our common shares and the ADSs may decrease, which may cause our share price or trading volume to", "wordCount": 124}, {"id": "RF-34", "num": 34, "page": 42, "catKey": "ads", "catLabel": "ADSs & Offering", "short": "Foreign Private Issuer Disclosure Exemptions", "officialTitle": "As a foreign private issuer, we will have different disclosure and other requirements than U.S. domestic registrants.", "metric": "No 10-Q / 8-K / Reg FD", "severity": "elevated", "channels": ["Governance & Equity"], "summary": "As a Foreign Private Issuer (FPI), SK hynix is exempt from U.S. Form 10-Q, Form 8-K, U.S. proxy rules, Section 16 insider-trading reports, and Regulation FD—meaning less frequent and less standardized U.S. filings than domestic peers.", "facts": ["Exempt from Form 10-Q quarterly filings, Form 8-K current reports, and Regulation FD.", "Annual Form 20-F has a longer filing deadline than U.S. large accelerated filers' 75-day Form 10-K."], "related": ["RF-49", "RF-48"], "excerpt": "As a foreign private issuer, we are subject to different disclosure and other requirements than domestic U.S. registrants. For example, as a foreign private issuer, in the United States, we are not subject to the same disclosure requirements as a domestic U.S. registrant under the Exchange Act, including the requirements to prepare and issue quarterly reports on Form 10-Q or to file current reports on Form 8-K upon the occurrence of specified significant events, the proxy rules applicable to domestic U.S. registrants under Section 14 of the Exchange Act or the short-swing profit rules applicable to domestic U.S. registrants under Section 16 of the Exchange Act. In addition, we intend to rely on exemptions from certain U.S. rules which will permit us to follow Korean legal requirements rather than certain of the requirements that are applicable to U.S. domestic registrants. Furthermore,...", "wordCount": 356}, {"id": "RF-35", "num": 35, "page": 42, "catKey": "ads", "catLabel": "ADSs & Offering", "short": "ADS Liquidity & Trading Market Depth", "officialTitle": "An active trading market for our ADSs may not develop or be sustained.", "metric": "Nasdaq: SKHY", "severity": "structural", "channels": ["Governance & Equity"], "summary": "Because no public U.S. market for SK hynix ADSs existed prior to the July 2026 IPO (Nasdaq: SKHY), an active, liquid ADS market may fail to develop or sustain, widening bid-ask spreads.", "facts": ["ADSs approved for Nasdaq listing under ticker 'SKHY' with no prior U.S. trading history.", "Low liquidity could impair investors' ability to exit at fair value."], "related": ["RF-32", "RF-46"], "excerpt": "Prior to the completion of this offering, there has been no public market for our ADSs. Although we have been approved to list our ADSs on the Nasdaq under the symbol “SKHY,” an active trading market for our ADSs may never develop or be sustained following this offering. If an active trading market does not develop or is not sustained, you may have difficulty selling your ADSs at an attractive price, or at all. An inactive market may also impair our ability to raise capital by selling our ADSs and our ability to acquire other companies, products or technologies by using our ADSs as", "wordCount": 105}, {"id": "RF-36", "num": 36, "page": 42, "catKey": "ads", "catLabel": "ADSs & Offering", "short": "Immediate Net Tangible Book Dilution", "officialTitle": "If you purchase our ADSs in this offering, you will experience substantial and immediate dilution.", "metric": "US$131.06 / ADS Dilution", "severity": "elevated", "channels": ["Governance & Equity"], "summary": "Investors buying ADSs at the US$149.00 IPO price suffer immediate dilution of US$131.06 per ADS in net tangible book value because the offering price sits far above book value per ADS.", "facts": ["IPO price: US$149.00 per ADS (each ADS = 1/10 of a common share).", "Immediate dilution in net tangible book value: US$131.06 per ADS (based on 708,297,021 shares as of Mar 31, 2026)."], "related": ["RF-38", "RF-42"], "excerpt": "If you purchase ADSs in this offering, you will experience immediate dilution of US$131.06 per ADS in the net tangible book value of your ADSs after giving effect to the offering at the initial public offering price of US$149.00 per ADS (based on 708,297,021 common shares outstanding as of March 31, 2026), because the price that you pay will be substantially greater than the net tangible book value per ADS that you acquire. For a further description of the dilution that you will experience immediately after this offering, see", "wordCount": 90}, {"id": "RF-37", "num": 37, "page": 42, "catKey": "ads", "catLabel": "ADSs & Offering", "short": "Restricted ADS Voting Rights", "officialTitle": "ADS holders may be unable to exercise voting rights with respect to the common shares underlying the ADSs at our shareholders’ meetings.", "metric": "Indirect Depositary Vote", "severity": "elevated", "channels": ["Governance & Equity"], "summary": "Under Korean law, the depositary—not the ADS holder—is the legal shareholder. Procedural delays in delivering meeting notices and instructions may prevent ADS holders from voting effectively at shareholder meetings.", "facts": ["ADS holders are not direct shareholders under Korean law; rights are governed solely by the deposit agreement.", "Extra procedural steps between company, depositary, and brokers can cause missed voting cutoffs."], "related": ["RF-43", "RF-44"], "excerpt": "As a holder of ADSs, under Korean law you are not treated as one of our shareholders and will not have the ability to exercise shareholder rights. Instead, the depositary is treated as our shareholder under Korean law, and your rights as an ADS holder are governed by the deposit agreement. As a holder of ADSs, you will not have direct shareholder rights and may exercise voting rights with respect to the shares represented by the ADSs only in accordance with the deposit agreement relating to the ADSs. There are no provisions under Korean law or under our articles of incorporation that limit the exercise by ADS holders of their voting rights through the depositary with respect to the underlying common shares. However, there are practical limitations on the ability of ADS holders to exercise their voting rights due to the additional procedural steps involved in communicating with these...", "wordCount": 198}, {"id": "RF-38", "num": 38, "page": 43, "catKey": "ads", "catLabel": "ADSs & Offering", "short": "Post-IPO Overhang & Block Sales", "officialTitle": "Substantial sales of our common shares or the ADSs after the offering could cause the price of our common shares or the ADSs to decrease.", "metric": "Secondary Supply", "severity": "elevated", "channels": ["Governance & Equity"], "summary": "Large sales—or even the market perception of future sales—of common shares or ADSs by major shareholders or affiliates after the offering could weigh on share prices and future capital raises.", "facts": ["Existing shareholders and affiliated entities may sell shares subject to SEC and lock-up/regulatory rules.", "Large block sales can create persistent price overhang."], "related": ["RF-32", "RF-36"], "excerpt": "The market price of our common shares and the ADSs may decline as a result of sales of a large number of common shares and the ADSs in the market after this offering or the perception that these sales may occur. These sales, or the possibility that these sales may occur, also might make it more difficult for us to sell equity securities in the future at a time and at a price that we deem appropriate. Our shareholders or entities controlled by them or their permitted transferees will be able to sell their shares in the public market from time to time without registering them, subject to certain limitations on the timing, amount and method of those sales imposed by regulations promulgated by the SEC, as well as any other regulation (including anti-trust rules) that may apply. If any of shareholders, the affiliated entities controlled by them or their respective permitted transferees were...", "wordCount": 203}, {"id": "RF-39", "num": 39, "page": 43, "catKey": "ads", "catLabel": "ADSs & Offering", "short": "Blocked or Fee-Reduced ADS Distributions", "officialTitle": "You may not receive distributions on the common shares represented by the ADSs or any value for them if it is illegal or impractical to make them available to holders of ADSs.", "metric": "Depositary Fee Haircut", "severity": "structural", "channels": ["Cash Flow", "Governance & Equity"], "summary": "Cash dividends are paid after deducting depositary fees and FX conversion costs, and non-cash or rights distributions may be withheld entirely if deemed unlawful or impractical for U.S. ADS holders.", "facts": ["Depositary deducts fees and expenses before passing cash dividends to ADS holders.", "SK hynix has no obligation to register share/rights distributions to make them eligible for ADS holders."], "related": ["RF-42", "RF-45"], "excerpt": "The depositary has agreed to pay to you the cash dividends or other distributions it or the custodian receives on the ADSs after deducting its fees and expenses. You will receive these distributions in proportion to the number of common shares your ADSs represent. However, in accordance with the limitations set forth in the deposit agreement, it may be unlawful or not feasible to make a distribution available to holders of ADSs. We have no obligation to take any other action to permit the distribution of the ADSs, common shares, rights or anything else to holders of the ADSs. This means that you may not receive the distributions we make on the ADSs or any value from them if it is unlawful or not feasible to make them available to you. These restrictions may have an adverse effect on the value of your", "wordCount": 144}, {"id": "RF-40", "num": 40, "page": 43, "catKey": "ads", "catLabel": "ADSs & Offering", "short": "ADS Transfer Book Closures", "officialTitle": "Holders of ADSs may be subject to limitations on transfer of their ADSs.", "metric": "Transfer Restrictions", "severity": "structural", "channels": ["Governance & Equity"], "summary": "The depositary can close its transfer books during corporate actions (such as rights offerings), holidays, or emergencies, temporarily blocking ADS transfers or cancellations.", "facts": ["Transfer books may close on weekends, holidays, corporate action record windows, or emergencies.", "Depositary or SK hynix may refuse transfers when deemed advisable for legal/operational reasons."], "related": ["RF-41", "RF-43"], "excerpt": "ADSs are transferable on the books of the depositary. However, the depositary may close its transfer books at any time or from time to time when it deems expedient in connection with the performance of its duties and in emergencies, and on weekends and public holidays. The depositary may close its books from time to time for a number of reasons, including in connection with corporate events such as a rights offering, during which time the depositary needs to maintain an exact number of ADS holders on its books for a specified period. In addition, the depositary may refuse to deliver, transfer, or register transfers of ADSs generally when our books or the books of the depositary are closed, or at any time if we or the depositary deems it advisable to do so because of any requirement of law or of any government or governmental body, or under any provision of the deposit agreement, or for...", "wordCount": 160}, {"id": "RF-41", "num": 41, "page": 44, "catKey": "ads", "catLabel": "ADSs & Offering", "short": "One-Way ADS Withdrawal / Re-Deposit Cap", "officialTitle": "If you surrender your ADSs in order to withdraw the underlying common shares, you may not be allowed to deposit the common shares again to obtain ADSs.", "metric": "Re-Deposit Consent", "severity": "structural", "channels": ["Governance & Equity"], "summary": "If an investor cancels ADSs to withdraw Korean common shares, they may be blocked from re-depositing those shares back into the ADS program if regulatory or company-imposed ADS caps are reached.", "facts": ["Re-depositing common shares into ADSs requires SK hynix prior consent once program/legal limits are hit.", "Limits arbitrage efficiency between KOSPI common shares and Nasdaq ADSs."], "related": ["RF-40", "RF-46"], "excerpt": "Under the deposit agreement, holders of our common shares may deposit those shares with the depositary’s custodian in Korea and obtain ADSs, and holders of ADSs may surrender ADSs to the depositary and receive our common shares. However, under the terms of the deposit agreement, the depositary is required to obtain our prior consent to any such deposit if, after giving effect to such deposit, the total number of our common shares represented by ADSs exceeds the limits imposed by applicable laws and regulations or our articles of incorporation, or otherwise exceeds a specified maximum that we may establish from time to time, subject to adjustment under certain circumstances. In addition, the depositary or the custodian may not accept deposits of our common shares for issuance of ADSs under certain circumstances, including if it has been determined by us that we should block the deposit...", "wordCount": 251}, {"id": "RF-42", "num": 42, "page": 44, "catKey": "ads", "catLabel": "ADSs & Offering", "short": "Loss of Preemptive Subscription Rights", "officialTitle": "You may not be able to exercise preemptive rights for additional common shares and may suffer dilution of your equity interest in us.", "metric": "Equity Dilution Risk", "severity": "elevated", "channels": ["Governance & Equity"], "summary": "Korean law grants direct shareholders preemptive rights on new share issuances, but U.S. securities registration hurdles may prevent ADS holders from participating—forcing equity dilution unless rights are sold for cash.", "facts": ["Korean Commercial Code (KCC) preemptive rights do not automatically extend to U.S. ADS holders without SEC registration.", "If rights cannot be offered or sold, ADS holders' ownership percentage is diluted."], "related": ["RF-36", "RF-39"], "excerpt": "The KCC and our articles of incorporation require us, with some exceptions, to offer shareholders the right to subscribe for new shares in proportion to their existing ownership percentage whenever new shares are issued. Such subscription rights will not apply to this offering. If we offer a right to subscribe for additional new common shares or any other rights of similar nature, the depositary, after consultation with us, may make the rights available to you or use reasonable efforts to dispose of the rights on your behalf and make the net proceeds available to you. The depositary, however, is not required to make available to you any rights to purchase any additional common shares unless it deems that doing so is lawful and feasible and: a registration statement filed by us under the Securities Act is in effect with respect to those shares; or the offering and sale of those shares is...", "wordCount": 279}, {"id": "RF-43", "num": 43, "page": 44, "catKey": "ads", "catLabel": "ADSs & Offering", "short": "Unilateral Deposit Agreement Amendments", "officialTitle": "We may amend the deposit agreement without your consent and for any reason and, if you disagree with our amendments, your choices will be limited to selling the ADSs or surrendering the ADSs for cancelation and withdrawing the underlying common shares.", "metric": "30-Day Notice Only", "severity": "structural", "channels": ["Governance & Equity"], "summary": "SK hynix and the depositary can amend the deposit agreement—including raising ADS fees or modifying rights—without ADS holder consent (with 30 days' notice for material changes). Dissenting holders can only sell or cancel.", "facts": ["No ADS holder vote is required to amend the deposit agreement.", "Fee increases or reductions in substantial rights take effect 30 days after notice."], "related": ["RF-37", "RF-40"], "excerpt": "We may agree with the depositary to amend the deposit agreement without your consent and for any reason. If an amendment increases fees to be charged to ADS holders or prejudices a substantial existing right of ADS holders, it will not become effective until 30 days after the depositary notifies ADS holders of the amendment. At the time an amendment becomes effective, you are considered, by continuing to hold your ADSs, to have agreed to the amendment and to be bound by the amended deposit agreement. If you do not agree with an amendment to the deposit agreement, your choices will be limited to selling the ADSs or surrendering the ADSs for cancelation and withdrawing the underlying common shares. No assurance can be given that a sale of ADSs could be made at a price satisfactory to you in such", "wordCount": 141}, {"id": "RF-44", "num": 44, "page": 45, "catKey": "ads", "catLabel": "ADSs & Offering", "short": "No Direct Dissenter's Appraisal Rights", "officialTitle": "Holders of ADSs will not be able to exercise dissenter’s rights unless they have surrendered the ADSs for cancelation, and withdrawn the underlying common shares and become our direct shareholders.", "metric": "Must Cancel ADS First", "severity": "structural", "channels": ["Governance & Equity"], "summary": "In major M&A or business-transfer events where Korean law grants appraisal/buyout rights, ADS holders cannot exercise dissenter's rights unless they first cancel their ADSs and become direct Korean shareholders.", "facts": ["Requires surrendering ADSs for cancellation and withdrawing underlying KOSPI shares before exercising buyout rights."], "related": ["RF-37", "RF-41"], "excerpt": "In some limited circumstances, including the transfer of the whole or any significant part of our business and our merger or consolidation with another company, dissenting shareholders have the right to require us to purchase their shares under Korean law. A holder of ADSs will not be able to exercise dissenter’s rights unless such holder has surrendered the ADSs for cancelation, and withdrawn the underlying common shares and become our direct shareholder. See “Description of Articles of Incorporation and Capital Stock — Rights of Dissenting", "wordCount": 86}, {"id": "RF-45", "num": 45, "page": 45, "catKey": "ads", "catLabel": "ADSs & Offering", "short": "KRW/USD Exchange Rate Risk on ADS Value", "officialTitle": "Fluctuations in the exchange rate between the Won and the U.S. dollar may have a material adverse effect on the value of the ADSs or the common shares in U.S. dollar terms.", "metric": "USD Dividend & Price FX", "severity": "elevated", "channels": ["Cash Flow", "Governance & Equity"], "summary": "Dividends are declared in Korean Won and converted into U.S. dollars by the depositary. Won depreciation directly lowers the USD value of both dividends and the underlying KOSPI share price.", "facts": ["Cash dividends are paid in KRW and converted to USD at prevailing rates.", "KRW weakness erodes USD returns for Nasdaq ADS investors even if KOSPI share price is flat."], "related": ["RF-12", "RF-46"], "excerpt": "Cash dividends, if any, in respect of the common shares represented by the ADSs will be paid to the depositary in Won and then converted by the depositary into U.S. dollars, subject to certain conditions. Accordingly, fluctuations in the exchange rate between the Won and the U.S. dollar will affect, among other things, the amounts a holder will receive from the depositary in respect of dividends, the U.S. dollar value of the proceeds that a holder would receive upon sale in Korea of the common shares obtained upon surrender of the ADSs and the secondary market price of the", "wordCount": 100}, {"id": "RF-46", "num": 46, "page": 45, "catKey": "ads", "catLabel": "ADSs & Offering", "short": "Dual-Listing Price Gap (KOSPI vs. Nasdaq)", "officialTitle": "Our common shares are traded on the KRX KOSPI Market and our ADSs will trade on the Nasdaq, which may result in price variations and adversely affect the liquidity and value of the ADSs.", "metric": "KRX vs. Nasdaq Arb", "severity": "elevated", "channels": ["Governance & Equity"], "summary": "Trading across different currencies (KRW vs. USD), time zones, holidays, and investor bases on KRX KOSPI and Nasdaq can create persistent price divergences and arbitrage-driven volatility.", "facts": ["Common shares trade in KRW on KRX KOSPI; ADSs trade in USD on Nasdaq.", "Non-overlapping trading hours and cross-market arbitrage can amplify short-term swings."], "related": ["RF-32", "RF-41", "RF-45"], "excerpt": "Our common shares are traded on the KRX KOSPI Market and our ADSs will trade on the Nasdaq. Trading in our ADSs or common shares on these markets takes place in different currencies (U.S. dollars on the Nasdaq and Korean Won on the KRX KOSPI Market), at different times (resulting from different time zones, different trading days and different public holidays in the United States and Korea) and among a different investor base. The trading prices of our common shares and our ADSs on these two markets may differ due to these and other factors. Any decrease in the price of our common shares on the KRX KOSPI Market could cause a decrease in the trading price of our ADSs on the Nasdaq. Investors could seek to sell or buy our common shares or ADSs to take advantage of any price differences between the markets through a practice referred to as arbitrage. Any arbitrage activity could create...", "wordCount": 219}, {"id": "RF-47", "num": 47, "page": 46, "catKey": "ads", "catLabel": "ADSs & Offering", "short": "SOX 404 Internal Control Compliance", "officialTitle": "We will be required to assess our internal control over financial reporting on an annual basis and any future adverse findings from such assessment could result in a loss of investor confidence in our financial reports, and significant expenses to remediate any internal control deficiencies and could ultimately have an adverse effect on the market price of the ADSs.", "metric": "SOX 404 Year-2 Audit", "severity": "elevated", "channels": ["Margins", "Governance & Equity"], "summary": "Starting with its second SEC annual report, SK hynix must assess and have auditors attest to internal controls over financial reporting under SOX Section 404. Material weaknesses would require costly remediation and hurt investor confidence.", "facts": ["SOX Section 404 management assessment and auditor attestation begin with the second SEC annual report.", "Documentation, testing, and remediation carry significant ongoing compliance expenses."], "related": ["RF-48", "RF-34"], "excerpt": "Pursuant to Section 404 of the Sarbanes-Oxley Act of 2002, beginning with the second annual report we file with the SEC, our management will be required to report on the effectiveness of our internal control over financial reporting. The rules governing the standards that must be met for management to assess our internal control over financial reporting are complex and require significant documentation, testing and possible remediation. We are currently in the process of reviewing, documenting and testing our internal control over financial reporting, and can provide no assurance that from time to time we will not identify concerns that could require remediation. We may encounter problems or delays in completing the implementation of any changes necessary to make a favorable assessment of our internal control over financial reporting. In connection with the attestation process by our...", "wordCount": 210}, {"id": "RF-48", "num": 48, "page": 46, "catKey": "ads", "catLabel": "ADSs & Offering", "short": "Dual U.S./Korea Public Company Overhead", "officialTitle": "The requirements of being a public company may strain our resources, divert management’s attention and affect our ability to attract and retain qualified board members.", "metric": "SEC + KRX Compliance", "severity": "structural", "channels": ["Margins", "Governance & Equity"], "summary": "Complying simultaneously with SEC/Sarbanes-Oxley rules and Korean FSCMA/KRX disclosure regimes increases legal, accounting, and D&O insurance costs while diverting executive bandwidth.", "facts": ["Must maintain dual reporting compliance under U.S. Exchange Act/SOX and Korean FSCMA/KRX rules.", "Increases compliance costs and may make recruiting qualified independent directors harder."], "related": ["RF-47", "RF-34"], "excerpt": "Following the completion of the offering, we will be required to comply with various regulatory and reporting requirements, including those required by the SEC, in addition to our existing reporting requirements by the Korea Exchange. Complying with these reporting and regulatory requirements will be time consuming, resulting in increased costs to us or other adverse consequences. As a public company, we will be subject to the reporting requirements of the Exchange Act, and the requirements of the Sarbanes-Oxley Act, as well as to the Financial Investment Services and Capital Markets Act (the “FSCMA”) and Korea Exchange public disclosure rules. These requirements may place a strain on our systems and resources. The Exchange Act applicable to us requires that we file annual and current reports with respect to our business and financial condition. Likewise, the FSCMA and Korea Exchange...", "wordCount": 252}, {"id": "RF-49", "num": 49, "page": 46, "catKey": "ads", "catLabel": "ADSs & Offering", "short": "Home-Country Corporate Governance Exemptions", "officialTitle": "As a foreign private issuer, we are not subject to certain corporate governance rules applicable to U.S. listed companies.", "metric": "Nasdaq FPI Waiver", "severity": "elevated", "channels": ["Governance & Equity"], "summary": "SK hynix relies on Nasdaq's Foreign Private Issuer exemption to follow Korean corporate governance practices instead of U.S. rules (e.g., majority-independent board or shareholder approval of certain equity issuances).", "facts": ["Exempt from Nasdaq rules requiring a majority-independent board and certain equity-plan votes.", "Audit Committee still complies with SEC Rule 10A-3."], "related": ["RF-34", "RF-27"], "excerpt": "We rely on a provision in the Nasdaq corporate governance listing standards that allows us to follow Korean law with regard to certain aspects of corporate governance. This allows us to follow certain corporate governance practices that differ in significant respects from the corporate governance requirements applicable to U.S. companies listed on the Nasdaq. For example, we are exempt from Nasdaq regulations that require a listed U.S. company, among other things, to: have a majority of the board of directors consist of independent directors; require non-management directors to meet on a regular basis without management present; have an independent compensation committee; have an independent nominating committee; and seek shareholder approval for the implementation of certain equity compensation plans and issuances of common shares. As a foreign private issuer, we are permitted to...", "wordCount": 234}, {"id": "RF-50", "num": 50, "page": 47, "catKey": "ads", "catLabel": "ADSs & Offering", "short": "Broad Discretion Over IPO Net Proceeds", "officialTitle": "We will have broad discretion in the use of the net proceeds to us from this offering.", "metric": "Unrestricted Allocation", "severity": "structural", "channels": ["Cash Flow", "Governance & Equity"], "summary": "The Board and management retain wide discretion over how and when to deploy the offering's net proceeds, with no guarantee that investors will agree with capital allocation or that returns will meet expectations.", "facts": ["Management controls timing and exact application of net offering proceeds.", "No assurance on effectiveness or return on deployed capital."], "related": ["RF-03", "RF-13"], "excerpt": "The Board and management will retain broad discretion in the application, and timing of application, of the net proceeds to us from the offering. See “Use of Proceeds.” You may not agree with how we use such net proceeds. There can be no assurance regarding the results and the effectiveness of our use of such net", "wordCount": 57}, {"id": "RF-51", "num": 51, "page": 47, "catKey": "ads", "catLabel": "ADSs & Offering", "short": "Third-Party Media Misinformation Risk", "officialTitle": "In making your investment decision, you should not rely on information in public media that is published by third parties. You should rely only on statements made in this prospectus in determining whether to purchase our shares.", "metric": "Prospectus Reliance Only", "severity": "structural", "channels": ["Governance & Equity"], "summary": "SK hynix receives heavy global press coverage that sometimes misquotes executives or omits context; investors are cautioned to rely solely on official SEC filings rather than media reports.", "facts": ["Notes recurring inaccurate or unattributed media reports regarding SK hynix officers and plans.", "Disclaims responsibility for third-party press coverage."], "related": ["RF-33", "RF-52"], "excerpt": "You should carefully evaluate all of the information in this prospectus. We have in the past received, and may continue to receive, a high degree of media coverage, including coverage that is not directly attributable to statements made by our officers or employees, that incorrectly reports on statements made by our officers or employees, or that is misleading as a result of omitting information provided by us, our officers, or employees. You should rely only on the information contained in this prospectus (or in a related free writing prospectus) in determining whether to purchase our common shares or", "wordCount": 99}, {"id": "RF-52", "num": 52, "page": 47, "catKey": "ads", "catLabel": "ADSs & Offering", "short": "U.S. Securities Class Action Exposure", "officialTitle": "We may be subject to securities class actions, which may harm our business and operating results.", "metric": "Post-IPO Litigation", "severity": "elevated", "channels": ["Cash Flow", "Governance & Equity"], "summary": "High share-price volatility in a U.S.-listed semiconductor ADS makes SK hynix a potential target for U.S. securities class actions, which can incur heavy defense costs, damages, and management distraction.", "facts": ["Volatile newly listed U.S. equities frequently attract shareholder class-action suits.", "Adverse outcomes could materially impact cash flows and operating results."], "related": ["RF-32", "RF-53", "RF-54"], "excerpt": "Companies that have experienced volatility in the market price of their stock have been subject to securities class action litigation. We may be the target of this type of litigation in the future. Securities litigation against us could result in substantial costs and damages and divert management’s attention from other business concerns, which could seriously harm our business, results of operations, financial condition or cash flows. We may also be called on to defend ourselves against lawsuits relating to our business operations. Some of these claims may seek significant damage amounts due to the nature of our business. Due to the inherent uncertainties of litigation, we cannot accurately predict the ultimate outcome of any such proceedings. A future unfavorable outcome in a legal proceeding could have an adverse impact on our business, financial condition, and results of operations....", "wordCount": 174}, {"id": "RF-53", "num": 53, "page": 48, "catKey": "ads", "catLabel": "ADSs & Offering", "short": "Difficulty Enforcing U.S. Judgments in Korea", "officialTitle": "It may be difficult to enforce civil liabilities against us or our directors or officers.", "metric": "Cross-Border Recourse", "severity": "elevated", "channels": ["Governance & Equity"], "summary": "Because SK hynix, most directors/officers, and the vast majority of its assets reside in South Korea, U.S. investors may struggle to serve process or enforce U.S. securities-law judgments in Korean courts.", "facts": ["Substantial majority of corporate assets and executives are located in South Korea.", "Enforceability of U.S. federal securities-law judgments in Korean courts is uncertain."], "related": ["RF-31", "RF-52", "RF-54"], "excerpt": "We are a corporation organized under the laws of Korea. A majority of our directors and officers and certain other persons named in this prospectus reside in Korea, and a significant portion of the assets of the directors and officers and certain other persons named in this prospectus and a substantial majority of our assets are located in Korea. As a result, it may not be possible for investors to effect service of process within the United States upon us or such persons or to enforce against any of them in the United States court judgments obtained in U.S. courts, including judgments predicated upon the civil liability provisions of the securities laws of the United States or any State or territory within the United States. There is doubt as to the enforceability in Korea, either in original actions or in actions for enforcement of judgments of U.S. courts, of civil liabilities...", "wordCount": 174}, {"id": "RF-54", "num": 54, "page": 48, "catKey": "ads", "catLabel": "ADSs & Offering", "short": "Irrevocable Jury Trial Waiver on ADS Claims", "officialTitle": "ADS holders may not be entitled to a jury trial with respect to claims arising under the deposit agreement, which could result in less favorable outcomes to the plaintiff(s) in any such action.", "metric": "No U.S. Jury Trial", "severity": "structural", "channels": ["Governance & Equity"], "summary": "Under the deposit agreement (governed by New York law), all ADS holders—including secondary-market buyers—irrevocably waive the right to a jury trial for claims related to the ADSs or deposit agreement.", "facts": ["Applies to both IPO buyers and secondary-market purchasers of Nasdaq ADSs.", "Pre-dispute jury waivers under federal securities laws have not been finally ruled on by the U.S. Supreme Court."], "related": ["RF-53", "RF-43"], "excerpt": "The deposit agreement provides that, to the fullest extent permitted by law, holders and beneficial owners of ADSs, including those holders and owners who acquire ADSs in secondary transactions, irrevocably waive the right to a jury trial in any suit, action or proceeding against us or the depositary directly or indirectly arising out of, based on or relating in any way to, our shares or other deposited securities, the ADSs or the ADRs, the deposit agreement or any transaction contemplated therein, or the breach thereof (whether based on contract, tort, common law or any other theory), including any suit, action, claim or proceeding under the U.S. federal securities laws. As the jury trial waiver relates to claims arising out of or relating to the ADSs or the deposit agreement, we believe that the waiver would likely continue to apply to ADS holders or beneficial owners who withdraw the...", "wordCount": 669}];
+const RISK_BY_ID = Object.fromEntries(RISKS.map(r => [r.id, r]));
+
+const state = {
+  view: 'grid',
+  cat: 'all',
+  chan: 'all',
+  sev: 'all',
+  query: '',
+  activeId: null,
+  history: [],
+  mapTrace: null
+};
+
+const els = {
+  gridView: document.getElementById('gridView'),
+  mapView: document.getElementById('mapView'),
+  btnGrid: document.getElementById('btnGrid'),
+  btnMap: document.getElementById('btnMap'),
+  searchInput: document.getElementById('searchInput'),
+  resultCount: document.getElementById('resultCount'),
+  drawer: document.getElementById('drawer'),
+  drawerBackdrop: document.getElementById('drawerBackdrop'),
+  drawerBody: document.getElementById('drawerBody'),
+  drawerFooterPage: document.getElementById('drawerFooterPage'),
+  btnBack: document.getElementById('btnBack'),
+  btnPrev: document.getElementById('btnPrev'),
+  btnNext: document.getElementById('btnNext'),
+  btnClose: document.getElementById('btnClose'),
+  traceDock: document.getElementById('traceDock'),
+  traceText: document.getElementById('traceText'),
+  clearTraceBtn: document.getElementById('clearTraceBtn'),
+  mapStage: document.getElementById('mapStage'),
+  mapSvg: document.getElementById('mapSvg'),
+  colLeft: document.getElementById('colLeft'),
+  mapMidGrid: document.getElementById('mapMidGrid'),
+  colRight: document.getElementById('colRight'),
+};
+
+function getFiltered() {
+  const q = state.query.trim().toLowerCase();
+  return RISKS.filter(r => {
+    if (state.cat !== 'all' && r.catKey !== state.cat) return false;
+    if (state.chan !== 'all' && !r.channels.includes(state.chan)) return false;
+    if (state.sev !== 'all' && r.severity !== state.sev) return false;
+    if (q) {
+      const hay = (r.id + ' ' + r.short + ' ' + r.officialTitle + ' ' + r.metric + ' ' + r.summary + ' ' + r.facts.join(' ')).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function renderGrid() {
+  const items = getFiltered();
+  els.resultCount.textContent = `Showing ${items.length} of ${RISKS.length}`;
+  if (!items.length) {
+    els.gridView.innerHTML = `<div class="empty-state">No risk factors match the current filters. Try clearing your search or selecting "All".</div>`;
+    return;
+  }
+
+  const groups = [
+    { key: 'business', title: 'Risks Relating to Our Business and Industry', pages: 'pp. 18–37' },
+    { key: 'korea', title: 'Risks Relating to Korea', pages: 'pp. 37–40' },
+    { key: 'ads', title: 'Risks Relating to the ADSs and the Offering', pages: 'pp. 40–49' }
+  ];
+
+  let html = '';
+  for (const g of groups) {
+    const gItems = items.filter(r => r.catKey === g.key);
+    if (!gItems.length) continue;
+    html += `
+      <div class="section-block">
+        <div class="section-head">
+          <h2 class="section-title">${g.title}</h2>
+          <span class="section-count">${gItems.length} risk${gItems.length === 1 ? '' : 's'} · ${g.pages}</span>
+        </div>
+        <div class="risk-grid">
+          ${gItems.map(r => `
+            <button class="risk-card ${state.activeId === r.id ? 'selected' : ''}" data-id="${r.id}">
+              <div class="card-top">
+                <span class="card-id-wrap">
+                  <span class="sev-dot sev-${r.severity}"></span>
+                  ${r.id}
+                </span>
+                <span class="card-page">p. ${r.page}</span>
+              </div>
+              <div class="card-title">${r.short}</div>
+              <div class="card-bottom">
+                <span class="metric-badge">${r.metric}</span>
+                <div class="channel-dots">
+                  ${r.channels.slice(0, 2).map(c => `<span class="chan-mini">${c === 'Governance & Equity' ? 'Equity' : c}</span>`).join('')}
+                </div>
+              </div>
+            </button>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+  els.gridView.innerHTML = html;
+
+  els.gridView.querySelectorAll('.risk-card').forEach(btn => {
+    btn.addEventListener('click', () => openDrawer(btn.dataset.id, true));
+  });
+}
+
+function openDrawer(id, pushHistory = true) {
+  const r = RISK_BY_ID[id];
+  if (!r) return;
+  if (pushHistory && state.activeId && state.activeId !== id) {
+    state.history.push(state.activeId);
+  }
+  state.activeId = id;
+  els.btnBack.disabled = state.history.length === 0;
+
+  const filtered = getFiltered();
+  const idx = filtered.findIndex(x => x.id === id);
+  els.btnPrev.disabled = idx <= 0;
+  els.btnNext.disabled = idx === -1 || idx >= filtered.length - 1;
+
+  const sevLabel = r.severity.charAt(0).toUpperCase() + r.severity.slice(1);
+  els.drawerFooterPage.textContent = `Form 424B4 · Printed p. ${r.page} · ~${r.wordCount} words`;
+
+  const relatedHtml = (r.related || []).map(rid => {
+    const target = RISK_BY_ID[rid];
+    if (!target) return '';
+    return `<button class="hop-chip" data-hop="${rid}"><code>${rid}</code> ${target.short}</button>`;
+  }).join('');
+
+  els.drawerBody.innerHTML = `
+    <div class="drawer-meta-row">
+      <span class="tag-pill"><span class="sev-dot sev-${r.severity}"></span>${r.id} · ${sevLabel}</span>
+      <span class="tag-pill">${r.catLabel}</span>
+      <span class="tag-pill">${r.metric}</span>
+    </div>
+    <h2 class="drawer-title" id="drawerTitle">${r.short}</h2>
+    <div class="official-quote">“${r.officialTitle}”</div>
+    <div>
+      <div class="drawer-section-lbl">Owner’s Summary</div>
+      <p class="drawer-summary">${r.summary}</p>
+    </div>
+    <div>
+      <div class="drawer-section-lbl">Verified Disclosed Facts (Form 424B4, p. ${r.page})</div>
+      <ul class="facts-list">
+        ${r.facts.map(f => `<li>${f}</li>`).join('')}
+      </ul>
+    </div>
+    <div>
+      <div class="drawer-section-lbl">Financial Impact Channels</div>
+      <div class="chip-row">
+        ${r.channels.map(c => `<span class="tag-pill">${c}</span>`).join('')}
+      </div>
+    </div>
+    ${relatedHtml ? `
+    <div>
+      <div class="drawer-section-lbl">Connected Risks (Click to Hop)</div>
+      <div class="chip-row">${relatedHtml}</div>
+    </div>` : ''}
+    <details class="excerpt-box">
+      <summary>Show opening filing excerpt (p. ${r.page})</summary>
+      <p>${r.excerpt}</p>
+    </details>
+  `;
+
+  els.drawerBody.querySelectorAll('[data-hop]').forEach(btn => {
+    btn.addEventListener('click', () => openDrawer(btn.dataset.hop, true));
+  });
+
+  els.drawer.classList.add('open');
+  els.drawerBackdrop.classList.add('open');
+  els.drawerBody.scrollTop = 0;
+  renderGrid();
+}
+
+function closeDrawer() {
+  state.activeId = null;
+  state.history = [];
+  els.drawer.classList.remove('open');
+  els.drawerBackdrop.classList.remove('open');
+  renderGrid();
+}
+
+// --- SPATIAL IMPACT MAP ---
+const MAP_DOMAINS = [
+  { id: 'DOM-BIZ', catKey: 'business', title: 'Business & Industry', sub: '28 disclosed risks · pp. 18–37' },
+  { id: 'DOM-KOR', catKey: 'korea', title: 'Korea Macro & Geopolitics', sub: '3 disclosed risks · pp. 37–40' },
+  { id: 'DOM-ADS', catKey: 'ads', title: 'ADSs & Offering', sub: '23 disclosed risks · pp. 40–49' },
+];
+
+const MAP_CHANNELS = [
+  { id: 'CH-REV', chan: 'Revenue', title: 'Future Revenue', sub: 'Demand, ASPs, tariffs, customers' },
+  { id: 'CH-MRG', chan: 'Margins', title: 'Operating Margins', sub: 'Yields, mix, FX, labor, Kioxia' },
+  { id: 'CH-CF', chan: 'Cash Flow', title: 'Cash Flow & Capex', sub: 'M15X/Yongin capex, cycles, M&A' },
+  { id: 'CH-EQ', chan: 'Governance & Equity', title: 'Equity & Governance', sub: 'Dilution, FPI rules, dual-listing' },
+];
+
+const MAP_RISK_IDS = [
+  'RF-01','RF-02','RF-03','RF-04','RF-06','RF-07','RF-09','RF-10','RF-11','RF-14','RF-24','RF-30','RF-36','RF-46'
+];
+
+let mapEdges = [];
+
+function buildMap() {
+  els.colLeft.innerHTML = `<div class="map-col-title">01 · Risk Domains</div>` + MAP_DOMAINS.map(d => `
+    <button class="map-node" data-map-id="${d.id}" data-kind="dom">
+      <div class="map-node-id"><span>${d.id}</span></div>
+      <div class="map-node-title">${d.title}</div>
+      <div class="map-node-sub">${d.sub}</div>
+    </button>
+  `).join('');
+
+  els.mapMidGrid.innerHTML = MAP_RISK_IDS.map(rid => {
+    const r = RISK_BY_ID[rid];
+    return `
+      <button class="map-node" data-map-id="${r.id}" data-kind="risk">
+        <div class="map-node-id">
+          <span><span class="sev-dot sev-${r.severity}" style="margin-right:5px"></span>${r.id}</span>
+          <span>p.${r.page}</span>
+        </div>
+        <div class="map-node-title">${r.short}</div>
+        <div class="map-node-sub">${r.metric}</div>
+      </button>
+    `;
+  }).join('');
+
+  els.colRight.innerHTML = `<div class="map-col-title">03 · Financial Channels</div>` + MAP_CHANNELS.map(c => `
+    <button class="map-node" data-map-id="${c.id}" data-kind="chan">
+      <div class="map-node-id"><span>${c.id}</span></div>
+      <div class="map-node-title">${c.title}</div>
+      <div class="map-node-sub">${c.sub}</div>
+    </button>
+  `).join('');
+
+  mapEdges = [];
+  for (const rid of MAP_RISK_IDS) {
+    const r = RISK_BY_ID[rid];
+    const dom = MAP_DOMAINS.find(d => d.catKey === r.catKey);
+    if (dom) mapEdges.push({ from: dom.id, to: r.id, color: '#3080FF' });
+    for (const ch of r.channels) {
+      const chObj = MAP_CHANNELS.find(c => c.chan === ch);
+      if (chObj) {
+        const col = r.severity === 'critical' ? '#FF3B4E' : '#FF640A';
+        mapEdges.push({ from: r.id, to: chObj.id, color: col });
+      }
+    }
+  }
+
+  els.mapStage.querySelectorAll('.map-node').forEach(node => {
+    node.addEventListener('click', () => {
+      const mid = node.dataset.mapId;
+      const kind = node.dataset.kind;
+      if (kind === 'risk' && state.mapTrace === mid) {
+        openDrawer(mid, true);
+        return;
+      }
+      state.mapTrace = (state.mapTrace === mid) ? null : mid;
+      applyMapTrace();
+    });
+  });
+
+  requestAnimationFrame(drawMapWires);
+}
+
+function getConnectedNodes(rootId) {
+  if (!rootId) return null;
+  const set = new Set([rootId]);
+  // 1-hop and 2-hop transitive along directed edges
+  let changed = true;
+  const forward = new Set([rootId]);
+  const backward = new Set([rootId]);
+  while (changed) {
+    changed = false;
+    for (const e of mapEdges) {
+      if (forward.has(e.from) && !forward.has(e.to)) { forward.add(e.to); changed = true; }
+      if (backward.has(e.to) && !backward.has(e.from)) { backward.add(e.from); changed = true; }
+    }
+  }
+  forward.forEach(x => set.add(x));
+  backward.forEach(x => set.add(x));
+  return set;
+}
+
+function applyMapTrace() {
+  const connected = getConnectedNodes(state.mapTrace);
+  els.mapStage.querySelectorAll('.map-node').forEach(n => {
+    const id = n.dataset.mapId;
+    n.classList.remove('dimmed', 'highlighted');
+    if (connected) {
+      if (connected.has(id)) n.classList.add('highlighted');
+      else n.classList.add('dimmed');
+    }
+  });
+
+  if (state.mapTrace) {
+    const r = RISK_BY_ID[state.mapTrace];
+    els.traceText.textContent = r
+      ? `Tracing ${r.id} (${r.short}) · Click node again to inspect`
+      : `Tracing ${state.mapTrace} · ${connected.size - 1} linked nodes`;
+    els.traceDock.classList.add('visible');
+  } else {
+    els.traceDock.classList.remove('visible');
+  }
+  drawMapWires();
+}
+
+function drawMapWires() {
+  if (state.view !== 'map') return;
+  const stageRect = els.mapStage.getBoundingClientRect();
+  if (!stageRect.width) return;
+  els.mapSvg.setAttribute('viewBox', `0 0 ${stageRect.width} ${stageRect.height}`);
+
+  const connected = getConnectedNodes(state.mapTrace);
+  let paths = '';
+
+  for (const e of mapEdges) {
+    const fromEl = els.mapStage.querySelector(`[data-map-id="${e.from}"]`);
+    const toEl = els.mapStage.querySelector(`[data-map-id="${e.to}"]`);
+    if (!fromEl || !toEl) continue;
+
+    const fr = fromEl.getBoundingClientRect();
+    const tr = toEl.getBoundingClientRect();
+    const x1 = fr.right - stageRect.left;
+    const y1 = fr.top + fr.height / 2 - stageRect.top;
+    const x2 = tr.left - stageRect.left;
+    const y2 = tr.top + tr.height / 2 - stageRect.top;
+    const dx = Math.max(40, Math.abs(x2 - x1) * 0.48);
+
+    const active = connected && connected.has(e.from) && connected.has(e.to);
+    const stroke = active ? e.color : 'rgba(240, 240, 250, 0.10)';
+    const width = active ? 1.8 : 1;
+    const opacity = connected ? (active ? 0.92 : 0.04) : 0.55;
+
+    paths += `<path d="M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}" fill="none" stroke="${stroke}" stroke-width="${width}" stroke-opacity="${opacity}" />`;
+  }
+  els.mapSvg.innerHTML = paths;
+}
+
+// --- EVENTS ---
+function bindFilterGroup(containerId, stateKey, attr) {
+  const el = document.getElementById(containerId);
+  el.querySelectorAll('.pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      el.querySelectorAll('.pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state[stateKey] = btn.dataset[attr];
+      renderGrid();
+    });
+  });
+}
+
+bindFilterGroup('catFilters', 'cat', 'cat');
+bindFilterGroup('chanFilters', 'chan', 'chan');
+bindFilterGroup('sevFilters', 'sev', 'sev');
+
+els.searchInput.addEventListener('input', e => {
+  state.query = e.target.value;
+  renderGrid();
+});
+
+els.btnGrid.addEventListener('click', () => {
+  state.view = 'grid';
+  els.btnGrid.classList.add('active');
+  els.btnMap.classList.remove('active');
+  els.gridView.classList.remove('hidden');
+  els.mapView.classList.remove('active');
+  els.traceDock.classList.remove('visible');
+});
+
+els.btnMap.addEventListener('click', () => {
+  state.view = 'map';
+  els.btnMap.classList.add('active');
+  els.btnGrid.classList.remove('active');
+  els.gridView.classList.add('hidden');
+  els.mapView.classList.add('active');
+  requestAnimationFrame(drawMapWires);
+});
+
+els.btnClose.addEventListener('click', closeDrawer);
+els.drawerBackdrop.addEventListener('click', closeDrawer);
+els.btnBack.addEventListener('click', () => {
+  if (state.history.length) {
+    const prev = state.history.pop();
+    openDrawer(prev, false);
+  }
+});
+
+els.btnPrev.addEventListener('click', () => {
+  const list = getFiltered();
+  const idx = list.findIndex(x => x.id === state.activeId);
+  if (idx > 0) openDrawer(list[idx - 1].id, false);
+});
+
+els.btnNext.addEventListener('click', () => {
+  const list = getFiltered();
+  const idx = list.findIndex(x => x.id === state.activeId);
+  if (idx !== -1 && idx < list.length - 1) openDrawer(list[idx + 1].id, false);
+});
+
+els.clearTraceBtn.addEventListener('click', () => {
+  state.mapTrace = null;
+  applyMapTrace();
+});
+
+document.addEventListener('keydown', e => {
+  if ((e.key === '/' || (e.key === 'k' && (e.metaKey || e.ctrlKey))) && document.activeElement !== els.searchInput) {
+    e.preventDefault();
+    els.searchInput.focus();
+  } else if (e.key === 'Escape') {
+    if (state.activeId) closeDrawer();
+    else if (state.mapTrace) { state.mapTrace = null; applyMapTrace(); }
+    else if (document.activeElement === els.searchInput) els.searchInput.blur();
+  } else if (state.activeId && e.key === 'ArrowRight') {
+    els.btnNext.click();
+  } else if (state.activeId && e.key === 'ArrowLeft') {
+    els.btnPrev.click();
+  }
+});
+
+new ResizeObserver(() => requestAnimationFrame(drawMapWires)).observe(els.mapStage);
+
+renderGrid();
+buildMap();
+</script>
+</body>
+</html>
