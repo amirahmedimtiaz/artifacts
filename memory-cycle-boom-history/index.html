@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Has Memory Ever Boomed Like This? — SK hynix, Samsung, Micron Cycle History</title>
+<meta name="description" content="Source-linked study of every memory boom and bust since the 1980s, past and current long-term agreements, valuations at peaks, bust durations, and what is different about the AI/HBM cycle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --void:#000;--bg:#0a0a0a;--l1:#121212;--l2:#181818;--l3:#212121;--l4:#2a2a2a;
+  --ink:#F0F0FA;--ink80:rgba(240,240,250,.80);--ink60:rgba(240,240,250,.62);--ink44:rgba(240,240,250,.46);
+  --hair:rgba(255,255,255,.08);--line:rgba(255,255,255,.14);--strong:rgba(255,255,255,.30);
+  --hynix:#3B82F6;--micron:#F06A1E;--samsung:#16A673;
+  --good:#2fbf71;--warn:#e8a33d;--bad:#ff4d5e;
+  --spring:cubic-bezier(.22,1,.36,1);--std:cubic-bezier(.2,0,0,1);--sweep:cubic-bezier(.19,1,.22,1);
+  --mono:'Roboto Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--void);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-feature-settings:"liga" 1,"calt" 1;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--strong);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--ink)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+/* nav */
+header.nav{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.72);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);border-bottom:1px solid var(--hair)}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:60px;overflow-x:auto;scrollbar-width:none}
+.nav .wrap::-webkit-scrollbar{display:none}
+.brand{font-weight:600;font-size:14px;white-space:nowrap;letter-spacing:-.01em}
+.nav a.tab{font-size:13px;font-weight:500;color:var(--ink60);text-decoration:none;white-space:nowrap;padding:6px 0;transition:color .18s var(--std)}
+.nav a.tab:hover,.nav a.tab.on{color:var(--ink)}
+/* hero */
+.hero{padding:112px 0 56px;border-bottom:1px solid var(--hair)}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink44)}
+h1{font-size:clamp(2.4rem,5.6vw,4.4rem);font-weight:500;letter-spacing:-.035em;line-height:1.04;margin:18px 0 22px;text-wrap:balance;max-width:19ch}
+h1 span,h2 span{color:var(--ink60)}
+.lede{font-size:19px;line-height:1.55;color:var(--ink80);max-width:62ch;margin:0}
+.meta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--ink80)}
+.pill b{font-weight:500;color:var(--ink)}
+/* answer grid */
+.answers{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--hair);border:1px solid var(--hair);border-radius:20px;overflow:hidden;margin:56px 0 0}
+.ans{background:var(--bg);padding:26px 24px 24px;cursor:pointer;transition:background .18s var(--std);text-align:left;border:0;color:inherit;font:inherit}
+.ans:hover{background:var(--l1)}
+.ans .q{font-size:13px;color:var(--ink60);margin-bottom:14px;min-height:42px}
+.ans .a{font-size:26px;font-weight:500;letter-spacing:-.02em;line-height:1.15;margin-bottom:10px}
+.ans .s{font-size:14px;color:var(--ink60);line-height:1.5}
+.ans .go{font-family:var(--mono);font-size:11px;color:var(--ink44);margin-top:16px;letter-spacing:.06em;text-transform:uppercase}
+/* sections */
+section.sec{padding:96px 0 24px;border-bottom:1px solid var(--hair)}
+.sec-head{display:grid;grid-template-columns:200px 1fr;gap:32px;margin-bottom:40px}
+.num{font-family:var(--mono);font-size:12px;color:var(--ink44);letter-spacing:.08em;text-transform:uppercase;padding-top:12px}
+h2{font-size:clamp(1.8rem,3.4vw,2.8rem);font-weight:500;letter-spacing:-.03em;line-height:1.1;margin:0 0 16px;text-wrap:balance}
+.sec-head p{color:var(--ink80);font-size:17px;max-width:66ch;margin:0}
+h3{font-size:20px;font-weight:500;letter-spacing:-.015em;margin:0 0 6px}
+.sub{color:var(--ink60);font-size:14px;margin:0 0 18px}
+/* cards */
+.card{background:var(--l1);border:1px solid var(--hair);border-radius:20px;padding:28px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.stack{display:grid;gap:20px}
+.grid2>*,.grid3>*,.vs>*,.lab>*,.answers>*,.sec-head>*{min-width:0}
+.pill{flex-wrap:wrap}
+.chart,.tbl-wrap{max-width:100%}
+/* stats */
+.stat{padding:22px;border:1px solid var(--hair);border-radius:16px;background:var(--bg)}
+.stat>.k{font-size:13px;color:var(--ink60);margin-bottom:8px}
+.stat>.v{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:28px;font-weight:500;letter-spacing:-.02em}
+.stat>.c{font-size:13px;color:var(--ink44);margin-top:6px;line-height:1.45}
+/* charts */
+.chart{position:relative;width:100%}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart .gl{stroke:rgba(255,255,255,.07);stroke-width:1}
+.chart .base{stroke:rgba(255,255,255,.28);stroke-width:1}
+.chart text{fill:var(--ink60);font-family:var(--mono);font-size:11px}
+.chart text.dl{fill:var(--ink);font-size:11px}
+.chart .bar{transition:opacity .18s var(--std)}
+.chart.hovering .bar{opacity:.35}
+.chart.hovering .bar.hot{opacity:1}
+.tip{position:fixed;pointer-events:none;z-index:80;background:rgba(24,24,24,.96);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.45;max-width:280px;box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s}
+.tip.on{opacity:1;transform:none}
+.tip b{font-weight:600}
+.tip .m{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.chart-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+.note{font-size:12px;color:var(--ink44);line-height:1.5}
+.ghost{background:transparent;border:1px solid var(--line);color:var(--ink80);border-radius:999px;padding:6px 14px;font:500 12px Inter,sans-serif;cursor:pointer;transition:all .4s var(--sweep)}
+.ghost:hover{background:var(--ink);color:#000;border-color:var(--ink)}
+/* tables */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--hair);border-radius:16px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--ink44);text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--l1);white-space:nowrap}
+td{padding:14px 16px;border-bottom:1px solid var(--hair);vertical-align:top;color:var(--ink80)}
+tr:last-child td{border-bottom:0}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink)}
+td b{color:var(--ink);font-weight:500}
+tr.now td{background:rgba(59,130,246,.07)}
+/* tags */
+.tag{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--ink60);white-space:nowrap;vertical-align:middle}
+.tag.v{border-color:rgba(47,191,113,.45);color:#7fe0aa}
+.tag.s{border-color:rgba(232,163,61,.45);color:#f0c37a}
+.tag.u{border-color:rgba(255,77,94,.45);color:#ff9aa5}
+.tag.c{border-color:rgba(59,130,246,.5);color:#9cc0ff}
+/* timeline */
+.tl{position:relative;padding-left:28px}
+.tl:before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:1px;background:var(--line)}
+.ev{position:relative;margin-bottom:10px}
+.ev:before{content:"";position:absolute;left:-25px;top:22px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:1px solid var(--strong)}
+.ev.now:before{background:var(--hynix);border-color:var(--hynix)}
+.ev.bust:before{background:var(--bad);border-color:var(--bad)}
+details.x{background:var(--l1);border:1px solid var(--hair);border-radius:14px;transition:border-color .18s var(--std)}
+details.x[open]{border-color:var(--line);background:var(--l2)}
+details.x summary{list-style:none;cursor:pointer;padding:16px 18px;display:grid;grid-template-columns:120px 1fr auto;gap:14px;align-items:baseline}
+details.x summary::-webkit-details-marker{display:none}
+details.x summary .d{font-family:var(--mono);font-size:12px;color:var(--ink44)}
+details.x summary .t{font-weight:500;color:var(--ink)}
+details.x summary .t small{display:block;font-weight:400;color:var(--ink60);font-size:13px;margin-top:2px}
+details.x summary .chev{color:var(--ink44);transition:transform .3s var(--spring);font-size:14px}
+details.x[open] summary .chev{transform:rotate(90deg)}
+details.x .body{padding:0 18px 18px 152px;color:var(--ink80);font-size:14px}
+details.x .body p{margin:0 0 10px}
+details.x .body .src{font-size:12px;color:var(--ink44)}
+/* compare */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.col-h{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.dot{width:10px;height:10px;border-radius:50%}
+.factor{border:1px solid var(--hair);border-radius:14px;margin-bottom:10px;background:var(--l1)}
+.factor summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;justify-content:space-between;gap:12px}
+.factor summary::-webkit-details-marker{display:none}
+.factor summary .t{font-weight:500}
+.factor summary .t small{display:block;font-weight:400;color:var(--ink60);font-size:13px;margin-top:3px}
+.factor summary .m{font-family:var(--mono);font-size:13px;color:var(--ink);white-space:nowrap;text-align:right}
+.factor[open]{background:var(--l2);border-color:var(--line)}
+.factor .body{padding:0 18px 18px;color:var(--ink80);font-size:14px}
+.factor .body p{margin:0 0 8px}
+.factor .body .src{font-size:12px;color:var(--ink44)}
+.counter{border-left:2px solid var(--warn);padding-left:12px;margin-top:10px;color:var(--ink80)}
+/* lab */
+.lab{display:grid;grid-template-columns:340px 1fr;gap:24px}
+.ctl{margin-bottom:22px}
+.ctl label{display:flex;justify-content:space-between;font-size:13px;color:var(--ink60);margin-bottom:8px}
+.ctl label .m{font-family:var(--mono);color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--hynix)}
+input[type=number]{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:10px 12px;font:500 15px var(--mono)}
+.big{font-family:var(--mono);font-size:40px;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.1}
+.callout{border:1px solid var(--line);border-radius:16px;padding:20px 22px;background:linear-gradient(180deg,rgba(59,130,246,.08),transparent)}
+.callout p{margin:0;color:var(--ink80)}
+.callout p+p{margin-top:10px}
+.callout b{color:var(--ink);font-weight:500}
+/* signals */
+.sig{display:grid;grid-template-columns:28px 1fr auto;gap:14px;padding:16px 0;border-bottom:1px solid var(--hair);align-items:start}
+.sig:last-child{border-bottom:0}
+.sig .i{font-family:var(--mono);font-size:12px;color:var(--ink44);padding-top:2px}
+.sig .t{font-weight:500}
+.sig .t small{display:block;font-weight:400;color:var(--ink60);font-size:13px;margin-top:3px}
+.st{font-family:var(--mono);font-size:11px;padding:3px 10px;border-radius:999px;white-space:nowrap;border:1px solid}
+.st.no{color:#7fe0aa;border-color:rgba(47,191,113,.4)}
+.st.part{color:#f0c37a;border-color:rgba(232,163,61,.45)}
+.st.yes{color:#ff9aa5;border-color:rgba(255,77,94,.45)}
+ul.clean{margin:0;padding-left:18px;color:var(--ink80)}
+ul.clean li{margin-bottom:8px}
+footer{padding:64px 0 96px;color:var(--ink44);font-size:13px}
+.srcs{columns:2;column-gap:32px;font-size:13px;color:var(--ink60)}
+.srcs p{break-inside:avoid;margin:0 0 8px}
+@media (max-width:980px){
+  .answers{grid-template-columns:1fr 1fr}
+  .sec-head{grid-template-columns:1fr;gap:8px}
+  .grid2,.grid3,.vs,.lab{grid-template-columns:1fr}
+  details.x .body{padding-left:18px}
+  details.x summary{grid-template-columns:90px 1fr auto}
+  .srcs{columns:1}
+}
+@media (max-width:560px){
+  .answers{grid-template-columns:1fr}
+  .hero{padding-top:72px}
+  .card{padding:20px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <div class="brand">Memory Cycles</div>
+  <a class="tab" href="#verdict">Verdict</a>
+  <a class="tab" href="#scale">Boom size</a>
+  <a class="tab" href="#ltas">LTAs then &amp; now</a>
+  <a class="tab" href="#valuation">Valuation</a>
+  <a class="tab" href="#duration">Bust length</a>
+  <a class="tab" href="#different">Different vs same</a>
+  <a class="tab" href="#lab">Implied-earnings lab</a>
+  <a class="tab" href="#signals">Signals</a>
+  <a class="tab" href="#sources">Sources</a>
+</div></header>
+
+<main>
+<div class="wrap">
+  <section class="hero" id="verdict">
+    <div class="eyebrow">Research note &middot; 9 December 2026 &middot; SK hynix &middot; Samsung &middot; Micron</div>
+    <h1>Has memory ever boomed like this? <span>Not even close. Has it ever avoided a bust? Not yet.</span></h1>
+    <p class="lede">A source-linked look back at every DRAM/NAND cycle since the 1980s. It covers the long-term agreements (LTAs) and prepayments signed in earlier booms and what happened to them, valuations at past peaks, how long busts lasted, and what is and isn&rsquo;t new about the AI/HBM cycle.</p>
+    <div class="meta-row">
+      <span class="pill"><b>7</b> parallel research workers</span>
+      <span class="pill">Primary filings first, labelled <span class="tag v">verified</span> <span class="tag s">secondary</span> <span class="tag u">unverified</span> <span class="tag c">calc</span></span>
+      <span class="pill">Not investment advice</span>
+    </div>
+
+    <div class="answers">
+      <button class="ans" data-go="#scale">
+        <div class="q">Has the industry ever had a boom this big?</div>
+        <div class="a">No</div>
+        <div class="s">One quarter of DRAM revenue (3Q26, ~$193B) is ~7.5&times; the 2018 record quarter. Peak margins are ~80% against ~52% in 2018.</div>
+        <div class="go">Boom size &rarr;</div>
+      </button>
+      <button class="ans" data-go="#ltas">
+        <div class="q">Have LTAs like today&rsquo;s been signed before?</div>
+        <div class="a">Yes, but weaker</div>
+        <div class="s">Apple prepaid $1.25B in 2005. Micron had 3-year &ldquo;evergreen&rdquo; deals in 2022 and its revenue still fell 49.5% in FY23. Today&rsquo;s take-or-pay deals with deposits are new and untested in a bust.</div>
+        <div class="go">LTAs then &amp; now &rarr;</div>
+      </button>
+      <button class="ans" data-go="#duration">
+        <div class="q">Have busts become shorter?</div>
+        <div class="a">Not proven</div>
+        <div class="s">Busts in fundamentals still run 4&ndash;6+ quarters, and 2023 was the deepest since 2008. Post-2014 share-price busts took 7&ndash;22 months and fell 40&ndash;58%.</div>
+        <div class="go">Bust length &rarr;</div>
+      </button>
+      <button class="ans" data-go="#valuation">
+        <div class="q">Is it really ~2&times; forward earnings?</div>
+        <div class="a">For SK hynix, roughly</div>
+        <div class="s">About 2.4&times; FY27E and 2.0&times; FY28E consensus EPS at &#8361;1.27M, or 2.2&ndash;3.3&times; on ADR forward metrics. Micron is about 3.8&times;. The 2018 peak traded at about 4.5&times;.</div>
+        <div class="go">Valuation &rarr;</div>
+      </button>
+    </div>
+
+    <div class="callout" style="margin-top:28px">
+      <p><b>Bottom line.</b> The evidence supports two things at once. This is the largest memory boom on record by revenue, margin and contract structure. And no memory contract structure has yet been tested through a full price reset. The real question is not whether 2027 will be strong. It is what SK hynix earns in 2028&ndash;29 once new fabs (M15X, Yongin, P4/P5, Micron Idaho) and CXMT add supply.</p>
+      <p>At &#8361;1.27M the market is <b>not</b> pricing a return to old-cycle earnings. A 10&ndash;15&times; multiple on today&rsquo;s market cap implies sustainable profit of &#8361;60&ndash;90T a year. That is 1.4&ndash;2.1&times; FY2025&rsquo;s record and 4&ndash;6&times; the 2018 supercycle peak (<a href="#lab">try the lab</a>). Your skepticism is valid if you believe the new plateau is higher still. It is invalid if 2028 looks like 2019 or 2023.</p>
+    </div>
+  </section>
+
+  <!-- 01 SCALE -->
+  <section class="sec" id="scale">
+    <div class="sec-head">
+      <div class="num">01 &mdash; Boom size</div>
+      <div>
+        <h2>The largest up-cycle in the data. <span>By a wide margin.</span></h2>
+        <p>Every earlier boom, including the 1995 Windows 95 boom and the 2017&ndash;18 &ldquo;supercycle&rdquo;, was a fraction of this one in dollars. Earlier booms grew faster in percentage terms from small bases (Micron FY95: +81%). No earlier boom came near ~80% operating margins.</p>
+      </div>
+    </div>
+
+    <div class="grid3" style="margin-bottom:20px">
+      <div class="stat"><div class="k">SK hynix 3Q26 operating margin</div><div class="v">79.7%</div><div class="c">&#8361;83.3T OP on &#8361;104.6T revenue (prelim.). FY2018 peak year: 51.5%. <span class="tag v">verified</span></div></div>
+      <div class="stat"><div class="k">Micron FY26 revenue vs prior peak</div><div class="v">4.33&times;</div><div class="c">$133.19B vs $30.76B (FY22). FQ4 FY26 GAAP op. margin 80.7%. <span class="tag c">calc</span> on SEC 8-K</div></div>
+      <div class="stat"><div class="k">Samsung DS 3Q26 operating profit</div><div class="v">&#8361;106.5T</div><div class="c">On &#8361;147.1T revenue (~72%). 2023: semis annual loss of ~&#8361;14.9T. <span class="tag v">verified</span> / <span class="tag s">secondary</span></div></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>SK hynix operating profit by year</h3>
+        <p class="sub">&#8361; trillion, audited K-IFRS. LTM = 4Q25&ndash;3Q26. Hover for margin.</p>
+        <div class="chart" id="c-op"></div>
+        <div class="chart-foot"><span class="note">LTM OP is ~9.6&times; the 2018 supercycle peak year. Negative bars are the 2012 and 2023 busts.</span><button class="ghost" data-table="c-op">Table</button></div>
+      </div>
+      <div class="card">
+        <h3>Global DRAM industry revenue, one quarter</h3>
+        <p class="sub">US$ billion, selected record quarters (TrendForce series; 2Q18 from a single secondary source).</p>
+        <div class="chart" id="c-dram"></div>
+        <div class="chart-foot"><span class="note">One quarter in 2026 exceeds Dataquest&rsquo;s whole-year 2000 DRAM market (~$31.5B, a different series).</span><button class="ghost" data-table="c-dram">Table</button></div>
+      </div>
+    </div>
+
+    <h3 style="margin:48px 0 6px">Every cycle on one page</h3>
+    <p class="sub">Best verified figure per cycle. Older cycles rely on thinner and partly secondary data, as labelled.</p>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Cycle</th><th>Driver</th><th>Size of the boom</th><th>What followed</th><th>Evidence</th></tr></thead>
+      <tbody>
+        <tr><td class="n">1983&ndash;85</td><td>Early PC; ~40 DRAM makers</td><td>n/a</td><td>1985 DRAM market &minus;55%; Japan overtakes the US; 1986 US&ndash;Japan arrangement</td><td><span class="tag s">secondary</span></td></tr>
+        <tr><td class="n">1993&ndash;95</td><td>PC / Windows 95</td><td>Micron FY95 revenue <b>+81%</b> to $2.95B, net margin 28.6%</td><td>1996 DRAM prices &minus;60% to &minus;80%; Micron FY96 net income &minus;30%</td><td><span class="tag v">10-K</span> <span class="tag s">price</span></td></tr>
+        <tr><td class="n">1999&ndash;2000</td><td>PC, Y2K, dot-com</td><td>DRAM market ~$31.5B (2000)</td><td>2001 DRAM market &minus;55% to &minus;67%; Hynix losses and a creditor debt-for-equity bailout; SK hynix stock &minus;99.5%</td><td><span class="tag s">secondary</span></td></tr>
+        <tr><td class="n">2004&ndash;07</td><td>iPod/NAND, Vista</td><td>Apple prepays $1.25B for NAND (2005)</td><td>NAND &minus;73% from Aug 2007; DRAM ~&minus;40% QoQ in Q4 2008; Micron losses FY08&ndash;09; Qimonda insolvent (2009)</td><td><span class="tag v">Apple PR</span> <span class="tag s">prices</span></td></tr>
+        <tr><td class="n">2010</td><td>Post-GFC restock</td><td>DRAM ~+80% (est.); SK hynix OPM 24.5%</td><td>DDR3 &minus;46% within months; SK hynix 2012 OP loss; Elpida bankrupt (2012), leaving 3 DRAM makers</td><td><span class="tag v">K-IFRS</span> <span class="tag s">price</span></td></tr>
+        <tr><td class="n">2013&ndash;15</td><td>Mobile + new oligopoly</td><td>SK hynix OPM 24&ndash;30%</td><td>Mild: 2016 OP &minus;39%, still profitable</td><td><span class="tag v">K-IFRS</span></td></tr>
+        <tr><td class="n">2017&ndash;18</td><td>Cloud &ldquo;supercycle&rdquo;</td><td>SK hynix OP &#8361;20.8T (51.5%); Micron FY18 NI $14.1B</td><td>2019 memory market &minus;32.6%; SK hynix OP &minus;87%; Micron NI &minus;55%</td><td><span class="tag v">filings</span></td></tr>
+        <tr><td class="n">2020&ndash;22</td><td>COVID / server</td><td>Micron FY22 revenue $30.8B (peak); SK hynix OP &#8361;12.4T (2021)</td><td>FY23: Micron revenue &minus;49.5%, NI &minus;$5.8B; SK hynix OP &minus;&#8361;7.7T; deepest price fall since 2008</td><td><span class="tag v">filings</span></td></tr>
+        <tr class="now"><td class="n">2024&ndash;26</td><td>AI / HBM</td><td><b>3Q26 DRAM ~$193B in one quarter; SK hynix ~80% OPM; Micron FY26 $133B</b></td><td>In progress. NAND contract prices forecast &minus;0&ndash;5% in 1Q27; DRAM still rising</td><td><span class="tag v">filings</span> <span class="tag s">forecast</span></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- 02 LTAs -->
+  <section class="sec" id="ltas">
+    <div class="sec-head">
+      <div class="num">02 &mdash; LTAs then &amp; now</div>
+      <div>
+        <h2>Memory has signed &ldquo;visibility&rdquo; contracts before. <span>None stopped a bust.</span></h2>
+        <p>Earlier LTAs were mostly price-reset or prepay-for-supply deals: Apple in 2005, Micron&rsquo;s 2022 &ldquo;evergreen&rdquo; agreements, and Microchip&rsquo;s 2021 non-cancellable orders outside memory. The 2026 versions add binding take-or-pay volumes and billions in customer cash deposits. That is a real change. But prices still sit in negotiated bands, and no memory LTA has been documented being enforced through a full downturn.</p>
+      </div>
+    </div>
+
+    <div class="grid2" style="margin-bottom:28px">
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Term</th><th>Past LTAs (2005&ndash;2022)</th><th>2026 LTAs</th></tr></thead>
+        <tbody>
+          <tr><td><b>Volume</b></td><td>Supply priority; customers pushed out or cancelled in busts</td><td>Micron: take-or-pay, &ldquo;binding commitments for specific volumes&rdquo; <span class="tag v">10-K</span></td></tr>
+          <tr><td><b>Price</b></td><td>Annual or quarterly resets; Micron 2022 &ldquo;price corrections to the curve&rdquo;</td><td>&ldquo;Fixed or periodically negotiated&rdquo;; most within min/max bands <span class="tag v">10-K</span></td></tr>
+          <tr><td><b>Cash up front</b></td><td>Apple $1.25B (2005), the only large verified case</td><td>Micron $12.75B in deposits in FY26, mostly repayable 2029&ndash;31. Reported 10&ndash;30% prepayments at Samsung and SK hynix <span class="tag s">reported</span></td></tr>
+          <tr><td><b>Duration</b></td><td>1&ndash;3 years (Apple to 2010; Micron 3-year evergreen)</td><td>3&ndash;5 years; SK hynix &ldquo;typically 5 years&rdquo;, 14 customers</td></tr>
+          <tr><td><b>Coverage</b></td><td>Small share of output</td><td>SK hynix: &gt;50% of 2027&ndash;28 capacity; Micron: ~35&ndash;50% of revenue to FY2030 (sources conflict)</td></tr>
+          <tr><td><b>Tested in a bust?</b></td><td>Yes, and busts happened anyway (2008, 2019, 2023)</td><td><b>No</b></td></tr>
+        </tbody>
+      </table></div>
+      <div class="card">
+        <h3>How much protection is the cash?</h3>
+        <p class="sub">Micron, the only company that discloses its deposit figures.</p>
+        <div class="grid2" style="gap:12px">
+          <div class="stat"><div class="k">Customer deposits received FY26</div><div class="v">$12.75B</div><div class="c">Non-current contract liabilities $12.9B (vs $0.14B a year earlier) <span class="tag v">10-K</span></div></div>
+          <div class="stat"><div class="k">As share of FY26 revenue</div><div class="v">9.6%</div><div class="c">12.75 / 133.19. Repayable, so this is financing, not revenue <span class="tag c">calc</span></div></div>
+        </div>
+        <p class="note" style="margin-top:14px">How to read it: deposits are kept if a customer misses minimum purchases. That protects volume and gives the supplier funding. It does not lock in today&rsquo;s ~80% margins if banded prices reset. As one industry official told the Korea Herald, &ldquo;How effective they are will depend on how the contracts hold up in the next downturn.&rdquo;</p>
+      </div>
+    </div>
+
+    <h3 style="margin-bottom:6px">Timeline</h3>
+    <p class="sub">Click any event for terms, outcome and source.</p>
+    <div class="tl" id="tl"></div>
+  </section>
+
+  <!-- 03 VALUATION -->
+  <section class="sec" id="valuation">
+    <div class="sec-head">
+      <div class="num">03 &mdash; Valuation</div>
+      <div>
+        <h2>Cheapest on P/E at the peak. <span>That is the classic memory trap.</span></h2>
+        <p>Memory stocks look cheapest on P/E when earnings are at their highest. Micron traded at ~4.5&times; forward EPS near its 2018 peak and then fell ~55%. Price-to-book has marked the bottoms better: SK hynix was 0.82&times; at the end of 2022. Today SK hynix is ~2.9&ndash;3.0&times; book and Micron ~5.5&times;.</p>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h3>&ldquo;~2&times; forward earnings&rdquo;: fact check</h3>
+        <p class="sub">The answer depends on the EPS year and the share line used.</p>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Measure</th><th>Multiple</th><th>Basis</th></tr></thead>
+          <tbody>
+            <tr><td>SK hynix FY2027E P/E</td><td class="n">~2.4&times;</td><td>&#8361;1.27M / ~&#8361;537k EPS (StockAnalysis/Hana/Nomura consensus) <span class="tag s">consensus</span></td></tr>
+            <tr><td>SK hynix FY2028E P/E</td><td class="n">~2.0&times;</td><td>&#8361;1.27M / ~&#8361;623k EPS <span class="tag s">consensus</span></td></tr>
+            <tr><td>SKHY ADR NTM P/E (18 Nov)</td><td class="n">2.2&times;</td><td>TIKR, at the 52-week low <span class="tag v">fetched</span></td></tr>
+            <tr><td>SKHY ADR forward P/E (8 Dec)</td><td class="n">3.28&times;</td><td>StockAnalysis, basis not stated <span class="tag v">fetched</span></td></tr>
+            <tr><td>SK hynix trailing (LTM core)</td><td class="n">~5.7&ndash;6.4&times;</td><td>Local study / StockAnalysis ADR</td></tr>
+            <tr><td>Micron forward P/E (8 Dec)</td><td class="n">3.80&times;</td><td>$665.15; FY27E EPS ~$176.50 <span class="tag v">fetched</span></td></tr>
+            <tr><td>Micron 2018 peak forward P/E</td><td class="n">~4.5&times;</td><td>Then &minus;55% to &minus;57% by Dec 2018 <span class="tag s">secondary</span></td></tr>
+          </tbody>
+        </table></div>
+        <p class="note" style="margin-top:12px">The FY2027E EPS figure is not consistent across sources. One June 2026 S&amp;P snapshot showed ~&#8361;294k, which gives ~4.3&times;. Estimates rose sharply through 2H26. Samsung&rsquo;s December multiples were not retrieved.</p>
+      </div>
+      <div class="card">
+        <h3>SK hynix price-to-book</h3>
+        <p class="sub">Year-end, plus the June 2026 peak and 8 Dec 2026.</p>
+        <div class="chart" id="c-pb"></div>
+        <div class="chart-foot"><span class="note">Trough zone 0.8&ndash;1.4&times; (2018/2022 busts). BVPS has compounded quickly: &#8361;78k (FY23) &rarr; &#8361;437k (Q3 26).</span><button class="ghost" data-table="c-pb">Table</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 DURATION -->
+  <section class="sec" id="duration">
+    <div class="sec-head">
+      <div class="num">04 &mdash; Bust length</div>
+      <div>
+        <h2>Busts are not reliably shorter. <span>Recoveries have been faster.</span></h2>
+        <p>Before 2006, downturns in fundamentals often lasted about a year. Since 2000, one analysis finds each downturn lasted at least 5 quarters. 2019 took ~4 quarters and 2022&ndash;23 took 5&ndash;6. The SK hynix CFO called the 2022&ndash;23 price fall the largest since Q4 2008. Consolidation to three DRAM makers made recoveries sharper, mostly through coordinated output cuts such as Samsung&rsquo;s April 2023 cut. It has not made drawdowns shallower.</p>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h3>SK hynix share price: drawdown after each boom peak</h3>
+        <p class="sub">Closing basis, % from cycle peak to trough. Bar label = months from peak to trough.</p>
+        <div class="chart" id="c-dd"></div>
+        <div class="chart-foot"><span class="note">2026 is still in progress (&minus;56.5% from 22 Jun 2026 to 8 Dec 2026), already beyond the post-2010 median of about &minus;50%.</span><button class="ghost" data-table="c-dd">Table</button></div>
+      </div>
+      <div class="card">
+        <h3>Fundamental downturns</h3>
+        <p class="sub">Peak to trough in prices, revenue or profit.</p>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Bust</th><th>Length</th><th>Depth</th><th>Losses?</th></tr></thead>
+          <tbody>
+            <tr><td>1996</td><td class="n">~1 yr</td><td>DRAM &minus;60&ndash;80%</td><td>Micron profit &minus;30%</td></tr>
+            <tr><td>2001&ndash;02</td><td class="n">~2 yrs</td><td>DRAM market &minus;55&ndash;67%</td><td>Hynix, yes (bailout)</td></tr>
+            <tr><td>2007&ndash;09</td><td class="n">~2 yrs</td><td>Q4 08 DRAM ~&minus;40% QoQ</td><td>All; Qimonda bankrupt</td></tr>
+            <tr><td>2010&ndash;12</td><td class="n">~2 yrs</td><td>DDR3 &minus;46%</td><td>Elpida bankrupt; SK hynix FY12 OP loss</td></tr>
+            <tr><td>2019</td><td class="n">~4 qtrs</td><td>DRAM ASP ~&minus;30%; memory &minus;33%</td><td>No; OP &minus;87%</td></tr>
+            <tr><td>2022&ndash;23</td><td class="n">5&ndash;6 qtrs</td><td>Micron revenue &minus;49.5%</td><td>All three</td></tr>
+            <tr><td>2024 scare</td><td class="n">~2 mo (stock)</td><td>Stock &minus;37%</td><td>None; reversed</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note" style="margin-top:12px">Durations are approximate and come from mixed secondary sources. A full contract-price series (DRAMeXchange) was not accessed. Treat the &ldquo;shorter busts&rdquo; claim as unproven rather than disproven.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 DIFFERENT -->
+  <section class="sec" id="different">
+    <div class="sec-head">
+      <div class="num">05 &mdash; Different vs same</div>
+      <div>
+        <h2>What is genuinely new. <span>And what rhymes with every earlier peak.</span></h2>
+        <p>Open any factor for the evidence and its counterpoint. The new features mostly concern who pays, how they pay, and balance sheets. The familiar features are capex, new fabs, a new entrant, device demand destruction and a NAND crack, which is how every earlier bust started.</p>
+      </div>
+    </div>
+    <div class="vs">
+      <div>
+        <div class="col-h"><span class="dot" style="background:var(--hynix)"></span><h3 style="margin:0">Different this time</h3></div>
+        <div id="diff"></div>
+      </div>
+      <div>
+        <div class="col-h"><span class="dot" style="background:var(--micron)"></span><h3 style="margin:0">Same as before</h3></div>
+        <div id="same"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 LAB -->
+  <section class="sec" id="lab">
+    <div class="sec-head">
+      <div class="num">06 &mdash; Implied-earnings lab</div>
+      <div>
+        <h2>What is the market actually pricing? <span>Work backwards from the price.</span></h2>
+        <p>Choose a &ldquo;normal&rdquo; mid-cycle P/E. The lab shows the sustainable annual profit SK hynix would need to justify today&rsquo;s market cap, compared with its own history. A second slider shows where the price would sit at historical trough price-to-book.</p>
+      </div>
+    </div>
+    <div class="card lab">
+      <div>
+        <div class="ctl"><label>Share price (&#8361;) <span class="m" id="o-price"></span></label><input type="number" id="i-price" value="1270000" step="10000" min="100000"></div>
+        <div class="ctl"><label>Normal mid-cycle P/E <span class="m" id="o-pe"></span></label><input type="range" id="i-pe" min="5" max="25" step="0.5" value="12"></div>
+        <div class="ctl"><label>Bust P/B multiple <span class="m" id="o-pb"></span></label><input type="range" id="i-pb" min="0.6" max="3" step="0.05" value="1.0"></div>
+        <div class="stat" style="margin-bottom:12px"><div class="k">Market cap (706.80M shares)</div><div class="big" id="o-mcap"></div></div>
+        <div class="stat"><div class="k">Price at chosen P/B (BVPS &#8361;437k, Q3 26)</div><div class="big" id="o-pbp"></div><div class="c" id="o-pbd"></div></div>
+      </div>
+      <div>
+        <div class="stat" style="margin-bottom:16px"><div class="k">Implied sustainable net profit</div><div class="big" id="o-pat"></div><div class="c" id="o-patc"></div></div>
+        <h3 style="font-size:16px">Implied profit vs SK hynix history and scenarios</h3>
+        <p class="sub">&#8361; trillion net profit. Hover for source.</p>
+        <div class="chart" id="c-lab"></div>
+        <p class="note" style="margin-top:10px">Inputs: 706.80M issued shares after the 5 Nov cancellation, and Q3 2026 BVPS ~&#8361;437k (local study, from the 6-K). FY27E is implied consensus. The 2028E bear figure is the author&rsquo;s local downcycle model, not a market forecast. All outputs are arithmetic, not targets.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 SIGNALS -->
+  <section class="sec" id="signals">
+    <div class="sec-head">
+      <div class="num">07 &mdash; Signals</div>
+      <div>
+        <h2>How earlier busts announced themselves. <span>Status as of 9 Dec 2026.</span></h2>
+        <p>Every completed bust since 2008 followed the same sequence. NAND and spot prices cracked first. Customers digested inventory. Then contract DRAM fell for at least two quarters. The bottom came when at least two of the Big 3 cut capex or wafer starts.</p>
+      </div>
+    </div>
+    <div class="card" id="sig"></div>
+  </section>
+
+  <!-- SOURCES -->
+  <section class="sec" id="sources" style="border-bottom:0">
+    <div class="sec-head">
+      <div class="num">08 &mdash; Sources &amp; gaps</div>
+      <div>
+        <h2>Method, coverage and what is still unknown.</h2>
+        <p>Seven research workers each covered one slice: historical LTAs, current LTAs, boom size, valuation, bust length, bull factors and bear factors. Every slice came back with partial coverage. The results were cross-checked against each other and against a local audited SK hynix financial series (FY2010&ndash;Q3 2026) and price history (2000&ndash;2026).</p>
+      </div>
+    </div>
+    <div class="grid2" style="margin-bottom:28px">
+      <div class="card">
+        <h3>Known gaps</h3>
+        <ul class="clean">
+          <li>How the 2005 Apple prepayments and the 2018/2022 Micron LTAs were treated in the following busts. No primary record found.</li>
+          <li>Industry revenue series for 1988, 2003&ndash;04, 2006&ndash;07 and 2013&ndash;15, plus Micron and Samsung peak margins before 2018.</li>
+          <li>Samsung December 2026 valuation and its 2008/2022 trough P/B.</li>
+          <li>SK hynix LTA prices and prepayments. Terms are withheld as trade secrets in the Q3 2026 report.</li>
+          <li>Conflicts flagged for review: Micron SCA share of revenue (35% vs ~50%); SK hynix FY22 OP (&#8361;6.81T audited vs &#8361;7.66T in a press report); the FY27E consensus EPS level.</li>
+          <li>OpenAI&rsquo;s Stargate wafer letters of intent (900k wafers/month target, Oct 2025): no binding contract found in 2026.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Evidence labels</h3>
+        <p style="color:var(--ink80);font-size:14px;margin:0 0 10px"><span class="tag v">verified</span> read in a primary filing or company release. <span class="tag s">secondary</span> press or aggregator, or forecast. <span class="tag u">unverified</span> snippet or single weak source. <span class="tag c">calc</span> arithmetic on cited inputs, never management guidance.</p>
+        <p class="note">KRW figures are in &#8361; trillion as reported. Micron figures are in fiscal years ending around early September. The 8 Dec 2026 KRX close of &#8361;1,270,000 and the 22 Jun 2026 peak of &#8361;2,919,000 come from the local price study. Workers confirmed the June peak inside the &#8361;2.906&ndash;2.944M intraday range but could not independently source the December close.</p>
+      </div>
+    </div>
+    <div class="srcs" id="srcs"></div>
+  </section>
+</div>
+</main>
+<footer><div class="wrap">Research compilation, 9 December 2026. Not investment advice. Verify live data before acting. Figures marked secondary or unverified should not be relied on alone.</div></footer>
+<div class="tip" id="tip"></div>
+
+<script>
+const C={hynix:'#3B82F6',micron:'#F06A1E',samsung:'#16A673',bad:'#ff4d5e',muted:'#5b6270'};
+const tip=document.getElementById('tip');
+function showTip(e,html){tip.innerHTML=html;tip.classList.add('on');const x=Math.min(e.clientX+14,innerWidth-300);tip.style.left=x+'px';tip.style.top=(e.clientY+14)+'px'}
+function hideTip(){tip.classList.remove('on')}
+const NS='http://www.w3.org/2000/svg';
+function el(t,a,p){const n=document.createElementNS(NS,t);for(const k in a)n.setAttribute(k,a[k]);if(p)p.appendChild(n);return n}
+function niceMax(v){const p=Math.pow(10,Math.floor(Math.log10(v)));for(const m of [1,2,2.5,5,10])if(m*p>=v)return m*p;return 10*p}
+const tables={};
+// vertical bar chart (single series; values may be negative)
+function vbar(id,data,o){
+  const host=document.getElementById(id);host.innerHTML='';
+  const W=560,H=o.h||280,ml=44,mr=8,mt=22,mb=34;
+  const vals=data.map(d=>d.v);const hi=Math.max(...vals,0),lo=Math.min(...vals,0);const step=niceMax((hi-lo)/4);const maxV=Math.ceil(hi*1.04/step)*step;const minV=Math.floor(lo/step)*step;const ticks=Math.round((maxV-minV)/step);
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':o.label||id},host);
+  const y=v=>mt+(maxV-v)/(maxV-minV)*(H-mt-mb);
+  for(let i=0;i<=ticks;i++){const v=minV+(maxV-minV)*i/ticks;el('line',{x1:ml,x2:W-mr,y1:y(v),y2:y(v),class:'gl'},svg);const t=el('text',{x:ml-8,y:y(v)+4,'text-anchor':'end'},svg);t.textContent=o.fmt(v,true)}
+  el('line',{x1:ml,x2:W-mr,y1:y(0),y2:y(0),class:'base'},svg);
+  const bw=(W-ml-mr)/data.length;const pad=Math.max(2,bw*0.22);
+  data.forEach((d,i)=>{
+    const x=ml+i*bw+pad/2,w=bw-pad,y0=y(0),y1=y(d.v),top=Math.min(y0,y1),h=Math.max(1,Math.abs(y1-y0));
+    const r=Math.min(4,w/2,h);const col=d.c||(d.v<0?C.bad:(o.color||C.hynix));
+    // rounded data-end only
+    let p;if(d.v>=0){p=`M${x},${y0}V${top+r}Q${x},${top} ${x+r},${top}H${x+w-r}Q${x+w},${top} ${x+w},${top+r}V${y0}Z`}else{const b=top+h;p=`M${x},${y0}V${b-r}Q${x},${b} ${x+r},${b}H${x+w-r}Q${x+w},${b} ${x+w},${b-r}V${y0}Z`}
+    const bar=el('path',{d:p,fill:col,class:'bar'},svg);
+    const hit=el('rect',{x:ml+i*bw,y:mt,width:bw,height:H-mt-mb,fill:'transparent'},svg);
+    hit.addEventListener('mousemove',e=>{host.classList.add('hovering');bar.classList.add('hot');showTip(e,d.tip||`<b>${d.l}</b><br><span class="m">${o.fmt(d.v)}</span>`)});
+    hit.addEventListener('mouseleave',()=>{host.classList.remove('hovering');bar.classList.remove('hot');hideTip()});
+    const lab=el('text',{x:x+w/2,y:H-mb+16,'text-anchor':'middle'},svg);lab.textContent=d.l;
+    if(d.lab){const t=el('text',{x:x+w/2,y:d.v>=0?top-6:top+h+13,'text-anchor':'middle',class:'dl'},svg);t.textContent=o.fmt(d.v)}
+  });
+  if(o.refLine!==undefined){const yy=y(o.refLine);el('line',{x1:ml,x2:W-mr,y1:yy,y2:yy,stroke:'rgba(240,240,250,.45)','stroke-dasharray':'4 4'},svg);const t=el('text',{x:W-mr,y:yy-6,'text-anchor':'end'},svg);t.textContent=o.refLabel}
+  tables[id]={head:o.tableHead,rows:data.map(d=>[d.l,o.fmt(d.v),d.note||''])};
+}
+// horizontal bar (negative drawdowns)
+function hbar(id,data,o){
+  const host=document.getElementById(id);host.innerHTML='';
+  const W=560,rowH=30,mt=10,ml=124,mr=112,H=mt+data.length*rowH+24;
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':o.label},host);
+  const x=v=>ml+(Math.abs(v)/100)*(W-ml-mr);
+  [0,25,50,75,100].forEach(v=>{el('line',{x1:x(v),x2:x(v),y1:mt,y2:H-22,class:'gl'},svg);const t=el('text',{x:x(v),y:H-6,'text-anchor':'middle'},svg);t.textContent=v?'−'+v+'%':'0'});
+  data.forEach((d,i)=>{
+    const yy=mt+i*rowH+6,h=rowH-12,w=Math.max(2,x(d.v)-ml),r=Math.min(4,h/2);
+    const p=`M${ml},${yy}H${ml+w-r}Q${ml+w},${yy} ${ml+w},${yy+r}V${yy+h-r}Q${ml+w},${yy+h} ${ml+w-r},${yy+h}H${ml}Z`;
+    const bar=el('path',{d:p,fill:d.c||C.hynix,class:'bar','fill-opacity':d.prog?0.55:1},svg);
+    if(d.prog)el('path',{d:p,fill:'none',stroke:d.c||C.hynix,'stroke-dasharray':'3 3'},svg);
+    const lt=el('text',{x:ml-10,y:yy+h/2+4,'text-anchor':'end'},svg);lt.textContent=d.l;
+    const vt=el('text',{x:ml+w+8,y:yy+h/2+4,class:'dl'},svg);vt.textContent=`${d.v}% · ${d.mo}`;
+    const hit=el('rect',{x:0,y:yy-6,width:W,height:rowH,fill:'transparent'},svg);
+    hit.addEventListener('mousemove',e=>{host.classList.add('hovering');bar.classList.add('hot');showTip(e,d.tip)});
+    hit.addEventListener('mouseleave',()=>{host.classList.remove('hovering');bar.classList.remove('hot');hideTip()});
+  });
+  tables[id]={head:o.tableHead,rows:data.map(d=>[d.l,d.v+'%',d.mo,d.note||''])};
+}
+function toggleTable(btn){
+  const id=btn.dataset.table,host=document.getElementById(id);
+  if(host.dataset.t==='1'){host.dataset.t='0';render(id);btn.textContent='Table';return}
+  const t=tables[id];host.dataset.t='1';btn.textContent='Chart';
+  host.innerHTML='<div class="tbl-wrap"><table><thead><tr>'+t.head.map(h=>`<th>${h}</th>`).join('')+'</tr></thead><tbody>'+t.rows.map(r=>'<tr>'+r.map((c,i)=>`<td class="${i==1?'n':''}">${c}</td>`).join('')+'</tr>').join('')+'</tbody></table></div>';
+}
+document.querySelectorAll('[data-table]').forEach(b=>b.addEventListener('click',()=>toggleTable(b)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>document.querySelector(b.dataset.go).scrollIntoView()));
+
+/* ---------- data ---------- */
+const spine=[[2010,12.11,2.97,24.5],[2011,10.40,0.37,3.6],[2012,10.16,-0.23,-2.2],[2013,14.17,3.38,23.9],[2014,17.13,5.11,29.8],[2015,18.80,5.34,28.4],[2016,17.20,3.28,19.1],[2017,30.11,13.72,45.6],[2018,40.45,20.84,51.5],[2019,26.99,2.71,10.1],[2020,31.90,5.01,15.7],[2021,43.00,12.41,28.9],[2022,44.62,6.81,15.3],[2023,32.77,-7.73,-23.6],[2024,66.19,23.47,35.5],[2025,97.15,47.21,48.6],['LTM',269.34,200.66,74.5]];
+const opData=spine.map(r=>({l:r[0]==='LTM'?'LTM':"'"+String(r[0]).slice(2),v:r[2],lab:[2018,'LTM'].includes(r[0]),tip:`<b>${r[0]==='LTM'?'LTM 4Q25–3Q26':'FY'+r[0]}</b><br>Revenue <span class="m">₩${r[1].toFixed(2)}T</span><br>Operating profit <span class="m">₩${r[2].toFixed(2)}T</span><br>OP margin <span class="m">${r[3]}%</span>`,note:`Rev ₩${r[1]}T · OPM ${r[3]}%`}));
+const dram=[{l:'2Q18',v:25.7,note:'Prior record quarter (single secondary source)'},{l:'4Q21',v:25.03,note:'2021 boom quarter'},{l:'3Q25',v:41.4,note:'TrendForce'},{l:'4Q25',v:53.58,note:'+29.4% QoQ'},{l:'2Q26',v:154.7,note:'+59.5% QoQ'},{l:'3Q26',v:192.6,lab:true,note:'+24.5% QoQ; Samsung $72.8B, SK hynix $55.3B, Micron $39.8B'}];
+dram.forEach(d=>{d.tip=`<b>${d.l} DRAM industry revenue</b><br><span class="m">$${d.v}B</span><br>${d.note}`});
+dram[0].lab=true;
+const pb=[{l:'FY21',v:1.45},{l:'FY22',v:0.82,lab:true,note:'2022–23 bust trough zone'},{l:'FY23',v:1.82},{l:'FY24',v:1.62},{l:'FY25',v:3.73},{l:'Jun 26',v:6.7,lab:true,note:'Peak; local calc on then-BVPS',c:C.micron},{l:'8 Dec 26',v:2.9,lab:true,note:'₩1.27M / ₩437k BVPS; ADR 3.00×'}];
+pb.forEach(d=>{d.tip=`<b>${d.l}</b><br>P/B <span class="m">${d.v.toFixed(2)}×</span>${d.note?'<br>'+d.note:''}<br><span style="color:var(--ink44)">${d.l.startsWith('FY')?'StockAnalysis year-end ratio':'Local study'}</span>`});
+const dd=[
+ {l:'2000 dot-com',v:-99.5,mo:'38 mo',tip:'<b>Peak 28 Jan 2000</b> → trough 26 Mar 2003<br>Hynix near-insolvency, creditor bailout'},
+ {l:'2006 Vista',v:-85.4,mo:'26 mo',tip:'<b>Peak 18 Sep 2006</b> → 24 Nov 2008<br>NAND glut + GFC'},
+ {l:'2011 post-GFC',v:-57.8,mo:'4 mo',tip:'<b>Peak 21 Apr 2011</b> → 19 Aug 2011<br>Euro crisis / PC glut'},
+ {l:'2014 oligopoly',v:-50.4,mo:'22 mo',tip:'<b>Peak 8 Jul 2014</b> → 9 May 2016<br>Mobile/PC glut'},
+ {l:'2018 cloud',v:-39.5,mo:'7 mo',tip:'<b>Peak 23 May 2018</b> → 3 Jan 2019<br>Cloud digestion'},
+ {l:'2021 COVID',v:-49.5,mo:'22 mo',tip:'<b>Peak 25 Feb 2021</b> → 29 Dec 2022<br>Bottomed 2 months after the >50% capex cut'},
+ {l:'2024 HBM scare',v:-36.6,mo:'2 mo',tip:'<b>Peak 11 Jul 2024</b> → 19 Sep 2024<br>"Memory winter" call; reversed'},
+ {l:'2026 AI/HBM',v:-56.5,mo:'5.5 mo+',prog:true,c:C.micron,tip:'<b>Peak 22 Jun 2026 ₩2,919,000</b> → ₩1,270,000 on 8 Dec 2026<br>In progress; margins still ~80%'}];
+
+function render(id){
+  if(id==='c-op')vbar('c-op',opData,{fmt:(v,a)=>a?Math.round(v):'₩'+v.toFixed(1)+'T',tableHead:['Year','Operating profit','Detail'],label:'SK hynix operating profit by year'});
+  if(id==='c-dram')vbar('c-dram',dram,{fmt:(v,a)=>a?Math.round(v):'$'+v+'B',tableHead:['Quarter','DRAM revenue','Note'],label:'DRAM industry quarterly revenue'});
+  if(id==='c-pb')vbar('c-pb',pb,{fmt:(v,a)=>a?v.toFixed(0)+'×':v.toFixed(2)+'×',refLine:1.0,refLabel:'1.0× book',tableHead:['Point','P/B','Note'],label:'SK hynix price to book'});
+  if(id==='c-dd')hbar('c-dd',dd,{tableHead:['Peak','Drawdown','Peak→trough','Note'],label:'SK hynix drawdowns'});
+  if(id==='c-lab')lab();
+}
+
+/* ---------- timeline ---------- */
+const TL=[
+ {d:'1986–1996',t:'US–Japan Semiconductor Arrangement',s:'Government-managed anti-dumping & market-share regime',b:'<p>Signed 2 Sep 1986 and renewed in 1991. Japan&rsquo;s DRAM share fell from 75% (1987) to 20% (2001) while Korean makers outside the arrangement rose from 5% to 40%. A managed &ldquo;floor&rdquo; protected incumbents&rsquo; profits but handed share to new entrants. Compare with today&rsquo;s subsidy- and export-control-shaped capacity in China (CXMT).</p><p class="src"><span class="tag v">verified</span> terms and share figures; <span class="tag u">unverified</span> price-floor wording. <a href="https://en.wikipedia.org/wiki/1986_U.S.%E2%80%93Japan_Semiconductor_Agreement" target="_blank" rel="noopener">Source</a></p>'},
+ {d:'Oct 1996',t:'Windows 95 boom ends in collapse',s:'No LTAs; Micron files dumping complaint',cls:'bust',b:'<p>Memory prices fell ~80% (16Mb spot). Micron&rsquo;s FY96 net income fell ~30% after FY95 revenue had grown 81%. The PC-driven &ldquo;shortage&rdquo; turned into oversupply within a year.</p><p class="src"><span class="tag v">Micron FY95 10-K</span> <span class="tag s">CSM 1996</span> <a href="https://www.sec.gov/Archives/edgar/data/0000723125/000072312595000016/0000723125-95-000016.txt" target="_blank" rel="noopener">10-K</a></p>'},
+ {d:'21 Nov 2005',t:'Apple prepays $1.25B for NAND',s:'LTAs with Hynix, Intel, Micron, Samsung, Toshiba through 2010',b:'<p>&ldquo;Apple intends to prepay a total of $1.25 billion for flash memory components during the next three months.&rdquo; This is the closest historical analogue to today&rsquo;s customer-funded capacity. NAND makers then added fabs, and 4Gb SLC fell 73% from Aug 2007. Apple cut its 2008 NAND outlook. No source was found on whether the prepayments were renegotiated.</p><p class="src"><span class="tag v">Apple press release</span> <a href="https://www.apple.com/newsroom/2005/11/21Apple-Announces-Long-Term-Supply-Agreements-for-Flash-Memory/" target="_blank" rel="noopener">Source</a></p>'},
+ {d:'Q4 2008 – Jan 2009',t:'Samsung&rsquo;s first-ever quarterly loss; Qimonda insolvent',s:'Supply deals no help to the weakest player',cls:'bust',b:'<p>Samsung warned oversupply &ldquo;would likely continue through the first half of 2009&rdquo;. Qimonda filed for insolvency on 23 Jan 2009 after a &euro;325M rescue &ldquo;could not be completed in time&rdquo;. Its foundry partners reportedly refused further shipments.</p><p class="src"><span class="tag v">verified</span> <a href="https://www.computerworld.com/article/1479666/dram-maker-qimonda-files-for-bankruptcy.html" target="_blank" rel="noopener">Computerworld</a> &middot; <a href="https://www.theregister.com/2009/01/24/samsung_posts_q4_2008_earnings/" target="_blank" rel="noopener">The Register</a></p>'},
+ {d:'Feb 2021',t:'Microchip &ldquo;Preferred Supply Program&rdquo;',s:'Non-memory analogue: 12 months non-cancellable orders for priority',b:'<p>Customers committed to 12 months of non-cancellable, non-reschedulable orders. By 2023 customers were reportedly pushing out or cancelling backlog. Commentary (Bernstein via TMGM) says the terms proved too loose once shortage turned to glut. That last point is not confirmed in SEC text.</p><p class="src"><span class="tag v">8-K terms</span> <span class="tag s">outcome</span> <a href="https://www.sec.gov/Archives/edgar/data/827054/000082705421000097/exhibit991q4fy21.htm" target="_blank" rel="noopener">Source</a></p>'},
+ {d:'13 May 2022',t:'Micron &ldquo;evergreen&rdquo; 3-year pricing agreements',s:'Forward pricing with a top-10 customer, price follows a curve',b:'<p>Sumit Sadana described &ldquo;guaranteed price reductions&rdquo; and &ldquo;price corrections to the curve&rdquo;. Within a year Micron&rsquo;s revenue fell 49.5% (FY23), with a $5.8B net loss and gross margin down from 45% to ~3%. The LTAs did not stop the bust because price was never fixed.</p><p class="src"><span class="tag v">The Register</span> <span class="tag v">Micron 8-K</span> <a href="https://www.theregister.com/2022/05/13/micron_dangles_predictable_memory_price" target="_blank" rel="noopener">Source</a></p>'},
+ {d:'2022–23',t:'Worst bust since 2008',s:'All three post losses despite 3-player DRAM',cls:'bust',b:'<p>SK hynix posted its first quarterly loss in a decade (Q4 22), then a &#8361;7.73T OP loss in FY23. Samsung announced its first &ldquo;meaningful&rdquo; output cut on 7 Apr 2023. Management had publicly vowed to &ldquo;escape the boom-bust cycle&rdquo; (Fortune, Jan 2023). An investor anecdote reported in Nov 2026: &ldquo;whenever prices fell more than 60% from the peak, customers broke their LTAs.&rdquo;</p><p class="src"><span class="tag v">filings</span> <span class="tag u">anecdote</span> <a href="https://fortune.com/2023/01/29/memory-chip-sector-suffering-rout-despite-vows-to-escape-boom-bust-cycle/" target="_blank" rel="noopener">Fortune</a> &middot; <a href="https://www.anandtech.com/show/18807" target="_blank" rel="noopener">AnandTech</a></p>'},
+ {d:'1 Oct 2025',t:'OpenAI Stargate letters of intent',s:'Samsung & SK hynix; up to 900k DRAM wafers/month',cls:'now',b:'<p>OpenAI&rsquo;s own release uses &ldquo;explore&rdquo; and &ldquo;assess&rdquo; and gives no timeline. Analysts framed the target as up to ~40% of global DRAM. No binding contract was found in 2026, and March 2026 press said volumes for 2026 were minimal.</p><p class="src"><span class="tag v">OpenAI</span> <a href="https://openai.com/index/samsung-and-sk-join-stargate" target="_blank" rel="noopener">Source</a></p>'},
+ {d:'Mar–Apr 2026',t:'Hyperscalers move to 3–5-year DRAM LTAs',s:'Samsung & SK hynix with Microsoft, Google; reported 10–30% prepayments',cls:'now',b:'<p>Korean media and TrendForce report a shift from annual deals to 3&ndash;5-year LTAs with price floors and buyer prepayments of 10&ndash;30% of contract value. Samsung reportedly targets 60&ndash;70% of capacity under LTAs. None of this is company-confirmed.</p><p class="src"><span class="tag s">reported</span> <a href="https://www.trendforce.com/news/2026/04/09/news-from-annual-deals-to-3-5-year-ltas-samsung-and-sk-hynix-reportedly-reset-big-tech-memory-contracts/" target="_blank" rel="noopener">TrendForce</a></p>'},
+ {d:'3 Sep 2026',t:'Micron 10-K: take-or-pay SCAs, $12.75B deposits',s:'Binding volumes; prices fixed or in min/max bands',cls:'now',b:'<p>&ldquo;Strategic customer agreements are structured as take-or-pay agreements, with binding commitments for specific volumes.&rdquo; Deposits of $12.75B were received in 2026, &ldquo;nearly all&rdquo; repayable 2029&ndash;2031, and are retained if minimums are missed. Micron also exited its Crucial consumer brand. In June 2026 Mehrotra said the floor covers margins &ldquo;well above our peak quarterly margins in any past cycle&rdquo;.</p><p class="src"><span class="tag v">10-K</span> <a href="https://www.sec.gov/Archives/edgar/data/0000723125/000072312526000023/mu-20260903.htm" target="_blank" rel="noopener">Micron FY26 10-K</a></p>'},
+ {d:'28 Oct 2026',t:'SK hynix: 14 LTA customers, &gt;50% of 2027–28 capacity',s:'&ldquo;Essentially all sold out&rdquo; through 2029; typically 5-year terms',cls:'now',b:'<p>&ldquo;The LTA volume secured to date corresponds to more than 50% of total production capacity for 2027 and 2028.&rdquo; Demand is expected to exceed supply through 2030. The &ldquo;sold out&rdquo; figure includes demand still under negotiation. The Q3 quarterly report confirms LTAs exist but withholds terms as trade secrets.</p><p class="src"><span class="tag v">company release</span> <span class="tag v">6-K</span> <a href="https://news.skhynix.com/en/q3-2026-business-results/" target="_blank" rel="noopener">Release</a> &middot; <a href="https://www.sec.gov/Archives/edgar/data/0002120882/000119312526461909/d166755d6k.htm" target="_blank" rel="noopener">6-K</a></p>'},
+ {d:'Nov 2026',t:'Samsung–Apple 4–5-year DRAM LTA (reported)',s:'Minimum volume; price set by market conditions; from 1H27',cls:'now',b:'<p>Reported as being finalised. Volume is committed, but price follows the market. That structure is closer to the 2022 Micron deals than to a fixed-price contract.</p><p class="src"><span class="tag s">reported</span> <a href="https://www.trendforce.com/news/2026/11/18/news-samsung-apple-reportedly-finalizing-4-5-year-dram-lta-with-minimum-supply-commitment-starting-in-2027/" target="_blank" rel="noopener">TrendForce</a></p>'}];
+document.getElementById('tl').innerHTML=TL.map(e=>`<div class="ev ${e.cls||''}"><details class="x"><summary><span class="d">${e.d}</span><span class="t">${e.t}<small>${e.s}</small></span><span class="chev">›</span></summary><div class="body">${e.b}</div></details></div>`).join('');
+
+/* ---------- different vs same ---------- */
+const DIFF=[
+ {t:'Scale and margins',s:'~80% OPM vs ≤52% in any prior boom',m:'79.7%',b:'<p>SK hynix 3Q26 ~80%, Micron FQ4 FY26 80.7%, Samsung DS ~72%. The prior record was SK hynix FY2018 at 51.5%.</p>',c:'Higher peaks give more room to fall. A return to a 2018-style mid-cycle would cut profit by far more than in any earlier bust.'},
+ {t:'Product: HBM is semi-custom',s:'~3× wafers per bit; TSMC logic base die; long qualification',m:'~3×',b:'<p>HBM uses about 3&times; the wafers per bit of standard DRAM (industry estimate). HBM4/4E moves the base die to TSMC logic, which makes each stack customer-specific. SK hynix reportedly holds over two-thirds of Nvidia Rubin HBM4 volume.</p><p class="src"><span class="tag s">industry est.</span> <a href="https://newsletter.semianalysis.com/p/scaling-the-memory-wall-the-rise-and-roadmap-of-hbm" target="_blank" rel="noopener">SemiAnalysis</a></p>',c:'TrendForce says conventional server DRAM has been <b>more</b> profitable than HBM since 1Q26. So the boom rests on broad commodity tightness, which is the most cyclical part of the business.'},
+ {t:'Buyer: hyperscalers, not consumers',s:'2026 big-4 capex ~$695–725B vs ~$410B in 2025',m:'+~75%',b:'<p>Past peaks were driven by PC and phone OEMs. Now the buyers are cash-rich cloud companies. Microsoft attributed $25B of its $190B 2026 budget to memory and component inflation, and Meta cited memory pricing for a capex raise.</p><p class="src"><span class="tag s">guidance via press</span> <a href="https://www.tomshardware.com/tech-industry/big-tech/microsoft-attributed-25-billion-of-its-record-ai-budget-to-memory-chip-costs" target="_blank" rel="noopener">Tom&rsquo;s Hardware</a></p>',c:'Hyperscalers are now spending ~40% of revenue on capex (Jim Handy). Concentrated buyers can also cut faster and harder than a fragmented PC market.'},
+ {t:'Contracts: take-or-pay plus deposits',s:'Micron $12.75B deposits; SK hynix >50% of 2027–28 capacity',m:'5 yr',b:'<p>Volumes are binding, deposits are forfeited on shortfall, and terms run 3&ndash;5 years. That is stronger than any verified earlier memory LTA.</p>',c:'Prices are still banded or negotiated. No memory LTA has been enforced through a bust. Breaking a contract with your largest customer is commercially costly.'},
+ {t:'Balance sheets',s:'SK hynix net cash ₩98.7T; Micron cash $73.5B vs ~$5.2B debt',m:'₩98.7T',b:'<p>In 2001&ndash;02 Hynix needed a creditor debt-for-equity swap, and in 2008&ndash;09 Qimonda failed. Today none of the Big 3 faces any risk to survival. SK hynix returned &#8361;14T in dividends and &#8361;20T in buybacks in Q3 2026 alone.</p><p class="src"><span class="tag v">company release</span> <a href="https://news.skhynix.com/en/q3-2026-business-results/" target="_blank" rel="noopener">SK hynix 3Q26</a></p>',c:'Strong balance sheets protect against bankruptcy, not against price falls. Cash-rich producers are also less forced to cut output quickly.'},
+ {t:'Supply lead times',s:'New fabs mostly land 2027–2030',m:'2027+',b:'<p>Yongin Fab 1 cleanroom around Feb 2027. Micron Idaho ID1 first wafers mid-2027, New York ~2030. HBM&rsquo;s wafer intensity absorbs new capacity.</p>',c:'This is exactly why the sell-side debate centres on 2028: that is when M15X, Yongin, P4/P5, Idaho and CXMT all add output.'}];
+const SAME=[
+ {t:'Capex surge at the top',s:'Industry DRAM capex ~$43B (2024) → ~$100B (2026)',m:'~2.3×',b:'<p>Samsung&rsquo;s 2026 capex is ~&#8361;84.4T (DS &#8361;76.8T). Micron FY26 capex was ~$20B and Q4 alone was $10.8B. SK hynix says 2027 capex will rise &ldquo;significantly&rdquo;. Every earlier bust followed a capex peak (1996, 2001, 2008, 2019, 2023).</p><p class="src"><span class="tag v">Samsung 3Q26</span> <span class="tag s">industry est.</span></p>'},
+ {t:'A new entrant gaining share',s:'CXMT ~10% of DRAM (2Q26), 18% by 2028 (Nomura)',m:'10%→18%',b:'<p>CXMT capacity is ~320k wafers/month, rising to 420k by 2027. It announced 4F² server DRAM in Oct 2026, and memory stocks fell 4&ndash;5%. Its IPO in July 2026 also triggered an SK hynix &minus;8% day. This rhymes with Korea entering in the 1980s and Taiwan in the 2000s.</p><p class="src"><span class="tag s">secondary</span> <a href="https://www.koreajoongangdaily.com/business/global-chip-stocks-tumble-as-chinas-cxmt-unveils-nextgeneration-dram-plans/12917865" target="_blank" rel="noopener">JoongAng Daily</a></p>'},
+ {t:'Demand destruction in devices',s:'IDC: phones −14.0% (2026), −12.6% (2027); PCs −13.9%, −11.2%',m:'−14%',b:'<p>IDC names memory cost as the driver. Sub-$100 phones are being cut and buyers are keeping devices longer. In 1996 and 2022 the consumer side cracked first too.</p><p class="src"><span class="tag v">IDC</span> <a href="https://idc.com/resource-center/blog/smartphones-and-pcs-forecast-to-drop-by-double-digits-in-2027" target="_blank" rel="noopener">IDC Dec 2026</a></p>'},
+ {t:'NAND cracks first',s:'TrendForce: NAND contract −0–5% in 1Q27; spot −20%+',m:'1Q27',b:'<p>The 4Q26 NAND forecast was cut from +15&ndash;20% to +8&ndash;13%, with all NAND categories declining from 2Q27. DRAM is still rising, but more slowly (+3&ndash;8% in 1Q27). In 2007 and 2022 NAND and spot prices also turned before DRAM contract prices.</p><p class="src"><span class="tag s">forecast</span> <a href="https://www.trendforce.com/presscenter/news/20261119-13314.html" target="_blank" rel="noopener">TrendForce 19 Nov 2026</a></p>'},
+ {t:'&ldquo;This time is different&rdquo; claims recur',s:'1995, 2017, 2021 and 2023 vows; each followed by a bust',m:'4 for 4',b:'<p>Morgan Stanley called the 2017 peak (Nov 2017). It published &ldquo;Memory, Winter is Coming&rdquo; in Aug 2021. In Jan 2023 management vowed to escape the cycle and then posted record losses. Now: Morgan Stanley warns of a &ldquo;2028 profit cliff&rdquo; (Nov 2026), BNP brings its supply-balance date forward to mid-2027, and Bernstein sees the peak in 2027. TechInsights: &ldquo;same cycle, except bigger amplitude.&rdquo;</p><p class="src"><span class="tag s">secondary</span> <a href="https://www.blocksandfiles.com/ai-ml/2026/11/23/memory-supercycle-boom-could-become-supercycle-bust/5311568" target="_blank" rel="noopener">Blocks &amp; Files</a></p>'},
+ {t:'Circular AI financing',s:'Nvidia guarantees up to ~$108.5B; OpenAI equity-for-chips deals',m:'$108B',b:'<p>Nvidia guarantees up to $105B for an OpenAI Ohio campus (8-K, Aug 2026). AMD issued warrants to OpenAI, and Oracle carries heavy debt. Fed governor Barr called AI-lab equity &ldquo;circular financing&rdquo;. In 2000, telecom vendor financing preceded the capex collapse.</p><p class="src"><span class="tag v">Nvidia filing</span> <span class="tag s">others</span></p>'},
+ {t:'The stock already looks like a bust',s:'−56.5% from the June peak while margins are ~80%',m:'−56.5%',b:'<p>That is already deeper than the post-2010 median peak-to-trough (~&minus;50%). The share price usually leads earnings by 2&ndash;4 quarters. Price-to-book (~2.9&times;) is still far above trough levels (0.8&ndash;1.4&times;).</p>'}];
+function fac(list){return list.map(f=>`<details class="factor"><summary><span class="t">${f.t}<small>${f.s}</small></span><span class="m">${f.m}</span></summary><div class="body">${f.b}${f.c?`<div class="counter"><b>Counterpoint:</b> ${f.c}</div>`:''}</div></details>`).join('')}
+document.getElementById('diff').innerHTML=fac(DIFF);
+document.getElementById('same').innerHTML=fac(SAME);
+
+/* ---------- signals ---------- */
+const SIG=[
+ ['NAND and spot prices crack','TrendForce: NAND contract −0–5% in 1Q27; spot −20%+; 4Q26 forecast cut','part','Starting'],
+ ['DRAM contract prices fall ≥2 quarters','Still rising: 4Q26 +10–15%, 1Q27 +3–8% (forecast)','no','Not yet'],
+ ['Device demand destruction','IDC: phones and PCs down double digits in 2026 and 2027','yes','Yes'],
+ ['Sell-side moves its peak call earlier','Morgan Stanley "2028 profit cliff"; BNP balance mid-2027; Bernstein 2027 peak','part','Partial'],
+ ['Capex still rising into the peak','Samsung ₩84.4T; SK hynix 2027 up "significantly"; Micron ~$20B','yes','Yes'],
+ ['Customer inventory build / double ordering','Samsung + SK hynix inventory +₩13T in 1H26 (mostly WIP); KOSTAT 2026 series not found','part','Watch'],
+ ['HBM LTAs pushed out or repriced','None reported; Morgan Stanley cut HBM margin assumptions (~80% → ~70%)','no','Not yet'],
+ ['≥2 of the Big 3 cut capex or wafer starts (bottom signal)','None; all are expanding','no','Not yet'],
+ ['P/B in the trough zone (0.8–1.4×)','SK hynix ~2.9×, Micron ~5.5×','no','Not yet']];
+document.getElementById('sig').innerHTML=SIG.map((s,i)=>`<div class="sig"><span class="i">${String(i+1).padStart(2,'0')}</span><span class="t">${s[0]}<small>${s[1]}</small></span><span class="st ${s[2]}">${s[3]}</span></div>`).join('')+'<p class="note" style="margin:16px 0 0">Next checkpoints: Micron FQ1 FY27 results (mid-December 2026), SK hynix and Samsung Q4 results (late January 2027), hyperscaler 2027 capex guidance (late January to February 2027), and TrendForce 1Q27 contract prices.</p>';
+
+/* ---------- lab ---------- */
+const SH=706.80e6,BVPS=437000;
+function fmtT(v){return '₩'+(v>=100?v.toFixed(0):v.toFixed(1))+'T'}
+function lab(){
+  const price=+document.getElementById('i-price').value||0,pe=+document.getElementById('i-pe').value,pbv=+document.getElementById('i-pb').value;
+  const mcap=price*SH/1e12,pat=mcap/pe,pbp=BVPS*pbv;
+  document.getElementById('o-price').textContent='₩'+price.toLocaleString();
+  document.getElementById('o-pe').textContent=pe.toFixed(1)+'×';
+  document.getElementById('o-pb').textContent=pbv.toFixed(2)+'×';
+  document.getElementById('o-mcap').textContent=fmtT(mcap);
+  document.getElementById('o-pat').textContent=fmtT(pat)+' / yr';
+  document.getElementById('o-patc').innerHTML=`${(pat/42.95).toFixed(1)}× FY2025 record PAT (₩42.95T) · ${(pat/15.54).toFixed(1)}× FY2018 peak (₩15.54T) · ${(pat/189.29).toFixed(2)}× LTM PAT (₩189.3T) <span class="tag c">calc</span>`;
+  document.getElementById('o-pbp').textContent='₩'+Math.round(pbp/1000).toLocaleString()+'k';
+  document.getElementById('o-pbd').textContent=`${((pbp/price-1)*100).toFixed(0)}% vs chosen share price. BVPS will be higher by the time any bust arrives.`;
+  const d=[
+   {l:'FY18',v:15.54,note:'2017–18 supercycle peak',c:C.muted},
+   {l:'FY25',v:42.95,note:'Record pre-2026 year',c:C.muted},
+   {l:'28E bear',v:32.7,note:'Local downcycle model (author scenario)',c:C.muted},
+   {l:'Implied',v:+pat.toFixed(1),lab:true,note:`Market cap ÷ ${pe}× P/E`,c:C.hynix},
+   {l:'LTM',v:189.29,note:'4Q25–3Q26 (core ₩156.5T)',c:C.muted},
+   {l:'FY27E',v:380,note:'Implied consensus (~₩537k EPS)',c:C.muted}];
+  d.forEach(x=>x.tip=`<b>${x.l}</b><br><span class="m">${fmtT(x.v)}</span><br>${x.note}`);
+  vbar('c-lab',d,{fmt:(v,a)=>a?Math.round(v):fmtT(v),tableHead:['Point','Net profit','Note'],label:'Implied profit vs history',h:260});
+}
+['i-price','i-pe','i-pb'].forEach(i=>document.getElementById(i).addEventListener('input',lab));
+
+/* ---------- sources ---------- */
+const SRC=[
+ ['Micron FY2026 10-K (SCAs, deposits)','https://www.sec.gov/Archives/edgar/data/0000723125/000072312526000023/mu-20260903.htm'],
+ ['Micron FQ4 FY26 results (8-K)','https://www.sec.gov/Archives/edgar/data/0000723125/000072312526000018/a2026q4ex991-pressrelease.htm'],
+ ['Micron FY2023 results (8-K)','https://www.sec.gov/Archives/edgar/data/723125/000072312523000051/a2023q4ex991-pressrelease.htm'],
+ ['Micron FY2019 10-K','https://www.sec.gov/Archives/edgar/data/723125/000072312519000094/a2019q4.htm'],
+ ['Micron FY1995 10-K','https://www.sec.gov/Archives/edgar/data/0000723125/000072312595000016/0000723125-95-000016.txt'],
+ ['SK hynix Q3 2026 results','https://news.skhynix.com/en/q3-2026-business-results/'],
+ ['SK hynix Q3 2026 quarterly report (6-K)','https://www.sec.gov/Archives/edgar/data/0002120882/000119312526461909/d166755d6k.htm'],
+ ['Samsung Q3 2026 results','https://news.samsung.com/global/samsung-electronics-announces-third-quarter-2026-results'],
+ ['TrendForce 3Q26 DRAM revenue','https://www.trendforce.com/presscenter/news/20261201-13333.html'],
+ ['TrendForce NAND outlook, 19 Nov 2026','https://www.trendforce.com/presscenter/news/20261119-13314.html'],
+ ['TrendForce: 3–5-yr LTAs reset (Apr 2026)','https://www.trendforce.com/news/2026/04/09/news-from-annual-deals-to-3-5-year-ltas-samsung-and-sk-hynix-reportedly-reset-big-tech-memory-contracts/'],
+ ['Apple NAND LTAs & $1.25B prepay (2005)','https://www.apple.com/newsroom/2005/11/21Apple-Announces-Long-Term-Supply-Agreements-for-Flash-Memory/'],
+ ['Micron evergreen pricing (Register, 2022)','https://www.theregister.com/2022/05/13/micron_dangles_predictable_memory_price'],
+ ['Micron locks in prices (Register, Jun 2026)','https://theregister.com/systems/2026/06/25/micron-locks-in-historically-high-memory-prices-for-five-years/5261854'],
+ ['Korea Herald on multiyear deals','https://www.koreaherald.com/article/10839027'],
+ ['OpenAI–Samsung–SK Stargate (Oct 2025)','https://openai.com/index/samsung-and-sk-join-stargate'],
+ ['StockAnalysis SKHY statistics','https://stockanalysis.com/stocks/skhy/statistics/'],
+ ['StockAnalysis MU statistics','https://stockanalysis.com/stocks/mu/statistics/'],
+ ['StockAnalysis SK hynix KRX ratios','https://stockanalysis.com/quote/krx/000660/financials/ratios/'],
+ ['TIKR: SKHY 2.2× NTM (Nov 2026)','https://www.tikr.com/blog/sk-hynix-just-hit-a-new-52-week-low-down-38-from-its-september-high-still-ridiculously-cheap'],
+ ['Chip History: the DRAM crash of 2008','https://www.chiphistory.org/720-the-dram-crash-of-2008'],
+ ['IDC device forecast (Dec 2026)','https://idc.com/resource-center/blog/smartphones-and-pcs-forecast-to-drop-by-double-digits-in-2027'],
+ ['Blocks & Files: supercycle → bust? (Handy)','https://www.blocksandfiles.com/ai-ml/2026/11/23/memory-supercycle-boom-could-become-supercycle-bust/5311568'],
+ ['36Kr: Morgan Stanley "2028 profit cliff"','https://eu.36kr.com/en/p/4064788364022914'],
+ ['Tom’s Hardware: hyperscaler capex & memory','https://www.tomshardware.com/tech-industry/big-tech/microsoft-attributed-25-billion-of-its-record-ai-budget-to-memory-chip-costs'],
+ ['Fortune: vows to escape the cycle (2023)','https://fortune.com/2023/01/29/memory-chip-sector-suffering-rout-despite-vows-to-escape-boom-bust-cycle/'],
+ ['Fortune: AI memory boom (May 2026)','https://fortune.com/2026/05/11/ai-memory-chips-semiconductor-stock-boom-price-hikes-dram-shortage-hbm/'],
+ ['WSTS 2019 memory decline (SEMI)','https://www.semi.org/en/blogs/business-markets/how-much-further-to-bottom-of-this-memory-cycle'],
+ ['McKinsey: Memory, challenges ahead','https://www.mckinsey.com/industries/semiconductors/our-insights/memory-are-challenges-ahead'],
+ ['JoongAng: CXMT 4F² sell-off','https://www.koreajoongangdaily.com/business/global-chip-stocks-tumble-as-chinas-cxmt-unveils-nextgeneration-dram-plans/12917865']];
+document.getElementById('srcs').innerHTML=SRC.map(s=>`<p>↗ <a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a></p>`).join('');
+
+['c-op','c-dram','c-pb','c-dd','c-lab'].forEach(render);
+
+/* active nav */
+const tabs=[...document.querySelectorAll('.nav a.tab')];
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){tabs.forEach(t=>t.classList.toggle('on',t.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>
