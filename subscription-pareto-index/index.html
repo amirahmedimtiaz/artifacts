@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subscription Pareto Index — AI Intelligence vs. Subscription Cost per Task</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <style>
+    :root {
+      --bg: #050608;
+      --bg-elev: #0b0d12;
+      --bg-card: #11141c;
+      --bg-hover: #171b26;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --text: #f3f5f8;
+      --text-dim: #9aa3b2;
+      --text-muted: #667085;
+      --accent: #38bdf8;
+      --accent-2: #10b981;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --emerald-soft: rgba(16, 185, 129, 0.12);
+      --amber: #f59e0b;
+      --rose: #fb7185;
+      --pareto-line: #e2f5ff;
+      --grid: rgba(255, 255, 255, 0.06);
+      --zero-line: rgba(255, 255, 255, 0.14);
+      --tooltip-bg: #0d1017;
+      --shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    [data-theme="light"] {
+      --bg: #f6f8fb;
+      --bg-elev: #ffffff;
+      --bg-card: #ffffff;
+      --bg-hover: #f1f5f9;
+      --border: rgba(15, 23, 42, 0.10);
+      --border-strong: rgba(15, 23, 42, 0.22);
+      --text: #0f172a;
+      --text-dim: #475569;
+      --text-muted: #64748b;
+      --accent: #0284c7;
+      --accent-2: #059669;
+      --accent-soft: rgba(2, 132, 199, 0.10);
+      --emerald-soft: rgba(5, 150, 105, 0.10);
+      --amber: #d97706;
+      --rose: #e11d48;
+      --pareto-line: #0f172a;
+      --grid: rgba(15, 23, 42, 0.07);
+      --zero-line: rgba(15, 23, 42, 0.18);
+      --tooltip-bg: #ffffff;
+      --shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .wrap {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 20px 24px 64px;
+    }
+
+    /* Top Telemetry Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .brand-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-2);
+      box-shadow: 0 0 10px var(--accent-2);
+      display: inline-block;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      font-size: clamp(22px, 2.8vw, 32px);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--text-dim);
+      font-size: 13.5px;
+      max-width: 820px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .back-link, .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .back-link:hover, .theme-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-hover);
+    }
+
+    /* KPI Telemetry Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      opacity: 0.65;
+    }
+
+    .kpi-card.emerald::before {
+      background: linear-gradient(90deg, var(--accent-2), transparent);
+    }
+
+    .kpi-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+    }
+
+    .kpi-val {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-dim);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Control Deck */
+    .panel {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .controls-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .ctrl-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 18px;
+    }
+
+    .ctrl-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ctrl-lbl {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .seg-btn, .pill-btn, .toggle-chip {
+      height: 31px;
+      padding: 0 11px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-dim);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.14s ease;
+    }
+
+    .seg-btn:hover, .pill-btn:hover, .toggle-chip:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .seg-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .pill-btn.active {
+      background: var(--emerald-soft);
+      border-color: var(--accent-2);
+      color: var(--text);
+    }
+
+    .toggle-chip.active {
+      background: var(--bg-hover);
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .toggle-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--text-muted);
+    }
+
+    .toggle-chip.active .toggle-dot {
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    /* Slider Strip */
+    .dynamic-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px 24px;
+      padding: 11px 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .slider-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1 1 340px;
+    }
+
+    .slider-box input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .slider-readout {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      color: var(--accent);
+      min-width: 96px;
+      text-align: right;
+    }
+
+    .provider-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding-top: 4px;
+      border-top: 1px solid var(--border);
+    }
+
+    .prov-chip {
+      height: 26px;
+      padding: 0 9px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-dim);
+      font-size: 11.5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.12s;
+    }
+
+    .prov-chip.active {
+      background: var(--bg-card);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .prov-swatch {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Chart Headers */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin: 0;
+    }
+
+    .section-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    #mainChart {
+      width: 100%;
+      height: 620px;
+    }
+
+    #secondaryChart {
+      width: 100%;
+      height: 410px;
+    }
+
+    .chart-note {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--text-dim);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-dim);
+    }
+
+    .badge.pareto {
+      border-color: rgba(56, 189, 248, 0.45);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .badge.wokey {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: var(--emerald-soft);
+      color: var(--accent-2);
+    }
+
+    .badge.modeled {
+      border-color: rgba(245, 158, 11, 0.4);
+      background: rgba(245, 158, 11, 0.1);
+      color: var(--amber);
+    }
+
+    /* Table */
+    .table-tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .search-input {
+      height: 34px;
+      min-width: 260px;
+      padding: 0 12px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg-card);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    thead th {
+      position: sticky;
+      top: 0;
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--border-strong);
+      padding: 10px 11px;
+      text-align: left;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    thead th:hover { color: var(--text); }
+    thead th.num, tbody td.num { text-align: right; }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background 0.1s;
+    }
+
+    tbody tr:hover { background: var(--bg-hover); }
+    tbody td {
+      padding: 9px 11px;
+      white-space: nowrap;
+    }
+
+    .model-cell {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .effort-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+    }
+
+    .savings-pos { color: var(--accent-2); font-weight: 500; }
+    .savings-neg { color: var(--rose); font-weight: 500; }
+
+    /* Footer / Methodology */
+    .method-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .method-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+
+    .method-card h3 {
+      margin: 0 0 6px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .method-card p, .method-card li {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--text-dim);
+      line-height: 1.55;
+    }
+
+    .method-card ul {
+      margin: 6px 0 0;
+      padding-left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .method-card a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .method-card a:hover { text-decoration: underline; }
+
+    @media (max-width: 980px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #mainChart { height: 500px; }
+    }
+
+    @media (max-width: 600px) {
+      .wrap { padding: 14px 12px 48px; }
+      .kpi-grid { grid-template-columns: 1fr; }
+      #mainChart { height: 430px; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand-group">
+      <div class="eyebrow"><span class="pulse-dot"></span>SUBSCRIPTION PARETO TELEMETRY &middot; AA INTELLIGENCE INDEX V5.0.2 &middot; DEC 2026</div>
+      <h1>Intelligence Index vs. Subscription Cost per Task</h1>
+      <p class="subtitle">
+        Artificial Analysis&rsquo;s flagship Pareto frontier rebuilt for flat-rate AI subscriptions&mdash;mapping <strong>140 model&times;effort configurations</strong> across <strong>72 verified subscription plans</strong> using empirical quota multipliers, Wokey real-world telemetry, and volume-amortized monthly economics.
+      </p>
+    </div>
+    <div class="top-actions">
+      <a class="back-link" href="../">&larr; Artifacts Index</a>
+      <button type="button" class="theme-btn" id="themeToggle">Obsidian / Light</button>
+    </div>
+  </header>
+
+  <!-- KPI Strip -->
+  <section class="kpi-grid" aria-label="Telemetry summary">
+    <div class="kpi-card">
+      <div class="kpi-label">Frontier Peak Score</div>
+      <div class="kpi-val" id="kpiPeakScore">&mdash;</div>
+      <div class="kpi-sub" id="kpiPeakSub">&mdash;</div>
+    </div>
+    <div class="kpi-card emerald">
+      <div class="kpi-label">Best-Value Pareto Pick (&ge;55 AA)</div>
+      <div class="kpi-val" id="kpiValueCost">&mdash;</div>
+      <div class="kpi-sub" id="kpiValueSub">&mdash;</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Peak Subsidy Multiple</div>
+      <div class="kpi-val" id="kpiMaxMult">&mdash;</div>
+      <div class="kpi-sub" id="kpiMultSub">&mdash;</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Active Frontier Points</div>
+      <div class="kpi-val" id="kpiFrontierCount">&mdash;</div>
+      <div class="kpi-sub" id="kpiFrontierSub">&mdash;</div>
+    </div>
+  </section>
+
+  <!-- Main Controls + Pareto Chart -->
+  <section class="panel">
+    <div class="controls-stack">
+      <div class="ctrl-row">
+        <div class="ctrl-group" role="group" aria-label="Cost mode">
+          <span class="ctrl-lbl">Cost Mode</span>
+          <button type="button" class="seg-btn active" data-mode="sat">Subscription (Max Saturation)</button>
+          <button type="button" class="seg-btn" data-mode="real">Subscription (Real-World Telemetry)</button>
+          <button type="button" class="seg-btn" data-mode="volume">Your Monthly Volume (Tasks/mo)</button>
+          <button type="button" class="seg-btn" data-mode="api">Raw API Cost (AA Baseline)</button>
+        </div>
+
+        <div class="ctrl-group" role="group" aria-label="Monthly budget cap">
+          <span class="ctrl-lbl">Budget Cap</span>
+          <button type="button" class="pill-btn active" data-budget="Infinity">All Plans</button>
+          <button type="button" class="pill-btn" data-budget="20">&le; $20/mo</button>
+          <button type="button" class="pill-btn" data-budget="100">&le; $100/mo</button>
+          <button type="button" class="pill-btn" data-budget="200">&le; $200/mo</button>
+        </div>
+      </div>
+
+      <div class="ctrl-row">
+        <div class="ctrl-group" role="group" aria-label="Chart overlays">
+          <span class="ctrl-lbl">Overlays</span>
+          <button type="button" class="toggle-chip active" id="togFallback"><span class="toggle-dot"></span>Include API Fallback</button>
+          <button type="button" class="toggle-chip active" id="togPareto"><span class="toggle-dot"></span>Pareto Line</button>
+          <button type="button" class="toggle-chip active" id="togEffort"><span class="toggle-dot"></span>Connect Effort Curves</button>
+          <button type="button" class="toggle-chip" id="togIsolate"><span class="toggle-dot"></span>Isolate Pareto Only</button>
+          <button type="button" class="toggle-chip" id="togShift"><span class="toggle-dot"></span>Show API &rarr; Sub Shift</button>
+        </div>
+      </div>
+
+      <!-- Mode-specific interactive sliders -->
+      <div class="dynamic-bar" id="dynamicBar" style="display:none;">
+        <div class="slider-box" id="utilBox" style="display:none;">
+          <span class="ctrl-lbl">Non-Wokey Plan Utilization</span>
+          <input type="range" id="utilSlider" min="10" max="100" step="5" value="50" />
+          <span class="slider-readout" id="utilVal">50% cap</span>
+        </div>
+        <div class="slider-box" id="tasksBox" style="display:none;">
+          <span class="ctrl-lbl">Monthly Tasks (N)</span>
+          <input type="range" id="tasksSlider" min="0" max="14" step="1" value="6" />
+          <span class="slider-readout" id="tasksVal">100 tasks/mo</span>
+        </div>
+        <div class="ctrl-group" id="creditsBox" style="display:none;">
+          <button type="button" class="toggle-chip active" id="togCredits"><span class="toggle-dot"></span>Net Separate API Credits (Max 5x $100 / Ultra $200)</button>
+        </div>
+        <span class="badge modeled" id="modeBadge" style="display:none;"></span>
+      </div>
+
+      <div class="provider-row" id="providerRow">
+        <span class="ctrl-lbl">Providers</span>
+        <button type="button" class="prov-chip active" id="provAll">All</button>
+        <button type="button" class="prov-chip" id="provTop">Frontier Labs Only</button>
+      </div>
+    </div>
+
+    <div class="section-head" style="margin-top:16px;">
+      <h2 class="section-title">Capability vs. Cost per Task Pareto Frontier</h2>
+      <div class="section-meta" id="chartModeMeta">LOG X-AXIS (USD / AA BENCHMARK TASK) &middot; Y-AXIS AA INTELLIGENCE INDEX V5.0.2</div>
+    </div>
+
+    <div id="mainChart"></div>
+
+    <div class="chart-note">
+      <span class="badge pareto">Dotted Line = Pareto Frontier</span>
+      <span class="badge">Solid Curves = Same Model Release Across Effort Settings (low &rarr; max)</span>
+      <span class="badge wokey">Wokey Telemetry = Empirical Weekly Burn (Claude Pro/Max/Ultra, ChatGPT Plus/Pro 20x)</span>
+      <span class="badge">Top-Left Translucent Zone = Optimal High-Intelligence / Low-Cost Quadrant</span>
+    </div>
+  </section>
+
+  <!-- Workload Table -->
+  <section class="panel">
+    <div class="section-head">
+      <h2 class="section-title">Best Plan for Your Workload</h2>
+      <div class="section-meta" id="tableMeta">&mdash;</div>
+    </div>
+    <div class="table-tools">
+      <div class="ctrl-group">
+        <input type="search" class="search-input" id="tableSearch" placeholder="Filter model, plan, or provider (e.g. Fable, Ultra, Astra, Pro)..." />
+        <button type="button" class="toggle-chip" id="togTablePareto"><span class="toggle-dot"></span>Pareto Frontier Only</button>
+      </div>
+      <div class="ctrl-group" id="tableTasksInline">
+        <span class="ctrl-lbl">Monthly Bill Preview:</span>
+        <span class="mono" id="tableVolumeLabel" style="font-size:12px; color:var(--accent);">100 tasks/mo</span>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th data-sort="pareto">Status</th>
+            <th data-sort="model">Model &amp; Effort</th>
+            <th data-sort="provider">Provider</th>
+            <th class="num" data-sort="aa_index">AA Index</th>
+            <th data-sort="planName">Optimal Payment Route</th>
+            <th class="num" data-sort="planMonthly">Plan $/mo</th>
+            <th class="num" data-sort="effCost">Effective $/Task</th>
+            <th class="num" data-sort="apiCost">API $/Task</th>
+            <th class="num" data-sort="mult">Subsidy</th>
+            <th class="num" data-sort="monthlyBill">Est. Monthly Bill</th>
+            <th class="num" data-sort="savings">vs. API Savings</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Secondary Chart: Theoretical Max Saturation vs. Wokey Real-World -->
+  <section class="panel">
+    <div class="section-head">
+      <h2 class="section-title">Theoretical Max Saturation vs. Wokey Real-World Subsidy Multipliers (&times;)</h2>
+      <div class="section-meta">API-EQUIVALENT VALUE PER $1 OF SUBSCRIPTION FEE</div>
+    </div>
+    <p class="subtitle" style="margin-bottom:12px;">
+      Comparing 100% theoretical token-cap saturation (<a href="https://realapipricing.com/" target="_blank" rel="noreferrer" style="color:var(--accent);">Real API Pricing</a> / <a href="https://mypriors.com/subsidies" target="_blank" rel="noreferrer" style="color:var(--accent);">Priors</a> median &amp; peak model multipliers) against real-world subscriber telemetry (<a href="https://wokey.ai/claude-vs-codex-limits" target="_blank" rel="noreferrer" style="color:var(--accent);">Wokey</a>, Dec 7, 2026) and published dollar credit pools (<a href="https://github.com/features/copilot/plans" target="_blank" rel="noreferrer" style="color:var(--accent);">GitHub Copilot</a>).
+    </p>
+    <div id="secondaryChart"></div>
+  </section>
+
+  <!-- Methodology & Sources -->
+  <section class="panel">
+    <div class="section-head">
+      <h2 class="section-title">Methodology, Economics &amp; Verified Sources</h2>
+      <div class="section-meta">SNAPSHOT VERIFIED 2026-12-08</div>
+    </div>
+    <div class="method-grid">
+      <div class="method-card">
+        <h3>1. Effective Cost Formulas</h3>
+        <ul>
+          <li><strong>Max Saturation:</strong> <span class="mono">API $/task &divide; k_sat</span>, where <span class="mono">k_sat</span> is the monthly API-equivalent allowance divided by plan fee (97% cache read / 2.5% input / 0.5% output workload normalization in Real API Pricing).</li>
+          <li><strong>Real-World Telemetry:</strong> Uses <span class="mono">Wokey</span> median empirical multipliers (<span class="mono">36.85&times;</span> Claude Pro, <span class="mono">34.0&times;</span> Max 5x, <span class="mono">34.46&times;</span> Ultra, <span class="mono">11.4&times;</span> ChatGPT Plus, <span class="mono">23.73&times;</span> Pro 20x) scaled by relative model pool drain (preserving Fable&rsquo;s 50% weekly cap), plus a user-adjustable modeled utilization factor (default 50%) on unmeasured plans.</li>
+          <li><strong>Monthly Volume (N):</strong> <span class="mono">(fee_net + max(0, N &times; api - fee &times; k_sat)) &divide; N</span>, optionally netting separate Anthropic API credits ($100 Max 5x, $200 Ultra).</li>
+        </ul>
+      </div>
+      <div class="method-card">
+        <h3>2. Key Economic Caveats</h3>
+        <ul>
+          <li><strong>Subsidy Asymmetry:</strong> <a href="https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x" target="_blank" rel="noreferrer">SemiAnalysis (Oct 5, 2026)</a> found subscriptions represent ~10% of Anthropic revenue while consuming &gt;40% of inference compute, with silent A/B quota tests (~20% lower limits on some accounts) and sub-caps on top models (Fable 5.1/5.2 capped at 50% of weekly pool).</li>
+          <li><strong>Consumer vs. API Accuracy Gap:</strong> <a href="https://arxiv.org/abs/2609.08861" target="_blank" rel="noreferrer">Stanford (arXiv:2609.08861, Sep 2026)</a> measured a <strong>&minus;3.4 pp</strong> accuracy drop and &minus;2.1 pp test&ndash;retest consistency drop in web/subscription interfaces vs. raw API endpoints across 7 systems and 9 benchmarks.</li>
+          <li><strong>Unused Cap Penalty:</strong> If your monthly usage falls below break-even (e.g. &lt;$20 API value on a $20 plan), pay-as-you-go API beats flat subscriptions.</li>
+        </ul>
+      </div>
+      <div class="method-card">
+        <h3>3. Primary Live Data Sources</h3>
+        <ul>
+          <li><a href="https://vladpr.com/" target="_blank" rel="noreferrer">Pareto/AI (vladpr.com)</a> &mdash; AA Intelligence Index v5.0.2 &amp; matched plan multipliers (2026-11-30)</li>
+          <li><a href="https://realapipricing.com/" target="_blank" rel="noreferrer">Real API Pricing (realapipricing.com)</a> &mdash; 413 plan&times;model allowances &amp; normalized token caps (2026-12-08)</li>
+          <li><a href="https://mypriors.com/subsidies" target="_blank" rel="noreferrer">Priors Subsidies (mypriors.com/subsidies)</a> &mdash; Median &amp; per-model API-value multipliers (2026-12-08)</li>
+          <li><a href="https://wokey.ai/claude-vs-codex-limits" target="_blank" rel="noreferrer">Wokey Usage Limits (wokey.ai)</a> &mdash; Empirical 5h/weekly burn telemetry across Claude &amp; Codex (2026-12-07)</li>
+          <li><a href="https://github.com/features/copilot/plans" target="_blank" rel="noreferrer">GitHub Copilot Plans</a> &mdash; Published $15 / $70 / $200 AI Credit pools (2026-12-08)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+const SUB_DATA = {"metadata":{"generated_at":"2026-12-08","index_name":"Artificial Analysis Intelligence Index v5.0.2","sources":[{"name":"Pareto/AI (vladpr.com)","url":"https://vladpr.com/","data_url":"https://vladpr.com/data/aa-top-200.json","snapshot":"2026-11-30"},{"name":"Real API Pricing","url":"https://realapipricing.com/","data_url":"https://realapipricing.com/data/site.json","snapshot":"2026-12-08"},{"name":"Priors Subsidies","url":"https://mypriors.com/subsidies","snapshot":"2026-12-08"},{"name":"Wokey Usage Limits","url":"https://wokey.ai/claude-vs-codex-limits","snapshot":"2026-12-07"},{"name":"GitHub Copilot Plans","url":"https://github.com/features/copilot/plans","snapshot":"2026-12-08"}],"counts":{"model_configs":140,"release_groups":69,"subscription_plans":72,"plan_model_links":293}},"models":[{"model_id":"claude-fable-5-2|low","model":"Claude Fable 5.2 (low)","release_group":"claude-fable-5-2","release_name":"Claude Fable 5.2","effort":"low","provider":"Anthropic","aa_index":53.8923,"api_cost_per_task":3.097242,"time_min":5.4076,"blended_per_mtok_usd":5.74,"aa_rank":26,"deprecated":false,"color":"#cc785c"},{"model_id":"claude-fable-5-2|medium","model":"Claude Fable 5.2 (medium)","release_group":"claude-fable-5-2","release_name":"Claude Fable 5.2","effort":"medium","provider":"Anthropic","aa_index":56.322,"api_cost_per_task":3.802605,"time_min":6.5978,"blended_per_mtok_usd":5.74,"aa_rank":16,"deprecated":false,"color":"#cc785c"},{"model_id":"claude-fable-5-2|high","model":"Claude Fable 5.2 (high)","release_group":"claude-fable-5-2","release_name":"Claude Fable 5.2","effort":"high","provider":"Anthropic","aa_index":61.8724,"api_cost_per_task":9.078415,"time_min":14.8542,"blended_per_mtok_usd":5.74,"aa_rank":4,"deprecated":false,"color":"#cc785c"},{"model_id":"claude-fable-5-2|xhigh","model":"Claude Fable 5.2 (xhigh)","release_group":"claude-fable-5-2","release_name":"Claude Fable 5.2","effort":"xhigh","provider":"Anthropic","aa_index":62.2167,"api_cost_per_task":14.828588,"time_min":24.3243,"blended_per_mtok_usd":5.74,"aa_rank":2,"deprecated":false,"color":"#cc785c"},{"model_id":"claude-fable-5-2|max","model":"Claude Fable 5.2 (max)","release_group":"claude-fable-5-2","release_name":"Claude Fable 5.2","effort":"max","provider":"Anthropic","aa_index":64.7656,"api_cost_per_task":26.538558,"time_min":40.9409,"blended_per_mtok_usd":5.74,"aa_rank":1,"deprecated":false,"color":"#cc785c"},{"model_id":"gpt-6-2-astra|low","model":"GPT-6.2 Astra (low)","release_group":"gpt-6-2-astra","release_name":"GPT-6.2 Astra","effort":"low","provider":"OpenAI","aa_index":45.6504,"api_cost_per_task":0.661705,"time_min":2.1749,"blended_per_mtok_usd":5.88,"aa_rank":44,"deprecated":false,"color":"#1f1f1f"},{"model_id":"gpt-6-2-astra|medium","model":"GPT-6.2 Astra (medium)","release_group":"gpt-6-2-astra","release_name":"GPT-6.2 Astra","effort":"medium","provider":"OpenAI","aa_index":57.0491,"api_cost_per_task":1.617688,"time_min":5.4367,"blended_per_mtok_usd":5.88,"aa_rank":14,"deprecated":false,"color":"#1f1f1f"},{"model_id":"gpt-6-2-astra|high","model":"GPT-6.2 Astra (high)","release_group":"gpt-6-2-astra","release_name":"GPT-6.2 Astra","effort":"high","provider":"OpenAI","aa_index":60.2902,"api_cost_per_task":2.073875,"time_min":7.2106,"blended_per_mtok_usd":5.88,"aa_rank":7,"deprecated":false,"color":"#1f1f1f"},{"model_id":"gpt-6-2-astra|xhigh","model":"GPT-6.2 Astra (xhigh)","release_group":"gpt-6-2-astra","release_name":"GPT-6.2 Astra","effort":"xhigh","provider":"OpenAI","aa_index":61.7623,"api_cost_per_task":2.521143,"time_min":8.9821,"blended_per_mtok_usd":5.88,"aa_rank":5,"deprecated":false,"color":"#1f1f1f"},{"model_id":"gpt-6-2-astra|max","model":"GPT-6.2 Astra (max)","release_group":"gpt-6-2-astra","release_name":"GPT-6.2 Astra","effort":"max","provider":"OpenAI","aa_index":62.1893,"api_cost_per_task":3.997906,"time_min":16.4063,"blended_per_mtok_usd":5.88,"aa_rank":3,"deprecated":false,"color":"#1f1f1f"},{"model_id":"gemini-4-neon|low","model":"Gemini 4 Neon (low)","release_group":"gemini-4-neon","release_name":"Gemini 4 Neon","effort":"low","provider":"Google","aa_index":44.0832,"api_cost_per_task":0.881896,"time_min":3.7212,"blended_per_mtok_usd":2.205,"aa_rank":48,"deprecated":false,"color":"#34A853"},{"model_id":"gemini-4-neon|medium","model":"Gemini 4 Neon (medium)","release_group":"gemini-4-neon","release_name":"Gemini 4 Neon","effort":"medium","provider":"Google","aa_index":54.9128,"api_cost_per_task":1.904556,"time_min":8.4788,"blended_per_mtok_usd":2.205,"aa_rank":19,"deprecated":false,"color":"#34A853"},{"model_id":"gemini-4-neon|high","model":"Gemini 4 Neon (high)","release_group":"gemini-4-neon","release_name":"Gemini 4 Neon","effort":"high","provider":"Google","aa_index":59.821,"api_cost_per_task":3.74275,"time_min":15.3511,"blended_per_mtok_usd":2.205,"aa_rank":9,"deprecated":false,"color":"#34A853"},{"model_id":"gemini-4-neon|xhigh","model":"Gemini 4 Neon (xhigh)","release_group":"gemini-4-neon","release_name":"Gemini 4 Neon","effort":"xhigh","provider":"Google","aa_index":61.5498,"api_cost_per_task":6.444838,"time_min":23.2901,"blended_per_mtok_usd":2.205,"aa_rank":6,"deprecated":false,"color":"#34A853"},{"model_id":"gemini-4-carbon|low","model":"Gemini 4 Carbon (low)","release_group":"gemini-4-carbon","release_name":"Gemini 4 Carbon","effort":"low","provider":"Google","aa_index":54.1701,"api_cost_per_task":7.186577,"time_min":26.8339,"blended_per_mtok_usd":2.94,"aa_rank":24,"deprecated":false,"color":"#34A853"},{"model_id":"gemini-4-carbon|medium","model":"Gemini 4 Carbon (medium)","release_group":"gemini-4-carbon","release_name":"Gemini 4 Carbon","effort":"medium","provider":"Google","aa_index":58.3598,"api_cost_per_task":6.585777,"time_min":26.888,"blended_per_mtok_usd":2.94,"aa_rank":11,"deprecated":false,"color":"#34A853"},{"model_id":"gemini-4-carbon|high","model":"Gemini 4 Carbon (high)","release_group":"gemini-4-carbon","release_name":"Gemini 4 Carbon","effort":"high","provider":"Google","aa_index":60.1267,"api_cost_per_task":7.755546,"time_min":33.754,"blended_per_mtok_usd":2.94,"aa_rank":8,"deprecated":false,"color":"#34A853"},{"model_id":"claude-opus-5-5|low","model":"Claude Opus 5.5 (low)","release_group":"claude-opus-5-5","release_name":"Claude Opus 5.5","effort":"low","provider":"Anthropic","aa_index":34.7528,"api_cost_per_task":0.975529,"time_min":2.9451,"blended_per_mtok_usd":2.94,"aa_rank":67,"deprecated":false,"color":"#cc785c"},{"model_id":"claude-opus-5-5|medium","model":"Claude Opus 5.5 (medium)","release_group":"claude-opus-5-5","release_name":"Claude Opus 5.5","effort":"medium","provider":"Anthropic","aa_index":48.2586,"api_cost_per_task":2.451089,"time_min":6.9025,"blended_per_mtok_usd":2.94,"aa_rank":39,"deprecated":false,"color":"#cc785c"},{"model_id":"claude-opus-5-5|high","model":"Claude Opus 5.5 (high)","release_group":"claude-opus-5-5","release_name":"Claude Opus 5.5","effort":"high","provider":"Anthropic","aa_index":51.7855,"api_cost_per_task":3.464662,"time_min":9.2999,"blended_per_mtok_usd":2.94,"aa_rank":29,"deprecated":false,"color":"#cc785c"},{"model_id":"claude-opus-5-5|xhigh","model":"Claude Opus 5.5 (xhigh)","release_group":"claude-opus-5-5","release_name":"Claude Opus 5.5","effort":"xhigh","provider":"Anthropic","aa_index":57.5154,"api_cost_per_task":6.047194,"time_min":15.7215,"blended_per_mtok_usd":2.94,"aa_rank":12,"deprecated":false,"color":"#cc785c"},{"model_id":"claude-opus-5-5|max","model":"Claude Opus 5.5 (max)","release_group":"claude-opus-5-5","release_name":"Claude Opus 5.5","effort":"max","provider":"Anthropic","aa_index":59.125,"api_cost_per_task":10.03641,"time_min":24.9413,"blended_per_mtok_usd":2.94,"aa_rank":10,"deprecated":false,"color":"#cc785c"},{"model_id":"gpt-6-2-sol|low","model":"GPT-6.2 Sol (low)","release_group":"gpt-6-2-sol","release_name":"GPT-6.2 Sol","effort":"low","provider":"OpenAI","aa_index":40.5525,"api_cost_per_task":0.183585,"time_min":1.637,"blended_per_mtok_usd":1.47,"aa_rank":56,"deprecated":false,"color":"#1f1f1f"},{"model_id":"gpt-6-2-sol|medium","model":"GPT-6.2 Sol (medium)","release_group":"gpt-6-2-sol","release_name":"GPT-6.2 Sol","effort":"medium","provider":"OpenAI","aa_index":52.4252,"api_cost_per_task":0.406056,"time_min":3.7054,"blended_per_mtok_usd":1.47,"aa_rank":27,"deprecated":false,"color":"#1f1f1f"},{"model_id":"gpt-6-2-sol|high","model":"GPT-6.2 Sol (high)","release_group":"gpt-6-2-sol","release_name":"GPT-6.2 Sol","effort":"high","provider":"OpenAI","aa_index":54.8394,"api_cost_per_task":0.563645,"time_min":5.4509,"blended_per_mtok_usd":1.47,"aa_rank":21,"deprecated":false,"color":"#1f1f1f"},{"model_id":"gpt-6-2-sol|xhigh","model":"GPT-6.2 Sol (xhigh)","release_group":"gpt-6-2-sol","release_name":"GPT-6.2 Sol","effort":"xhigh","provider":"OpenAI","aa_index":55.6341,"api_cost_per_task":0.647968,"time_min":6.3466,"blended_per_mtok_usd":1.47,"aa_rank":17,"deprecated":false,"color":"#1f1f1f"},{"model_id":"gpt-6-2-sol|max","model":"GPT-6.2 Sol (max)","release_group":"gpt-6-2-sol","release_name":"GPT-6.2 Sol","effort":"max","provider":"OpenAI","aa_index":57.2576,"api_cost_per_task":1.01438,"time_min":10.3286,"blended_per_mtok_usd":1.47,"aa_rank":13,"deprecated":false,"color":"#1f1f1f"},{"model_id":"gpt-6-astra|low","model":"GPT-6 Astra (low)","release_group":"gpt-6-astra","release_name":"GPT-6 Astra","effort":"low","provider":"OpenAI","aa_index":43.4865,"api_cost_per_task":1.423723,"time_min":3.0066,"blended_per_mtok_usd":7.7,"aa_rank":50,"deprecated":true,"color":"#1f1f1f"},{"model_id":"gpt-6-astra|medium","model":"GPT-6 Astra (medium)","release_group":"gpt-6-astra","release_name":"GPT-6 Astra","effort":"medium","provider":"OpenAI","aa_index":51.7064,"api_cost_per_task":2.732439,"time_min":5.5516,"blended_per_mtok_usd":7.7,"aa_rank":30,"deprecated":true,"color":"#1f1f1f"},{"model_id":"gpt-6-astra|high","model":"GPT-6 Astra (high)","release_group":"gpt-6-astra","release_name":"GPT-6 Astra","effort":"high","provider":"OpenAI","aa_index":54.9003,"api_cost_per_task":3.238572,"time_min":7.1162,"blended_per_mtok_usd":7.7,"aa_rank":20,"deprecated":true,"color":"#1f1f1f"},{"model_id":"gpt-6-astra|xhigh","model":"GPT-6 Astra (xhigh)","release_group":"gpt-6-astra","release_name":"GPT-6 Astra","effort":"xhigh","provider":"OpenAI","aa_index":55.3563,"api_cost_per_task":3.658926,"time_min":9.1904,"blended_per_mtok_usd":7.7,"aa_rank":18,"deprecated":true,"color":"#1f1f1f"},{"model_id":"gpt-6-astra|max","model":"GPT-6 Astra (max)","release_group":"gpt-6-astra","release_name":"GPT-6 Astra","effort":"max","provider":"OpenAI","aa_index":56.8539,"api_cost_per_task":6.244667,"time_min":17.9523,"blended_per_mtok_usd":7.7,"aa_rank":15,"deprecated":true,"color":"#1f1f1f"},{"model_id":"claude-sonnet-5-5|low","model":"Claude Sonnet 5.5 (low)","release_group":"claude-sonnet-5-5","release_name":"Claude Sonnet 5.5","effort":"low","provider":"Anthropic","aa_index":25.5992,"api_cost_per_task":0.511342,"time_min":2.5825,"blended_per_mtok_usd":1.47,"aa_rank":97,"deprecated":false,"color":"#cc785c"},{"model_id":"claude-sonnet-5-5|medium","model":"Claude Sonnet 5.5 (medium)","release_group":"claude-sonnet-5-5","release_name":"Claude Sonnet 5.5","effort":"medium","provider":"Anthropic","aa_index":30.8701,"api_cost_per_task":0.780656,"time_min":3.6942,"blended_per_mtok_usd":1.47,"aa_rank":78,"deprecated":false,"color":"#cc785c"},{"model_id":"claude-sonnet-5-5|high","model":"Claude Sonnet 5.5 (high)","release_group":"claude-sonnet-5-5","release_name":"Claude Sonnet 5.5","effort":"high","provider":"Anthropic","aa_index":41.4835,"api_cost_per_task":1.636129,"time_min":7.0276,"blended_per_mtok_usd":1.47,"aa_rank":54,"deprecated":false,"color":"#cc785c"},{"model_id":"claude-sonnet-5-5|xhigh","model":"Claude Sonnet 5.5 (xhigh)","release_group":"claude-sonnet-5-5","release_name":"Claude Sonnet 5.5","effort":"xhigh","provider":"Anthropic","aa_index":49.8735,"api_cost_per_task":4.091985,"time_min":13.9235,"blended_per_mtok_usd":1.47,"aa_rank":37,"deprecated":false,"color":"#cc785c"},{"model_id":"claude-sonnet-5-5|max","model":"Claude Sonnet 5.5 (max)","release_group":"claude-sonnet-5-5","release_name":"Claude Sonnet 5.5","effort":"max","provider":"Anthropic","aa_index":54.7282,"api_cost_per_task":10.020621,"time_min":31.0288,"blended_per_mtok_usd":1.47,"aa_rank":22,"deprecated":false,"color":"#cc785c"},{"model_id":"gpt-6-1-sol|low","model":"GPT-6.1 Sol (low)","release_group":"gpt-6-1-sol","release_name":"GPT-6.1 Sol","effort":"low","provider":"OpenAI","aa_index":34.8029,"api_cost_per_task":0.161474,"time_min":1.9912,"blended_per_mtok_usd":1.47,"aa_rank":66,"deprecated":true,"color":"#1f1f1f"},{"model_id":"gpt-6-1-sol|medium","model":"GPT-6.1 Sol (medium)","release_group":"gpt-6-1-sol","release_name":"GPT-6.1 Sol","effort":"medium","provider":"OpenAI","aa_index":46.3469,"api_cost_per_task":0.35939,"time_min":4.3804,"blended_per_mtok_usd":1.47,"aa_rank":43,"deprecated":true,"color":"#1f1f1f"},{"model_id":"gpt-6-1-sol|high","model":"GPT-6.1 Sol (high)","release_group":"gpt-6-1-sol","release_name":"GPT-6.1 Sol","effort":"high","provider":"OpenAI","aa_index":50.2786,"api_cost_per_task":0.590985,"time_min":7.374,"blended_per_mtok_usd":1.47,"aa_rank":34,"deprecated":true,"color":"#1f1f1f"},{"model_id":"gpt-6-1-sol|xhigh","model":"GPT-6.1 Sol (xhigh)","release_group":"gpt-6-1-sol","release_name":"GPT-6.1 Sol","effort":"xhigh","provider":"OpenAI","aa_index":52.4077,"api_cost_per_task":0.763995,"time_min":10.0308,"blended_per_mtok_usd":1.47,"aa_rank":28,"deprecated":true,"color":"#1f1f1f"},{"model_id":"gpt-6-1-sol|max","model":"GPT-6.1 Sol (max)","release_group":"gpt-6-1-sol","release_name":"GPT-6.1 Sol","effort":"max","provider":"OpenAI","aa_index":54.6592,"api_cost_per_task":1.272063,"time_min":21.7528,"blended_per_mtok_usd":1.47,"aa_rank":23,"deprecated":true,"color":"#1f1f1f"},{"model_id":"gemini-4-hydrogen|low","model":"Gemini 4 Hydrogen (low)","release_group":"gemini-4-hydrogen","release_name":"Gemini 4 Hydrogen","effort":"low","provider":"Google","aa_index":26.8937,"api_cost_per_task":0.367371,"time_min":1.4661,"blended_per_mtok_usd":1.1025,"aa_rank":94,"deprecated":false,"color":"#34A853"},{"model_id":"gemini-4-hydrogen|medium","model":"Gemini 4 Hydrogen (medium)","release_group":"gemini-4-hydrogen","release_name":"Gemini 4 Hydrogen","effort":"medium","provider":"Google","aa_index":41.1319,"api_cost_per_task":0.797987,"time_min":4.0143,"blended_per_mtok_usd":1.1025,"aa_rank":55,"deprecated":false,"color":"#34A853"},{"model_id":"gemini-4-hydrogen|high","model":"Gemini 4 Hydrogen (high)","release_group":"gemini-4-hydrogen","release_name":"Gemini 4 Hydrogen","effort":"high","provider":"Google","aa_index":50.9891,"api_cost_per_task":1.873314,"time_min":8.3372,"blended_per_mtok_usd":1.1025,"aa_rank":32,"deprecated":false,"color":"#34A853"},{"model_id":"gemini-4-hydrogen|xhigh","model":"Gemini 4 Hydrogen (xhigh)","release_group":"gemini-4-hydrogen","release_name":"Gemini 4 Hydrogen","effort":"xhigh","provider":"Google","aa_index":54.0707,"api_cost_per_task":3.160159,"time_min":14.688,"blended_per_mtok_usd":1.1025,"aa_rank":25,"deprecated":false,"color":"#34A853"},{"model_id":"gpt-6-1-terra|default","model":"GPT-6.1 Terra","release_group":"gpt-6-1-terra","release_name":"GPT-6.1 Terra","effort":"default","provider":"OpenAI","aa_index":30.4654,"api_cost_per_task":0.225896,"time_min":2.5543,"blended_per_mtok_usd":0.735,"aa_rank":81,"deprecated":false,"color":"#1f1f1f"},{"model_id":"gpt-6-1-terra|low","model":"GPT-6.1 Terra (low)","release_group":"gpt-6-1-terra","release_name":"GPT-6.1 Terra","effort":"low","provider":"OpenAI","aa_index":29.4169,"api_cost_per_task":0.071338,"time_min":1.205,"blended_per_mtok_usd":0.735,"aa_rank":86,"deprecated":false,"color":"#1f1f1f"},{"model_id":"gpt-6-1-terra|medium","model":"GPT-6.1 Terra (medium)","release_group":"gpt-6-1-terra","release_name":"GPT-6.1 Terra","effort":"medium","provider":"OpenAI","aa_index":38.1147,"api_cost_per_task":0.168805,"time_min":2.8542,"blended_per_mtok_usd":0.735,"aa_rank":60,"deprecated":false,"color":"#1f1f1f"},{"model_id":"gpt-6-1-terra|high","model":"GPT-6.1 Terra (high)","release_group":"gpt-6-1-terra","release_name":"GPT-6.1 Terra","effort":"high","provider":"OpenAI","aa_index":42.5355,"api_cost_per_task":0.25928,"time_min":4.2231,"blended_per_mtok_usd":0.735,"aa_rank":53,"deprecated":false,"color":"#1f1f1f"},{"model_id":"gpt-6-1-terra|xhigh","model":"GPT-6.1 Terra (xhigh)","release_group":"gpt-6-1-terra","release_name":"GPT-6.1 Terra","effort":"xhigh","provider":"OpenAI","aa_index":45.2501,"api_cost_per_task":0.400689,"time_min":6.3925,"blended_per_mtok_usd":0.735,"aa_rank":45,"deprecated":false,"color":"#1f1f1f"},{"model_id":"gpt-6-1-terra|max","model":"GPT-6.1 Terra (max)","release_group":"gpt-6-1-terra","release_name":"GPT-6.1 Terra","effort":"max","provider":"OpenAI","aa_index":51.3908,"api_cost_per_task":0.961108,"time_min":14.9891,"blended_per_mtok_usd":0.735,"aa_rank":31,"deprecated":false,"color":"#1f1f1f"},{"model_id":"gemini-4-argon|medium","model":"Gemini 4 Argon (medium)","release_group":"gemini-4-argon","release_name":"Gemini 4 Argon","effort":"medium","provider":"Google","aa_index":47.7051,"api_cost_per_task":8.629243,"time_min":22.8519,"blended_per_mtok_usd":2.94,"aa_rank":40,"deprecated":false,"color":"#34A853"},{"model_id":"gemini-4-argon|high","model":"Gemini 4 Argon (high)","release_group":"gemini-4-argon","release_name":"Gemini 4 Argon","effort":"high","provider":"Google","aa_index":50.5132,"api_cost_per_task":7.061649,"time_min":24.6098,"blended_per_mtok_usd":2.94,"aa_rank":33,"deprecated":false,"color":"#34A853"},{"model_id":"claude-fable-5-1|low","model":"Claude Fable 5.1 (low)","release_group":"claude-fable-5-1","release_name":"Claude Fable 5.1","effort":"low","provider":"Anthropic","aa_index":38.6836,"api_cost_per_task":4.471136,"time_min":7.2987,"blended_per_mtok_usd":7.175,"aa_rank":59,"deprecated":true,"color":"#cc785c"},{"model_id":"claude-fable-5-1|medium","model":"Claude Fable 5.1 (medium)","release_group":"claude-fable-5-1","release_name":"Claude Fable 5.1","effort":"medium","provider":"Anthropic","aa_index":43.2221,"api_cost_per_task":5.564265,"time_min":8.8613,"blended_per_mtok_usd":7.175,"aa_rank":51,"deprecated":true,"color":"#cc785c"},{"model_id":"claude-fable-5-1|high","model":"Claude Fable 5.1 (high)","release_group":"claude-fable-5-1","release_name":"Claude Fable 5.1","effort":"high","provider":"Anthropic","aa_index":47.175,"api_cost_per_task":7.539956,"time_min":12.6915,"blended_per_mtok_usd":7.175,"aa_rank":41,"deprecated":true,"color":"#cc785c"},{"model_id":"claude-fable-5-1|xhigh","model":"Claude Fable 5.1 (xhigh)","release_group":"claude-fable-5-1","release_name":"Claude Fable 5.1","effort":"xhigh","provider":"Anthropic","aa_index":50.0408,"api_cost_per_task":10.847475,"time_min":18.4223,"blended_per_mtok_usd":7.175,"aa_rank":35,"deprecated":true,"color":"#cc785c"},{"model_id":"claude-fable-5-1|max","model":"Claude Fable 5.1 (max)","release_group":"claude-fable-5-1","release_name":"Claude Fable 5.1","effort":"max","provider":"Anthropic","aa_index":49.2782,"api_cost_per_task":12.993997,"time_min":21.9638,"blended_per_mtok_usd":7.175,"aa_rank":38,"deprecated":true,"color":"#cc785c"},{"model_id":"kimi-k3-1-pro|max","model":"Kimi K3.1 Pro (max)","release_group":"kimi-k3-1-pro","release_name":"Kimi K3.1 Pro","effort":"max","provider":"Kimi","aa_index":46.5536,"api_cost_per_task":3.6812,"time_min":33.4258,"blended_per_mtok_usd":1.54,"aa_rank":42,"deprecated":false,"color":"#047AFE"},{"model_id":"claude-opus-5|max","model":"Claude Opus 5 (max)","release_group":"claude-opus-5","release_name":"Claude Opus 5","effort":"max","provider":"Anthropic","aa_index":44.1646,"api_cost_per_task":11.821496,"time_min":24.1602,"blended_per_mtok_usd":3.85,"aa_rank":46,"deprecated":true,"color":"#cc785c"},{"model_id":"gpt-6-sol|max","model":"GPT-6 Sol (max)","release_group":"gpt-6-sol","release_name":"GPT-6 Sol","effort":"max","provider":"OpenAI","aa_index":44.105,"api_cost_per_task":2.4658,"time_min":6.9943,"blended_per_mtok_usd":1.54,"aa_rank":47,"deprecated":true,"color":"#1f1f1f"},{"model_id":"muse-wonder|high","model":"Muse Wonder (high)","release_group":"muse-wonder","release_name":"Muse Wonder","effort":"high","provider":"Meta","aa_index":40.5266,"api_cost_per_task":4.560546,"time_min":15.1115,"blended_per_mtok_usd":2.94,"aa_rank":57,"deprecated":false,"color":"#0089f4"},{"model_id":"muse-wonder|max","model":"Muse Wonder (max)","release_group":"muse-wonder","release_name":"Muse Wonder","effort":"max","provider":"Meta","aa_index":43.7263,"api_cost_per_task":6.952036,"time_min":21.4529,"blended_per_mtok_usd":2.94,"aa_rank":49,"deprecated":false,"color":"#0089f4"},{"model_id":"qwen4-max|xhigh","model":"Qwen4 Max (xhigh)","release_group":"qwen4-max","release_name":"Qwen4 Max","effort":"xhigh","provider":"Alibaba","aa_index":42.7904,"api_cost_per_task":3.268133,"time_min":21.5313,"blended_per_mtok_usd":0.8025,"aa_rank":52,"deprecated":false,"color":"#ff7018"},{"model_id":"step-5|default","model":"Step 5","release_group":"step-5","release_name":"Step 5","effort":"default","provider":"StepFun","aa_index":40.3986,"api_cost_per_task":2.53307,"time_min":null,"blended_per_mtok_usd":0.54,"aa_rank":58,"deprecated":false,"color":"#00F5E7"},{"model_id":"muse-spark-1-3|max","model":"Muse Spark 1.3 (max)","release_group":"muse-spark-1-3","release_name":"Muse Spark 1.3","effort":"max","provider":"Meta","aa_index":36.6172,"api_cost_per_task":2.385781,"time_min":12.6612,"blended_per_mtok_usd":0.78,"aa_rank":61,"deprecated":true,"color":"#0089f4"},{"model_id":"claude-haiku-5-5|low","model":"Claude Haiku 5.5 (low)","release_group":"claude-haiku-5-5","release_name":"Claude Haiku 5.5","effort":"low","provider":"Anthropic","aa_index":18.618,"api_cost_per_task":0.043758,"time_min":2.1714,"blended_per_mtok_usd":0.077,"aa_rank":117,"deprecated":false,"color":"#cc785c"},{"model_id":"claude-haiku-5-5|medium","model":"Claude Haiku 5.5 (medium)","release_group":"claude-haiku-5-5","release_name":"Claude Haiku 5.5","effort":"medium","provider":"Anthropic","aa_index":24.6013,"api_cost_per_task":0.091765,"time_min":4.056,"blended_per_mtok_usd":0.077,"aa_rank":100,"deprecated":false,"color":"#cc785c"},{"model_id":"claude-haiku-5-5|high","model":"Claude Haiku 5.5 (high)","release_group":"claude-haiku-5-5","release_name":"Claude Haiku 5.5","effort":"high","provider":"Anthropic","aa_index":29.9753,"api_cost_per_task":0.15856,"time_min":6.5584,"blended_per_mtok_usd":0.077,"aa_rank":83,"deprecated":false,"color":"#cc785c"},{"model_id":"claude-haiku-5-5|xhigh","model":"Claude Haiku 5.5 (xhigh)","release_group":"claude-haiku-5-5","release_name":"Claude Haiku 5.5","effort":"xhigh","provider":"Anthropic","aa_index":34.5883,"api_cost_per_task":0.248361,"time_min":9.8248,"blended_per_mtok_usd":0.077,"aa_rank":68,"deprecated":false,"color":"#cc785c"},{"model_id":"claude-haiku-5-5|max","model":"Claude Haiku 5.5 (max)","release_group":"claude-haiku-5-5","release_name":"Claude Haiku 5.5","effort":"max","provider":"Anthropic","aa_index":36.535,"api_cost_per_task":0.411007,"time_min":15.1464,"blended_per_mtok_usd":0.077,"aa_rank":62,"deprecated":false,"color":"#cc785c"},{"model_id":"muse-ember|xhigh","model":"Muse Ember (xhigh)","release_group":"muse-ember","release_name":"Muse Ember","effort":"xhigh","provider":"Meta","aa_index":34.1655,"api_cost_per_task":0.116228,"time_min":3.2321,"blended_per_mtok_usd":0.0728,"aa_rank":70,"deprecated":false,"color":"#0089f4"},{"model_id":"muse-ember|max","model":"Muse Ember (max)","release_group":"muse-ember","release_name":"Muse Ember","effort":"max","provider":"Meta","aa_index":36.092,"api_cost_per_task":0.135936,"time_min":3.912,"blended_per_mtok_usd":0.0728,"aa_rank":63,"deprecated":false,"color":"#0089f4"},{"model_id":"grok-4-7|low","model":"Grok 4.7 (low)","release_group":"grok-4-7","release_name":"Grok 4.7","effort":"low","provider":"SpaceXAI","aa_index":31.1321,"api_cost_per_task":2.922201,"time_min":9.9586,"blended_per_mtok_usd":1.35,"aa_rank":76,"deprecated":false,"color":"#736cd3"},{"model_id":"grok-4-7|high","model":"Grok 4.7 (high)","release_group":"grok-4-7","release_name":"Grok 4.7","effort":"high","provider":"SpaceXAI","aa_index":35.1762,"api_cost_per_task":6.183596,"time_min":19.045,"blended_per_mtok_usd":1.35,"aa_rank":65,"deprecated":false,"color":"#736cd3"},{"model_id":"grok-4-7|xhigh","model":"Grok 4.7 (xhigh)","release_group":"grok-4-7","release_name":"Grok 4.7","effort":"xhigh","provider":"SpaceXAI","aa_index":35.3663,"api_cost_per_task":7.771539,"time_min":22.929,"blended_per_mtok_usd":1.35,"aa_rank":64,"deprecated":false,"color":"#736cd3"},{"model_id":"tencent-hy4|default","model":"Tencent Hy4","release_group":"tencent-hy4","release_name":"Tencent Hy4","effort":"default","provider":"Tencent","aa_index":34.5714,"api_cost_per_task":1.031106,"time_min":12.9492,"blended_per_mtok_usd":0.4463,"aa_rank":69,"deprecated":false,"color":"#5CB9FF"},{"model_id":"qwen3-8-max|xhigh","model":"Qwen3.8 Max (0902) (xhigh)","release_group":"qwen3-8-max","release_name":"Qwen3.8 Max (0902)","effort":"xhigh","provider":"Alibaba","aa_index":33.6862,"api_cost_per_task":10.028465,"time_min":42.6047,"blended_per_mtok_usd":1.175,"aa_rank":71,"deprecated":true,"color":"#ff7018"},{"model_id":"deepseek-v4-1-flash-1017|default","model":"DeepSeek V4.1 Flash 1017","release_group":"deepseek-v4-1-flash-1017","release_name":"DeepSeek V4.1 Flash 1017","effort":"default","provider":"DeepSeek","aa_index":18.5132,"api_cost_per_task":0.42542,"time_min":6.5563,"blended_per_mtok_usd":0.1842,"aa_rank":118,"deprecated":false,"color":"#2243e6"},{"model_id":"deepseek-v4-1-flash-1017|high","model":"DeepSeek V4.1 Flash 1017 (high)","release_group":"deepseek-v4-1-flash-1017","release_name":"DeepSeek V4.1 Flash 1017","effort":"high","provider":"DeepSeek","aa_index":28.7447,"api_cost_per_task":0.456194,"time_min":10.2056,"blended_per_mtok_usd":0.1842,"aa_rank":88,"deprecated":false,"color":"#2243e6"},{"model_id":"deepseek-v4-1-flash-1017|max","model":"DeepSeek V4.1 Flash 1017 (max)","release_group":"deepseek-v4-1-flash-1017","release_name":"DeepSeek V4.1 Flash 1017","effort":"max","provider":"DeepSeek","aa_index":32.4042,"api_cost_per_task":0.602105,"time_min":13.2076,"blended_per_mtok_usd":0.1842,"aa_rank":72,"deprecated":false,"color":"#2243e6"},{"model_id":"gpt-5-6-terra|max","model":"GPT-5.6 Terra (max)","release_group":"gpt-5-6-terra","release_name":"GPT-5.6 Terra","effort":"max","provider":"OpenAI","aa_index":32.2423,"api_cost_per_task":3.734902,"time_min":10.3079,"blended_per_mtok_usd":1.74,"aa_rank":73,"deprecated":true,"color":"#1f1f1f"},{"model_id":"glm-5-3|low","model":"GLM-5.3 (low)","release_group":"glm-5-3","release_name":"GLM-5.3","effort":"low","provider":"Z AI","aa_index":23.1079,"api_cost_per_task":1.57493,"time_min":11.5876,"blended_per_mtok_usd":0.902,"aa_rank":105,"deprecated":false,"color":"#1c7ff8"},{"model_id":"glm-5-3|max","model":"GLM-5.3 (max)","release_group":"glm-5-3","release_name":"GLM-5.3","effort":"max","provider":"Z AI","aa_index":31.5524,"api_cost_per_task":5.009265,"time_min":25.2696,"blended_per_mtok_usd":0.902,"aa_rank":74,"deprecated":false,"color":"#1c7ff8"},{"model_id":"ernie-5-5-flash|high","model":"ERNIE 5.5 Flash Preview (high)","release_group":"ernie-5-5-flash","release_name":"ERNIE 5.5 Flash Preview","effort":"high","provider":"Baidu","aa_index":31.2872,"api_cost_per_task":1.143215,"time_min":12.3879,"blended_per_mtok_usd":0.1886,"aa_rank":75,"deprecated":false,"color":"#2436d8"},{"model_id":"grok-4-6|xhigh","model":"Grok 4.6 (xhigh)","release_group":"grok-4-6","release_name":"Grok 4.6","effort":"xhigh","provider":"SpaceXAI","aa_index":31.0288,"api_cost_per_task":4.679968,"time_min":12.1835,"blended_per_mtok_usd":1.35,"aa_rank":77,"deprecated":true,"color":"#736cd3"},{"model_id":"gemini-3-8-flash|medium","model":"Gemini 3.8 Flash (medium)","release_group":"gemini-3-8-flash","release_name":"Gemini 3.8 Flash","effort":"medium","provider":"Google","aa_index":30.0786,"api_cost_per_task":2.606414,"time_min":13.4463,"blended_per_mtok_usd":0.5775,"aa_rank":82,"deprecated":true,"color":"#34A853"},{"model_id":"gemini-3-8-flash|high","model":"Gemini 3.8 Flash (high)","release_group":"gemini-3-8-flash","release_name":"Gemini 3.8 Flash","effort":"high","provider":"Google","aa_index":30.6953,"api_cost_per_task":3.021723,"time_min":15.3924,"blended_per_mtok_usd":0.5775,"aa_rank":79,"deprecated":true,"color":"#34A853"},{"model_id":"inkling-2-small|default","model":"Inkling 2 Small","release_group":"inkling-2-small","release_name":"Inkling 2 Small","effort":"default","provider":"Thinking Machines","aa_index":30.6792,"api_cost_per_task":1.178428,"time_min":23.9211,"blended_per_mtok_usd":0.181,"aa_rank":80,"deprecated":false,"color":"#676767"},{"model_id":"mimo-v2-6-pro|default","model":"MiMo-V2.6-Pro","release_group":"mimo-v2-6-pro","release_name":"MiMo-V2.6-Pro","effort":"default","provider":"Xiaomi","aa_index":29.9403,"api_cost_per_task":0.25718,"time_min":41.274,"blended_per_mtok_usd":0.1765,"aa_rank":84,"deprecated":false,"color":"#ff6900"},{"model_id":"ling-3-1-flash|default","model":"Ling 3.1 Flash 1019","release_group":"ling-3-1-flash","release_name":"Ling 3.1 Flash 1019","effort":"default","provider":"InclusionAI","aa_index":29.6547,"api_cost_per_task":3.185145,"time_min":null,"blended_per_mtok_usd":0.192,"aa_rank":85,"deprecated":false,"color":"#4fb5ff"},{"model_id":"minimax-m3-1-flash|max","model":"MiniMax-M3.1-Flash (max)","release_group":"minimax-m3-1-flash","release_name":"MiniMax-M3.1-Flash","effort":"max","provider":"MiniMax","aa_index":29.0595,"api_cost_per_task":0.492032,"time_min":17.3221,"blended_per_mtok_usd":0.1005,"aa_rank":87,"deprecated":false,"color":"#EB3568"},{"model_id":"step-5-preview|default","model":"Step 5 Preview","release_group":"step-5-preview","release_name":"Step 5 Preview","effort":"default","provider":"StepFun","aa_index":28.5162,"api_cost_per_task":3.937587,"time_min":22.91,"blended_per_mtok_usd":0.54,"aa_rank":89,"deprecated":false,"color":"#00F5E7"},{"model_id":"qwen3-8-flash-next|default","model":"Qwen3.8-Flash-Next","release_group":"qwen3-8-flash-next","release_name":"Qwen3.8-Flash-Next","effort":"default","provider":"Alibaba","aa_index":28.474,"api_cost_per_task":0.571554,"time_min":28.1364,"blended_per_mtok_usd":0.0882,"aa_rank":90,"deprecated":false,"color":"#ff7018"},{"model_id":"gpt-6-luna|default","model":"GPT-6 Luna","release_group":"gpt-6-luna","release_name":"GPT-6 Luna","effort":"default","provider":"OpenAI","aa_index":9.4424,"api_cost_per_task":0.071417,"time_min":1.5737,"blended_per_mtok_usd":0.077,"aa_rank":141,"deprecated":false,"color":"#1f1f1f"},{"model_id":"gpt-6-luna|low","model":"GPT-6 Luna (low)","release_group":"gpt-6-luna","release_name":"GPT-6 Luna","effort":"low","provider":"OpenAI","aa_index":9.6661,"api_cost_per_task":0.005115,"time_min":0.4987,"blended_per_mtok_usd":0.077,"aa_rank":139,"deprecated":false,"color":"#1f1f1f"},{"model_id":"gpt-6-luna|medium","model":"GPT-6 Luna (medium)","release_group":"gpt-6-luna","release_name":"GPT-6 Luna","effort":"medium","provider":"OpenAI","aa_index":18.4542,"api_cost_per_task":0.042202,"time_min":2.6736,"blended_per_mtok_usd":0.077,"aa_rank":119,"deprecated":false,"color":"#1f1f1f"},{"model_id":"gpt-6-luna|high","model":"GPT-6 Luna (high)","release_group":"gpt-6-luna","release_name":"GPT-6 Luna","effort":"high","provider":"OpenAI","aa_index":21.4795,"api_cost_per_task":0.072948,"time_min":4.3497,"blended_per_mtok_usd":0.077,"aa_rank":110,"deprecated":false,"color":"#1f1f1f"},{"model_id":"gpt-6-luna|xhigh","model":"GPT-6 Luna (xhigh)","release_group":"gpt-6-luna","release_name":"GPT-6 Luna","effort":"xhigh","provider":"OpenAI","aa_index":23.4509,"api_cost_per_task":0.104093,"time_min":5.6531,"blended_per_mtok_usd":0.077,"aa_rank":103,"deprecated":false,"color":"#1f1f1f"},{"model_id":"gpt-6-luna|max","model":"GPT-6 Luna (max)","release_group":"gpt-6-luna","release_name":"GPT-6 Luna","effort":"max","provider":"OpenAI","aa_index":27.8552,"api_cost_per_task":0.151956,"time_min":8.8542,"blended_per_mtok_usd":0.077,"aa_rank":92,"deprecated":false,"color":"#1f1f1f"},{"model_id":"glm-5-3-flash|max","model":"GLM-5.3-Flash (max)","release_group":"glm-5-3-flash","release_name":"GLM-5.3-Flash","effort":"max","provider":"Z AI","aa_index":27.743,"api_cost_per_task":0.58331,"time_min":41.9814,"blended_per_mtok_usd":0.101,"aa_rank":93,"deprecated":false,"color":"#1c7ff8"},{"model_id":"mimo-v2-6-flash|default","model":"MiMo-V2.6-Flash","release_group":"mimo-v2-6-flash","release_name":"MiMo-V2.6-Flash","effort":"default","provider":"Xiaomi","aa_index":26.8287,"api_cost_per_task":0.12853,"time_min":55.3936,"blended_per_mtok_usd":0.058,"aa_rank":95,"deprecated":false,"color":"#ff6900"},{"model_id":"mistral-large-4|medium","model":"Mistral Large 4 (medium)","release_group":"mistral-large-4","release_name":"Mistral Large 4","effort":"medium","provider":"Mistral","aa_index":23.0772,"api_cost_per_task":1.412097,"time_min":11.1031,"blended_per_mtok_usd":0.399,"aa_rank":107,"deprecated":false,"color":"#f32e02"},{"model_id":"mistral-large-4|high","model":"Mistral Large 4 (high)","release_group":"mistral-large-4","release_name":"Mistral Large 4","effort":"high","provider":"Mistral","aa_index":26.125,"api_cost_per_task":2.061731,"time_min":14.5608,"blended_per_mtok_usd":0.399,"aa_rank":96,"deprecated":false,"color":"#f32e02"},{"model_id":"mistral-large-4-preview|default","model":"Mistral Large 4 Preview","release_group":"mistral-large-4-preview","release_name":"Mistral Large 4 Preview","effort":"default","provider":"Mistral","aa_index":25.2354,"api_cost_per_task":4.208903,"time_min":23.9603,"blended_per_mtok_usd":0.399,"aa_rank":98,"deprecated":true,"color":"#f32e02"},{"model_id":"muse-spark-open|xhigh","model":"Muse Spark Open (xhigh)","release_group":"muse-spark-open","release_name":"Muse Spark Open","effort":"xhigh","provider":"Meta","aa_index":24.8816,"api_cost_per_task":1.765676,"time_min":5.0448,"blended_per_mtok_usd":0.78,"aa_rank":99,"deprecated":false,"color":"#0089f4"},{"model_id":"agnes-2-5-pro-theta|default","model":"Agnes 2.5 Pro Theta","release_group":"agnes-2-5-pro-theta","release_name":"Agnes 2.5 Pro Theta","effort":"default","provider":"Sapiens AI","aa_index":24.0795,"api_cost_per_task":0.451478,"time_min":31.5499,"blended_per_mtok_usd":0.057,"aa_rank":101,"deprecated":false,"color":"#1521a9"},{"model_id":"gpt-5-6-luna|max","model":"GPT-5.6 Luna (max)","release_group":"gpt-5-6-luna","release_name":"GPT-5.6 Luna","effort":"max","provider":"OpenAI","aa_index":23.7902,"api_cost_per_task":0.331263,"time_min":9.089,"blended_per_mtok_usd":0.174,"aa_rank":102,"deprecated":true,"color":"#1f1f1f"},{"model_id":"quasar-1-2-358b|max","model":"Quasar 1.2 358B (max)","release_group":"quasar-1-2-358b","release_name":"Quasar 1.2 358B","effort":"max","provider":"Multiverse Computing","aa_index":23.0789,"api_cost_per_task":0.131041,"time_min":16.3209,"blended_per_mtok_usd":0.0592,"aa_rank":106,"deprecated":false,"color":"#f11338"},{"model_id":"deepseek-v4-pro|default","model":"DeepSeek V4 Pro 0813","release_group":"deepseek-v4-pro","release_name":"DeepSeek V4 Pro 0813","effort":"default","provider":"DeepSeek","aa_index":12.5676,"api_cost_per_task":0.976988,"time_min":15.8608,"blended_per_mtok_usd":0.6908,"aa_rank":131,"deprecated":false,"color":"#2243e6"},{"model_id":"deepseek-v4-pro|high","model":"DeepSeek V4 Pro 0813 (high)","release_group":"deepseek-v4-pro","release_name":"DeepSeek V4 Pro 0813","effort":"high","provider":"DeepSeek","aa_index":20.7994,"api_cost_per_task":0.848531,"time_min":13.9483,"blended_per_mtok_usd":0.6908,"aa_rank":111,"deprecated":false,"color":"#2243e6"},{"model_id":"deepseek-v4-pro|max","model":"DeepSeek V4 Pro 0813 (max)","release_group":"deepseek-v4-pro","release_name":"DeepSeek V4 Pro 0813","effort":"max","provider":"DeepSeek","aa_index":23.0633,"api_cost_per_task":1.769134,"time_min":20.8089,"blended_per_mtok_usd":0.6908,"aa_rank":108,"deprecated":false,"color":"#2243e6"},{"model_id":"inkling-2-mini|default","model":"Inkling 2 Mini","release_group":"inkling-2-mini","release_name":"Inkling 2 Mini","effort":"default","provider":"Thinking Machines","aa_index":20.1315,"api_cost_per_task":0.586544,"time_min":15.8736,"blended_per_mtok_usd":0.0905,"aa_rank":113,"deprecated":false,"color":"#676767"},{"model_id":"qwen3-8-27b|default","model":"Qwen3.8 27B","release_group":"qwen3-8-27b","release_name":"Qwen3.8 27B","effort":"default","provider":"Alibaba","aa_index":10.0317,"api_cost_per_task":4.628749,"time_min":12.8998,"blended_per_mtok_usd":0.47,"aa_rank":138,"deprecated":false,"color":"#ff7018"},{"model_id":"qwen3-8-27b|low","model":"Qwen3.8 27B (low)","release_group":"qwen3-8-27b","release_name":"Qwen3.8 27B","effort":"low","provider":"Alibaba","aa_index":15.6851,"api_cost_per_task":1.905905,"time_min":18.8998,"blended_per_mtok_usd":0.47,"aa_rank":124,"deprecated":false,"color":"#ff7018"},{"model_id":"qwen3-8-27b|medium","model":"Qwen3.8 27B (medium)","release_group":"qwen3-8-27b","release_name":"Qwen3.8 27B","effort":"medium","provider":"Alibaba","aa_index":17.5023,"api_cost_per_task":2.508112,"time_min":23.0023,"blended_per_mtok_usd":0.47,"aa_rank":122,"deprecated":false,"color":"#ff7018"},{"model_id":"qwen3-8-27b|xhigh","model":"Qwen3.8 27B (xhigh)","release_group":"qwen3-8-27b","release_name":"Qwen3.8 27B","effort":"xhigh","provider":"Alibaba","aa_index":20.1069,"api_cost_per_task":3.53229,"time_min":27.408,"blended_per_mtok_usd":0.47,"aa_rank":114,"deprecated":false,"color":"#ff7018"},{"model_id":"minimax-m3|default","model":"MiniMax-M3","release_group":"minimax-m3","release_name":"MiniMax-M3","effort":"default","provider":"MiniMax","aa_index":19.0484,"api_cost_per_task":1.290965,"time_min":13.6507,"blended_per_mtok_usd":0.222,"aa_rank":115,"deprecated":false,"color":"#EB3568"},{"model_id":"reflection-beam|default","model":"Beam 1.0","release_group":"reflection-beam","release_name":"Beam 1.0","effort":"default","provider":"Reflection","aa_index":17.663,"api_cost_per_task":0.284407,"time_min":1.4884,"blended_per_mtok_usd":0.228,"aa_rank":121,"deprecated":false,"color":"#195428"},{"model_id":"kimi-k3|low","model":"Kimi K3 (low)","release_group":"kimi-k3","release_name":"Kimi K3","effort":"low","provider":"Kimi","aa_index":17.4192,"api_cost_per_task":2.368774,"time_min":16.1794,"blended_per_mtok_usd":2.31,"aa_rank":123,"deprecated":true,"color":"#047AFE"},{"model_id":"solar-pro-4|default","model":"Solar Pro 4","release_group":"solar-pro-4","release_name":"Solar Pro 4","effort":"default","provider":"Upstage","aa_index":14.1589,"api_cost_per_task":1.334722,"time_min":45.1824,"blended_per_mtok_usd":0.222,"aa_rank":125,"deprecated":false,"color":"#7c59f5"},{"model_id":"apodex-1-1|default","model":"Apodex 1.1","release_group":"apodex-1-1","release_name":"Apodex 1.1","effort":"default","provider":"Apodex","aa_index":13.7218,"api_cost_per_task":0.764236,"time_min":13.3666,"blended_per_mtok_usd":0.381,"aa_rank":128,"deprecated":false,"color":"#0FD9D2"},{"model_id":"nemotron-3-5-super-vl|high","model":"Nemotron 3.5 Super VL (high)","release_group":"nemotron-3-5-super-vl","release_name":"Nemotron 3.5 Super VL","effort":"high","provider":"NVIDIA","aa_index":13.6203,"api_cost_per_task":0.545303,"time_min":3.9485,"blended_per_mtok_usd":0.115,"aa_rank":129,"deprecated":false,"color":"#76b900"},{"model_id":"inkling-small|default","model":"Inkling Small","release_group":"inkling-small","release_name":"Inkling Small","effort":"default","provider":"Thinking Machines","aa_index":12.9102,"api_cost_per_task":0.203161,"time_min":4.2894,"blended_per_mtok_usd":0.222,"aa_rank":130,"deprecated":true,"color":"#676767"},{"model_id":"inkling-small|high","model":"Inkling Small (high)","release_group":"inkling-small","release_name":"Inkling Small","effort":"high","provider":"Thinking Machines","aa_index":9.5751,"api_cost_per_task":0.061384,"time_min":1.8262,"blended_per_mtok_usd":0.222,"aa_rank":140,"deprecated":true,"color":"#676767"},{"model_id":"inkling|high","model":"Inkling (high)","release_group":"inkling","release_name":"Inkling","effort":"high","provider":"Thinking Machines","aa_index":11.0316,"api_cost_per_task":0.616962,"time_min":3.9663,"blended_per_mtok_usd":0.724,"aa_rank":135,"deprecated":false,"color":"#676767"},{"model_id":"inkling|xhigh","model":"Inkling (xhigh)","release_group":"inkling","release_name":"Inkling","effort":"xhigh","provider":"Thinking Machines","aa_index":12.5287,"api_cost_per_task":1.351958,"time_min":9.0854,"blended_per_mtok_usd":0.724,"aa_rank":132,"deprecated":false,"color":"#676767"},{"model_id":"nemotron-3-ultra-550b-a55b|default","model":"Nemotron 3 Ultra 550B A55B","release_group":"nemotron-3-ultra-550b-a55b","release_name":"Nemotron 3 Ultra 550B A55B","effort":"default","provider":"NVIDIA","aa_index":11.7593,"api_cost_per_task":2.504443,"time_min":4.2762,"blended_per_mtok_usd":0.417,"aa_rank":133,"deprecated":false,"color":"#76b900"},{"model_id":"gemini-3-5-flash-lite|high","model":"Gemini 3.5 Flash-Lite (high)","release_group":"gemini-3-5-flash-lite","release_name":"Gemini 3.5 Flash-Lite","effort":"high","provider":"Google","aa_index":11.6563,"api_cost_per_task":0.692902,"time_min":1.5193,"blended_per_mtok_usd":0.331,"aa_rank":134,"deprecated":false,"color":"#34A853"},{"model_id":"claude-4-5-haiku|default","model":"Claude 4.5 Haiku","release_group":"claude-4-5-haiku","release_name":"Claude 4.5 Haiku","effort":"default","provider":"Anthropic","aa_index":7.4303,"api_cost_per_task":0.531777,"time_min":4.4583,"blended_per_mtok_usd":0.77,"aa_rank":145,"deprecated":true,"color":"#cc785c"},{"model_id":"muse-glimmer|high","model":"Muse Glimmer (high)","release_group":"muse-glimmer","release_name":"Muse Glimmer","effort":"high","provider":"Meta","aa_index":6.3102,"api_cost_per_task":0.149407,"time_min":4.697,"blended_per_mtok_usd":0.208,"aa_rank":146,"deprecated":false,"color":"#0089f4"},{"model_id":"gemini-3-1-flash-lite|high","model":"Gemini 3.1 Flash-Lite (high)","release_group":"gemini-3-1-flash-lite","release_name":"Gemini 3.1 Flash-Lite","effort":"high","provider":"Google","aa_index":6.1568,"api_cost_per_task":0.20646,"time_min":0.8263,"blended_per_mtok_usd":0.2175,"aa_rank":148,"deprecated":true,"color":"#34A853"},{"model_id":"lfm3-1-7b|default","model":"LFM3-1.7B","release_group":"lfm3-1-7b","release_name":"LFM3-1.7B","effort":"default","provider":"Liquid AI","aa_index":5.9939,"api_cost_per_task":0.173189,"time_min":4.7209,"blended_per_mtok_usd":0.05,"aa_rank":149,"deprecated":false,"color":"#7B3AED"},{"model_id":"nemotron-3-5-lightning|default","model":"Nemotron 3.5 Lightning","release_group":"nemotron-3-5-lightning","release_name":"Nemotron 3.5 Lightning","effort":"default","provider":"NVIDIA","aa_index":5.5347,"api_cost_per_task":0.237724,"time_min":3.5622,"blended_per_mtok_usd":0.0565,"aa_rank":150,"deprecated":false,"color":"#76b900"},{"model_id":"mistral-medium-3-5|high","model":"Mistral Medium 3.5 (high)","release_group":"mistral-medium-3-5","release_name":"Mistral Medium 3.5","effort":"high","provider":"Mistral","aa_index":4.6451,"api_cost_per_task":1.039085,"time_min":4.8578,"blended_per_mtok_usd":1.155,"aa_rank":152,"deprecated":false,"color":"#f32e02"},{"model_id":"mistral-small-4|default","model":"Mistral Small 4","release_group":"mistral-small-4","release_name":"Mistral Small 4","effort":"default","provider":"Mistral","aa_index":4.2972,"api_cost_per_task":0.039909,"time_min":1.5721,"blended_per_mtok_usd":0.1005,"aa_rank":154,"deprecated":false,"color":"#f32e02"},{"model_id":"gemma-4-26b-a4b|default","model":"Gemma 4 26B A4B","release_group":"gemma-4-26b-a4b","release_name":"Gemma 4 26B A4B","effort":"default","provider":"Google","aa_index":3.9714,"api_cost_per_task":0.192695,"time_min":20.6767,"blended_per_mtok_usd":0.086,"aa_rank":155,"deprecated":false,"color":"#34A853"},{"model_id":"gpt-oss-120b|high","model":"gpt-oss-120b (high)","release_group":"gpt-oss-120b","release_name":"gpt-oss-120b","effort":"high","provider":"OpenAI","aa_index":3.8198,"api_cost_per_task":0.345342,"time_min":5.8658,"blended_per_mtok_usd":0.16,"aa_rank":156,"deprecated":false,"color":"#1f1f1f"},{"model_id":"lfm3-vl-2b|default","model":"LFM3-VL-2B","release_group":"lfm3-vl-2b","release_name":"LFM3-VL-2B","effort":"default","provider":"Liquid AI","aa_index":1.7063,"api_cost_per_task":0.123726,"time_min":2.0065,"blended_per_mtok_usd":0.084,"aa_rank":160,"deprecated":false,"color":"#7B3AED"}],"plans":[{"plan_id":"anthropic:Claude Ultra","name":"Claude Ultra","vendor":"Anthropic","monthly_usd":200.0,"tier_bucket":"$101–$200 (Ultra)","is_verified_telemetry":true,"subsidy_k_real":34.46,"wokey_weekly_api_usd":1590,"included_credits_usd":200.0,"model_matches":[{"release_group":"claude-opus-5-5","model_name":"Claude Opus 5.5","subsidy_k_sat":62.1118,"monthly_api_allowance_usd":12422.36,"confidence":"medium","source":"realapipricing (2026-09-22~2026-09-27)"},{"release_group":"claude-sonnet-5-5","model_name":"Claude Sonnet 5.5","subsidy_k_sat":62.1118,"monthly_api_allowance_usd":12422.36,"confidence":"low","source":"realapipricing (2026-09-22~2026-09-27)"},{"release_group":"claude-opus-5","model_name":"Claude Opus 5","subsidy_k_sat":57.8035,"monthly_api_allowance_usd":11560.69,"confidence":"medium","source":"realapipricing (2026-08)"},{"release_group":"claude-haiku-5-5","model_name":"Claude Haiku 5.5","subsidy_k_sat":45.2489,"monthly_api_allowance_usd":9049.77,"confidence":"low","source":"realapipricing (2026-09-22~2026-09-27)"},{"release_group":"claude-fable-5-2","model_name":"Claude Fable 5.2","subsidy_k_sat":27.2272,"monthly_api_allowance_usd":5445.44,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"claude-fable-5-1","model_name":"Claude Fable 5.1","subsidy_k_sat":6.4152,"monthly_api_allowance_usd":1283.04,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"}],"notes":"Wokey 2026-12-07 (n=115): $1,590/wk (~$6,892/mo), 34x monthly price; Includes $200/mo separate Anthropic API credits; Fable 5/5.1/5.2 capped at 50% of weekly pool; ~10x Pro weekly pool"},{"plan_id":"anthropic:Claude Pro","name":"Claude Pro","vendor":"Anthropic","monthly_usd":20.0,"tier_bucket":"$16–$30 (Pro)","is_verified_telemetry":true,"subsidy_k_real":36.85,"wokey_weekly_api_usd":170,"included_credits_usd":0.0,"model_matches":[{"release_group":"claude-opus-5","model_name":"Claude Opus 5","subsidy_k_sat":95.2381,"monthly_api_allowance_usd":1904.76,"confidence":"high","source":"realapipricing (2026-09-14~2026-09-22)"},{"release_group":"claude-sonnet-5-5","model_name":"Claude Sonnet 5.5","subsidy_k_sat":37.7358,"monthly_api_allowance_usd":754.72,"confidence":"medium","source":"realapipricing (2026-12-06~2026-12-08)"},{"release_group":"claude-opus-5-5","model_name":"Claude Opus 5.5","subsidy_k_sat":59.8802,"monthly_api_allowance_usd":1197.6,"confidence":"high","source":"realapipricing (2026-09-22~2026-11-07)"},{"release_group":"claude-haiku-5-5","model_name":"Claude Haiku 5.5","subsidy_k_sat":43.8596,"monthly_api_allowance_usd":877.19,"confidence":"low","source":"realapipricing (2026-09-22~2026-09-27)"}],"notes":"Wokey 2026-12-07 (n=138): $170/wk (~$737/mo), 37x monthly price"},{"plan_id":"anthropic:Claude Max 5x","name":"Claude Max 5x","vendor":"Anthropic","monthly_usd":100.0,"tier_bucket":"$31–$100 (Max / Pro+)","is_verified_telemetry":true,"subsidy_k_real":34.0,"wokey_weekly_api_usd":785,"included_credits_usd":100.0,"model_matches":[{"release_group":"claude-opus-5-5","model_name":"Claude Opus 5.5","subsidy_k_sat":72.4638,"monthly_api_allowance_usd":7246.38,"confidence":"medium","source":"realapipricing (2026-09-29~2026-10-03)"},{"release_group":"claude-sonnet-5-5","model_name":"Claude Sonnet 5.5","subsidy_k_sat":72.4638,"monthly_api_allowance_usd":7246.38,"confidence":"low","source":"realapipricing (2026-09-29~2026-10-03)"},{"release_group":"claude-opus-5","model_name":"Claude Opus 5","subsidy_k_sat":57.8035,"monthly_api_allowance_usd":5780.35,"confidence":"medium","source":"realapipricing (2026-08)"},{"release_group":"claude-haiku-5-5","model_name":"Claude Haiku 5.5","subsidy_k_sat":52.6316,"monthly_api_allowance_usd":5263.16,"confidence":"low","source":"realapipricing (2026-09-29~2026-10-03)"},{"release_group":"claude-fable-5-1","model_name":"Claude Fable 5.1","subsidy_k_sat":6.4144,"monthly_api_allowance_usd":641.44,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"}],"notes":"Wokey 2026-12-07 (n=10): $785/wk (~$3,400/mo), 34x monthly price; Includes $100/mo separate Anthropic API credits; Fable 5/5.1/5.2 capped at 50% of weekly pool"},{"plan_id":"anthropic:Claude Team Premium","name":"Claude Team Premium","vendor":"Anthropic","monthly_usd":125.0,"tier_bucket":"$101–$200 (Ultra)","is_verified_telemetry":false,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"claude-opus-5-5","model_name":"Claude Opus 5.5","subsidy_k_sat":39.6825,"monthly_api_allowance_usd":4960.32,"confidence":"low","source":"realapipricing (2026-09-30~2026-10-06)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"google:Google AI Ultra 20x","name":"Google AI Ultra 20x","vendor":"Google","monthly_usd":199.99,"tier_bucket":"$101–$200 (Ultra)","is_verified_telemetry":true,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"gemini-4-neon","model_name":"Gemini 4 Neon","subsidy_k_sat":27.1739,"monthly_api_allowance_usd":5434.51,"confidence":"medium","source":"realapipricing (2026-11-23~2026-11-25)"},{"release_group":"gemini-4-carbon","model_name":"Gemini 4 Carbon","subsidy_k_sat":34.5543,"monthly_api_allowance_usd":6910.5,"confidence":"medium","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"gemini-4-hydrogen","model_name":"Gemini 4 Hydrogen","subsidy_k_sat":34.5543,"monthly_api_allowance_usd":6910.5,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"gemini-4-argon","model_name":"Gemini 4 Argon","subsidy_k_sat":34.5543,"monthly_api_allowance_usd":6910.5,"confidence":"medium","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"gemini-3-8-flash","model_name":"Gemini 3.8 Flash","subsidy_k_sat":34.5543,"monthly_api_allowance_usd":6910.5,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"google:Google AI Pro","name":"Google AI Pro","vendor":"Google","monthly_usd":19.99,"tier_bucket":"$16–$30 (Pro)","is_verified_telemetry":true,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"gemini-4-neon","model_name":"Gemini 4 Neon","subsidy_k_sat":13.6426,"monthly_api_allowance_usd":272.71,"confidence":"medium","source":"realapipricing (2026-11-20~2026-12-03)"},{"release_group":"gemini-4-carbon","model_name":"Gemini 4 Carbon","subsidy_k_sat":17.2849,"monthly_api_allowance_usd":345.52,"confidence":"medium","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"gemini-4-hydrogen","model_name":"Gemini 4 Hydrogen","subsidy_k_sat":17.2849,"monthly_api_allowance_usd":345.52,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"gemini-4-argon","model_name":"Gemini 4 Argon","subsidy_k_sat":2.1877,"monthly_api_allowance_usd":43.73,"confidence":"low","source":"realapipricing (2026-10-16)"},{"release_group":"gemini-3-8-flash","model_name":"Gemini 3.8 Flash","subsidy_k_sat":17.2849,"monthly_api_allowance_usd":345.52,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"google:Google AI Ultra 5x","name":"Google AI Ultra 5x","vendor":"Google","monthly_usd":99.99,"tier_bucket":"$31–$100 (Max / Pro+)","is_verified_telemetry":true,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"gemini-4-neon","model_name":"Gemini 4 Neon","subsidy_k_sat":16.6389,"monthly_api_allowance_usd":1663.73,"confidence":"high","source":"realapipricing (2026-11-23~2026-12-05)"},{"release_group":"gemini-4-carbon","model_name":"Gemini 4 Carbon","subsidy_k_sat":17.278,"monthly_api_allowance_usd":1727.63,"confidence":"medium","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"gemini-4-hydrogen","model_name":"Gemini 4 Hydrogen","subsidy_k_sat":17.278,"monthly_api_allowance_usd":1727.63,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"gemini-4-argon","model_name":"Gemini 4 Argon","subsidy_k_sat":17.278,"monthly_api_allowance_usd":1727.63,"confidence":"medium","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"gemini-3-8-flash","model_name":"Gemini 3.8 Flash","subsidy_k_sat":17.278,"monthly_api_allowance_usd":1727.63,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"openai:ChatGPT Pro 10x","name":"ChatGPT Pro 10x","vendor":"OpenAI","monthly_usd":100.0,"tier_bucket":"$31–$100 (Max / Pro+)","is_verified_telemetry":true,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"gpt-5-6-terra","model_name":"GPT-5.6 Terra","subsidy_k_sat":36.2319,"monthly_api_allowance_usd":3623.19,"confidence":"medium","source":"realapipricing (2026-07-30~2026-10-30)"},{"release_group":"gpt-6-sol","model_name":"GPT-6 Sol","subsidy_k_sat":32.3405,"monthly_api_allowance_usd":3234.05,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"gpt-6-1-sol","model_name":"GPT-6.1 Sol","subsidy_k_sat":29.865,"monthly_api_allowance_usd":2986.5,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"gpt-6-astra","model_name":"GPT-6 Astra","subsidy_k_sat":23.3732,"monthly_api_allowance_usd":2337.32,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"gpt-5-6-luna","model_name":"GPT-5.6 Luna","subsidy_k_sat":21.4592,"monthly_api_allowance_usd":2145.92,"confidence":"medium","source":"realapipricing (2026-09-08~2026-10-30)"},{"release_group":"gpt-6-1-terra","model_name":"GPT-6.1 Terra","subsidy_k_sat":21.2161,"monthly_api_allowance_usd":2121.61,"confidence":"medium","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"gpt-6-2-sol","model_name":"GPT-6.2 Sol","subsidy_k_sat":19.4239,"monthly_api_allowance_usd":1942.39,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"gpt-6-2-astra","model_name":"GPT-6.2 Astra","subsidy_k_sat":15.3121,"monthly_api_allowance_usd":1531.21,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"gpt-6-luna","model_name":"GPT-6 Luna","subsidy_k_sat":13.5283,"monthly_api_allowance_usd":1352.83,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"openai:ChatGPT Plus","name":"ChatGPT Plus","vendor":"OpenAI","monthly_usd":20.0,"tier_bucket":"$16–$30 (Pro)","is_verified_telemetry":true,"subsidy_k_real":11.4,"wokey_weekly_api_usd":53,"included_credits_usd":0.0,"model_matches":[{"release_group":"gpt-5-6-terra","model_name":"GPT-5.6 Terra","subsidy_k_sat":18.1159,"monthly_api_allowance_usd":362.32,"confidence":"medium","source":"realapipricing (2026-07-30)"},{"release_group":"gpt-6-sol","model_name":"GPT-6 Sol","subsidy_k_sat":16.17,"monthly_api_allowance_usd":323.4,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"gpt-6-1-sol","model_name":"GPT-6.1 Sol","subsidy_k_sat":14.9325,"monthly_api_allowance_usd":298.65,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"gpt-6-astra","model_name":"GPT-6 Astra","subsidy_k_sat":11.6865,"monthly_api_allowance_usd":233.73,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"gpt-5-6-luna","model_name":"GPT-5.6 Luna","subsidy_k_sat":10.7296,"monthly_api_allowance_usd":214.59,"confidence":"high","source":"realapipricing (2026-09-08)"},{"release_group":"gpt-6-1-terra","model_name":"GPT-6.1 Terra","subsidy_k_sat":10.6082,"monthly_api_allowance_usd":212.16,"confidence":"medium","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"gpt-6-2-sol","model_name":"GPT-6.2 Sol","subsidy_k_sat":9.7116,"monthly_api_allowance_usd":194.23,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"gpt-6-2-astra","model_name":"GPT-6.2 Astra","subsidy_k_sat":7.6558,"monthly_api_allowance_usd":153.12,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"gpt-6-luna","model_name":"GPT-6 Luna","subsidy_k_sat":6.7641,"monthly_api_allowance_usd":135.28,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"}],"notes":"Wokey 2026-12-07 (n=36 Codex): $53/wk (~$228/mo), 11x monthly price"},{"plan_id":"openai:ChatGPT Pro 20x","name":"ChatGPT Pro 20x","vendor":"OpenAI","monthly_usd":200.0,"tier_bucket":"$101–$200 (Ultra)","is_verified_telemetry":true,"subsidy_k_real":23.73,"wokey_weekly_api_usd":1095,"included_credits_usd":0.0,"model_matches":[{"release_group":"gpt-5-6-terra","model_name":"GPT-5.6 Terra","subsidy_k_sat":37.8788,"monthly_api_allowance_usd":7575.76,"confidence":"medium","source":"realapipricing (2026-06-10~2026-09-06)"},{"release_group":"gpt-6-sol","model_name":"GPT-6 Sol","subsidy_k_sat":32.3405,"monthly_api_allowance_usd":6468.1,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"gpt-6-1-sol","model_name":"GPT-6.1 Sol","subsidy_k_sat":29.865,"monthly_api_allowance_usd":5973.0,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"gpt-6-astra","model_name":"GPT-6 Astra","subsidy_k_sat":28.0183,"monthly_api_allowance_usd":5603.65,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"gpt-6-1-terra","model_name":"GPT-6.1 Terra","subsidy_k_sat":22.9426,"monthly_api_allowance_usd":4588.52,"confidence":"medium","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"gpt-5-6-luna","model_name":"GPT-5.6 Luna","subsidy_k_sat":21.4592,"monthly_api_allowance_usd":4291.85,"confidence":"medium","source":"realapipricing (2026-09-08)"},{"release_group":"gpt-6-2-sol","model_name":"GPT-6.2 Sol","subsidy_k_sat":19.4239,"monthly_api_allowance_usd":3884.78,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"gpt-6-2-astra","model_name":"GPT-6.2 Astra","subsidy_k_sat":15.3121,"monthly_api_allowance_usd":3062.41,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"gpt-6-luna","model_name":"GPT-6 Luna","subsidy_k_sat":13.5283,"monthly_api_allowance_usd":2705.66,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"}],"notes":"Wokey 2026-11-23 (n=14 Codex): $1,095/wk (~$4,745/mo), 24x monthly price"},{"plan_id":"openai:ChatGPT Pro 500","name":"ChatGPT Pro 500","vendor":"OpenAI","monthly_usd":500.0,"tier_bucket":"$201+ (Heavy / Team)","is_verified_telemetry":true,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"gpt-5-6-terra","model_name":"GPT-5.6 Terra","subsidy_k_sat":36.2214,"monthly_api_allowance_usd":18110.69,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"gpt-6-sol","model_name":"GPT-6 Sol","subsidy_k_sat":32.3405,"monthly_api_allowance_usd":16170.24,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"gpt-6-1-sol","model_name":"GPT-6.1 Sol","subsidy_k_sat":29.865,"monthly_api_allowance_usd":14932.51,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"gpt-6-astra","model_name":"GPT-6 Astra","subsidy_k_sat":23.3732,"monthly_api_allowance_usd":11686.61,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"gpt-5-6-luna","model_name":"GPT-5.6 Luna","subsidy_k_sat":21.4565,"monthly_api_allowance_usd":10728.23,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"gpt-6-1-terra","model_name":"GPT-6.1 Terra","subsidy_k_sat":21.2161,"monthly_api_allowance_usd":10608.05,"confidence":"medium","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"gpt-6-2-sol","model_name":"GPT-6.2 Sol","subsidy_k_sat":19.4239,"monthly_api_allowance_usd":9711.94,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"gpt-6-2-astra","model_name":"GPT-6.2 Astra","subsidy_k_sat":15.3121,"monthly_api_allowance_usd":7656.03,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"gpt-6-luna","model_name":"GPT-6 Luna","subsidy_k_sat":13.5283,"monthly_api_allowance_usd":6764.16,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"cursor:Cursor Pro, legacy","name":"Cursor Pro, legacy","vendor":"Cursor","monthly_usd":20.0,"tier_bucket":"$16–$30 (Pro)","is_verified_telemetry":true,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"grok-4-6","model_name":"Grok 4.6","subsidy_k_sat":13.2776,"monthly_api_allowance_usd":265.55,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"cursor:Cursor Pro+, legacy","name":"Cursor Pro+, legacy","vendor":"Cursor","monthly_usd":60.0,"tier_bucket":"$31–$100 (Max / Pro+)","is_verified_telemetry":true,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"grok-4-6","model_name":"Grok 4.6","subsidy_k_sat":19.4284,"monthly_api_allowance_usd":1165.7,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"cursor:Cursor Ultra (Fast), legacy","name":"Cursor Ultra (Fast), legacy","vendor":"Cursor","monthly_usd":200.0,"tier_bucket":"$101–$200 (Ultra)","is_verified_telemetry":true,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"grok-4-6","model_name":"Grok 4.6","subsidy_k_sat":8.6843,"monthly_api_allowance_usd":1736.86,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"cursor:Cursor Ultra (Other Models), legacy","name":"Cursor Ultra (Other Models), legacy","vendor":"Cursor","monthly_usd":200.0,"tier_bucket":"$101–$200 (Ultra)","is_verified_telemetry":true,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"claude-opus-5-5","model_name":"Claude Opus 5.5","subsidy_k_sat":1.8771,"monthly_api_allowance_usd":375.42,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"cursor:Cursor Ultra, legacy","name":"Cursor Ultra, legacy","vendor":"Cursor","monthly_usd":200.0,"tier_bucket":"$101–$200 (Ultra)","is_verified_telemetry":true,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"grok-4-6","model_name":"Grok 4.6","subsidy_k_sat":21.857,"monthly_api_allowance_usd":4371.39,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"mistral:Mistral Vibe Pro","name":"Mistral Vibe Pro","vendor":"Mistral","monthly_usd":14.99,"tier_bucket":"$0–$15 (Entry)","is_verified_telemetry":true,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"glm-5-3","model_name":"GLM-5.3","subsidy_k_sat":33.7007,"monthly_api_allowance_usd":505.17,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"mistral-large-4","model_name":"Mistral Large 4","subsidy_k_sat":21.0141,"monthly_api_allowance_usd":315.0,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"mistral-medium-3-5","model_name":"Mistral Medium 3.5","subsidy_k_sat":21.0141,"monthly_api_allowance_usd":315.0,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"mistral-small-4","model_name":"Mistral Small 4","subsidy_k_sat":21.0141,"monthly_api_allowance_usd":315.0,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"glm-5-3-flash","model_name":"GLM-5.3-Flash","subsidy_k_sat":21.0141,"monthly_api_allowance_usd":315.0,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"deepseek-v4-1-flash-1017","model_name":"DeepSeek V4.1 Flash 1017","subsidy_k_sat":20.0092,"monthly_api_allowance_usd":299.94,"confidence":"medium","source":"vladpr/mypriors (2026-11-30)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"xai:X Ultra","name":"X Ultra","vendor":"xAI","monthly_usd":200.0,"tier_bucket":"$101–$200 (Ultra)","is_verified_telemetry":true,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"grok-4-7","model_name":"Grok 4.7","subsidy_k_sat":20.1988,"monthly_api_allowance_usd":4039.75,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"grok-4-6","model_name":"Grok 4.6","subsidy_k_sat":18.2212,"monthly_api_allowance_usd":3644.25,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"xai:X Plus","name":"X Plus","vendor":"xAI","monthly_usd":8.0,"tier_bucket":"$0–$15 (Entry)","is_verified_telemetry":true,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"grok-4-7","model_name":"Grok 4.7","subsidy_k_sat":10.0994,"monthly_api_allowance_usd":80.8,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"grok-4-6","model_name":"Grok 4.6","subsidy_k_sat":9.1108,"monthly_api_allowance_usd":72.89,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"xai:X Premium","name":"X Premium","vendor":"xAI","monthly_usd":30.0,"tier_bucket":"$16–$30 (Pro)","is_verified_telemetry":true,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"grok-4-7","model_name":"Grok 4.7","subsidy_k_sat":10.7726,"monthly_api_allowance_usd":323.18,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"grok-4-6","model_name":"Grok 4.6","subsidy_k_sat":9.7182,"monthly_api_allowance_usd":291.55,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"xai:X Super","name":"X Super","vendor":"xAI","monthly_usd":100.0,"tier_bucket":"$31–$100 (Max / Pro+)","is_verified_telemetry":true,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"grok-4-7","model_name":"Grok 4.7","subsidy_k_sat":12.1193,"monthly_api_allowance_usd":1211.93,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"grok-4-6","model_name":"Grok 4.6","subsidy_k_sat":10.9328,"monthly_api_allowance_usd":1093.28,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"xai:SuperGrok Lite, legacy","name":"SuperGrok Lite, legacy","vendor":"xAI","monthly_usd":10.0,"tier_bucket":"$0–$15 (Entry)","is_verified_telemetry":true,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"grok-4-6","model_name":"Grok 4.6","subsidy_k_sat":8.4753,"monthly_api_allowance_usd":84.75,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"xai:SuperGrok, legacy","name":"SuperGrok, legacy","vendor":"xAI","monthly_usd":30.0,"tier_bucket":"$16–$30 (Pro)","is_verified_telemetry":true,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"grok-4-7","model_name":"Grok 4.7","subsidy_k_sat":10.7726,"monthly_api_allowance_usd":323.18,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"grok-4-6","model_name":"Grok 4.6","subsidy_k_sat":9.7182,"monthly_api_allowance_usd":291.55,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"xai:SuperGrok Plus, legacy","name":"SuperGrok Plus, legacy","vendor":"xAI","monthly_usd":100.0,"tier_bucket":"$31–$100 (Max / Pro+)","is_verified_telemetry":true,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"grok-4-7","model_name":"Grok 4.7","subsidy_k_sat":12.9385,"monthly_api_allowance_usd":1293.85,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"grok-4-6","model_name":"Grok 4.6","subsidy_k_sat":11.639,"monthly_api_allowance_usd":1163.9,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"xai:SuperGrok Heavy, legacy","name":"SuperGrok Heavy, legacy","vendor":"xAI","monthly_usd":300.0,"tier_bucket":"$201+ (Heavy / Team)","is_verified_telemetry":true,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"grok-4-7","model_name":"Grok 4.7","subsidy_k_sat":10.7726,"monthly_api_allowance_usd":3231.78,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"grok-4-6","model_name":"Grok 4.6","subsidy_k_sat":9.7182,"monthly_api_allowance_usd":2915.45,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"deeprelay:DeepRelay Base","name":"DeepRelay Base","vendor":"DeepRelay","monthly_usd":0.99,"tier_bucket":"$0–$15 (Entry)","is_verified_telemetry":true,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"deepseek-v4-1-flash-1017","model_name":"DeepSeek V4.1 Flash 1017","subsidy_k_sat":9.8068,"monthly_api_allowance_usd":9.71,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"deeprelay:DeepRelay Plus","name":"DeepRelay Plus","vendor":"DeepRelay","monthly_usd":4.99,"tier_bucket":"$0–$15 (Entry)","is_verified_telemetry":true,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"deepseek-v4-1-flash-1017","model_name":"DeepSeek V4.1 Flash 1017","subsidy_k_sat":9.7276,"monthly_api_allowance_usd":48.54,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"kimi:Kimi Pro","name":"Kimi Pro","vendor":"Kimi","monthly_usd":39.0,"tier_bucket":"$31–$100 (Max / Pro+)","is_verified_telemetry":true,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"kimi-k3","model_name":"Kimi K3","subsidy_k_sat":11.0024,"monthly_api_allowance_usd":429.09,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"kimi:Kimi Plus","name":"Kimi Plus","vendor":"Kimi","monthly_usd":19.0,"tier_bucket":"$16–$30 (Pro)","is_verified_telemetry":true,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"kimi-k3","model_name":"Kimi K3","subsidy_k_sat":4.5261,"monthly_api_allowance_usd":86.0,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"kimi:Kimi Max","name":"Kimi Max","vendor":"Kimi","monthly_usd":99.0,"tier_bucket":"$31–$100 (Max / Pro+)","is_verified_telemetry":true,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"kimi-k3","model_name":"Kimi K3","subsidy_k_sat":8.4545,"monthly_api_allowance_usd":837.0,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"kimi:Kimi Ultra","name":"Kimi Ultra","vendor":"Kimi","monthly_usd":199.0,"tier_bucket":"$101–$200 (Ultra)","is_verified_telemetry":true,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"kimi-k3","model_name":"Kimi K3","subsidy_k_sat":8.4097,"monthly_api_allowance_usd":1673.53,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"kimi:Kimi Moderato, legacy","name":"Kimi Moderato, legacy","vendor":"Kimi","monthly_usd":19.0,"tier_bucket":"$16–$30 (Pro)","is_verified_telemetry":true,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"kimi-k3","model_name":"Kimi K3","subsidy_k_sat":9.0285,"monthly_api_allowance_usd":171.54,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"kimi:Kimi Allegretto, legacy","name":"Kimi Allegretto, legacy","vendor":"Kimi","monthly_usd":39.0,"tier_bucket":"$31–$100 (Max / Pro+)","is_verified_telemetry":true,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"kimi-k3","model_name":"Kimi K3","subsidy_k_sat":22.0046,"monthly_api_allowance_usd":858.18,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"kimi:Kimi Allegro, legacy","name":"Kimi Allegro, legacy","vendor":"Kimi","monthly_usd":99.0,"tier_bucket":"$31–$100 (Max / Pro+)","is_verified_telemetry":true,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"kimi-k3","model_name":"Kimi K3","subsidy_k_sat":16.905,"monthly_api_allowance_usd":1673.6,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"factory:Droid Max","name":"Droid Max","vendor":"Factory","monthly_usd":200.0,"tier_bucket":"$101–$200 (Ultra)","is_verified_telemetry":true,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"grok-4-7","model_name":"Grok 4.7","subsidy_k_sat":14.2653,"monthly_api_allowance_usd":2853.07,"confidence":"medium","source":"realapipricing (2026-09-29)"},{"release_group":"grok-4-6","model_name":"Grok 4.6","subsidy_k_sat":14.2653,"monthly_api_allowance_usd":2853.07,"confidence":"medium","source":"realapipricing (2026-09-29)"},{"release_group":"minimax-m3","model_name":"MiniMax-M3","subsidy_k_sat":12.0773,"monthly_api_allowance_usd":2415.46,"confidence":"medium","source":"realapipricing (2026-09-29)"},{"release_group":"glm-5-3-flash","model_name":"GLM-5.3-Flash","subsidy_k_sat":11.9048,"monthly_api_allowance_usd":2380.95,"confidence":"medium","source":"realapipricing (2026-09-29)"},{"release_group":"glm-5-3","model_name":"GLM-5.3","subsidy_k_sat":11.1607,"monthly_api_allowance_usd":2232.14,"confidence":"medium","source":"realapipricing (2026-09-29)"},{"release_group":"inkling","model_name":"Inkling","subsidy_k_sat":10.9325,"monthly_api_allowance_usd":2186.51,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"qwen3-8-max","model_name":"Qwen3.8 Max (0902)","subsidy_k_sat":8.4624,"monthly_api_allowance_usd":1692.48,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"claude-opus-5","model_name":"Claude Opus 5","subsidy_k_sat":7.4239,"monthly_api_allowance_usd":1484.78,"confidence":"medium","source":"realapipricing (2026-09-29)"},{"release_group":"gpt-5-6-terra","model_name":"GPT-5.6 Terra","subsidy_k_sat":7.6805,"monthly_api_allowance_usd":1536.1,"confidence":"medium","source":"realapipricing (2026-09-29)"},{"release_group":"gpt-5-6-luna","model_name":"GPT-5.6 Luna","subsidy_k_sat":7.6805,"monthly_api_allowance_usd":1536.1,"confidence":"medium","source":"realapipricing (2026-09-29)"},{"release_group":"gemini-4-carbon","model_name":"Gemini 4 Carbon","subsidy_k_sat":7.4267,"monthly_api_allowance_usd":1485.33,"confidence":"medium","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"gpt-6-astra","model_name":"GPT-6 Astra","subsidy_k_sat":7.4267,"monthly_api_allowance_usd":1485.33,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"gemini-4-hydrogen","model_name":"Gemini 4 Hydrogen","subsidy_k_sat":7.4267,"monthly_api_allowance_usd":1485.33,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"gemini-4-argon","model_name":"Gemini 4 Argon","subsidy_k_sat":7.4267,"monthly_api_allowance_usd":1485.33,"confidence":"medium","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"gpt-6-sol","model_name":"GPT-6 Sol","subsidy_k_sat":7.4267,"monthly_api_allowance_usd":1485.33,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"gemini-3-8-flash","model_name":"Gemini 3.8 Flash","subsidy_k_sat":7.4267,"monthly_api_allowance_usd":1485.33,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"kimi-k3","model_name":"Kimi K3","subsidy_k_sat":7.4239,"monthly_api_allowance_usd":1484.78,"confidence":"medium","source":"realapipricing (2026-09-29)"},{"release_group":"gpt-6-luna","model_name":"GPT-6 Luna","subsidy_k_sat":7.4267,"monthly_api_allowance_usd":1485.33,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"mistral-medium-3-5","model_name":"Mistral Medium 3.5","subsidy_k_sat":7.4267,"monthly_api_allowance_usd":1485.33,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"claude-opus-5-5","model_name":"Claude Opus 5.5","subsidy_k_sat":4.9751,"monthly_api_allowance_usd":995.02,"confidence":"medium","source":"realapipricing (2026-09-29)"},{"release_group":"claude-sonnet-5-5","model_name":"Claude Sonnet 5.5","subsidy_k_sat":4.9751,"monthly_api_allowance_usd":995.02,"confidence":"medium","source":"realapipricing (2026-09-29)"},{"release_group":"claude-fable-5-1","model_name":"Claude Fable 5.1","subsidy_k_sat":3.7511,"monthly_api_allowance_usd":750.22,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"deepseek-v4-1-flash-1017","model_name":"DeepSeek V4.1 Flash 1017","subsidy_k_sat":3.2531,"monthly_api_allowance_usd":650.62,"confidence":"medium","source":"realapipricing (2026-09-29)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"factory:Droid Pro","name":"Droid Pro","vendor":"Factory","monthly_usd":20.0,"tier_bucket":"$16–$30 (Pro)","is_verified_telemetry":false,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"claude-opus-5-5","model_name":"Claude Opus 5.5","subsidy_k_sat":4.2355,"monthly_api_allowance_usd":84.71,"confidence":"low","source":"realapipricing (2026-09-28)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"minimax:MiniMax Token Plan Plus (Global)","name":"MiniMax Token Plan Plus (Global)","vendor":"MiniMax","monthly_usd":22.0,"tier_bucket":"$16–$30 (Pro)","is_verified_telemetry":true,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"minimax-m3","model_name":"MiniMax-M3","subsidy_k_sat":5.6854,"monthly_api_allowance_usd":125.08,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"minimax:MiniMax Token Plan Plus","name":"MiniMax Token Plan Plus","vendor":"MiniMax","monthly_usd":7.23,"tier_bucket":"$0–$15 (Entry)","is_verified_telemetry":true,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"minimax-m3","model_name":"MiniMax-M3","subsidy_k_sat":6.1069,"monthly_api_allowance_usd":44.15,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"minimax:MiniMax Token Plan Max","name":"MiniMax Token Plan Max","vendor":"MiniMax","monthly_usd":17.55,"tier_bucket":"$16–$30 (Pro)","is_verified_telemetry":true,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"minimax-m3","model_name":"MiniMax-M3","subsidy_k_sat":7.5438,"monthly_api_allowance_usd":132.39,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"minimax:MiniMax Token Plan Max (Global)","name":"MiniMax Token Plan Max (Global)","vendor":"MiniMax","monthly_usd":55.0,"tier_bucket":"$31–$100 (Max / Pro+)","is_verified_telemetry":true,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"minimax-m3","model_name":"MiniMax-M3","subsidy_k_sat":6.8222,"monthly_api_allowance_usd":375.22,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"minimax:MiniMax Token Plan Ultra","name":"MiniMax Token Plan Ultra","vendor":"MiniMax","monthly_usd":69.19,"tier_bucket":"$31–$100 (Max / Pro+)","is_verified_telemetry":true,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"minimax-m3","model_name":"MiniMax-M3","subsidy_k_sat":7.55,"monthly_api_allowance_usd":522.39,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"minimax:MiniMax Token Plan Ultra (Global)","name":"MiniMax Token Plan Ultra (Global)","vendor":"MiniMax","monthly_usd":132.0,"tier_bucket":"$101–$200 (Ultra)","is_verified_telemetry":true,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"minimax-m3","model_name":"MiniMax-M3","subsidy_k_sat":5.4624,"monthly_api_allowance_usd":721.04,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"zhipu:GLM Coding Lite ¥118 (off-peak)","name":"GLM Coding Lite ¥118 (off-peak)","vendor":"Z.ai","monthly_usd":17.41,"tier_bucket":"$16–$30 (Pro)","is_verified_telemetry":true,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"glm-5-3","model_name":"GLM-5.3","subsidy_k_sat":7.318,"monthly_api_allowance_usd":127.41,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"glm-5-3-flash","model_name":"GLM-5.3-Flash","subsidy_k_sat":2.5364,"monthly_api_allowance_usd":44.16,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"zhipu:GLM Coding Pro ¥538 (off-peak)","name":"GLM Coding Pro ¥538 (off-peak)","vendor":"Z.ai","monthly_usd":79.37,"tier_bucket":"$31–$100 (Max / Pro+)","is_verified_telemetry":true,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"glm-5-3","model_name":"GLM-5.3","subsidy_k_sat":9.6302,"monthly_api_allowance_usd":764.35,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"glm-5-3-flash","model_name":"GLM-5.3-Flash","subsidy_k_sat":3.337,"monthly_api_allowance_usd":264.86,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"zhipu:GLM Coding Max ¥1078 (off-peak)","name":"GLM Coding Max ¥1078 (off-peak)","vendor":"Z.ai","monthly_usd":159.03,"tier_bucket":"$101–$200 (Ultra)","is_verified_telemetry":true,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"glm-5-3","model_name":"GLM-5.3","subsidy_k_sat":11.2168,"monthly_api_allowance_usd":1783.81,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"glm-5-3-flash","model_name":"GLM-5.3-Flash","subsidy_k_sat":3.8858,"monthly_api_allowance_usd":617.95,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"zhipu:GLM Coding Lite ¥49, existing subscribers (off-peak)","name":"GLM Coding Lite ¥49, existing subscribers (off-peak)","vendor":"Z.ai","monthly_usd":7.23,"tier_bucket":"$0–$15 (Entry)","is_verified_telemetry":true,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"glm-5-3","model_name":"GLM-5.3","subsidy_k_sat":17.6233,"monthly_api_allowance_usd":127.42,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"glm-5-3-flash","model_name":"GLM-5.3-Flash","subsidy_k_sat":6.108,"monthly_api_allowance_usd":44.16,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"zhipu:GLM Coding Pro ¥149, existing subscribers (off-peak)","name":"GLM Coding Pro ¥149, existing subscribers (off-peak)","vendor":"Z.ai","monthly_usd":21.98,"tier_bucket":"$16–$30 (Pro)","is_verified_telemetry":true,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"glm-5-3","model_name":"GLM-5.3","subsidy_k_sat":34.7729,"monthly_api_allowance_usd":764.31,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"glm-5-3-flash","model_name":"GLM-5.3-Flash","subsidy_k_sat":12.0489,"monthly_api_allowance_usd":264.84,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"zhipu:GLM Coding Max ¥469, existing subscribers (off-peak)","name":"GLM Coding Max ¥469, existing subscribers (off-peak)","vendor":"Z.ai","monthly_usd":69.19,"tier_bucket":"$31–$100 (Max / Pro+)","is_verified_telemetry":true,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"glm-5-3","model_name":"GLM-5.3","subsidy_k_sat":25.7818,"monthly_api_allowance_usd":1783.85,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"glm-5-3-flash","model_name":"GLM-5.3-Flash","subsidy_k_sat":8.9318,"monthly_api_allowance_usd":617.99,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"ollama:Ollama Pro","name":"Ollama Pro","vendor":"Ollama","monthly_usd":20.0,"tier_bucket":"$16–$30 (Pro)","is_verified_telemetry":false,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"deepseek-v4-pro","model_name":"DeepSeek V4 Pro 0813","subsidy_k_sat":5.9988,"monthly_api_allowance_usd":119.98,"confidence":"medium","source":"realapipricing (2026-09-06)"},{"release_group":"kimi-k3","model_name":"Kimi K3","subsidy_k_sat":3.0012,"monthly_api_allowance_usd":60.02,"confidence":"medium","source":"realapipricing (2026-09-06)"},{"release_group":"glm-5-3-flash","model_name":"GLM-5.3-Flash","subsidy_k_sat":3.0003,"monthly_api_allowance_usd":60.01,"confidence":"medium","source":"realapipricing (2026-09-06)"},{"release_group":"glm-5-3","model_name":"GLM-5.3","subsidy_k_sat":2.9994,"monthly_api_allowance_usd":59.99,"confidence":"medium","source":"realapipricing (2026-09-06)"},{"release_group":"minimax-m3","model_name":"MiniMax-M3","subsidy_k_sat":1.4999,"monthly_api_allowance_usd":30.0,"confidence":"medium","source":"realapipricing (2026-09-06)"},{"release_group":"deepseek-v4-1-flash-1017","model_name":"DeepSeek V4.1 Flash 1017","subsidy_k_sat":5.9988,"monthly_api_allowance_usd":119.98,"confidence":"medium","source":"realapipricing (2026-09-11)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"ollama:Ollama Max","name":"Ollama Max","vendor":"Ollama","monthly_usd":100.0,"tier_bucket":"$31–$100 (Max / Pro+)","is_verified_telemetry":false,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"deepseek-v4-pro","model_name":"DeepSeek V4 Pro 0813","subsidy_k_sat":5.9988,"monthly_api_allowance_usd":599.88,"confidence":"medium","source":"realapipricing (2026-09-06)"},{"release_group":"kimi-k3","model_name":"Kimi K3","subsidy_k_sat":3.0003,"monthly_api_allowance_usd":300.03,"confidence":"medium","source":"realapipricing (2026-09-06)"},{"release_group":"glm-5-3-flash","model_name":"GLM-5.3-Flash","subsidy_k_sat":3.0003,"monthly_api_allowance_usd":300.03,"confidence":"medium","source":"realapipricing (2026-09-06)"},{"release_group":"glm-5-3","model_name":"GLM-5.3","subsidy_k_sat":3.0003,"monthly_api_allowance_usd":300.03,"confidence":"medium","source":"realapipricing (2026-09-06)"},{"release_group":"minimax-m3","model_name":"MiniMax-M3","subsidy_k_sat":1.4999,"monthly_api_allowance_usd":149.99,"confidence":"medium","source":"realapipricing (2026-09-06)"},{"release_group":"deepseek-v4-1-flash-1017","model_name":"DeepSeek V4.1 Flash 1017","subsidy_k_sat":5.9988,"monthly_api_allowance_usd":599.88,"confidence":"medium","source":"realapipricing (2026-09-11)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"devin:Devin Max","name":"Devin Max","vendor":"Devin","monthly_usd":200.0,"tier_bucket":"$101–$200 (Ultra)","is_verified_telemetry":true,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"gpt-6-1-sol","model_name":"GPT-6.1 Sol","subsidy_k_sat":4.0002,"monthly_api_allowance_usd":800.03,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"gpt-6-astra","model_name":"GPT-6 Astra","subsidy_k_sat":3.9984,"monthly_api_allowance_usd":799.68,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"gpt-6-2-sol","model_name":"GPT-6.2 Sol","subsidy_k_sat":3.3495,"monthly_api_allowance_usd":669.9,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"claude-sonnet-5-5","model_name":"Claude Sonnet 5.5","subsidy_k_sat":3.7622,"monthly_api_allowance_usd":752.45,"confidence":"low","source":"realapipricing (2026-11-20~2026-11-21)"},{"release_group":"claude-opus-5-5","model_name":"Claude Opus 5.5","subsidy_k_sat":3.7608,"monthly_api_allowance_usd":752.16,"confidence":"low","source":"realapipricing (2026-11-20~2026-11-21)"},{"release_group":"gpt-6-1-terra","model_name":"GPT-6.1 Terra","subsidy_k_sat":2.3381,"monthly_api_allowance_usd":467.63,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"claude-haiku-5-5","model_name":"Claude Haiku 5.5","subsidy_k_sat":2.3273,"monthly_api_allowance_usd":465.45,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"gemini-4-neon","model_name":"Gemini 4 Neon","subsidy_k_sat":3.1027,"monthly_api_allowance_usd":620.54,"confidence":"low","source":"realapipricing (2026-11-20~2026-11-21)"},{"release_group":"gpt-6-2-astra","model_name":"GPT-6.2 Astra","subsidy_k_sat":2.0227,"monthly_api_allowance_usd":404.55,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"gemini-4-carbon","model_name":"Gemini 4 Carbon","subsidy_k_sat":6.2073,"monthly_api_allowance_usd":1241.46,"confidence":"medium","source":"realapipricing (2026-11-20~2026-11-21)"},{"release_group":"claude-fable-5-2","model_name":"Claude Fable 5.2","subsidy_k_sat":3.6887,"monthly_api_allowance_usd":737.74,"confidence":"low","source":"realapipricing (2026-11-20~2026-11-21)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"devin:Devin Pro","name":"Devin Pro","vendor":"Devin","monthly_usd":20.0,"tier_bucket":"$16–$30 (Pro)","is_verified_telemetry":true,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"claude-sonnet-5-5","model_name":"Claude Sonnet 5.5","subsidy_k_sat":6.3452,"monthly_api_allowance_usd":126.9,"confidence":"medium","source":"realapipricing (2026-10-31)"},{"release_group":"claude-haiku-5-5","model_name":"Claude Haiku 5.5","subsidy_k_sat":6.035,"monthly_api_allowance_usd":120.7,"confidence":"low","source":"realapipricing (2026-10-31)"},{"release_group":"claude-opus-5-5","model_name":"Claude Opus 5.5","subsidy_k_sat":5.7737,"monthly_api_allowance_usd":115.47,"confidence":"high","source":"realapipricing (2026-11-01)"},{"release_group":"claude-fable-5-1","model_name":"Claude Fable 5.1","subsidy_k_sat":5.4203,"monthly_api_allowance_usd":108.41,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"gemini-4-neon","model_name":"Gemini 4 Neon","subsidy_k_sat":2.9842,"monthly_api_allowance_usd":59.68,"confidence":"medium","source":"realapipricing (2026-11-26)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"opencode:OpenCode Go","name":"OpenCode Go","vendor":"OpenCode","monthly_usd":10.0,"tier_bucket":"$0–$15 (Entry)","is_verified_telemetry":true,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"glm-5-3","model_name":"GLM-5.3","subsidy_k_sat":20.0,"monthly_api_allowance_usd":200.0,"confidence":"medium","source":"realapipricing (2026-11-18)"},{"release_group":"deepseek-v4-1-flash-1017","model_name":"DeepSeek V4.1 Flash 1017","subsidy_k_sat":20.0,"monthly_api_allowance_usd":200.0,"confidence":"medium","source":"realapipricing (2026-10-30)"},{"release_group":"minimax-m3","model_name":"MiniMax-M3","subsidy_k_sat":5.9988,"monthly_api_allowance_usd":59.99,"confidence":"medium","source":"realapipricing (2026-09-30)"},{"release_group":"kimi-k3-1-pro","model_name":"Kimi K3.1 Pro","subsidy_k_sat":5.9999,"monthly_api_allowance_usd":60.0,"confidence":"medium","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"tencent-hy4","model_name":"Tencent Hy4","subsidy_k_sat":5.9988,"monthly_api_allowance_usd":59.99,"confidence":"medium","source":"realapipricing (2026-11-05)"},{"release_group":"glm-5-3-flash","model_name":"GLM-5.3-Flash","subsidy_k_sat":5.9988,"monthly_api_allowance_usd":59.99,"confidence":"medium","source":"realapipricing (2026-09-30)"},{"release_group":"mimo-v2-6-flash","model_name":"MiMo-V2.6-Flash","subsidy_k_sat":5.9988,"monthly_api_allowance_usd":59.99,"confidence":"medium","source":"realapipricing (2026-09-30)"},{"release_group":"qwen3-8-flash-next","model_name":"Qwen3.8-Flash-Next","subsidy_k_sat":3.0,"monthly_api_allowance_usd":30.0,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"minimax-m3-1-flash","model_name":"MiniMax-M3.1-Flash","subsidy_k_sat":2.0,"monthly_api_allowance_usd":20.0,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"claude-haiku-5-5","model_name":"Claude Haiku 5.5","subsidy_k_sat":1.4999,"monthly_api_allowance_usd":15.0,"confidence":"medium","source":"realapipricing (2026-09-30)"},{"release_group":"qwen3-8-max","model_name":"Qwen3.8 Max (0902)","subsidy_k_sat":1.5581,"monthly_api_allowance_usd":15.58,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"step-5-preview","model_name":"Step 5 Preview","subsidy_k_sat":1.5,"monthly_api_allowance_usd":15.0,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"grok-4-7","model_name":"Grok 4.7","subsidy_k_sat":1.4972,"monthly_api_allowance_usd":14.97,"confidence":"medium","source":"realapipricing (2026-09-30)"},{"release_group":"kimi-k3","model_name":"Kimi K3","subsidy_k_sat":1.4995,"monthly_api_allowance_usd":14.99,"confidence":"medium","source":"realapipricing (2026-09-30)"},{"release_group":"gpt-6-luna","model_name":"GPT-6 Luna","subsidy_k_sat":1.5,"monthly_api_allowance_usd":15.0,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"gpt-5-6-luna","model_name":"GPT-5.6 Luna","subsidy_k_sat":1.4999,"monthly_api_allowance_usd":15.0,"confidence":"medium","source":"realapipricing (2026-09-30)"},{"release_group":"deepseek-v4-pro","model_name":"DeepSeek V4 Pro 0813","subsidy_k_sat":3.0003,"monthly_api_allowance_usd":30.0,"confidence":"medium","source":"realapipricing (2026-09-30)"},{"release_group":"mimo-v2-6-pro","model_name":"MiMo-V2.6-Pro","subsidy_k_sat":1.4981,"monthly_api_allowance_usd":14.98,"confidence":"medium","source":"realapipricing (2026-09-30)"},{"release_group":"qwen4-max","model_name":"Qwen4 Max","subsidy_k_sat":1.4754,"monthly_api_allowance_usd":14.75,"confidence":"medium","source":"realapipricing (2026-11-17)"},{"release_group":"step-5","model_name":"Step 5","subsidy_k_sat":1.5579,"monthly_api_allowance_usd":15.58,"confidence":"medium","source":"realapipricing (2026-12-01)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"opencode:OpenCode Go Plus","name":"OpenCode Go Plus","vendor":"OpenCode","monthly_usd":40.0,"tier_bucket":"$31–$100 (Max / Pro+)","is_verified_telemetry":true,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"glm-5-3","model_name":"GLM-5.3","subsidy_k_sat":10.0,"monthly_api_allowance_usd":400.0,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"tencent-hy4","model_name":"Tencent Hy4","subsidy_k_sat":5.9999,"monthly_api_allowance_usd":240.0,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"deepseek-v4-1-flash-1017","model_name":"DeepSeek V4.1 Flash 1017","subsidy_k_sat":5.0,"monthly_api_allowance_usd":200.0,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"minimax-m3","model_name":"MiniMax-M3","subsidy_k_sat":4.6177,"monthly_api_allowance_usd":184.71,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"glm-5-3-flash","model_name":"GLM-5.3-Flash","subsidy_k_sat":4.5,"monthly_api_allowance_usd":180.0,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"kimi-k3-1-pro","model_name":"Kimi K3.1 Pro","subsidy_k_sat":3.0,"monthly_api_allowance_usd":120.0,"confidence":"medium","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"mimo-v2-6-flash","model_name":"MiMo-V2.6-Flash","subsidy_k_sat":3.0,"monthly_api_allowance_usd":120.0,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"qwen3-8-flash-next","model_name":"Qwen3.8-Flash-Next","subsidy_k_sat":2.25,"monthly_api_allowance_usd":90.0,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"minimax-m3-1-flash","model_name":"MiniMax-M3.1-Flash","subsidy_k_sat":2.0,"monthly_api_allowance_usd":80.0,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"claude-haiku-5-5","model_name":"Claude Haiku 5.5","subsidy_k_sat":1.5638,"monthly_api_allowance_usd":62.55,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"qwen3-8-max","model_name":"Qwen3.8 Max (0902)","subsidy_k_sat":1.5581,"monthly_api_allowance_usd":62.33,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"step-5-preview","model_name":"Step 5 Preview","subsidy_k_sat":1.5,"monthly_api_allowance_usd":60.0,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"grok-4-7","model_name":"Grok 4.7","subsidy_k_sat":1.5,"monthly_api_allowance_usd":60.0,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"kimi-k3","model_name":"Kimi K3","subsidy_k_sat":1.5,"monthly_api_allowance_usd":60.0,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"gpt-6-luna","model_name":"GPT-6 Luna","subsidy_k_sat":1.5,"monthly_api_allowance_usd":60.0,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"gpt-5-6-luna","model_name":"GPT-5.6 Luna","subsidy_k_sat":1.5,"monthly_api_allowance_usd":60.0,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"deepseek-v4-pro","model_name":"DeepSeek V4 Pro 0813","subsidy_k_sat":1.5,"monthly_api_allowance_usd":60.0,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"mimo-v2-6-pro","model_name":"MiMo-V2.6-Pro","subsidy_k_sat":1.4981,"monthly_api_allowance_usd":59.92,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"qwen4-max","model_name":"Qwen4 Max","subsidy_k_sat":1.4752,"monthly_api_allowance_usd":59.01,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"commandcode:Command Code GOAT","name":"Command Code GOAT","vendor":"Command Code","monthly_usd":10.0,"tier_bucket":"$0–$15 (Entry)","is_verified_telemetry":true,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"glm-5-3","model_name":"GLM-5.3","subsidy_k_sat":6.9979,"monthly_api_allowance_usd":69.98,"confidence":"medium","source":"realapipricing (2026-11-13)"},{"release_group":"glm-5-3-flash","model_name":"GLM-5.3-Flash","subsidy_k_sat":6.9979,"monthly_api_allowance_usd":69.98,"confidence":"medium","source":"realapipricing (2026-10-31)"},{"release_group":"minimax-m3","model_name":"MiniMax-M3","subsidy_k_sat":4.6992,"monthly_api_allowance_usd":46.99,"confidence":"medium","source":"realapipricing (2026-09-30)"},{"release_group":"deepseek-v4-pro","model_name":"DeepSeek V4 Pro 0813","subsidy_k_sat":4.0,"monthly_api_allowance_usd":40.0,"confidence":"medium","source":"realapipricing (2026-09-30)"},{"release_group":"claude-haiku-5-5","model_name":"Claude Haiku 5.5","subsidy_k_sat":2.0,"monthly_api_allowance_usd":20.0,"confidence":"medium","source":"realapipricing (2026-09-30)"},{"release_group":"qwen3-8-max","model_name":"Qwen3.8 Max (0902)","subsidy_k_sat":2.077,"monthly_api_allowance_usd":20.77,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"inkling","model_name":"Inkling","subsidy_k_sat":2.0601,"monthly_api_allowance_usd":20.6,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"kimi-k3","model_name":"Kimi K3","subsidy_k_sat":2.002,"monthly_api_allowance_usd":20.02,"confidence":"medium","source":"realapipricing (2026-09-30)"},{"release_group":"grok-4-7","model_name":"Grok 4.7","subsidy_k_sat":2.0,"monthly_api_allowance_usd":20.0,"confidence":"medium","source":"realapipricing (2026-09-30)"},{"release_group":"grok-4-6","model_name":"Grok 4.6","subsidy_k_sat":2.0,"monthly_api_allowance_usd":20.0,"confidence":"medium","source":"realapipricing (2026-09-30)"},{"release_group":"mimo-v2-6-flash","model_name":"MiMo-V2.6-Flash","subsidy_k_sat":2.0,"monthly_api_allowance_usd":20.0,"confidence":"medium","source":"realapipricing (2026-09-30)"},{"release_group":"gpt-5-6-luna","model_name":"GPT-5.6 Luna","subsidy_k_sat":2.0,"monthly_api_allowance_usd":20.0,"confidence":"medium","source":"realapipricing (2026-09-30)"},{"release_group":"gemini-4-carbon","model_name":"Gemini 4 Carbon","subsidy_k_sat":1.9999,"monthly_api_allowance_usd":20.0,"confidence":"medium","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"gemini-4-hydrogen","model_name":"Gemini 4 Hydrogen","subsidy_k_sat":1.9999,"monthly_api_allowance_usd":20.0,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"gemini-4-argon","model_name":"Gemini 4 Argon","subsidy_k_sat":1.9999,"monthly_api_allowance_usd":20.0,"confidence":"medium","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"gemini-3-8-flash","model_name":"Gemini 3.8 Flash","subsidy_k_sat":1.9999,"monthly_api_allowance_usd":20.0,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"mimo-v2-6-pro","model_name":"MiMo-V2.6-Pro","subsidy_k_sat":2.0,"monthly_api_allowance_usd":20.0,"confidence":"medium","source":"realapipricing (2026-09-30)"},{"release_group":"gpt-6-luna","model_name":"GPT-6 Luna","subsidy_k_sat":1.9999,"monthly_api_allowance_usd":20.0,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"tencent-hy4","model_name":"Tencent Hy4","subsidy_k_sat":2.0,"monthly_api_allowance_usd":20.0,"confidence":"medium","source":"realapipricing (2026-11-18)"},{"release_group":"qwen3-8-flash-next","model_name":"Qwen3.8-Flash-Next","subsidy_k_sat":1.9771,"monthly_api_allowance_usd":19.77,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"qwen4-max","model_name":"Qwen4 Max","subsidy_k_sat":1.4754,"monthly_api_allowance_usd":14.75,"confidence":"medium","source":"realapipricing (2026-11-17)"},{"release_group":"claude-sonnet-5-5","model_name":"Claude Sonnet 5.5","subsidy_k_sat":1.0008,"monthly_api_allowance_usd":10.01,"confidence":"medium","source":"realapipricing (2026-09-30)"},{"release_group":"deepseek-v4-1-flash-1017","model_name":"DeepSeek V4.1 Flash 1017","subsidy_k_sat":14.0056,"monthly_api_allowance_usd":140.06,"confidence":"medium","source":"realapipricing (2026-10-31)"},{"release_group":"muse-ember","model_name":"Muse Ember","subsidy_k_sat":2.0,"monthly_api_allowance_usd":20.0,"confidence":"medium","source":"realapipricing (2026-11-10)"},{"release_group":"step-5","model_name":"Step 5","subsidy_k_sat":2.0773,"monthly_api_allowance_usd":20.77,"confidence":"medium","source":"realapipricing (2026-12-01)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"commandcode:Command Code Max 10×","name":"Command Code Max 10×","vendor":"Command Code","monthly_usd":100.0,"tier_bucket":"$31–$100 (Max / Pro+)","is_verified_telemetry":true,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"muse-wonder","model_name":"Muse Wonder","subsidy_k_sat":1.5,"monthly_api_allowance_usd":150.0,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"xiaomi:MiMo Token Plan Max (off-peak)","name":"MiMo Token Plan Max (off-peak)","vendor":"Xiaomi","monthly_usd":100.0,"tier_bucket":"$31–$100 (Max / Pro+)","is_verified_telemetry":true,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"mimo-v2-6-pro","model_name":"MiMo-V2.6-Pro","subsidy_k_sat":1.4843,"monthly_api_allowance_usd":148.43,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"mimo-v2-6-flash","model_name":"MiMo-V2.6-Flash","subsidy_k_sat":1.435,"monthly_api_allowance_usd":143.5,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"xiaomi:MiMo Token Plan Lite (off-peak)","name":"MiMo Token Plan Lite (off-peak)","vendor":"Xiaomi","monthly_usd":6.0,"tier_bucket":"$0–$15 (Entry)","is_verified_telemetry":true,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"mimo-v2-6-pro","model_name":"MiMo-V2.6-Pro","subsidy_k_sat":1.2384,"monthly_api_allowance_usd":7.43,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"mimo-v2-6-flash","model_name":"MiMo-V2.6-Flash","subsidy_k_sat":1.1957,"monthly_api_allowance_usd":7.17,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"xiaomi:MiMo Token Plan Standard (off-peak)","name":"MiMo Token Plan Standard (off-peak)","vendor":"Xiaomi","monthly_usd":16.0,"tier_bucket":"$16–$30 (Pro)","is_verified_telemetry":true,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"mimo-v2-6-pro","model_name":"MiMo-V2.6-Pro","subsidy_k_sat":1.2447,"monthly_api_allowance_usd":19.91,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"mimo-v2-6-flash","model_name":"MiMo-V2.6-Flash","subsidy_k_sat":1.2033,"monthly_api_allowance_usd":19.25,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"xiaomi:MiMo Token Plan Pro (off-peak)","name":"MiMo Token Plan Pro (off-peak)","vendor":"Xiaomi","monthly_usd":50.0,"tier_bucket":"$31–$100 (Max / Pro+)","is_verified_telemetry":true,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"mimo-v2-6-pro","model_name":"MiMo-V2.6-Pro","subsidy_k_sat":1.3757,"monthly_api_allowance_usd":68.79,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"mimo-v2-6-flash","model_name":"MiMo-V2.6-Flash","subsidy_k_sat":1.3301,"monthly_api_allowance_usd":66.5,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"tencent:Tencent Token Plan Lite","name":"Tencent Token Plan Lite","vendor":"Tencent","monthly_usd":7.0,"tier_bucket":"$0–$15 (Entry)","is_verified_telemetry":true,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"tencent-hy4","model_name":"Tencent Hy4","subsidy_k_sat":0.9142,"monthly_api_allowance_usd":6.4,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"tencent:Tencent Token Plan Standard","name":"Tencent Token Plan Standard","vendor":"Tencent","monthly_usd":17.0,"tier_bucket":"$16–$30 (Pro)","is_verified_telemetry":true,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"tencent-hy4","model_name":"Tencent Hy4","subsidy_k_sat":0.9788,"monthly_api_allowance_usd":16.64,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"tencent:Tencent Token Plan Pro","name":"Tencent Token Plan Pro","vendor":"Tencent","monthly_usd":51.0,"tier_bucket":"$31–$100 (Max / Pro+)","is_verified_telemetry":true,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"tencent-hy4","model_name":"Tencent Hy4","subsidy_k_sat":0.9914,"monthly_api_allowance_usd":50.56,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"tencent:Tencent Token Plan Max","name":"Tencent Token Plan Max","vendor":"Tencent","monthly_usd":103.0,"tier_bucket":"$101–$200 (Ultra)","is_verified_telemetry":true,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"tencent-hy4","model_name":"Tencent Hy4","subsidy_k_sat":0.9879,"monthly_api_allowance_usd":101.76,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"alibaba:阿里云百炼 Token Plan Lite (¥39)","name":"阿里云百炼 Token Plan Lite (¥39)","vendor":"Alibaba","monthly_usd":5.75,"tier_bucket":"$0–$15 (Entry)","is_verified_telemetry":true,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"qwen3-8-max","model_name":"Qwen3.8 Max (0902)","subsidy_k_sat":6.0208,"monthly_api_allowance_usd":34.62,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"qwen3-8-flash-next","model_name":"Qwen3.8-Flash-Next","subsidy_k_sat":5.7594,"monthly_api_allowance_usd":33.12,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"qwen4-max","model_name":"Qwen4 Max","subsidy_k_sat":5.1285,"monthly_api_allowance_usd":29.49,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"glm-5-3","model_name":"GLM-5.3","subsidy_k_sat":4.7132,"monthly_api_allowance_usd":27.1,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"alibaba:阿里云百炼 Token Plan Essential (¥79)","name":"阿里云百炼 Token Plan Essential (¥79)","vendor":"Alibaba","monthly_usd":11.65,"tier_bucket":"$0–$15 (Entry)","is_verified_telemetry":true,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"qwen3-8-max","model_name":"Qwen3.8 Max (0902)","subsidy_k_sat":6.6863,"monthly_api_allowance_usd":77.9,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"qwen3-8-flash-next","model_name":"Qwen3.8-Flash-Next","subsidy_k_sat":6.3971,"monthly_api_allowance_usd":74.53,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"qwen4-max","model_name":"Qwen4 Max","subsidy_k_sat":5.6964,"monthly_api_allowance_usd":66.36,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"glm-5-3","model_name":"GLM-5.3","subsidy_k_sat":5.2372,"monthly_api_allowance_usd":61.01,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"alibaba:Qwen Token Plan Standard","name":"Qwen Token Plan Standard","vendor":"Alibaba","monthly_usd":18.0,"tier_bucket":"$16–$30 (Pro)","is_verified_telemetry":false,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"qwen3-8-max","model_name":"Qwen3.8 Max (0902)","subsidy_k_sat":7.8137,"monthly_api_allowance_usd":140.65,"confidence":"medium","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"qwen4-max","model_name":"Qwen4 Max","subsidy_k_sat":4.8757,"monthly_api_allowance_usd":87.76,"confidence":"medium","source":"vladpr/mypriors (2026-11-30)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"alibaba:阿里云百炼 Token Plan Standard (¥139)","name":"阿里云百炼 Token Plan Standard (¥139)","vendor":"Alibaba","monthly_usd":20.51,"tier_bucket":"$16–$30 (Pro)","is_verified_telemetry":true,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"qwen3-8-max","model_name":"Qwen3.8 Max (0902)","subsidy_k_sat":6.7536,"monthly_api_allowance_usd":138.52,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"qwen3-8-flash-next","model_name":"Qwen3.8-Flash-Next","subsidy_k_sat":6.4637,"monthly_api_allowance_usd":132.57,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"qwen4-max","model_name":"Qwen4 Max","subsidy_k_sat":5.7557,"monthly_api_allowance_usd":118.05,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"glm-5-3","model_name":"GLM-5.3","subsidy_k_sat":5.2913,"monthly_api_allowance_usd":108.52,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"alibaba:阿里云百炼 Token Plan Pro (¥312)","name":"阿里云百炼 Token Plan Pro (¥312)","vendor":"Alibaba","monthly_usd":46.03,"tier_bucket":"$31–$100 (Max / Pro+)","is_verified_telemetry":true,"subsidy_k_real":null,"wokey_weekly_api_usd":null,"included_credits_usd":0.0,"model_matches":[{"release_group":"qwen3-8-max","model_name":"Qwen3.8 Max (0902)","subsidy_k_sat":7.5228,"monthly_api_allowance_usd":346.27,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"qwen3-8-flash-next","model_name":"Qwen3.8-Flash-Next","subsidy_k_sat":7.1989,"monthly_api_allowance_usd":331.37,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"qwen4-max","model_name":"Qwen4 Max","subsidy_k_sat":6.4103,"monthly_api_allowance_usd":295.06,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"},{"release_group":"glm-5-3","model_name":"GLM-5.3","subsidy_k_sat":5.8928,"monthly_api_allowance_usd":271.24,"confidence":"high","source":"vladpr/mypriors (2026-11-30)"}],"notes":"100% quota-saturation multiplier from Real API Pricing / Priors"},{"plan_id":"github:GitHub Copilot Pro","name":"GitHub Copilot Pro","vendor":"GitHub","monthly_usd":10.0,"tier_bucket":"$0–$15 (Entry)","is_verified_telemetry":true,"subsidy_k_real":1.5,"wokey_weekly_api_usd":null,"included_credits_usd":15.0,"model_matches":[{"release_group":"claude-sonnet-5-5","model_name":"Claude Sonnet 5.5","subsidy_k_sat":1.5,"monthly_api_allowance_usd":15.0,"confidence":"high","source":"github.com/features/copilot/plans (2026-12-08)"},{"release_group":"claude-haiku-5-5","model_name":"Claude Haiku 5.5","subsidy_k_sat":1.5,"monthly_api_allowance_usd":15.0,"confidence":"high","source":"github.com/features/copilot/plans (2026-12-08)"},{"release_group":"gpt-6-2-astra","model_name":"GPT-6.2 Astra","subsidy_k_sat":1.5,"monthly_api_allowance_usd":15.0,"confidence":"high","source":"github.com/features/copilot/plans (2026-12-08)"},{"release_group":"gpt-6-2-sol","model_name":"GPT-6.2 Sol","subsidy_k_sat":1.5,"monthly_api_allowance_usd":15.0,"confidence":"high","source":"github.com/features/copilot/plans (2026-12-08)"},{"release_group":"gemini-4-neon","model_name":"Gemini 4 Neon","subsidy_k_sat":1.5,"monthly_api_allowance_usd":15.0,"confidence":"high","source":"github.com/features/copilot/plans (2026-12-08)"},{"release_group":"gemini-4-hydrogen","model_name":"Gemini 4 Hydrogen","subsidy_k_sat":1.5,"monthly_api_allowance_usd":15.0,"confidence":"high","source":"github.com/features/copilot/plans (2026-12-08)"},{"release_group":"grok-4-7","model_name":"Grok 4.7","subsidy_k_sat":1.5,"monthly_api_allowance_usd":15.0,"confidence":"high","source":"github.com/features/copilot/plans (2026-12-08)"}],"notes":"$15/mo GitHub AI Credits ($0.01/credit = API list price -> 1.5x); excludes Opus/Fable"},{"plan_id":"github:GitHub Copilot Pro+","name":"GitHub Copilot Pro+","vendor":"GitHub","monthly_usd":39.0,"tier_bucket":"$31–$100 (Max / Pro+)","is_verified_telemetry":true,"subsidy_k_real":1.7949,"wokey_weekly_api_usd":null,"included_credits_usd":70.0,"model_matches":[{"release_group":"claude-opus-5-5","model_name":"Claude Opus 5.5","subsidy_k_sat":1.7949,"monthly_api_allowance_usd":70.0,"confidence":"high","source":"github.com/features/copilot/plans (2026-12-08)"},{"release_group":"claude-sonnet-5-5","model_name":"Claude Sonnet 5.5","subsidy_k_sat":1.7949,"monthly_api_allowance_usd":70.0,"confidence":"high","source":"github.com/features/copilot/plans (2026-12-08)"},{"release_group":"claude-haiku-5-5","model_name":"Claude Haiku 5.5","subsidy_k_sat":1.7949,"monthly_api_allowance_usd":70.0,"confidence":"high","source":"github.com/features/copilot/plans (2026-12-08)"},{"release_group":"gpt-6-2-astra","model_name":"GPT-6.2 Astra","subsidy_k_sat":1.7949,"monthly_api_allowance_usd":70.0,"confidence":"high","source":"github.com/features/copilot/plans (2026-12-08)"},{"release_group":"gpt-6-2-sol","model_name":"GPT-6.2 Sol","subsidy_k_sat":1.7949,"monthly_api_allowance_usd":70.0,"confidence":"high","source":"github.com/features/copilot/plans (2026-12-08)"},{"release_group":"gemini-4-carbon","model_name":"Gemini 4 Carbon","subsidy_k_sat":1.7949,"monthly_api_allowance_usd":70.0,"confidence":"high","source":"github.com/features/copilot/plans (2026-12-08)"},{"release_group":"gemini-4-neon","model_name":"Gemini 4 Neon","subsidy_k_sat":1.7949,"monthly_api_allowance_usd":70.0,"confidence":"high","source":"github.com/features/copilot/plans (2026-12-08)"},{"release_group":"gemini-4-hydrogen","model_name":"Gemini 4 Hydrogen","subsidy_k_sat":1.7949,"monthly_api_allowance_usd":70.0,"confidence":"high","source":"github.com/features/copilot/plans (2026-12-08)"},{"release_group":"grok-4-7","model_name":"Grok 4.7","subsidy_k_sat":1.7949,"monthly_api_allowance_usd":70.0,"confidence":"high","source":"github.com/features/copilot/plans (2026-12-08)"}],"notes":"$70/mo GitHub AI Credits ($0.01/credit = API list price -> 1.79x); unlocks Opus 5.5 & Gemini 4 Carbon"},{"plan_id":"github:GitHub Copilot Max","name":"GitHub Copilot Max","vendor":"GitHub","monthly_usd":100.0,"tier_bucket":"$31–$100 (Max / Pro+)","is_verified_telemetry":true,"subsidy_k_real":2.0,"wokey_weekly_api_usd":null,"included_credits_usd":200.0,"model_matches":[{"release_group":"claude-fable-5-2","model_name":"Claude Fable 5.2","subsidy_k_sat":2.0,"monthly_api_allowance_usd":200.0,"confidence":"high","source":"github.com/features/copilot/plans (2026-12-08)"},{"release_group":"claude-opus-5-5","model_name":"Claude Opus 5.5","subsidy_k_sat":2.0,"monthly_api_allowance_usd":200.0,"confidence":"high","source":"github.com/features/copilot/plans (2026-12-08)"},{"release_group":"claude-sonnet-5-5","model_name":"Claude Sonnet 5.5","subsidy_k_sat":2.0,"monthly_api_allowance_usd":200.0,"confidence":"high","source":"github.com/features/copilot/plans (2026-12-08)"},{"release_group":"claude-haiku-5-5","model_name":"Claude Haiku 5.5","subsidy_k_sat":2.0,"monthly_api_allowance_usd":200.0,"confidence":"high","source":"github.com/features/copilot/plans (2026-12-08)"},{"release_group":"gpt-6-2-astra","model_name":"GPT-6.2 Astra","subsidy_k_sat":2.0,"monthly_api_allowance_usd":200.0,"confidence":"high","source":"github.com/features/copilot/plans (2026-12-08)"},{"release_group":"gpt-6-2-sol","model_name":"GPT-6.2 Sol","subsidy_k_sat":2.0,"monthly_api_allowance_usd":200.0,"confidence":"high","source":"github.com/features/copilot/plans (2026-12-08)"},{"release_group":"gemini-4-carbon","model_name":"Gemini 4 Carbon","subsidy_k_sat":2.0,"monthly_api_allowance_usd":200.0,"confidence":"high","source":"github.com/features/copilot/plans (2026-12-08)"},{"release_group":"gemini-4-neon","model_name":"Gemini 4 Neon","subsidy_k_sat":2.0,"monthly_api_allowance_usd":200.0,"confidence":"high","source":"github.com/features/copilot/plans (2026-12-08)"},{"release_group":"gemini-4-hydrogen","model_name":"Gemini 4 Hydrogen","subsidy_k_sat":2.0,"monthly_api_allowance_usd":200.0,"confidence":"high","source":"github.com/features/copilot/plans (2026-12-08)"},{"release_group":"grok-4-7","model_name":"Grok 4.7","subsidy_k_sat":2.0,"monthly_api_allowance_usd":200.0,"confidence":"high","source":"github.com/features/copilot/plans (2026-12-08)"}],"notes":"$200/mo GitHub AI Credits ($0.01/credit = API list price -> 2.0x); Fable 5.2 admin/ZDR-gated"}]};
+
+(function () {
+  const TASK_STEPS = [5, 10, 20, 35, 50, 75, 100, 150, 200, 300, 500, 750, 1000, 1500, 2000];
+  const EFFORT_ORDER = { low: 1, medium: 2, default: 3, high: 4, xhigh: 5, max: 6 };
+  const FRONTIER_LABS = new Set(['Anthropic', 'OpenAI', 'Google', 'SpaceXAI', 'DeepSeek', 'Alibaba', 'Kimi', 'MiniMax', 'Z AI', 'Mistral']);
+
+  const PROVIDER_COLORS = {
+    Anthropic: '#f97316',
+    OpenAI: '#38bdf8',
+    Google: '#22c55e',
+    SpaceXAI: '#e2e8f0',
+    DeepSeek: '#6366f1',
+    Alibaba: '#f59e0b',
+    Kimi: '#ec4899',
+    MiniMax: '#ef4444',
+    'Z AI': '#14b8a6',
+    Mistral: '#fb923c',
+    Xiaomi: '#a855f7',
+    Tencent: '#10b981',
+    StepFun: '#84cc16',
+    NVIDIA: '#76b900',
+    InclusionAI: '#06b6d4',
+    Meta: '#3b82f6',
+    Cohere: '#d946ef',
+    Baidu: '#2563eb'
+  };
+
+  function getProviderColor(prov, fallback) {
+    return PROVIDER_COLORS[prov] || fallback || '#94a3b8';
+  }
+
+  // Pre-index plans by release_group and compute each plan's median sat multiplier
+  const planMatchMap = new Map(); // release_group -> Array<{ plan, match, planMedSat, separateCredits }>
+  SUB_DATA.plans.forEach((plan) => {
+    const ks = plan.model_matches.map((mm) => mm.subsidy_k_sat).filter((v) => v > 0).sort((a, b) => a - b);
+    const planMedSat = ks.length ? ks[Math.floor(ks.length / 2)] : 1;
+    const hasSeparateCredits = plan.vendor === 'Anthropic' && (plan.included_credits_usd || 0) > 0;
+    plan.model_matches.forEach((mm) => {
+      if (!planMatchMap.has(mm.release_group)) planMatchMap.set(mm.release_group, []);
+      planMatchMap.get(mm.release_group).push({
+        plan,
+        match: mm,
+        planMedSat,
+        separateCredits: hasSeparateCredits ? (plan.included_credits_usd || 0) : 0
+      });
+    });
+  });
+
+  const allProviders = [...new Set(SUB_DATA.models.map((m) => m.provider))].sort();
+
+  const state = {
+    theme: 'dark',
+    mode: 'sat', // 'sat' | 'real' | 'volume' | 'api'
+    budgetCap: Infinity,
+    includeApiFallback: true,
+    showPareto: true,
+    connectEffort: true,
+    isolatePareto: false,
+    showShift: false,
+    utilPct: 50,
+    tasksIdx: 6, // 100 tasks/mo
+    netCredits: true,
+    activeProviders: new Set(allProviders),
+    search: '',
+    tableParetoOnly: false,
+    sortKey: 'aa_index',
+    sortDir: 'desc'
+  };
+
+  // Build provider filter chips
+  const provRow = document.getElementById('providerRow');
+  const provAllBtn = document.getElementById('provAll');
+  const provTopBtn = document.getElementById('provTop');
+  const provChips = new Map();
+
+  allProviders.forEach((prov) => {
+    const sample = SUB_DATA.models.find((m) => m.provider === prov);
+    const col = getProviderColor(prov, sample ? sample.color : null);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'prov-chip active';
+    btn.innerHTML = `<span class="prov-swatch" style="background:${col}"></span>${prov}`;
+    btn.addEventListener('click', () => {
+      if (state.activeProviders.has(prov) && state.activeProviders.size === allProviders.length) {
+        state.activeProviders = new Set([prov]);
+      } else if (state.activeProviders.has(prov)) {
+        state.activeProviders.delete(prov);
+        if (state.activeProviders.size === 0) state.activeProviders = new Set(allProviders);
+      } else {
+        state.activeProviders.add(prov);
+      }
+      syncProviderUI();
+      renderAll();
+    });
+    provRow.appendChild(btn);
+    provChips.set(prov, btn);
+  });
+
+  function syncProviderUI() {
+    const isAll = state.activeProviders.size === allProviders.length;
+    const isFrontier = state.activeProviders.size === FRONTIER_LABS.size &&
+      [...FRONTIER_LABS].every((p) => state.activeProviders.has(p));
+    provAllBtn.classList.toggle('active', isAll);
+    provTopBtn.classList.toggle('active', isFrontier);
+    provChips.forEach((btn, prov) => {
+      btn.classList.toggle('active', state.activeProviders.has(prov));
+    });
+  }
+
+  provAllBtn.addEventListener('click', () => {
+    state.activeProviders = new Set(allProviders);
+    syncProviderUI();
+    renderAll();
+  });
+
+  provTopBtn.addEventListener('click', () => {
+    state.activeProviders = new Set(allProviders.filter((p) => FRONTIER_LABS.has(p)));
+    syncProviderUI();
+    renderAll();
+  });
+
+  function fmtUsd(v) {
+    if (!Number.isFinite(v)) return '—';
+    if (v >= 100) return '$' + v.toFixed(0);
+    if (v >= 10) return '$' + v.toFixed(2);
+    if (v >= 0.1) return '$' + v.toFixed(3);
+    return '$' + v.toFixed(4);
+  }
+
+  function fmtMult(v) {
+    if (!Number.isFinite(v) || v <= 0) return '1.0×';
+    return v >= 10 ? v.toFixed(1) + '×' : v.toFixed(2) + '×';
+  }
+
+  function computePoint(m) {
+    const N = TASK_STEPS[state.tasksIdx];
+    const matches = (planMatchMap.get(m.release_group) || []).filter(
+      (entry) => entry.plan.monthly_usd <= state.budgetCap
+    );
+
+    if (state.mode === 'api') {
+      return {
+        model: m,
+        effCost: m.api_cost_per_task,
+        apiCost: m.api_cost_per_task,
+        plan: null,
+        planName: 'Pay-as-you-go API',
+        planMonthly: 0,
+        mult: 1,
+        sourceTag: 'AA API Baseline',
+        isWokey: false,
+        monthlyBill: m.api_cost_per_task * N,
+        apiBill: m.api_cost_per_task * N,
+        savings: 0
+      };
+    }
+
+    let best = null;
+    for (const entry of matches) {
+      const { plan, match, planMedSat, separateCredits } = entry;
+      const kSat = match.subsidy_k_sat;
+      let cost = Infinity;
+      let kEff = kSat;
+      let tag = 'Max Saturation';
+      let isWokey = false;
+
+      if (state.mode === 'sat') {
+        kEff = kSat;
+        cost = m.api_cost_per_task / kEff;
+        tag = `100% Cap (${match.confidence})`;
+      } else if (state.mode === 'real') {
+        if (plan.subsidy_k_real != null) {
+          // Scale Wokey/Copilot plan-level multiplier proportionally to model's relative pool weight, capped at kSat
+          const scaleRatio = Math.min(1, plan.subsidy_k_real / planMedSat);
+          kEff = kSat * scaleRatio;
+          isWokey = plan.vendor !== 'GitHub';
+          tag = isWokey ? 'Wokey Telemetry' : 'Published Credit Pool';
+        } else {
+          kEff = kSat * (state.utilPct / 100);
+          tag = `Modeled ${state.utilPct}% Util`;
+        }
+        cost = m.api_cost_per_task / kEff;
+      } else if (state.mode === 'volume') {
+        const feeNet = state.netCredits ? Math.max(0, plan.monthly_usd - separateCredits) : plan.monthly_usd;
+        const overflow = Math.max(0, N * m.api_cost_per_task - plan.monthly_usd * kSat);
+        cost = (feeNet + overflow) / N;
+        kEff = m.api_cost_per_task / cost;
+        tag = overflow > 0 ? 'Plan + API Overage' : `Within ${N} Tasks Cap`;
+      }
+
+      if (!best || cost < best.effCost) {
+        best = {
+          effCost: cost,
+          plan,
+          planName: plan.name,
+          planMonthly: plan.monthly_usd,
+          mult: m.api_cost_per_task / cost,
+          sourceTag: tag,
+          isWokey
+        };
+      }
+    }
+
+    if (!best) {
+      if (!state.includeApiFallback) return null;
+      return {
+        model: m,
+        effCost: m.api_cost_per_task,
+        apiCost: m.api_cost_per_task,
+        plan: null,
+        planName: 'API Fallback (No Qualifying Plan)',
+        planMonthly: 0,
+        mult: 1,
+        sourceTag: 'API List Price',
+        isWokey: false,
+        monthlyBill: m.api_cost_per_task * N,
+        apiBill: m.api_cost_per_task * N,
+        savings: 0
+      };
+    }
+
+    // If API is actually cheaper (e.g. low volume N or very low utilization)
+    if (state.includeApiFallback && m.api_cost_per_task < best.effCost) {
+      return {
+        model: m,
+        effCost: m.api_cost_per_task,
+        apiCost: m.api_cost_per_task,
+        plan: null,
+        planName: 'API Fallback (Cheaper Than Plan)',
+        planMonthly: 0,
+        mult: 1,
+        sourceTag: 'API Wins at Workload',
+        isWokey: false,
+        monthlyBill: m.api_cost_per_task * N,
+        apiBill: m.api_cost_per_task * N,
+        savings: 0
+      };
+    }
+
+    const monthlyBill = best.effCost * N;
+    const apiBill = m.api_cost_per_task * N;
+    return {
+      model: m,
+      effCost: best.effCost,
+      apiCost: m.api_cost_per_task,
+      plan: best.plan,
+      planName: best.planName,
+      planMonthly: best.planMonthly,
+      mult: best.mult,
+      sourceTag: best.sourceTag,
+      isWokey: best.isWokey,
+      monthlyBill,
+      apiBill,
+      savings: apiBill - monthlyBill
+    };
+  }
+
+  function computeDataset() {
+    const pts = [];
+    for (const m of SUB_DATA.models) {
+      if (!state.activeProviders.has(m.provider)) continue;
+      const pt = computePoint(m);
+      if (pt && Number.isFinite(pt.effCost) && pt.effCost > 0) {
+        pt.pareto = false;
+        pts.push(pt);
+      }
+    }
+
+    // Strict Pareto frontier: lower effCost, higher aa_index
+    const byCost = [...pts].sort((a, b) => a.effCost - b.effCost || b.model.aa_index - a.model.aa_index);
+    const frontier = [];
+    let bestScore = -Infinity;
+    for (const p of byCost) {
+      if (p.model.aa_index > bestScore + 1e-9) {
+        p.pareto = true;
+        frontier.push(p);
+        bestScore = p.model.aa_index;
+      }
+    }
+    return { pts, frontier };
+  }
+
+  function updateKPIs(pts, frontier) {
+    if (!pts.length) {
+      document.getElementById('kpiPeakScore').textContent = '—';
+      document.getElementById('kpiPeakSub').textContent = 'No points match current filters';
+      document.getElementById('kpiValueCost').textContent = '—';
+      document.getElementById('kpiValueSub').textContent = '—';
+      document.getElementById('kpiMaxMult').textContent = '—';
+      document.getElementById('kpiMultSub').textContent = '—';
+      document.getElementById('kpiFrontierCount').textContent = '0 / 0';
+      document.getElementById('kpiFrontierSub').textContent = 'Adjust budget or provider filters';
+      return;
+    }
+
+    const peak = [...pts].sort((a, b) => b.model.aa_index - a.model.aa_index)[0];
+    document.getElementById('kpiPeakScore').textContent = peak.model.aa_index.toFixed(2);
+    document.getElementById('kpiPeakSub').textContent = `${peak.model.model} · ${peak.planName} (${fmtUsd(peak.effCost)}/task)`;
+
+    // Best-value Pareto pick: cheapest frontier point with AA >= 55 (or highest score if none >=55)
+    const highQual = frontier.filter((p) => p.model.aa_index >= 55);
+    const valuePick = highQual.length ? highQual[0] : frontier[frontier.length - 1];
+    document.getElementById('kpiValueCost').textContent = `${fmtUsd(valuePick.effCost)} / task`;
+    document.getElementById('kpiValueSub').textContent = `${valuePick.model.model} (AA ${valuePick.model.aa_index.toFixed(1)}) · ${valuePick.planName}`;
+
+    const maxMultPt = [...pts].sort((a, b) => b.mult - a.mult)[0];
+    document.getElementById('kpiMaxMult').textContent = fmtMult(maxMultPt.mult);
+    document.getElementById('kpiMultSub').textContent = `${maxMultPt.planName} on ${maxMultPt.model.release_name}`;
+
+    document.getElementById('kpiFrontierCount').textContent = `${frontier.length} / ${pts.length}`;
+    const coveredBySub = pts.filter((p) => p.plan !== null).length;
+    document.getElementById('kpiFrontierSub').textContent = `${coveredBySub} covered by active sub plans`;
+  }
+
+  function renderMainChart(pts, frontier) {
+    const isDark = state.theme === 'dark';
+    const css = getComputedStyle(document.documentElement);
+    const textCol = css.getPropertyValue('--text').trim();
+    const dimCol = css.getPropertyValue('--text-dim').trim();
+    const gridCol = css.getPropertyValue('--grid').trim();
+    const zeroCol = css.getPropertyValue('--zero-line').trim();
+    const paretoCol = css.getPropertyValue('--pareto-line').trim();
+    const bgElev = css.getPropertyValue('--bg-elev').trim();
+    const tooltipBg = css.getPropertyValue('--tooltip-bg').trim();
+
+    const displayPts = state.isolatePareto ? frontier : pts;
+    const traces = [];
+
+    // 1. Optional API -> Sub shift vectors for Pareto points
+    if (state.showShift && state.mode !== 'api') {
+      const vecX = [];
+      const vecY = [];
+      const apiOrigX = [];
+      const apiOrigY = [];
+      const apiOrigText = [];
+      frontier.forEach((p) => {
+        if (p.apiCost > p.effCost * 1.02) {
+          vecX.push(p.apiCost, p.effCost, null);
+          vecY.push(p.model.aa_index, p.model.aa_index, null);
+          apiOrigX.push(p.apiCost);
+          apiOrigY.push(p.model.aa_index);
+          apiOrigText.push(`${p.model.model}<br>API: ${fmtUsd(p.apiCost)} &rarr; Sub: ${fmtUsd(p.effCost)} (${fmtMult(p.mult)})`);
+        }
+      });
+      if (vecX.length) {
+        traces.push({
+          type: 'scatter',
+          mode: 'lines',
+          x: vecX,
+          y: vecY,
+          name: 'API → Sub Shift',
+          line: { color: isDark ? 'rgba(56,189,248,0.42)' : 'rgba(2,132,199,0.42)', width: 1.4, dash: 'dash' },
+          hoverinfo: 'skip',
+          showlegend: true
+        });
+        traces.push({
+          type: 'scatter',
+          mode: 'markers',
+          x: apiOrigX,
+          y: apiOrigY,
+          name: 'API Origin',
+          marker: { size: 7, color: 'rgba(0,0,0,0)', line: { color: isDark ? 'rgba(148,163,184,0.7)' : 'rgba(71,85,105,0.7)', width: 1.5 } },
+          text: apiOrigText,
+          hovertemplate: '%{text}<extra>API Baseline</extra>',
+          showlegend: false
+        });
+      }
+    }
+
+    // 2. Connected reasoning-effort curves by release_group
+    if (state.connectEffort) {
+      const groups = new Map();
+      displayPts.forEach((p) => {
+        const rg = p.model.release_group;
+        if (!groups.has(rg)) groups.set(rg, []);
+        groups.get(rg).push(p);
+      });
+      groups.forEach((arr) => {
+        if (arr.length < 2) return;
+        arr.sort((a, b) => (EFFORT_ORDER[a.model.effort] || 3) - (EFFORT_ORDER[b.model.effort] || 3) || a.effCost - b.effCost);
+        const col = getProviderColor(arr[0].model.provider, arr[0].model.color);
+        traces.push({
+          type: 'scatter',
+          mode: 'lines',
+          x: arr.map((p) => p.effCost),
+          y: arr.map((p) => p.model.aa_index),
+          line: { color: col, width: 1.4 },
+          opacity: 0.35,
+          hoverinfo: 'skip',
+          showlegend: false
+        });
+      });
+    }
+
+    // 3. Points grouped by provider
+    const byProv = new Map();
+    displayPts.forEach((p) => {
+      if (!byProv.has(p.model.provider)) byProv.set(p.model.provider, []);
+      byProv.get(p.model.provider).push(p);
+    });
+
+    const sortedProvs = [...byProv.keys()].sort((a, b) => {
+      const maxA = Math.max(...byProv.get(a).map((p) => p.model.aa_index));
+      const maxB = Math.max(...byProv.get(b).map((p) => p.model.aa_index));
+      return maxB - maxA;
+    });
+
+    sortedProvs.forEach((prov) => {
+      const arr = byProv.get(prov);
+      const col = getProviderColor(prov, arr[0].model.color);
+      traces.push({
+        type: 'scatter',
+        mode: 'markers+text',
+        name: prov,
+        x: arr.map((p) => p.effCost),
+        y: arr.map((p) => p.model.aa_index),
+        text: arr.map((p) => (p.pareto ? p.model.model : '')),
+        textposition: arr.map((p, idx) => (idx % 2 === 0 ? 'top left' : 'middle left')),
+        textfont: { size: 10.5, family: 'JetBrains Mono, monospace', color: textCol },
+        marker: {
+          size: arr.map((p) => (p.pareto ? 11 : 7)),
+          symbol: arr.map((p) => (p.plan ? 'circle' : 'diamond-open')),
+          color: col,
+          opacity: arr.map((p) => (p.pareto ? 0.98 : 0.62)),
+          line: {
+            color: arr.map((p) => (p.pareto ? paretoCol : 'rgba(0,0,0,0.4)')),
+            width: arr.map((p) => (p.pareto ? 1.8 : 0.6))
+          }
+        },
+        customdata: arr.map((p) => [
+          p.model.model,
+          p.model.provider,
+          p.model.aa_index.toFixed(2),
+          p.planName,
+          p.plan ? `$${p.planMonthly.toFixed(p.planMonthly % 1 === 0 ? 0 : 2)}/mo` : 'API',
+          fmtUsd(p.effCost),
+          fmtUsd(p.apiCost),
+          fmtMult(p.mult),
+          p.model.time_min != null ? p.model.time_min.toFixed(1) + ' min' : '—',
+          p.sourceTag + (p.pareto ? ' · PARETO OPTIMAL' : '')
+        ]),
+        hovertemplate:
+          '<b>%{customdata[0]}</b> (%{customdata[1]})<br>' +
+          'AA Index v5.0.2: <b>%{customdata[2]}</b><br>' +
+          'Best Route: <b>%{customdata[3]}</b> (%{customdata[4]})<br>' +
+          'Effective $/Task: <b>%{customdata[5]}</b> vs API %{customdata[6]} (<b>%{customdata[7]}</b>)<br>' +
+          'Task Time: %{customdata[8]} · <i>%{customdata[9]}</i>' +
+          '<extra></extra>'
+      });
+    });
+
+    // 4. Pareto frontier line
+    if (state.showPareto && frontier.length >= 2) {
+      traces.push({
+        type: 'scatter',
+        mode: 'lines',
+        name: 'Pareto Frontier',
+        x: frontier.map((p) => p.effCost),
+        y: frontier.map((p) => p.model.aa_index),
+        line: { color: paretoCol, width: 2.3, dash: 'dot' },
+        hoverinfo: 'skip',
+        showlegend: true
+      });
+    }
+
+    const xs = displayPts.map((p) => p.effCost);
+    const minX = xs.length ? Math.min(...xs) : 0.001;
+    const maxX = xs.length ? Math.max(...xs) : 10;
+    const optRight = Math.min(maxX, Math.max(minX * 10, 0.15));
+
+    const layout = {
+      paper_bgcolor: 'rgba(0,0,0,0)',
+      plot_bgcolor: bgElev,
+      margin: { t: 24, r: 24, b: 64, l: 64 },
+      hovermode: 'closest',
+      hoverlabel: {
+        bgcolor: tooltipBg,
+        bordercolor: isDark ? 'rgba(56,189,248,0.45)' : 'rgba(2,132,199,0.45)',
+        font: { color: textCol, family: 'Inter, sans-serif', size: 12 }
+      },
+      legend: {
+        orientation: 'h',
+        y: -0.17,
+        x: 0,
+        font: { size: 11, color: dimCol, family: 'Inter, sans-serif' },
+        bgcolor: 'rgba(0,0,0,0)'
+      },
+      xaxis: {
+        type: 'log',
+        title: {
+          text: state.mode === 'api'
+            ? 'API Cost per AA Benchmark Task (USD, log scale)'
+            : 'Effective Subscription Cost per AA Benchmark Task (USD, log scale)',
+          font: { size: 12, color: dimCol, family: 'JetBrains Mono, monospace' },
+          standoff: 12
+        },
+        gridcolor: gridCol,
+        zerolinecolor: zeroCol,
+        tickfont: { color: dimCol, family: 'JetBrains Mono, monospace', size: 11 },
+        tickprefix: '$',
+        automargin: true
+      },
+      yaxis: {
+        title: {
+          text: 'AA Intelligence Index v5.0.2',
+          font: { size: 12, color: dimCol, family: 'JetBrains Mono, monospace' },
+          standoff: 10
+        },
+        gridcolor: gridCol,
+        zerolinecolor: zeroCol,
+        tickfont: { color: dimCol, family: 'JetBrains Mono, monospace', size: 11 },
+        range: [10, 69]
+      },
+      shapes: [
+        {
+          type: 'rect',
+          xref: 'x',
+          yref: 'y',
+          x0: minX * 0.65,
+          x1: optRight,
+          y0: 55,
+          y1: 68,
+          fillcolor: isDark ? 'rgba(16, 185, 129, 0.06)' : 'rgba(5, 150, 105, 0.06)',
+          line: { color: isDark ? 'rgba(16, 185, 129, 0.25)' : 'rgba(5, 150, 105, 0.25)', width: 1, dash: 'dot' },
+          layer: 'below'
+        }
+      ],
+      annotations: [
+        {
+          xref: 'x',
+          yref: 'y',
+          x: Math.log10(minX * 0.8),
+          y: 66.8,
+          xanchor: 'left',
+          text: 'OPTIMAL QUADRANT (HIGH AA · LOW $/TASK)',
+          showarrow: false,
+          font: { size: 10, family: 'JetBrains Mono, monospace', color: isDark ? 'rgba(52,211,153,0.75)' : 'rgba(5,150,105,0.85)' }
+        }
+      ]
+    };
+
+    Plotly.react('mainChart', traces, layout, { responsive: true, displaylogo: false });
+  }
+
+  function renderTable(pts) {
+    const N = TASK_STEPS[state.tasksIdx];
+    document.getElementById('tableVolumeLabel').textContent = `${N.toLocaleString()} tasks/mo`;
+    const q = state.search.trim().toLowerCase();
+
+    let rows = pts.filter((p) => {
+      if (state.tableParetoOnly && !p.pareto) return false;
+      if (!q) return true;
+      return (
+        p.model.model.toLowerCase().includes(q) ||
+        p.model.provider.toLowerCase().includes(q) ||
+        p.planName.toLowerCase().includes(q)
+      );
+    });
+
+    const dir = state.sortDir === 'asc' ? 1 : -1;
+    rows.sort((a, b) => {
+      const k = state.sortKey;
+      if (k === 'pareto') return ((b.pareto ? 1 : 0) - (a.pareto ? 1 : 0)) * dir || b.model.aa_index - a.model.aa_index;
+      if (k === 'model') return a.model.model.localeCompare(b.model.model) * dir;
+      if (k === 'provider') return a.model.provider.localeCompare(b.model.provider) * dir;
+      if (k === 'planName') return a.planName.localeCompare(b.planName) * dir;
+      if (k === 'aa_index') return (a.model.aa_index - b.model.aa_index) * dir;
+      return ((a[k] || 0) - (b[k] || 0)) * dir;
+    });
+
+    document.getElementById('tableMeta').textContent = `${rows.length} CONFIGURATIONS SHOWN · CLICK COLUMN HEADERS TO SORT`;
+
+    const tbody = document.getElementById('tableBody');
+    tbody.innerHTML = rows.slice(0, 140).map((p) => {
+      const col = getProviderColor(p.model.provider, p.model.color);
+      const statusBadge = p.pareto
+        ? '<span class="badge pareto">PARETO</span>'
+        : (p.isWokey ? '<span class="badge wokey">WOKEY</span>' : '<span class="badge">STD</span>');
+      const savCls = p.savings >= 0 ? 'savings-pos' : 'savings-neg';
+      const savTxt = p.savings >= 0
+        ? `Save ${fmtUsd(p.savings)}/mo`
+        : `+${fmtUsd(Math.abs(p.savings))}/mo`;
+      return `<tr>
+        <td>${statusBadge}</td>
+        <td><div class="model-cell"><span class="prov-swatch" style="background:${col}"></span><strong>${p.model.release_name}</strong><span class="effort-tag">${p.model.effort}</span></div></td>
+        <td>${p.model.provider}</td>
+        <td class="num mono">${p.model.aa_index.toFixed(2)}</td>
+        <td>${p.planName}</td>
+        <td class="num mono">${p.plan ? '$' + p.planMonthly.toFixed(p.planMonthly % 1 === 0 ? 0 : 2) : 'API'}</td>
+        <td class="num mono"><strong>${fmtUsd(p.effCost)}</strong></td>
+        <td class="num mono" style="color:var(--text-dim)">${fmtUsd(p.apiCost)}</td>
+        <td class="num mono">${fmtMult(p.mult)}</td>
+        <td class="num mono">${fmtUsd(p.monthlyBill)}</td>
+        <td class="num mono ${savCls}">${savTxt}</td>
+      </tr>`;
+    }).join('');
+  }
+
+  function renderSecondaryChart() {
+    const isDark = state.theme === 'dark';
+    const css = getComputedStyle(document.documentElement);
+    const textCol = css.getPropertyValue('--text').trim();
+    const dimCol = css.getPropertyValue('--text-dim').trim();
+    const gridCol = css.getPropertyValue('--grid').trim();
+    const bgElev = css.getPropertyValue('--bg-elev').trim();
+    const tooltipBg = css.getPropertyValue('--tooltip-bg').trim();
+
+    const flagshipIds = [
+      'anthropic:Claude Pro',
+      'anthropic:Claude Max 5x',
+      'anthropic:Claude Ultra',
+      'openai:ChatGPT Plus',
+      'openai:ChatGPT Pro 10x',
+      'openai:ChatGPT Pro 20x',
+      'google:Google AI Pro',
+      'google:Google AI Ultra 5x',
+      'google:Google AI Ultra 20x',
+      'xai:X Premium',
+      'xai:X Ultra',
+      'github:GitHub Copilot Pro',
+      'github:GitHub Copilot Pro+',
+      'github:GitHub Copilot Max'
+    ];
+    const byId = new Map(SUB_DATA.plans.map((p) => [p.plan_id, p]));
+    const rgs = new Set(SUB_DATA.models.map((m) => m.release_group));
+
+    const names = [];
+    const medSat = [];
+    const peakSat = [];
+    const realVals = [];
+
+    flagshipIds.forEach((id) => {
+      const p = byId.get(id);
+      if (!p) return;
+      const ks = p.model_matches.filter((mm) => rgs.has(mm.release_group)).map((mm) => mm.subsidy_k_sat).sort((a, b) => a - b);
+      if (!ks.length) return;
+      names.push(`${p.name} ($${p.monthly_usd % 1 === 0 ? p.monthly_usd.toFixed(0) : p.monthly_usd.toFixed(2)})`);
+      medSat.push(ks[Math.floor(ks.length / 2)]);
+      peakSat.push(ks[ks.length - 1]);
+      realVals.push(p.subsidy_k_real != null ? p.subsidy_k_real : null);
+    });
+
+    const traces = [
+      {
+        type: 'bar',
+        name: 'Max Saturation Median (Priors / Real API Pricing)',
+        x: names,
+        y: medSat,
+        marker: { color: isDark ? 'rgba(56, 189, 248, 0.78)' : 'rgba(2, 132, 199, 0.8)' },
+        hovertemplate: '<b>%{x}</b><br>Max Sat Median: <b>%{y:.1f}×</b><extra></extra>'
+      },
+      {
+        type: 'bar',
+        name: 'Real-World Telemetry (Wokey) / Published Credits (Copilot)',
+        x: names,
+        y: realVals,
+        marker: { color: isDark ? 'rgba(16, 185, 129, 0.88)' : 'rgba(5, 150, 105, 0.88)' },
+        hovertemplate: '<b>%{x}</b><br>Real-World Measured: <b>%{y:.1f}×</b><extra></extra>'
+      },
+      {
+        type: 'scatter',
+        mode: 'markers',
+        name: 'Peak Model Saturation (Max ×)',
+        x: names,
+        y: peakSat,
+        marker: { size: 9, symbol: 'diamond', color: '#f59e0b', line: { color: textCol, width: 1 } },
+        hovertemplate: '<b>%{x}</b><br>Peak Model Saturation: <b>%{y:.1f}×</b><extra></extra>'
+      }
+    ];
+
+    const layout = {
+      barmode: 'group',
+      paper_bgcolor: 'rgba(0,0,0,0)',
+      plot_bgcolor: bgElev,
+      margin: { t: 16, r: 20, b: 110, l: 56 },
+      hoverlabel: { bgcolor: tooltipBg, font: { color: textCol, size: 12 } },
+      legend: { orientation: 'h', y: 1.12, x: 0, font: { size: 11, color: dimCol } },
+      xaxis: {
+        tickangle: -25,
+        tickfont: { size: 10.5, color: dimCol, family: 'JetBrains Mono, monospace' },
+        gridcolor: gridCol
+      },
+      yaxis: {
+        title: { text: 'API-Value Multiplier (×)', font: { size: 11.5, color: dimCol, family: 'JetBrains Mono, monospace' } },
+        gridcolor: gridCol,
+        tickfont: { size: 11, color: dimCol, family: 'JetBrains Mono, monospace' },
+        ticksuffix: '×'
+      }
+    };
+
+    Plotly.react('secondaryChart', traces, layout, { responsive: true, displaylogo: false });
+  }
+
+  function syncDynamicBar() {
+    const bar = document.getElementById('dynamicBar');
+    const utilBox = document.getElementById('utilBox');
+    const tasksBox = document.getElementById('tasksBox');
+    const creditsBox = document.getElementById('creditsBox');
+    const badge = document.getElementById('modeBadge');
+
+    if (state.mode === 'real') {
+      bar.style.display = 'flex';
+      utilBox.style.display = 'flex';
+      tasksBox.style.display = 'none';
+      creditsBox.style.display = 'none';
+      badge.style.display = 'inline-flex';
+      badge.textContent = 'Wokey telemetry locked for Claude/Codex · Slider models non-Wokey plans';
+    } else if (state.mode === 'volume') {
+      bar.style.display = 'flex';
+      utilBox.style.display = 'none';
+      tasksBox.style.display = 'flex';
+      creditsBox.style.display = 'flex';
+      badge.style.display = 'inline-flex';
+      badge.textContent = 'Formula: (fee_net + overflow) ÷ N tasks';
+    } else {
+      bar.style.display = 'none';
+    }
+  }
+
+  function renderAll() {
+    syncDynamicBar();
+    const { pts, frontier } = computeDataset();
+    updateKPIs(pts, frontier);
+    renderMainChart(pts, frontier);
+    renderTable(pts);
+  }
+
+  // Event bindings
+  document.querySelectorAll('[data-mode]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.mode = btn.dataset.mode;
+      document.querySelectorAll('[data-mode]').forEach((b) => b.classList.toggle('active', b === btn));
+      renderAll();
+    });
+  });
+
+  document.querySelectorAll('[data-budget]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.budgetCap = btn.dataset.budget === 'Infinity' ? Infinity : Number(btn.dataset.budget);
+      document.querySelectorAll('[data-budget]').forEach((b) => b.classList.toggle('active', b === btn));
+      renderAll();
+    });
+  });
+
+  function bindToggle(id, key) {
+    const el = document.getElementById(id);
+    el.addEventListener('click', () => {
+      state[key] = !state[key];
+      el.classList.toggle('active', state[key]);
+      renderAll();
+    });
+  }
+
+  bindToggle('togFallback', 'includeApiFallback');
+  bindToggle('togPareto', 'showPareto');
+  bindToggle('togEffort', 'connectEffort');
+  bindToggle('togIsolate', 'isolatePareto');
+  bindToggle('togShift', 'showShift');
+  bindToggle('togCredits', 'netCredits');
+  bindToggle('togTablePareto', 'tableParetoOnly');
+
+  document.getElementById('utilSlider').addEventListener('input', (ev) => {
+    state.utilPct = Number(ev.target.value);
+    document.getElementById('utilVal').textContent = `${state.utilPct}% cap`;
+    renderAll();
+  });
+
+  document.getElementById('tasksSlider').addEventListener('input', (ev) => {
+    state.tasksIdx = Number(ev.target.value);
+    document.getElementById('tasksVal').textContent = `${TASK_STEPS[state.tasksIdx].toLocaleString()} tasks/mo`;
+    renderAll();
+  });
+
+  document.getElementById('tableSearch').addEventListener('input', (ev) => {
+    state.search = ev.target.value;
+    const { pts } = computeDataset();
+    renderTable(pts);
+  });
+
+  document.querySelectorAll('thead th[data-sort]').forEach((th) => {
+    th.addEventListener('click', () => {
+      const k = th.dataset.sort;
+      if (state.sortKey === k) state.sortDir = state.sortDir === 'desc' ? 'asc' : 'desc';
+      else {
+        state.sortKey = k;
+        state.sortDir = k === 'model' || k === 'provider' || k === 'planName' ? 'asc' : 'desc';
+      }
+      const { pts } = computeDataset();
+      renderTable(pts);
+    });
+  });
+
+  document.getElementById('themeToggle').addEventListener('click', () => {
+    state.theme = state.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', state.theme);
+    renderAll();
+    renderSecondaryChart();
+  });
+
+  // Initial render
+  renderAll();
+  renderSecondaryChart();
+})();
+</script>
+</body>
+</html>
