@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anthropic vs. OpenAI vs. Google DeepMind — AI R&amp;D Acceleration &amp; Frontier Trajectory (Dec 2026)</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,500&display=swap" rel="stylesheet">
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<style>
+  :root {
+    --bg: #faf9f6;
+    --surface: #ffffff;
+    --surface-alt: #f3f1ec;
+    --border: #e5e2da;
+    --ink: #16181d;
+    --ink-muted: #525866;
+    --anth: #d97736;
+    --anth-soft: rgba(217,119,54,0.12);
+    --oai: #10a37f;
+    --oai-soft: rgba(16,163,127,0.12);
+    --gdm: #2563eb;
+    --gdm-soft: rgba(37,99,235,0.12);
+    --warn: #b45309;
+    --red: #be123c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 36px 22px 72px; }
+  .topbar {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-muted);
+    padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 28px;
+  }
+  .topbar a { color: var(--ink); text-decoration: none; font-weight: 600; }
+  .topbar a:hover { text-decoration: underline; }
+  .badge {
+    display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    padding: 3px 9px; border-radius: 999px; font-weight: 600; letter-spacing: 0.02em;
+  }
+  .b-anth { background: var(--anth-soft); color: #9a4712; }
+  .b-oai { background: var(--oai-soft); color: #066d54; }
+  .b-gdm { background: var(--gdm-soft); color: #1d4ed8; }
+  .b-neutral { background: var(--surface-alt); color: var(--ink-muted); border: 1px solid var(--border); }
+  h1 {
+    font-family: 'Newsreader', Georgia, serif; font-size: clamp(28px, 4vw, 42px);
+    line-height: 1.12; letter-spacing: -0.02em; margin: 0 0 12px; font-weight: 700;
+  }
+  .subtitle {
+    font-size: 16px; color: var(--ink-muted); max-width: 860px; margin: 0 0 28px;
+  }
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px;
+    margin-bottom: 28px;
+  }
+  .kpi {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    padding: 18px 20px; box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+  }
+  .kpi-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase;
+    letter-spacing: 0.05em; color: var(--ink-muted); margin-bottom: 6px;
+  }
+  .kpi-val { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 4px; }
+  .kpi-sub { font-size: 13px; color: var(--ink-muted); line-height: 1.4; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 24px; margin-bottom: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+  }
+  .card-head {
+    display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap;
+    gap: 14px; margin-bottom: 16px;
+  }
+  h2 {
+    font-family: 'Newsreader', Georgia, serif; font-size: 24px; margin: 0 0 4px;
+    letter-spacing: -0.015em;
+  }
+  .card-desc { font-size: 14px; color: var(--ink-muted); margin: 0; max-width: 760px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .btn {
+    border: 1px solid var(--border); background: var(--surface-alt); color: var(--ink);
+    padding: 7px 13px; border-radius: 9px; font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: 0.15s; font-family: 'Inter', sans-serif;
+  }
+  .btn:hover { border-color: #9ca3af; }
+  .btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .chart-box { width: 100%; height: 470px; }
+  .chart-box-sm { width: 100%; height: 390px; }
+  .callout {
+    background: var(--surface-alt); border-left: 3px solid var(--anth);
+    padding: 13px 16px; border-radius: 0 10px 10px 0; font-size: 13.5px; margin-top: 14px;
+  }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase;
+    letter-spacing: 0.04em; color: var(--ink-muted); background: var(--surface-alt);
+  }
+  td strong { color: var(--ink); }
+  .tabs { display: flex; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 18px; flex-wrap: wrap; }
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
+  .quote-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+  .q-card {
+    border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px;
+    background: var(--bg); font-size: 13px;
+  }
+  .q-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-weight: 700; }
+  .stance-yes { background: #dcfce7; color: #166534; }
+  .stance-mid { background: #fef3c7; color: #92400e; }
+  .stance-no { background: #ffe4e6; color: #9f1239; }
+  .sim-grid { display: grid; grid-template-columns: 310px 1fr; gap: 22px; align-items: start; }
+  @media (max-width: 860px) { .sim-grid { grid-template-columns: 1fr; } }
+  .slider-group { margin-bottom: 15px; }
+  .slider-group label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+  .slider-group input[type=range] { width: 100%; accent-color: var(--ink); }
+  .slider-hint { font-size: 12px; color: var(--ink-muted); }
+  .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .list-tight { margin: 8px 0 0; padding-left: 18px; font-size: 13.5px; }
+  .list-tight li { margin-bottom: 6px; }
+  .sources { font-size: 13px; color: var(--ink-muted); }
+  .sources a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div><a href="../">&larr; All Research Artifacts</a> &nbsp;/&nbsp; Frontier AI R&amp;D Comparison</div>
+    <div>DATA AS OF DEC 8, 2026 &bull; EPOCH ECI + METR AUDITS + LAB DISCLOSURES</div>
+  </div>
+
+  <h1>Anthropic vs. OpenAI vs. Google DeepMind:<br>AI R&amp;D Acceleration &amp; Frontier Trajectory</h1>
+  <p class="subtitle">
+    A fact-verified investor synthesis combining live <strong>Epoch ECI</strong> scores (100 public models through Nov 18, 2026),
+    <strong>METR’s 11-week Anthropic AI R&amp;D Audit</strong> (Nov 5, 2026) and <strong>Time-Horizon v1.1</strong> data,
+    <strong>OpenAI’s <em>Jagged Frontier</em></strong> internal telemetry (Nov 18, 2026), and <strong>Google DeepMind’s Gemini 4</strong> FSF/CCL safety reports.
+  </p>
+
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-label">Public ECI Photo Finish (Nov 2026)</div>
+      <div class="kpi-val">172.9 vs 171.6 vs 171.4</div>
+      <div class="kpi-sub">
+        <span class="badge b-anth">Fable 5.2</span>
+        <span class="badge b-gdm">Gemini 4 Neon</span>
+        <span class="badge b-oai">GPT-6.2 Astra</span><br>
+        All three within <strong>1.49 ECI pts</strong> (overlapping 95% CIs).
+      </div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Public ECI Acceleration (Post-Oct ’25)</div>
+      <div class="kpi-val" style="color:var(--anth)">1.53&times; Anthropic</div>
+      <div class="kpi-sub">
+        Anthropic <strong>+14.0 &rarr; +21.4/yr</strong> vs. OpenAI <strong>0.92&times;</strong> (+17.3 &rarr; +15.9), DeepMind <strong>0.48&times;</strong> (+24.9 &rarr; +12.0), Combined frontier <strong>0.99&times;</strong>.
+      </div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Anthropic Internal Buffer (METR Audit)</div>
+      <div class="kpi-val">1.90&times; Internal AECI</div>
+      <div class="kpi-sub">
+        Slope <strong>+15 &rarr; +29/yr</strong> [95% CI 1.5&ndash;2.8&times;]; unreleased <strong>Model 4 (~178.6)</strong> sits 1&ndash;3+ mos ahead of public ships. <em>Peers’ internal models unseen.</em>
+      </div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Divergent Internal R&amp;D Stories</div>
+      <div class="kpi-val">3 Different Regimes</div>
+      <div class="kpi-sub">
+        Anthropic: <strong>~80% AI-attributed</strong> (METR audited). OpenAI: <strong>$2.4k/day</strong> median agent spend (self-reported). DeepMind: <strong>no loop yet</strong> (self-reported).
+      </div>
+    </div>
+  </div>
+
+  <!-- CHART 1: FRONTIER TRAJECTORY -->
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <h2>1. Capability Frontier Trajectory (2024 &ndash; Nov 2026)</h2>
+        <p class="card-desc">Switch views to compare public Epoch ECI trajectories across all three labs, Anthropic’s internal-vs-public AECI buffer from METR’s audit, and pre/post Oct 2025 acceleration slopes.</p>
+      </div>
+      <div class="controls" id="c1-controls">
+        <button class="btn active" data-view="eci_public">Epoch ECI (3 Labs Public)</button>
+        <button class="btn" data-view="anth_internal">Anthropic Internal vs Public (METR)</button>
+        <button class="btn" data-view="slopes">Pre vs Post Oct ’25 Slopes</button>
+      </div>
+    </div>
+    <div id="chart1" class="chart-box"></div>
+    <div class="callout" id="chart1-note">
+      <strong>Key insight:</strong> On independent <strong>Epoch ECI</strong>, the combined 3-lab public frontier did <strong>not accelerate at all (0.99&times;, +17.0 &rarr; +16.8 pts/yr)</strong>. Anthropic’s <strong>1.53&times;</strong> public acceleration reflects both catching up from a sub-frontier 2025 baseline (+14.0/yr) and hitting a steeper 2026 slope (+21.4/yr). Google DeepMind surged +5.3 ECI pts in 36 days via Gemini 4 (Argon &rarr; Carbon &rarr; Neon).
+    </div>
+  </div>
+
+  <!-- CHART 2: METR TIME HORIZONS -->
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <h2>2. Autonomous Task Time-Horizon (METR-Horizon-v1.1)</h2>
+        <p class="card-desc">Verified 50% and 80% success task durations (human expert time) from METR’s public dataset across 25 frontier models. Highlights Anthropic’s sharp early-2026 coding/agent inflection.</p>
+      </div>
+      <div class="controls" id="c2-controls">
+        <button class="btn active" data-metric="p50">p50 Horizon (50% success)</button>
+        <button class="btn" data-metric="p80">p80 Horizon (80% success)</button>
+        <button class="btn" id="c2-scale">Scale: Log</button>
+      </div>
+    </div>
+    <div id="chart2" class="chart-box-sm"></div>
+    <div class="callout" style="border-left-color:var(--oai)">
+      <strong>Why this matters for Anthropic vs. peers:</strong> In Feb&ndash;Apr 2026, Anthropic opened a massive lead on autonomous software/agent duration—<strong>Opus 4.6 (12.0 hrs)</strong> and <strong>Mythos Preview Early (17.4 hrs)</strong> vs. <strong>GPT-5.4 (5.7 hrs)</strong> and <strong>Gemini 3.1 Pro (6.4 hrs)</strong>—matching the exact inflection Anthropic researchers cite in METR’s interviews. Note: METR v1.1 saturates above ~16 hrs (doubling time since 2023 = <strong>128.7 days</strong> [104&ndash;158d]); late-2026 models (GPT-6 Astra, Gemini 4, Fable 5.2) are not yet in v1.1 YAML.
+    </div>
+  </div>
+
+  <!-- 3-LAB COMPARISON TABLE -->
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <h2>3. Head-to-Head Scorecard: Anthropic vs. OpenAI vs. Google DeepMind</h2>
+        <p class="card-desc">Separating audited findings, self-reported lab telemetry, and observable public metrics across all three frontier developers as of late 2026.</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:18%">Dimension</th>
+            <th style="width:27%"><span class="badge b-anth">Anthropic</span></th>
+            <th style="width:27%"><span class="badge b-oai">OpenAI</span></th>
+            <th style="width:28%"><span class="badge b-gdm">Google DeepMind</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Top Public ECI Model</strong><br><span style="font-size:12px;color:var(--ink-muted)">Epoch ECI (Nov 2026)</span></td>
+            <td><strong>Claude Fable 5.2</strong> (Nov 9)<br><strong>172.87</strong> [169.5&ndash;176.5]</td>
+            <td><strong>GPT-6.2 Astra</strong> (Nov 17)<br><strong>171.38</strong> [168.1&ndash;174.9]</td>
+            <td><strong>Gemini 4 Neon</strong> (Nov 18)<br><strong>171.58</strong> [168.3&ndash;175.3]</td>
+          </tr>
+          <tr>
+            <td><strong>Public ECI Trend</strong><br><span style="font-size:12px;color:var(--ink-muted)">Breakpoint Oct 7, 2025</span></td>
+            <td><strong>+14.0 &rarr; +21.4/yr (1.53&times;)</strong><br>Fastest 2026 public climb after lagging in 2025.</td>
+            <td><strong>+17.3 &rarr; +15.9/yr (0.92&times;)</strong><br>Relentlessly steady; held frontier most of 2024&ndash;25.</td>
+            <td><strong>+24.9 &rarr; +12.0/yr (0.48&times;)</strong><br>Slower mid-2026, then massive Oct&ndash;Nov Gemini 4 surge.</td>
+          </tr>
+          <tr>
+            <td><strong>Internal AI R&amp;D Evidence</strong></td>
+            <td><strong>METR 11-wk audit (Nov 5):</strong> 1.9&times; internal AECI (+15 &rarr; +29/yr); NOT faster training-compute scaling; ~80% AI-attributed by Oct ’26 (subjective); Slack uplift 1.2&times; &rarr; 12&times;.</td>
+            <td><strong><em>Jagged Frontier</em> (Nov 18, self-reported):</strong> Autonomous task success doubled Mar&rarr;Oct ’26 (<strong>23% &rarr; 46%</strong> on 2&ndash;4h tasks; <strong>13% &rarr; 35%</strong> on 4&ndash;8h). Median agent spend <strong>$2,400/day</strong> (p90 <strong>$23k/day</strong>); 5.7 agent-workdays/day.</td>
+            <td><strong>Gemini 4 FSF/CCL Reports (Oct&ndash;Nov, self-reported):</strong> &gt;75% of internal production code AI-touched/written, but <strong>~88% still requires human review</strong>. Concludes <strong>no definitive self-acceleration loop yet</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>Autonomous R&amp;D Maturity</strong></td>
+            <td>Primarily <strong>AI-assisted</strong> (Claude Code + internal agent scaffold cuts idea-to-experiment time ~80%); <em>“signs of life”</em> for autonomous contributions soon.</td>
+            <td><strong>“Jagged frontier”:</strong> 79% autonomous success monitoring training runs vs. 25% on eval harnesses / serving stacks. Median researcher would trade <strong>40% of headcount</strong> before losing agents.</td>
+            <td>Heavy coding assistance, but open-ended ML research remains human-led; progress attributed primarily to organizational scale &amp; TPU compute scaling.</td>
+          </tr>
+          <tr>
+            <td><strong>Audit Transparency &amp; Governance Signal</strong></td>
+            <td><strong>Highest external access</strong> (METR saw internal models &amp; efficiency data), <em>but</em> heavy unilateral redactions + <strong>canceled safety-vs-capabilities compute audit midway</strong>.</td>
+            <td>Detailed <strong>self-reported</strong> telemetry (dollar spend, task success rates), but <strong>no equivalent independent METR R&amp;D acceleration audit published</strong> yet.</td>
+            <td>Structured <strong>FSF / CCL / Material Capability Change</strong> disclosures across Argon, Carbon, Hydrogen, Neon; no external METR R&amp;D audit published.</td>
+          </tr>
+          <tr>
+            <td><strong>Internal vs. Public Visibility</strong></td>
+            <td>Confirmed <strong>1&ndash;3+ mo / ~3&ndash;6 AECI pt</strong> buffer (Model 4 ~178.6 in Oct ’26); METR notes Anthropic holds recent models longer before release.</td>
+            <td>Internal buffer <strong>invisible</strong> to outsiders; GPT-6.2 Astra shipped within 8 days of Fable 5.2, implying minimal public lag.</td>
+            <td>Internal buffer <strong>invisible</strong>; shipped 4 Gemini 4 variants (Argon, Carbon, Hydrogen, Neon) in 5 weeks (Oct 13&ndash;Nov 18).</td>
+          </tr>
+          <tr>
+            <td><strong>Key Thesis Risk to Predict 2027</strong></td>
+            <td>If 2026 acceleration was partly catch-up or verifiable-task overfitting—or if ideas &amp; compute bottleneck next—valuation &amp; lead face mean reversion.</td>
+            <td>Massive internal agent spend ($2.4k&ndash;$23k/researcher/day) + Stargate/compute capex require commercial revenue &amp; algorithmic efficiency to outrun burn.</td>
+            <td>Vertical TPU/data/distribution moat is unmatched, <em>unless</em> Anthropic/OpenAI’s internal coding-agent loops truly compound faster on algorithmic efficiency.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE DEEP DIVE TABS -->
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <h2>4. Forensic Deep-Dive &amp; 2027 Scenario Simulator</h2>
+        <p class="card-desc">Inspect the 11 Anthropic staff interviews, METR’s sensitivity &amp; redaction audit (<code>#process-details</code>), or stress-test 2027 lab trajectories under your own assumptions.</p>
+      </div>
+    </div>
+    <div class="tabs" id="deep-tabs">
+      <button class="btn active" data-tab="tab-sim">2027 Trajectory Simulator</button>
+      <button class="btn" data-tab="tab-quotes">11 Anthropic Researcher Interviews</button>
+      <button class="btn" data-tab="tab-sens">METR Sensitivity &amp; Redactions</button>
+    </div>
+
+    <!-- TAB 1: SIMULATOR -->
+    <div class="tab-pane active" id="tab-sim">
+      <div class="sim-grid">
+        <div>
+          <div class="slider-group">
+            <label><span>Anthropic AI R&amp;D Multiplier</span><span id="v-anth-mult">1.50&times;</span></label>
+            <input type="range" id="s-anth-mult" min="0.8" max="2.5" step="0.05" value="1.50">
+            <div class="slider-hint">Applies to historical +15/yr base (1.5&times; = +22.5/yr; 2.0&times; = +30/yr)</div>
+          </div>
+          <div class="slider-group">
+            <label><span>OpenAI R&amp;D Slope (ECI/yr)</span><span id="v-oai-slope">18.0</span></label>
+            <input type="range" id="s-oai-slope" min="10" max="32" step="0.5" value="18.0">
+            <div class="slider-hint">Historical 17.3/yr; post-Oct ’25 public 15.9/yr; upside if Jagged Frontier compounds</div>
+          </div>
+          <div class="slider-group">
+            <label><span>Google DeepMind Slope (ECI/yr)</span><span id="v-gdm-slope">18.0</span></label>
+            <input type="range" id="s-gdm-slope" min="10" max="32" step="0.5" value="18.0">
+            <div class="slider-hint">Post-Oct ’25 avg 12.0/yr, but Gemini 4 Oct&ndash;Nov cadence implies faster step-ups</div>
+          </div>
+          <div class="slider-group">
+            <label><span>Anthropic Internal Buffer (ECI pts)</span><span id="v-anth-buf">4.0</span></label>
+            <input type="range" id="s-anth-buf" min="0" max="10" step="0.5" value="4.0">
+            <div class="slider-hint">METR observed ~3&ndash;6 AECI pts between internal Model 4 and public Opus 5.5</div>
+          </div>
+          <div class="slider-group">
+            <label><span>Peer Hidden Internal Buffer (ECI pts)</span><span id="v-peer-buf">3.0</span></label>
+            <input type="range" id="s-peer-buf" min="0" max="10" step="0.5" value="3.0">
+            <div class="slider-hint">Unobserved internal models at OpenAI &amp; DeepMind (METR’s key blind spot)</div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;">
+            <button class="btn" onclick="setPreset('base')">Base Case</button>
+            <button class="btn" onclick="setPreset('flywheel')">Anthropic Flywheel</button>
+            <button class="btn" onclick="setPreset('parity')">3-Lab Parity</button>
+          </div>
+        </div>
+        <div>
+          <div id="chart-sim" style="width:100%;height:380px;"></div>
+          <div class="callout" id="sim-summary" style="margin-top:10px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: INTERVIEWS -->
+    <div class="tab-pane" id="tab-quotes">
+      <div class="controls" style="margin-bottom:14px;" id="q-filters">
+        <button class="btn active" data-filter="all">All 11 Researchers</button>
+        <button class="btn" data-filter="yes">Yes / Leans Yes (5)</button>
+        <button class="btn" data-filter="mid">Borderline / Unclear (4)</button>
+        <button class="btn" data-filter="no">No (2)</button>
+      </div>
+      <div class="quote-grid" id="quote-list"></div>
+      <div class="callout" style="margin-top:16px;">
+        <strong>Product-to-R&amp;D Timeline Extracted from Interviews:</strong>
+        Pre-Opus 4.5 (not useful for autonomous code) &rarr; <strong>Opus 4.5</strong> (first useful autonomous coding) &rarr; <strong>Opus 4.6</strong> (Feb ’26, 12h METR horizon) &rarr; <strong>Mythos Preview + internal agent scaffold</strong> (Apr ’26, sharp inflection: experiments become “~free”) &rarr; <strong>Model 2</strong> (Jul–Aug ’26, “another really large improvement” even per skeptic Researcher L).
+      </div>
+    </div>
+
+    <!-- TAB 3: SENSITIVITY & REDACTIONS -->
+    <div class="tab-pane" id="tab-sens">
+      <div class="two-col">
+        <div>
+          <h3 style="margin:0 0 8px;font-size:16px;">Link-Function Sensitivity (Same Fit R&sup2; &approx; 87%)</h3>
+          <div id="chart-sens" style="width:100%;height:310px;"></div>
+          <p style="font-size:12.5px;color:var(--ink-muted);margin:6px 0 0;">
+            Varying only the statistical assumption about benchmark difficulty tails swings Anthropic’s measured AECI acceleration from <strong>1.1&times;</strong> to <strong>2.9&times;</strong>—all with ~87% out-of-sample R&sup2;.
+          </p>
+        </div>
+        <div>
+          <h3 style="margin:0 0 8px;font-size:16px;">What Anthropic Shared vs. Redacted (<code>#process-details</code>)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Evidence Category</th><th>To METR</th><th>Public</th></tr></thead>
+              <tbody>
+                <tr><td>Internal model benchmark scores (AECI)</td><td>Yes</td><td><strong>Yes</strong></td></tr>
+                <tr><td>Key intermediate measures (pretraining/RL)</td><td>Yes</td><td style="color:var(--red);font-weight:700">No</td></tr>
+                <tr><td>Algorithmic progress estimates</td><td>Yes</td><td style="color:var(--red);font-weight:700">No</td></tr>
+                <tr><td>Evidence of AI’s contribution</td><td>Yes</td><td>Partly</td></tr>
+                <tr><td>Key R&amp;D inputs (compute, headcount)</td><td>Mostly</td><td style="color:var(--red);font-weight:700">No</td></tr>
+                <tr><td>Bottlenecks &amp; future model forecasts</td><td>Partly</td><td style="color:var(--red);font-weight:700">No</td></tr>
+                <tr><td>Staff interviews (~15)</td><td>Yes</td><td>Partly</td></tr>
+                <tr><td><strong>Capabilities vs. Safety compute audit</strong></td><td colspan="2" style="color:var(--red);font-weight:700">Canceled midway by Anthropic</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size:12.5px;color:var(--ink-muted);margin:10px 0 0;">
+            <strong>AEF-1 Audit Reality Check:</strong> No direct system access (3.3 = No), no query access to unreleased models (1.1 = No), unilateral Anthropic redactions (4.1, 4.2, 4.6 = No), and Claude performed most of both parties’ data analysis.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOURCES & LIMITATIONS -->
+  <div class="card sources">
+    <h2 style="font-size:20px;margin-bottom:10px;">Verified Primary Sources &amp; Methodological Limits</h2>
+    <ul class="list-tight">
+      <li><strong>Epoch AI ECI Live Dataset (100 Anthropic / OpenAI / Google DeepMind models, 2024 &ndash; Nov 18, 2026):</strong> <a href="https://epoch.ai/data/eci_scores.csv" target="_blank">epoch.ai/data/eci_scores.csv</a> &amp; <a href="https://epoch.ai/eci" target="_blank">epoch.ai/eci</a>. Slopes computed via continuous piecewise OLS at METR’s Oct 7, 2025 breakpoint over each lab’s running frontier.</li>
+      <li><strong>METR High-Access Anthropic Assessment (Nov 5, 2026; updated Nov 25):</strong> <a href="https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/" target="_blank">Independent Assessment of AI R&amp;D Acceleration at Anthropic in October 2026</a> &amp; <a href="https://metr.org/blog/2026-10-14-ai-rd-acceleration-assessment-proposal/" target="_blank">Oct 14 Proposal</a>.</li>
+      <li><strong>METR Time-Horizon v1.1 Public Results (25 models):</strong> <a href="https://metr.org/assets/benchmark_results_1_1.yaml" target="_blank">metr.org/assets/benchmark_results_1_1.yaml</a> (doubling time from 2023 onward: 128.7 days [104.4&ndash;158.0]).</li>
+      <li><strong>OpenAI Internal Telemetry (Nov 18, 2026, self-reported):</strong> <em>Research acceleration: The jagged frontier</em> (<a href="https://openai.com" target="_blank">openai.com</a>) — agent success rates (23%&rarr;46% 2&ndash;4h; 13%&rarr;35% 4&ndash;8h), $2.4k median / $23k p90 daily researcher agent spend.</li>
+      <li><strong>Google DeepMind Safety Reports (Oct&ndash;Nov 2026, self-reported):</strong> Gemini 4 Argon / Carbon / Hydrogen / Neon Frontier Safety Framework (FSF) &amp; Critical Capability Level (CCL) disclosures (<a href="https://deepmind.google" target="_blank">deepmind.google</a>).</li>
+      <li><strong>Key Limitation:</strong> Only Anthropic has an independent METR AI R&amp;D audit exposing unreleased internal models (`Model 2&ndash;4`). Direct internal-vs-internal comparisons against OpenAI and Google DeepMind remain unobservable to outsiders, and ECI/AECI skew toward verifiable benchmarks rather than messy enterprise value.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+const ECI_DATA = [{"name": "GPT-4 Turbo (Nov 2023)", "org": "OpenAI", "eci": 124.8, "low": 121.62, "high": 127.83, "date": "2024-01-25"}, {"name": "GPT-3.5 Turbo (Jan 2024)", "org": "OpenAI", "eci": 112.97, "low": 108.21, "high": 117.22, "date": "2024-01-25"}, {"name": "Gemma 7B", "org": "Google DeepMind", "eci": 103.5, "low": 96.35, "high": 110.04, "date": "2024-02-21"}, {"name": "Gemma 2B", "org": "Google DeepMind", "eci": 76.6, "low": 62.95, "high": 88.15, "date": "2024-02-21"}, {"name": "Claude 3 Opus", "org": "Anthropic", "eci": 125.6, "low": 122.73, "high": 128.19, "date": "2024-02-29"}, {"name": "Claude 3 Sonnet", "org": "Anthropic", "eci": 119.73, "low": 115.85, "high": 123.26, "date": "2024-02-29"}, {"name": "Claude 3 Haiku", "org": "Anthropic", "eci": 117.86, "low": 113.77, "high": 121.55, "date": "2024-03-07"}, {"name": "GPT-4 Turbo (Apr 2024)", "org": "OpenAI", "eci": 125.91, "low": 122.95, "high": 128.7, "date": "2024-04-09"}, {"name": "GPT-4o (May 2024)", "org": "OpenAI", "eci": 128.11, "low": 125.42, "high": 130.67, "date": "2024-05-13"}, {"name": "Gemini 1.5 Pro (May 2024)", "org": "Google DeepMind", "eci": 125.46, "low": 122.26, "high": 128.38, "date": "2024-05-14"}, {"name": "Gemini 1.5 Flash (May 2024)", "org": "Google DeepMind", "eci": 120.69, "low": 116.8, "high": 124.14, "date": "2024-05-23"}, {"name": "Claude 3.5 Sonnet", "org": "Anthropic", "eci": 130.0, "low": null, "high": null, "date": "2024-06-20"}, {"name": "Gemma 2 27B", "org": "Google DeepMind", "eci": 118.73, "low": 114.6, "high": 122.35, "date": "2024-06-24"}, {"name": "Gemma 2 9B", "org": "Google DeepMind", "eci": 112.51, "low": 107.22, "high": 117.38, "date": "2024-06-24"}, {"name": "GPT-4o mini", "org": "OpenAI", "eci": 123.89, "low": 120.84, "high": 126.67, "date": "2024-07-18"}, {"name": "GPT-4o (Aug 2024)", "org": "OpenAI", "eci": 127.18, "low": 124.31, "high": 129.86, "date": "2024-08-06"}, {"name": "o1-mini", "org": "OpenAI", "eci": 135.27, "low": 133.09, "high": 137.34, "date": "2024-09-12"}, {"name": "o1-preview", "org": "OpenAI", "eci": 133.55, "low": 131.13, "high": 135.83, "date": "2024-09-12"}, {"name": "Gemini 1.5 Pro (Sept 2024)", "org": "Google DeepMind", "eci": 130.48, "low": 127.83, "high": 132.94, "date": "2024-09-24"}, {"name": "Gemini 1.5 Flash (Sep 2024)", "org": "Google DeepMind", "eci": 127.04, "low": 124.04, "high": 129.8, "date": "2024-09-24"}, {"name": "Claude 3.5 Sonnet (October 2024)", "org": "Anthropic", "eci": 133.28, "low": 131.07, "high": 135.41, "date": "2024-10-22"}, {"name": "Claude 3.5 Haiku", "org": "Anthropic", "eci": 124.79, "low": 121.71, "high": 127.62, "date": "2024-10-22"}, {"name": "GPT-4o (Nov 2024)", "org": "OpenAI", "eci": 128.75, "low": 126.0, "high": 131.21, "date": "2024-11-20"}, {"name": "o1", "org": "OpenAI", "eci": 141.17, "low": 139.55, "high": 142.74, "date": "2024-12-17"}, {"name": "o3-mini", "org": "OpenAI", "eci": 140.69, "low": 138.99, "high": 142.28, "date": "2025-01-31"}, {"name": "Gemini 2.0 Pro", "org": "Google DeepMind", "eci": 135.41, "low": 132.78, "high": 137.96, "date": "2025-02-05"}, {"name": "Claude 3.7 Sonnet", "org": "Anthropic", "eci": 140.99, "low": 139.4, "high": 142.56, "date": "2025-02-24"}, {"name": "GPT-4.5", "org": "OpenAI", "eci": 136.4, "low": 134.41, "high": 138.42, "date": "2025-02-27"}, {"name": "Gemma 3 27B", "org": "Google DeepMind", "eci": 127.61, "low": 124.65, "high": 130.4, "date": "2025-03-12"}, {"name": "Gemini 2.5 Pro (Mar 2025)", "org": "Google DeepMind", "eci": 143.95, "low": 141.97, "high": 145.9, "date": "2025-03-31"}, {"name": "GPT-4.1", "org": "OpenAI", "eci": 136.11, "low": 134.23, "high": 137.93, "date": "2025-04-14"}, {"name": "GPT-4.1 mini", "org": "OpenAI", "eci": 134.26, "low": 132.14, "high": 136.19, "date": "2025-04-14"}, {"name": "GPT-4.1 nano", "org": "OpenAI", "eci": 126.85, "low": 124.01, "high": 129.51, "date": "2025-04-14"}, {"name": "o3", "org": "OpenAI", "eci": 147.03, "low": 145.53, "high": 148.52, "date": "2025-04-16"}, {"name": "o4-mini", "org": "OpenAI", "eci": 145.24, "low": 143.74, "high": 146.68, "date": "2025-04-16"}, {"name": "Gemini 2.5 Flash (Apr 2025)", "org": "Google DeepMind", "eci": 140.7, "low": 138.39, "high": 142.88, "date": "2025-04-17"}, {"name": "Gemini 2.5 Pro (May 2025)", "org": "Google DeepMind", "eci": 140.6, "low": 138.32, "high": 142.9, "date": "2025-05-06"}, {"name": "Gemini 2.5 Flash (May 2025)", "org": "Google DeepMind", "eci": 141.51, "low": 139.3, "high": 143.51, "date": "2025-05-20"}, {"name": "Claude Opus 4", "org": "Anthropic", "eci": 142.76, "low": 141.15, "high": 144.36, "date": "2025-05-22"}, {"name": "Claude Sonnet 4", "org": "Anthropic", "eci": 141.82, "low": 140.25, "high": 143.28, "date": "2025-05-22"}, {"name": "Gemini 2.5 Pro (Jun 2025)", "org": "Google DeepMind", "eci": 144.86, "low": 143.45, "high": 146.23, "date": "2025-06-05"}, {"name": "o3-pro", "org": "OpenAI", "eci": 147.43, "low": 145.58, "high": 149.35, "date": "2025-06-10"}, {"name": "Gemini 2.5 Flash (Jun 2025)", "org": "Google DeepMind", "eci": 140.78, "low": 138.39, "high": 143.03, "date": "2025-06-17"}, {"name": "Gemini 2.5 Flash-Lite (Jun 2025)", "org": "Google DeepMind", "eci": 133.02, "low": 129.14, "high": 136.62, "date": "2025-06-17"}, {"name": "Claude Opus 4.1", "org": "Anthropic", "eci": 144.7, "low": 142.97, "high": 146.44, "date": "2025-08-05"}, {"name": "gpt-oss-120b", "org": "OpenAI", "eci": 140.26, "low": 138.37, "high": 142.1, "date": "2025-08-05"}, {"name": "gpt-oss-20b", "org": "OpenAI", "eci": 134.97, "low": 132.48, "high": 137.29, "date": "2025-08-05"}, {"name": "GPT-5", "org": "OpenAI", "eci": 150.0, "low": null, "high": null, "date": "2025-08-07"}, {"name": "GPT-5 mini", "org": "OpenAI", "eci": 146.04, "low": 144.48, "high": 147.6, "date": "2025-08-07"}, {"name": "GPT-5 nano", "org": "OpenAI", "eci": 139.17, "low": 137.2, "high": 140.99, "date": "2025-08-07"}, {"name": "Gemini 2.5 Flash (Sep 2025)", "org": "Google DeepMind", "eci": 141.89, "low": 139.14, "high": 144.52, "date": "2025-09-25"}, {"name": "Claude Sonnet 4.5", "org": "Anthropic", "eci": 147.53, "low": 146.03, "high": 149.04, "date": "2025-09-29"}, {"name": "GPT-5 Pro", "org": "OpenAI", "eci": 151.33, "low": 149.46, "high": 153.31, "date": "2025-10-07"}, {"name": "Claude Haiku 4.5", "org": "Anthropic", "eci": 142.68, "low": 140.97, "high": 144.35, "date": "2025-10-15"}, {"name": "GPT-5.1", "org": "OpenAI", "eci": 150.91, "low": 149.39, "high": 152.49, "date": "2025-11-13"}, {"name": "Gemini 3 Pro", "org": "Google DeepMind", "eci": 152.99, "low": 151.36, "high": 154.7, "date": "2025-11-18"}, {"name": "Claude Opus 4.5", "org": "Anthropic", "eci": 151.7, "low": 150.16, "high": 153.36, "date": "2025-11-24"}, {"name": "GPT-5.2 Pro", "org": "OpenAI", "eci": 157.33, "low": 155.02, "high": 159.87, "date": "2025-12-11"}, {"name": "GPT-5.2", "org": "OpenAI", "eci": 154.46, "low": 152.85, "high": 156.22, "date": "2025-12-11"}, {"name": "Gemini 3 Flash", "org": "Google DeepMind", "eci": 152.31, "low": 150.71, "high": 153.95, "date": "2025-12-17"}, {"name": "Claude Opus 4.6", "org": "Anthropic", "eci": 156.21, "low": 154.43, "high": 158.1, "date": "2026-02-05"}, {"name": "Claude Sonnet 4.6", "org": "Anthropic", "eci": 152.74, "low": 151.05, "high": 154.49, "date": "2026-02-17"}, {"name": "Gemini 3.1 Pro", "org": "Google DeepMind", "eci": 156.11, "low": 154.4, "high": 157.94, "date": "2026-02-19"}, {"name": "GPT-5.4 Pro", "org": "OpenAI", "eci": 160.19, "low": 157.76, "high": 162.9, "date": "2026-03-05"}, {"name": "GPT-5.4", "org": "OpenAI", "eci": 157.77, "low": 155.93, "high": 159.79, "date": "2026-03-05"}, {"name": "GPT-5.4 Mini", "org": "OpenAI", "eci": 149.36, "low": 147.73, "high": 151.06, "date": "2026-03-17"}, {"name": "GPT-5.4 Nano", "org": "OpenAI", "eci": 146.39, "low": 144.71, "high": 148.1, "date": "2026-03-17"}, {"name": "Gemma 4 31B IT", "org": "Google DeepMind", "eci": 144.09, "low": 141.72, "high": 146.55, "date": "2026-04-02"}, {"name": "Gemma 4 26B A4B", "org": "Google DeepMind", "eci": 141.57, "low": 139.15, "high": 143.95, "date": "2026-04-02"}, {"name": "Claude Opus 4.7", "org": "Anthropic", "eci": 157.34, "low": 155.5, "high": 159.35, "date": "2026-04-16"}, {"name": "GPT-5.5 Pro", "org": "OpenAI", "eci": 162.69, "low": 160.06, "high": 165.56, "date": "2026-04-23"}, {"name": "GPT-5.5", "org": "OpenAI", "eci": 160.05, "low": 158.01, "high": 162.29, "date": "2026-04-23"}, {"name": "Gemini 3.5 Flash", "org": "Google DeepMind", "eci": 155.32, "low": 153.49, "high": 157.25, "date": "2026-05-19"}, {"name": "Claude Opus 4.8", "org": "Anthropic", "eci": 159.71, "low": 157.7, "high": 161.98, "date": "2026-05-28"}, {"name": "Claude Fable 5", "org": "Anthropic", "eci": 163.93, "low": 161.53, "high": 166.54, "date": "2026-06-09"}, {"name": "Claude Sonnet 5", "org": "Anthropic", "eci": 156.75, "low": 154.74, "high": 158.91, "date": "2026-06-30"}, {"name": "GPT-5.6 Sol", "org": "OpenAI", "eci": 162.79, "low": 160.51, "high": 165.26, "date": "2026-07-09"}, {"name": "GPT-5.6 Terra", "org": "OpenAI", "eci": 160.62, "low": 158.37, "high": 163.06, "date": "2026-07-09"}, {"name": "GPT-5.6 Luna", "org": "OpenAI", "eci": 156.68, "low": 154.87, "high": 158.64, "date": "2026-07-09"}, {"name": "Gemini 3.6 Flash", "org": "Google DeepMind", "eci": 155.14, "low": 153.3, "high": 157.1, "date": "2026-07-21"}, {"name": "Gemini 3.5 Flash-Lite", "org": "Google DeepMind", "eci": 145.58, "low": 143.99, "high": 147.18, "date": "2026-07-21"}, {"name": "Claude Opus 5", "org": "Anthropic", "eci": 164.41, "low": 161.98, "high": 167.07, "date": "2026-07-24"}, {"name": "Gemini 3.7 Flash", "org": "Google DeepMind", "eci": 158.21, "low": 156.25, "high": 160.32, "date": "2026-08-13"}, {"name": "Claude Fable 5.1", "org": "Anthropic", "eci": 166.71, "low": 164.08, "high": 169.58, "date": "2026-09-01"}, {"name": "Gemini 3.8 Flash", "org": "Google DeepMind", "eci": 158.6, "low": 156.56, "high": 160.85, "date": "2026-09-02"}, {"name": "GPT-6 Astra", "org": "OpenAI", "eci": 168.87, "low": 166.01, "high": 171.94, "date": "2026-09-03"}, {"name": "Claude Opus 5.5", "org": "Anthropic", "eci": 168.27, "low": 165.47, "high": 171.32, "date": "2026-09-22"}, {"name": "GPT-6 Sol", "org": "OpenAI", "eci": 163.54, "low": 161.22, "high": 166.11, "date": "2026-09-22"}, {"name": "GPT-6 Luna", "org": "OpenAI", "eci": 156.36, "low": 154.49, "high": 158.4, "date": "2026-09-22"}, {"name": "Claude Sonnet 5.5", "org": "Anthropic", "eci": 166.15, "low": 163.56, "high": 168.93, "date": "2026-09-28"}, {"name": "GPT-6.1 Sol", "org": "OpenAI", "eci": 168.29, "low": 165.52, "high": 171.41, "date": "2026-09-29"}, {"name": "Claude Haiku 5.5", "org": "Anthropic", "eci": 160.08, "low": 157.93, "high": 162.45, "date": "2026-10-07"}, {"name": "Gemini 4 Argon", "org": "Google DeepMind", "eci": 166.28, "low": 163.65, "high": 169.09, "date": "2026-10-13"}, {"name": "GPT-6.1 Terra", "org": "OpenAI", "eci": 167.13, "low": 164.32, "high": 170.17, "date": "2026-10-26"}, {"name": "Claude Fable 5.2", "org": "Anthropic", "eci": 172.87, "low": 169.46, "high": 176.52, "date": "2026-11-09"}, {"name": "Gemini 4 Carbon", "org": "Google DeepMind", "eci": 168.89, "low": 166.0, "high": 172.1, "date": "2026-11-10"}, {"name": "Gemini 4 Hydrogen", "org": "Google DeepMind", "eci": 166.29, "low": 163.51, "high": 169.3, "date": "2026-11-12"}, {"name": "GPT-6.2 Astra", "org": "OpenAI", "eci": 171.38, "low": 168.13, "high": 174.92, "date": "2026-11-17"}, {"name": "GPT-6.2 Sol", "org": "OpenAI", "eci": 168.08, "low": 165.13, "high": 171.37, "date": "2026-11-17"}, {"name": "Gemini 4 Neon", "org": "Google DeepMind", "eci": 171.58, "low": 168.27, "high": 175.32, "date": "2026-11-18"}];
+const HORIZON_DATA = [{"id": "gpt2", "org": "OpenAI", "date": "2019-02-14", "p50_min": 0.05, "p50_lo": 0.01, "p50_hi": 0.14, "p80_min": 0.01, "sota": true}, {"id": "gpt_3_5_turbo_instruct", "org": "OpenAI", "date": "2022-03-15", "p50_min": 0.6, "p50_lo": 0.26, "p50_hi": 1.12, "p80_min": 0.26, "sota": true}, {"id": "gpt_4", "org": "OpenAI", "date": "2023-03-14", "p50_min": 3.99, "p50_lo": 1.93, "p50_hi": 8.0, "p80_min": 0.89, "sota": true}, {"id": "gpt_4_1106_inspect", "org": "OpenAI", "date": "2023-11-06", "p50_min": 4.04, "p50_lo": 1.87, "p50_hi": 8.44, "p80_min": 0.78, "sota": true}, {"id": "claude_3_opus_inspect", "org": "Anthropic", "date": "2024-03-04", "p50_min": 3.95, "p50_lo": 1.71, "p50_hi": 8.76, "p80_min": 0.64, "sota": false}, {"id": "gpt_4_turbo_inspect", "org": "OpenAI", "date": "2024-04-09", "p50_min": 3.73, "p50_lo": 1.98, "p50_hi": 6.74, "p80_min": 0.93, "sota": false}, {"id": "gpt_4o_inspect", "org": "OpenAI", "date": "2024-05-13", "p50_min": 6.99, "p50_lo": 4.0, "p50_hi": 12.91, "p80_min": 1.27, "sota": true}, {"id": "claude_3_5_sonnet_20240620_inspect", "org": "Anthropic", "date": "2024-06-20", "p50_min": 11.4, "p50_lo": 5.49, "p50_hi": 22.38, "p80_min": 1.67, "sota": true}, {"id": "o1_preview", "org": "OpenAI", "date": "2024-09-12", "p50_min": 20.33, "p50_lo": 11.72, "p50_hi": 33.38, "p80_min": 4.42, "sota": true}, {"id": "claude_3_5_sonnet_20241022_inspect", "org": "Anthropic", "date": "2024-10-22", "p50_min": 20.52, "p50_lo": 10.14, "p50_hi": 40.82, "p80_min": 2.6, "sota": true}, {"id": "o1_inspect", "org": "OpenAI", "date": "2024-12-05", "p50_min": 38.83, "p50_lo": 21.16, "p50_hi": 64.95, "p80_min": 7.09, "sota": true}, {"id": "claude_3_7_sonnet_inspect", "org": "Anthropic", "date": "2025-02-24", "p50_min": 60.39, "p50_lo": 33.01, "p50_hi": 104.23, "p80_min": 12.09, "sota": true}, {"id": "o3_inspect", "org": "OpenAI", "date": "2025-04-16", "p50_min": 119.73, "p50_lo": 74.62, "p50_hi": 190.94, "p80_min": 29.98, "sota": true}, {"id": "claude_4_opus_inspect", "org": "Anthropic", "date": "2025-05-22", "p50_min": 100.37, "p50_lo": 59.99, "p50_hi": 163.45, "p80_min": 20.43, "sota": false}, {"id": "claude_4_1_opus_inspect", "org": "Anthropic", "date": "2025-08-05", "p50_min": 100.47, "p50_lo": 59.27, "p50_hi": 159.45, "p80_min": 23.46, "sota": false}, {"id": "gpt_5_2025_08_07_inspect", "org": "OpenAI", "date": "2025-08-07", "p50_min": 203.01, "p50_lo": 112.64, "p50_hi": 405.55, "p80_min": 38.31, "sota": true}, {"id": "gemini_3_pro", "org": "Google DeepMind", "date": "2025-11-18", "p50_min": 224.33, "p50_lo": 139.57, "p50_hi": 379.24, "p80_min": 54.14, "sota": true}, {"id": "gpt_5_1_codex_max_inspect", "org": "OpenAI", "date": "2025-11-19", "p50_min": 223.71, "p50_lo": 134.31, "p50_hi": 396.21, "p80_min": 50.63, "sota": false}, {"id": "claude_opus_4_5_inspect", "org": "Anthropic", "date": "2025-11-24", "p50_min": 292.99, "p50_lo": 161.72, "p50_hi": 623.7, "p80_min": 49.43, "sota": true}, {"id": "gpt_5_2", "org": "OpenAI", "date": "2025-12-11", "p50_min": 352.25, "p50_lo": 198.07, "p50_hi": 815.18, "p80_min": 66.0, "sota": true}, {"id": "claude_opus_4_6_inspect", "org": "Anthropic", "date": "2026-02-05", "p50_min": 718.81, "p50_lo": 316.69, "p50_hi": 3633.79, "p80_min": 69.87, "sota": true}, {"id": "gpt_5_3_codex", "org": "OpenAI", "date": "2026-02-05", "p50_min": 349.53, "p50_lo": 194.91, "p50_hi": 816.35, "p80_min": 54.74, "sota": false}, {"id": "gemini_3_1_pro", "org": "Google DeepMind", "date": "2026-02-19", "p50_min": 384.15, "p50_lo": 233.5, "p50_hi": 694.75, "p80_min": 89.8, "sota": false}, {"id": "gpt_5_4", "org": "OpenAI", "date": "2026-03-05", "p50_min": 341.74, "p50_lo": 186.58, "p50_hi": 768.78, "p80_min": 53.88, "sota": false}, {"id": "claude_mythos_preview_early_inspect", "org": "Anthropic", "date": "2026-04-07", "p50_min": 1044.78, "p50_lo": 508.88, "p50_hi": 3304.26, "p80_min": 185.91, "sota": true}];
+const AECI_ANTH = [{"name": "Claude 3 Opus", "date": "2024-03-04", "aeci": 124.8, "type": "public_frontier"}, {"name": "Claude 3.5 Sonnet", "date": "2024-06-20", "aeci": 130.0, "type": "public_frontier"}, {"name": "Claude 3.5 Sonnet New", "date": "2024-10-22", "aeci": 133.3, "type": "public_frontier"}, {"name": "Claude 3.7 Sonnet", "date": "2025-02-24", "aeci": 141.7, "type": "public_frontier"}, {"name": "Claude Opus 4", "date": "2025-05-22", "aeci": 144.8, "type": "public_frontier"}, {"name": "Claude Sonnet 4.5", "date": "2025-09-29", "aeci": 147.8, "type": "public_frontier"}, {"name": "Claude Opus 4.5", "date": "2025-11-24", "aeci": 152.3, "type": "public_frontier"}, {"name": "Claude Opus 4.6", "date": "2026-02-05", "aeci": 157.3, "type": "public_frontier"}, {"name": "Mythos Pre. Early", "date": "2026-03-05", "aeci": 162.4, "type": "internal_frontier"}, {"name": "Mythos Pre.", "date": "2026-04-07", "aeci": 165.7, "type": "internal_frontier"}, {"name": "Opus 4.7 (public)", "date": "2026-04-15", "aeci": 160.3, "type": "public_nonfrontier"}, {"name": "Opus 4.8 (public)", "date": "2026-05-28", "aeci": 163.4, "type": "public_nonfrontier"}, {"name": "Mythos 5", "date": "2026-06-09", "aeci": 168.6, "type": "public_frontier"}, {"name": "Model 2 Early", "date": "2026-07-15", "aeci": 171.8, "type": "internal_frontier"}, {"name": "Opus 5 (public)", "date": "2026-07-24", "aeci": 169.3, "type": "public_nonfrontier"}, {"name": "Model 2", "date": "2026-08-12", "aeci": 174.1, "type": "internal_frontier"}, {"name": "Mythos 5.1 (public)", "date": "2026-09-01", "aeci": 172.5, "type": "public_nonfrontier"}, {"name": "Model 3 Early", "date": "2026-09-12", "aeci": 176.5, "type": "internal_frontier"}, {"name": "Opus 5.5 (public)", "date": "2026-09-22", "aeci": 174.6, "type": "public_nonfrontier"}, {"name": "Model 3", "date": "2026-09-25", "aeci": 177.1, "type": "internal_frontier"}, {"name": "Model 4", "date": "2026-10-05", "aeci": 178.6, "type": "internal_frontier"}];
+const INTERVIEWS = [{"id": "Researcher A", "stance": "Yes", "group": "yes", "quote": "\u201cNow only bottlenecked on ideas & compute, no longer bottlenecked on code\u2026 Like 80% reduction in time between idea and experiment\u2026 I would definitely endorse >2 years of progress in 1 year and I don\u2019t think 4 is crazy.\u201d"}, {"id": "Researcher B", "stance": "Yes", "group": "yes", "quote": "\u201cIt is hard to see how I am not being 3x more productive. I feel like I have postdocs and grad students, and we are working towards a larger project.\u201d"}, {"id": "Researcher C", "stance": "Leans yes", "group": "yes", "quote": "\u201cWhen people present experiments, they most often just point to an [agent scaffold] thread. Experimentation overhead is driven towards zero super fast.\u201d"}, {"id": "Researcher D", "stance": "Leans yes", "group": "yes", "quote": "\u201cPeople don\u2019t try [redacted] things bc it takes 1\u20132 days to implement per idea, but now it\u2019s ~free with mythos-preview\u2026 large uplift with mythos-preview + [agent-scaffold].\u201d"}, {"id": "Researcher E", "stance": "Leans yes", "group": "yes", "quote": "\u201cI\u2019ve seen us discovering very promising directions ~entirely because people can spam 10 ideas at [agent-scaffold] and see what sticks.\u201d"}, {"id": "Researcher F", "stance": "Borderline", "group": "mid", "quote": "\u201cThe slope change is 50\u201380% Claude.\u201d Manager can now de-risk ideas directly with Claude before pulling in reports."}, {"id": "Researcher G", "stance": "Unclear", "group": "mid", "quote": "\u201cTwo biggest contributors here are Claude automation and hiring\u2026 Claude lets researchers try many things quickly, most of which won\u2019t work.\u201d"}, {"id": "Researcher H", "stance": "Unclear", "group": "mid", "quote": "\u201cI think it\u2019s true [that] we\u2019re now trying a lot more experiments at the same time because of claudification.\u201d"}, {"id": "Researcher J", "stance": "Unclear", "group": "mid", "quote": "\u201cBefore Opus-4.5 \u2192 not useful for autonomous code; Opus-4.5 \u2192 first time useful for autonomous code; mythos-preview + [agent-scaffold] \u2192 first time useful for autonomous experiment.\u201d"}, {"id": "Researcher K", "stance": "No", "group": "no", "quote": "\u201cIMO [hiring is] probably the biggest reason\u2026\u201d"}, {"id": "Researcher L", "stance": "No", "group": "no", "quote": "\u201cGuesses 15\u201320% is due to AI. Don\u2019t believe in self-reported productivity increase. My favored interpretation: [redacted non-AI factor]\u2026 (3) Mythos Preview a sharp inflection; (4) Model 2 is another really large improvement.\u201d"}];
+
+const COLORS = {
+  'Anthropic': '#d97736',
+  'OpenAI': '#10a37f',
+  'Google DeepMind': '#2563eb'
+};
+
+function dateToYr(d) {
+  return (new Date(d).getTime() - new Date('2025-10-07').getTime()) / (86400000 * 365.25);
+}
+
+function runningFrontier(arr) {
+  let best = -1e9, out = [];
+  for (const m of [...arr].sort((a,b) => a.date.localeCompare(b.date))) {
+    if (m.eci > best) { best = m.eci; out.push(m); }
+  }
+  return out;
+}
+
+function renderChart1(view) {
+  const el = document.getElementById('chart1');
+  const note = document.getElementById('chart1-note');
+  if (view === 'eci_public') {
+    const traces = [];
+    ['Anthropic', 'OpenAI', 'Google DeepMind'].forEach(org => {
+      const all = ECI_DATA.filter(d => d.org === org);
+      const front = runningFrontier(all);
+      traces.push({
+        x: all.map(d => d.date), y: all.map(d => d.eci),
+        text: all.map(d => `<b>${d.name}</b><br>${org}<br>ECI: ${d.eci} [${d.low}–${d.high}]<br>${d.date}`),
+        hoverinfo: 'text', mode: 'markers', name: `${org} (all)`,
+        marker: { color: COLORS[org], size: 7, opacity: 0.28 }, showlegend: false
+      });
+      traces.push({
+        x: front.map(d => d.date), y: front.map(d => d.eci),
+        text: front.map(d => `<b>${d.name}</b> (Frontier)<br>${org}<br>ECI: ${d.eci} [${d.low}–${d.high}]<br>${d.date}`),
+        hoverinfo: 'text', mode: 'lines+markers', name: `${org} frontier`,
+        line: { color: COLORS[org], width: 2.8 },
+        marker: { color: COLORS[org], size: 9, line: { color: '#fff', width: 1.5 } }
+      });
+    });
+    Plotly.newPlot(el, traces, {
+      margin: { t: 24, r: 24, b: 46, l: 54 },
+      paper_bgcolor: 'transparent', plot_bgcolor: 'transparent',
+      xaxis: { title: 'Public Release Date', gridcolor: '#ece9e2' },
+      yaxis: { title: 'Epoch Capabilities Index (ECI)', gridcolor: '#ece9e2', range: [120, 178] },
+      shapes: [{ type: 'line', x0: '2025-10-07', x1: '2025-10-07', y0: 120, y1: 178, line: { color: '#6b7280', width: 1.4, dash: 'dot' } }],
+      annotations: [
+        { x: '2025-10-07', y: 176.5, text: 'METR Breakpoint (Oct 7, 2025)', showarrow: false, xanchor: 'right', font: { size: 11, color: '#525866' } },
+        { x: '2026-11-09', y: 172.87, text: 'Fable 5.2 (172.9)', ax: -55, ay: -22, font: { size: 11, color: COLORS.Anthropic, family: 'JetBrains Mono' } },
+        { x: '2026-11-18', y: 171.58, text: 'Gemini 4 Neon (171.6)', ax: -65, ay: 18, font: { size: 11, color: COLORS['Google DeepMind'], family: 'JetBrains Mono' } },
+        { x: '2026-11-17', y: 171.38, text: 'GPT-6.2 Astra (171.4)', ax: -70, ay: 38, font: { size: 11, color: COLORS.OpenAI, family: 'JetBrains Mono' } }
+      ],
+      legend: { orientation: 'h', y: 1.08 }
+    }, { responsive: true, displayModeBar: false });
+    note.innerHTML = '<strong>Key insight:</strong> On independent <strong>Epoch ECI</strong>, the combined 3-lab public frontier did <strong>not accelerate (0.99&times;, +17.0 &rarr; +16.8 pts/yr)</strong>. Anthropic’s <strong>1.53&times;</strong> public acceleration (+14.0 &rarr; +21.4/yr) reflects catching up from a lagging 2025 slope and sustaining a steeper 2026 climb. As of Nov 18, 2026, all three labs are within <strong>1.49 ECI points</strong>.';
+  } else if (view === 'anth_internal') {
+    const pubF = AECI_ANTH.filter(d => d.type === 'public_frontier');
+    const intF = AECI_ANTH.filter(d => d.type === 'internal_frontier');
+    const pubNF = AECI_ANTH.filter(d => d.type === 'public_nonfrontier');
+    const traces = [
+      {
+        x: ['2024-03-04', '2025-10-07', '2026-10-05'], y: [125.1, 149.0, 164.0],
+        mode: 'lines', name: 'Pre-Oct ’25 trend (+15/yr)', line: { color: '#9ca3af', width: 2, dash: 'dash' }
+      },
+      {
+        x: ['2025-10-07', '2026-10-05'], y: [149.0, 178.0],
+        mode: 'lines', name: 'Post-Oct ’25 trend (+29/yr = 1.9&times;)', line: { color: '#16181d', width: 3 }
+      },
+      {
+        x: pubF.map(d => d.date), y: pubF.map(d => d.aeci),
+        text: pubF.map(d => `<b>${d.name}</b> (Public Frontier)<br>AECI: ~${d.aeci}<br>${d.date}`),
+        hoverinfo: 'text', mode: 'markers', name: 'Anthropic Public Frontier',
+        marker: { color: '#15803d', size: 10 }
+      },
+      {
+        x: intF.map(d => d.date), y: intF.map(d => d.aeci),
+        text: intF.map(d => `<b>${d.name}</b> (Internal-Only Frontier)<br>AECI: ~${d.aeci}<br>${d.date}`),
+        hoverinfo: 'text', mode: 'markers', name: 'Anthropic Internal-Only Frontier',
+        marker: { color: '#d97736', size: 11, symbol: 'diamond' }
+      },
+      {
+        x: pubNF.map(d => d.date), y: pubNF.map(d => d.aeci),
+        text: pubNF.map(d => `<b>${d.name}</b> (Public, Below Internal Frontier)<br>AECI: ~${d.aeci}<br>${d.date}`),
+        hoverinfo: 'text', mode: 'markers', name: 'Anthropic Public (Behind Internal)',
+        marker: { color: '#fff', size: 9, line: { color: '#15803d', width: 2.2 } }
+      }
+    ];
+    Plotly.newPlot(el, traces, {
+      margin: { t: 24, r: 24, b: 46, l: 54 },
+      paper_bgcolor: 'transparent', plot_bgcolor: 'transparent',
+      xaxis: { title: 'Date Snapshot Available to Most Anthropic Employees', gridcolor: '#ece9e2' },
+      yaxis: { title: 'Anthropic ECI (AECI, METR Audit)', gridcolor: '#ece9e2', range: [120, 185] },
+      annotations: [
+        { x: '2026-10-05', y: 178.6, text: 'Model 4 (~178.6, internal)', ax: -70, ay: -20, font: { size: 11, color: '#9a4712', family: 'JetBrains Mono' } },
+        { x: '2026-09-22', y: 174.6, text: 'Opus 5.5 (~174.6, public)', ax: -65, ay: 26, font: { size: 11, color: '#15803d', family: 'JetBrains Mono' } }
+      ],
+      legend: { orientation: 'h', y: 1.1 }
+    }, { responsive: true, displayModeBar: false });
+    note.innerHTML = '<strong>Key insight:</strong> Every public Anthropic release from Apr&ndash;Sep 2026 (hollow green circles: Opus 4.7, 4.8, 5, Mythos 5.1, Opus 5.5) shipped <strong>3&ndash;6 AECI points behind</strong> Anthropic’s own internal frontier (orange diamonds). On held-out Models 2&ndash;4, a permanent slope change beat a one-time jump in <strong>81% of bootstrap draws</strong> (RMSE 1.9 vs 3.9).';
+  } else {
+    const cats = ['Anthropic<br>(METR Internal AECI)', 'Anthropic<br>(Public Epoch ECI)', 'OpenAI<br>(Public Epoch ECI)', 'Google DeepMind<br>(Public Epoch ECI)', 'All 3 Labs<br>(Public Frontier ECI)'];
+    const pre = [15.0, 14.0, 17.3, 24.9, 17.0];
+    const post = [29.0, 21.4, 15.9, 12.0, 16.8];
+    const ratios = ['1.90×', '1.53×', '0.92×', '0.48×', '0.99×'];
+    Plotly.newPlot(el, [
+      { x: cats, y: pre, name: 'Pre-Oct 2025 Slope (pts/yr)', type: 'bar', marker: { color: '#cbd5e1' }, text: pre.map(v => '+'+v), textposition: 'outside' },
+      { x: cats, y: post, name: 'Post-Oct 2025 Slope (pts/yr)', type: 'bar', marker: { color: ['#d97736','#ea9a63','#10a37f','#2563eb','#16181d'] }, text: post.map((v,i) => `+${v} (${ratios[i]})`), textposition: 'outside' }
+    ], {
+      barmode: 'group', margin: { t: 30, r: 20, b: 60, l: 54 },
+      paper_bgcolor: 'transparent', plot_bgcolor: 'transparent',
+      yaxis: { title: 'Capability Gain (ECI / AECI pts per year)', range: [0, 34], gridcolor: '#ece9e2' },
+      legend: { orientation: 'h', y: 1.1 }
+    }, { responsive: true, displayModeBar: false });
+    note.innerHTML = '<strong>Key insight:</strong> Only Anthropic shows slope acceleration after Oct 7, 2025 (+14.0 &rarr; +21.4/yr public; +15 &rarr; +29/yr internal). Notice DeepMind’s pre-Oct 2025 slope (+24.9/yr) was an earlier catch-up burst—proving how low starting baselines can inflate temporary acceleration ratios.';
+  }
+}
+
+let c2Metric = 'p50', c2Log = true;
+function renderChart2() {
+  const traces = [];
+  ['Anthropic', 'OpenAI', 'Google DeepMind'].forEach(org => {
+    const pts = HORIZON_DATA.filter(d => d.org === org && d[c2Metric + '_min'] != null);
+    traces.push({
+      x: pts.map(d => d.date),
+      y: pts.map(d => +(d[c2Metric + '_min'] / 60).toFixed(3)),
+      text: pts.map(d => `<b>${d.id.replace(/_inspect/g,'')}</b><br>${org}<br>${c2Metric.toUpperCase()}: ${(d[c2Metric+'_min']/60).toFixed(2)} hrs (${d[c2Metric+'_min']} min)<br>${d.date}`),
+      hoverinfo: 'text', mode: 'lines+markers', name: org,
+      line: { color: COLORS[org], width: 2.5 },
+      marker: { color: COLORS[org], size: 9, line: { color: '#fff', width: 1.4 } }
+    });
+  });
+  Plotly.newPlot('chart2', traces, {
+    margin: { t: 24, r: 24, b: 46, l: 64 },
+    paper_bgcolor: 'transparent', plot_bgcolor: 'transparent',
+    xaxis: { title: 'Model Release / Internal Availability Date', gridcolor: '#ece9e2' },
+    yaxis: { title: `${c2Metric.toUpperCase()} Task Horizon (Hours)`, type: c2Log ? 'log' : 'linear', gridcolor: '#ece9e2' },
+    annotations: c2Metric === 'p50' ? [
+      { x: '2026-04-07', y: c2Log ? Math.log10(17.41) : 17.41, text: 'Mythos Pre. Early (17.4h)', ax: -80, ay: -18, font: { size: 11, color: COLORS.Anthropic, family: 'JetBrains Mono' } },
+      { x: '2026-02-05', y: c2Log ? Math.log10(11.98) : 11.98, text: 'Opus 4.6 (12.0h)', ax: -65, ay: -20, font: { size: 11, color: COLORS.Anthropic, family: 'JetBrains Mono' } },
+      { x: '2026-03-05', y: c2Log ? Math.log10(5.70) : 5.70, text: 'GPT-5.4 (5.7h)', ax: 20, ay: 28, font: { size: 11, color: COLORS.OpenAI, family: 'JetBrains Mono' } }
+    ] : [],
+    legend: { orientation: 'h', y: 1.1 }
+  }, { responsive: true, displayModeBar: false });
+}
+
+function renderSensChart() {
+  const fns = ['Complementary<br>log-log (easy tail)', 'Probit<br>(thin tails)', 'Standard Logistic<br>(Baseline)', 'Learned Stukel<br>(data-fit tails)', 'Cauchit<br>(heavy tails)', 'Log-log<br>(hard tail)'];
+  const vals = [1.1, 1.8, 1.9, 2.6, 2.8, 2.9];
+  const hi = [1.5, 2.7, 2.8, 4.1, 4.1, 4.9];
+  const lo = [0.8, 1.3, 1.5, 1.8, 2.0, 2.1];
+  Plotly.newPlot('chart-sens', [{
+    x: fns, y: vals, type: 'bar',
+    marker: { color: ['#94a3b8','#64748b','#16181d','#d97736','#d97736','#b45309'] },
+    error_y: { type: 'data', symmetric: false, array: hi.map((v,i)=>+(v-vals[i]).toFixed(2)), arrayminus: lo.map((v,i)=>+(vals[i]-v).toFixed(2)), color: '#475569' },
+    text: vals.map(v => v + '×'), textposition: 'outside'
+  }], {
+    margin: { t: 24, r: 16, b: 68, l: 44 },
+    paper_bgcolor: 'transparent', plot_bgcolor: 'transparent',
+    yaxis: { title: 'Acceleration (×)', range: [0, 5.4], gridcolor: '#ece9e2' }
+  }, { responsive: true, displayModeBar: false });
+}
+
+function renderQuotes(filter) {
+  const box = document.getElementById('quote-list');
+  const rows = filter === 'all' ? INTERVIEWS : INTERVIEWS.filter(q => q.group === filter);
+  box.innerHTML = rows.map(q => {
+    const cls = q.group === 'yes' ? 'stance-yes' : (q.group === 'mid' ? 'stance-mid' : 'stance-no');
+    return `<div class="q-card"><div class="q-head"><span>${q.id}</span><span class="badge ${cls}">${q.stance}</span></div><div>${q.quote}</div></div>`;
+  }).join('');
+}
+
+function updateSim() {
+  const aMult = parseFloat(document.getElementById('s-anth-mult').value);
+  const oSlope = parseFloat(document.getElementById('s-oai-slope').value);
+  const gSlope = parseFloat(document.getElementById('s-gdm-slope').value);
+  const aBuf = parseFloat(document.getElementById('s-anth-buf').value);
+  const pBuf = parseFloat(document.getElementById('s-peer-buf').value);
+  document.getElementById('v-anth-mult').textContent = aMult.toFixed(2) + '×';
+  document.getElementById('v-oai-slope').textContent = '+' + oSlope.toFixed(1);
+  document.getElementById('v-gdm-slope').textContent = '+' + gSlope.toFixed(1);
+  document.getElementById('v-anth-buf').textContent = '+' + aBuf.toFixed(1);
+  document.getElementById('v-peer-buf').textContent = '+' + pBuf.toFixed(1);
+
+  const aSlope = 15.0 * aMult;
+  const dates = ['2026-11-18', '2027-02-18', '2027-05-18', '2027-08-18', '2027-11-18'];
+  const dt = [0, 0.25, 0.5, 0.75, 1.0];
+  const aStart = 172.87 + aBuf, oStart = 171.38 + pBuf, gStart = 171.58 + pBuf;
+  const aY = dt.map(t => +(aStart + aSlope * t).toFixed(1));
+  const oY = dt.map(t => +(oStart + oSlope * t).toFixed(1));
+  const gY = dt.map(t => +(gStart + gSlope * t).toFixed(1));
+
+  Plotly.newPlot('chart-sim', [
+    { x: dates, y: aY, mode: 'lines+markers', name: `Anthropic Internal (+${aSlope.toFixed(1)}/yr)`, line: { color: COLORS.Anthropic, width: 3 } },
+    { x: dates, y: oY, mode: 'lines+markers', name: `OpenAI Internal (+${oSlope.toFixed(1)}/yr)`, line: { color: COLORS.OpenAI, width: 3 } },
+    { x: dates, y: gY, mode: 'lines+markers', name: `DeepMind Internal (+${gSlope.toFixed(1)}/yr)`, line: { color: COLORS['Google DeepMind'], width: 3 } }
+  ], {
+    margin: { t: 24, r: 20, b: 44, l: 54 },
+    paper_bgcolor: 'transparent', plot_bgcolor: 'transparent',
+    yaxis: { title: 'Projected Internal ECI (12-Mo)', gridcolor: '#ece9e2' },
+    legend: { orientation: 'h', y: 1.12 }
+  }, { responsive: true, displayModeBar: false });
+
+  const endA = aY[4], endO = oY[4], endG = gY[4];
+  const bestPeer = Math.max(endO, endG);
+  const gap = (endA - bestPeer).toFixed(1);
+  const monthsLead = ((endA - bestPeer) / Math.max(oSlope, gSlope) * 12).toFixed(1);
+  document.getElementById('sim-summary').innerHTML =
+    `<strong>Nov 2027 Projection:</strong> Anthropic <strong>${endA}</strong> vs. OpenAI <strong>${endO}</strong> vs. DeepMind <strong>${endG}</strong> &rarr; ` +
+    (gap >= 0
+      ? `Anthropic holds a <strong>+${gap} ECI pt (~${monthsLead} month)</strong> internal lead over the closest rival.`
+      : `Closest rival overtakes Anthropic by <strong>+${Math.abs(gap)} ECI pts (~${Math.abs(monthsLead)} months)</strong>.`);
+}
+
+function setPreset(p) {
+  if (p === 'base') {
+    setS(1.50, 18.0, 18.0, 4.0, 3.0);
+  } else if (p === 'flywheel') {
+    setS(2.00, 16.5, 15.0, 5.0, 2.0);
+  } else {
+    setS(1.25, 19.0, 19.5, 4.0, 4.0);
+  }
+}
+function setS(a,o,g,ab,pb) {
+  document.getElementById('s-anth-mult').value = a;
+  document.getElementById('s-oai-slope').value = o;
+  document.getElementById('s-gdm-slope').value = g;
+  document.getElementById('s-anth-buf').value = ab;
+  document.getElementById('s-peer-buf').value = pb;
+  updateSim();
+}
+
+// Event bindings
+document.querySelectorAll('#c1-controls .btn').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#c1-controls .btn').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  renderChart1(b.dataset.view);
+}));
+document.querySelectorAll('#c2-controls [data-metric]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#c2-controls [data-metric]').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  c2Metric = b.dataset.metric;
+  renderChart2();
+}));
+document.getElementById('c2-scale').addEventListener('click', (e) => {
+  c2Log = !c2Log;
+  e.target.textContent = 'Scale: ' + (c2Log ? 'Log' : 'Linear');
+  renderChart2();
+});
+document.querySelectorAll('#deep-tabs .btn').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#deep-tabs .btn').forEach(x => x.classList.remove('active'));
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  b.classList.add('active');
+  document.getElementById(b.dataset.tab).classList.add('active');
+  if (b.dataset.tab === 'tab-sens') setTimeout(renderSensChart, 40);
+  if (b.dataset.tab === 'tab-sim') setTimeout(updateSim, 40);
+}));
+document.querySelectorAll('#q-filters .btn').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#q-filters .btn').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  renderQuotes(b.dataset.filter);
+}));
+['s-anth-mult','s-oai-slope','s-gdm-slope','s-anth-buf','s-peer-buf'].forEach(id => {
+  document.getElementById(id).addEventListener('input', updateSim);
+});
+
+renderChart1('eci_public');
+renderChart2();
+renderQuotes('all');
+updateSim();
+</script>
+</body>
+</html>
