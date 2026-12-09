@@ -1,0 +1,2062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dylan Patel × Dwarkesh — AI Investor Reality Audit (Dec 2026)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Inter:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<style>
+:root {
+  --void: #000000;
+  --bg-base: #0A0A0A;
+  --bg-l1: #121212;
+  --bg-l2: #181818;
+  --bg-l3: #212121;
+  --bg-l4: #2A2A2A;
+  --ink-100: #F0F0FA;
+  --ink-80: rgba(240, 240, 250, 0.80);
+  --ink-60: rgba(240, 240, 250, 0.60);
+  --ink-44: rgba(240, 240, 250, 0.44);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-default: rgba(255, 255, 255, 0.14);
+  --border-strong: rgba(255, 255, 255, 0.30);
+  --accent-empirical: #00C972;
+  --accent-forecast: #FF640A;
+  --accent-reason: #3080FF;
+  --accent-risk: #FF3B4E;
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-sweep: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-std: cubic-bezier(0.2, 0, 0, 1);
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-hud: 'Barlow', 'Inter', sans-serif;
+  --font-mono: 'Roboto Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--void);
+  color: var(--ink-100);
+  font-family: var(--font-sans);
+  font-feature-settings: "liga" 1, "calt" 1;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+body {
+  min-height: 100dvh;
+  background-color: var(--bg-base);
+  background-image: radial-gradient(rgba(240, 240, 250, 0.09) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Top HUD Bar */
+.hud {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: 60px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: rgba(10, 10, 10, 0.82);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.hud-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.hud-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ink-100);
+  box-shadow: 0 0 12px rgba(240, 240, 250, 0.6);
+  flex-shrink: 0;
+}
+
+.hud-title {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hud-title span {
+  color: var(--ink-60);
+  font-weight: 400;
+}
+
+.hud-tabs {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 100%;
+}
+
+.hud-tab {
+  position: relative;
+  height: 100%;
+  background: none;
+  border: none;
+  padding: 0 2px;
+  color: var(--ink-100);
+  opacity: 0.42;
+  font-family: var(--font-hud);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity 0.2s var(--ease-std);
+}
+
+.hud-tab:hover { opacity: 0.82; }
+.hud-tab.active { opacity: 1; }
+.hud-tab.active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: #FFFFFF;
+}
+
+.hud-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border-default);
+  background: rgba(24, 24, 24, 0.72);
+  color: var(--ink-100);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.35s var(--ease-sweep), color 0.35s var(--ease-sweep), border-color 0.2s;
+  white-space: nowrap;
+}
+
+.pill-btn:hover {
+  background: var(--ink-100);
+  color: var(--void);
+  border-color: var(--ink-100);
+}
+
+.pill-btn.anchor-btn {
+  border-color: rgba(255, 59, 78, 0.45);
+  color: #FF8A95;
+}
+
+.pill-btn.anchor-btn:hover {
+  background: var(--accent-risk);
+  color: #FFFFFF;
+  border-color: var(--accent-risk);
+}
+
+/* Compact Telemetry Subbar */
+.telemetry-bar {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 14px 24px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.headline-compact {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.headline-compact h1 {
+  margin: 0;
+  font-size: clamp(1.15rem, 1.8vw, 1.5rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: #FFFFFF;
+}
+
+.headline-compact .sub-clause {
+  font-size: clamp(0.95rem, 1.3vw, 1.15rem);
+  font-weight: 400;
+  color: var(--ink-60);
+  letter-spacing: -0.02em;
+}
+
+.score-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.stat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: var(--bg-l1);
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-80);
+}
+
+.stat-chip .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+/* Views */
+.view-panel { display: none; }
+.view-panel.active { display: block; }
+
+/* Spatial Map Container */
+.map-shell {
+  position: relative;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 6px 24px 86px;
+}
+
+.map-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(340px, 1.12fr) minmax(300px, 1fr) minmax(310px, 1.02fr);
+  gap: 54px;
+  align-items: start;
+}
+
+#wireLayer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: visible;
+}
+
+.wire {
+  fill: none;
+  stroke: rgba(240, 240, 250, 0.11);
+  stroke-width: 1.25;
+  transition: stroke 0.18s var(--ease-std), stroke-opacity 0.18s var(--ease-std), stroke-width 0.18s var(--ease-std);
+}
+
+.wire.hover-lit {
+  stroke: rgba(240, 240, 250, 0.48);
+  stroke-width: 1.8;
+}
+
+.wire.dimmed {
+  stroke-opacity: 0.03;
+}
+
+.wire.trace-up {
+  stroke: var(--accent-empirical);
+  stroke-width: 2.1;
+  stroke-opacity: 0.92;
+}
+
+.wire.trace-down {
+  stroke: var(--accent-reason);
+  stroke-width: 2.1;
+  stroke-opacity: 0.92;
+}
+
+.wire.trace-risk {
+  stroke: var(--accent-risk);
+  stroke-width: 2.1;
+  stroke-opacity: 0.92;
+}
+
+.wire.trace-partial {
+  stroke: var(--accent-forecast);
+  stroke-width: 2.1;
+  stroke-opacity: 0.92;
+}
+
+.stage-col {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.col-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 2px;
+}
+
+.col-title {
+  font-family: var(--font-hud);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-60);
+}
+
+.col-title strong {
+  color: var(--ink-100);
+  margin-right: 6px;
+}
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 4px;
+}
+
+.filter-pill {
+  padding: 4px 9px;
+  border-radius: 4px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-l1);
+  color: var(--ink-60);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  cursor: pointer;
+  transition: all 0.18s var(--ease-std);
+}
+
+.filter-pill:hover {
+  border-color: var(--border-strong);
+  color: var(--ink-100);
+}
+
+.filter-pill.active {
+  background: var(--ink-100);
+  color: var(--void);
+  border-color: var(--ink-100);
+  font-weight: 600;
+}
+
+/* Spatial Nodes — Strictly Compact (ID + 3-6 Word Title + Single Telemetry Metric) */
+.node-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 11px 13px;
+  border-radius: 10px;
+  background: var(--bg-l2);
+  border: 1px solid var(--border-default);
+  color: var(--ink-100);
+  cursor: pointer;
+  transition: transform 0.18s var(--ease-std), background 0.18s var(--ease-std), border-color 0.18s var(--ease-std), opacity 0.18s var(--ease-std), box-shadow 0.18s var(--ease-std);
+}
+
+.node-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 2.5px;
+  border-radius: 2px;
+  background: var(--node-accent, rgba(255,255,255,0.22));
+}
+
+.node-card:hover, .node-card:focus-visible {
+  background: var(--bg-l3);
+  border-color: var(--border-strong);
+  outline: none;
+  transform: translateY(-1px);
+}
+
+.node-card.dimmed {
+  opacity: 0.18;
+}
+
+.node-card.traced {
+  background: var(--bg-l3);
+  border-color: rgba(240, 240, 250, 0.36);
+}
+
+.node-card.selected {
+  background: var(--bg-l4);
+  border-color: var(--node-accent, #FFFFFF);
+  box-shadow: 0 0 0 1px var(--node-accent, #FFFFFF), 0 10px 28px rgba(0, 0, 0, 0.55);
+}
+
+.node-card.hidden-node {
+  display: none;
+}
+
+.node-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.node-id {
+  flex-shrink: 0;
+  min-width: 30px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--node-accent-border, var(--border-subtle));
+  color: var(--node-accent, var(--ink-100));
+}
+
+.node-title {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--ink-100);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.node-metric {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-60);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.node-card[data-status="validated"] { --node-accent: var(--accent-empirical); --node-accent-border: rgba(0, 201, 114, 0.35); }
+.node-card[data-status="partial"] { --node-accent: var(--accent-forecast); --node-accent-border: rgba(255, 100, 10, 0.38); }
+.node-card[data-status="contradicted"] { --node-accent: var(--accent-risk); --node-accent-border: rgba(255, 59, 78, 0.42); }
+.node-card[data-status="mechanism"] { --node-accent: var(--accent-reason); --node-accent-border: rgba(48, 128, 255, 0.38); }
+
+.node-card.anchor-highlight {
+  box-shadow: inset 0 0 0 1px rgba(255, 59, 78, 0.35);
+}
+
+.col-spacer-mid {
+  margin-top: 34px;
+}
+
+.col-spacer-right {
+  margin-top: 52px;
+}
+
+/* Floating Bottom Specular Glass Telemetry Dock */
+.trace-dock {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%) translateY(110%);
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: calc(100vw - 32px);
+  padding: 9px 14px 9px 16px;
+  border-radius: 999px;
+  background: rgba(34, 34, 36, 0.78);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  box-shadow: 0 0 0 0.5px rgba(255,255,255,0.24), 0 14px 36px rgba(0,0,0,0.6), inset 0 0.55px 0 rgba(255,255,255,0.18);
+  transition: transform 0.38s var(--ease-spring), opacity 0.25s;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.trace-dock.visible {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.dock-path {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-100);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 65vw;
+}
+
+.dock-path span { color: var(--ink-44); margin: 0 4px; }
+
+.dock-clear {
+  border: 1px solid rgba(255,255,255,0.22);
+  background: rgba(255,255,255,0.08);
+  color: #FFFFFF;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  cursor: pointer;
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+
+.dock-clear:hover {
+  background: #FFFFFF;
+  color: #000000;
+}
+
+/* Spring Inspector Drawer */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 48;
+  background: rgba(0, 0, 0, 0.42);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s var(--ease-std);
+}
+
+.drawer-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.inspector-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  width: min(560px, 94vw);
+  background: var(--bg-l1);
+  border-left: 1px solid var(--border-default);
+  box-shadow: -24px 0 64px rgba(0, 0, 0, 0.72);
+  transform: translateX(102%);
+  transition: transform 0.39s var(--ease-spring);
+  display: flex;
+  flex-direction: column;
+}
+
+.inspector-drawer.open {
+  transform: translateX(0);
+}
+
+.drawer-head {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--bg-l2);
+}
+
+.drawer-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.drawer-btn {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border-default);
+  background: transparent;
+  color: var(--ink-80);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.16s;
+}
+
+.drawer-btn:hover:not(:disabled) {
+  background: var(--ink-100);
+  color: var(--void);
+  border-color: var(--ink-100);
+}
+
+.drawer-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.drawer-body {
+  padding: 20px 22px 32px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.verdict-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.verdict-badge.validated { background: rgba(0, 201, 114, 0.14); color: var(--accent-empirical); border: 1px solid rgba(0, 201, 114, 0.35); }
+.verdict-badge.partial { background: rgba(255, 100, 10, 0.14); color: var(--accent-forecast); border: 1px solid rgba(255, 100, 10, 0.35); }
+.verdict-badge.contradicted { background: rgba(255, 59, 78, 0.14); color: var(--accent-risk); border: 1px solid rgba(255, 59, 78, 0.38); }
+.verdict-badge.mechanism { background: rgba(48, 128, 255, 0.14); color: var(--accent-reason); border: 1px solid rgba(48, 128, 255, 0.38); }
+
+.drawer-title {
+  margin: 10px 0 6px;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  color: #FFFFFF;
+}
+
+.drawer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-60);
+  margin-bottom: 16px;
+}
+
+.ts-link {
+  color: var(--accent-reason);
+  text-decoration: none;
+  border-bottom: 1px dotted rgba(48, 128, 255, 0.5);
+}
+
+.ts-link:hover { color: #80B3FF; }
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.compare-box {
+  background: var(--bg-l2);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 12px 13px;
+}
+
+.compare-label {
+  font-family: var(--font-hud);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-44);
+  margin-bottom: 6px;
+}
+
+.compare-text {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-80);
+  margin: 0;
+}
+
+.section-block {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.section-label {
+  font-family: var(--font-hud);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-44);
+  margin-bottom: 8px;
+}
+
+.investor-callout {
+  background: rgba(48, 128, 255, 0.08);
+  border: 1px solid rgba(48, 128, 255, 0.26);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-100);
+}
+
+.drawer-chart {
+  width: 100%;
+  height: 230px;
+  margin-top: 12px;
+  border-radius: 10px;
+  background: var(--bg-l2);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+
+.hop-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.hop-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: var(--bg-l2);
+  border: 1px solid var(--border-default);
+  color: var(--ink-100);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.16s;
+}
+
+.hop-chip:hover {
+  background: var(--bg-l4);
+  border-color: var(--border-strong);
+}
+
+.source-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.source-list li {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-60);
+  line-height: 1.45;
+}
+
+.source-list a {
+  color: var(--ink-80);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border-default);
+}
+
+.source-list a:hover { color: #FFFFFF; border-color: #FFFFFF; }
+
+/* Lab & Scorecard Views */
+.lab-shell {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 12px 24px 64px;
+}
+
+.lab-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.panel-card {
+  background: var(--bg-l1);
+  border: 1px solid var(--border-default);
+  border-radius: 16px;
+  padding: 18px 20px;
+}
+
+.panel-card h2 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.panel-card .panel-sub {
+  margin: 0 0 14px;
+  font-size: 12.5px;
+  color: var(--ink-60);
+}
+
+.plot-box {
+  width: 100%;
+  height: 320px;
+}
+
+.sim-grid {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.slider-group {
+  margin-bottom: 16px;
+}
+
+.slider-row {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  margin-bottom: 6px;
+}
+
+.slider-row strong { color: #FFFFFF; font-variant-numeric: tabular-nums; }
+
+input[type="range"] {
+  width: 100%;
+  accent-color: #3080FF;
+  cursor: pointer;
+}
+
+.sim-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.kpi-tile {
+  background: var(--bg-l2);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.kpi-label {
+  font-family: var(--font-hud);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-44);
+}
+
+.kpi-val {
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #FFFFFF;
+}
+
+.kpi-note {
+  margin-top: 3px;
+  font-size: 11px;
+  color: var(--ink-60);
+}
+
+/* Scorecard Table */
+.telemetry-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.telemetry-table th {
+  text-align: left;
+  padding: 10px 12px;
+  font-family: var(--font-hud);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-44);
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.telemetry-table td {
+  padding: 12px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: top;
+  color: var(--ink-80);
+  line-height: 1.45;
+}
+
+.telemetry-table tr:hover td {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 12px; }
+
+.tripwire-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.tripwire-card {
+  background: var(--bg-l2);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 13px 14px;
+}
+
+.tripwire-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  margin-bottom: 6px;
+}
+
+.tripwire-title {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #FFFFFF;
+  margin-bottom: 4px;
+}
+
+.tripwire-desc {
+  font-size: 12px;
+  color: var(--ink-60);
+  line-height: 1.45;
+  margin: 0;
+}
+
+/* Mobile & Responsive */
+@media (max-width: 1060px) {
+  .map-stage {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  #wireLayer { display: none; }
+  .col-spacer-mid, .col-spacer-right { margin-top: 0; }
+  .lab-grid, .sim-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 680px) {
+  .hud { padding: 0 10px; height: 52px; gap: 6px; }
+  .hud-brand { display: none; }
+  .hud-tabs { gap: 10px; overflow-x: auto; scrollbar-width: none; }
+  .hud-tab { font-size: 10.5px; letter-spacing: 0.05em; white-space: nowrap; }
+  .pill-btn.yt-link { display: none; }
+  .pill-btn.anchor-btn { padding: 0 9px; height: 28px; font-size: 10px; }
+  .telemetry-bar, .map-shell, .lab-shell { padding-left: 12px; padding-right: 12px; }
+  .node-card { flex-direction: column; align-items: flex-start; gap: 6px; padding: 10px 12px; }
+  .node-left { width: 100%; }
+  .node-title { white-space: normal; }
+  .node-metric { padding-left: 40px; font-size: 10.5px; text-align: left; }
+  .filter-pill { padding: 4px 7px; font-size: 10px; }
+  .compare-grid, .sim-kpis { grid-template-columns: 1fr; }
+  .inspector-drawer {
+    top: auto;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 84dvh;
+    border-left: none;
+    border-top: 1px solid var(--border-strong);
+    border-radius: 16px 16px 0 0;
+    transform: translateY(102%);
+  }
+  .inspector-drawer.open { transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="hud">
+  <div class="hud-brand">
+    <div class="hud-dot"></div>
+    <div class="hud-title">DYLAN PATEL × DWARKESH <span>/ AI Investor Audit · Dec 2026</span></div>
+  </div>
+  <nav class="hud-tabs" role="tablist">
+    <button class="hud-tab active" data-view="map" role="tab" aria-selected="true">Spatial Audit Map</button>
+    <button class="hud-tab" data-view="lab" role="tab" aria-selected="false">Valuation &amp; Stack Lab</button>
+    <button class="hud-tab" data-view="gate" role="tab" aria-selected="false">Scorecard Gate</button>
+  </nav>
+  <div class="hud-actions">
+    <button class="pill-btn anchor-btn" id="jumpAnchorBtn" title="Jump to the exact t=3740s talking point (Memory 2-3x P/E &amp; Non-AI Equity Crash)">t=3740s · P10</button>
+    <a class="pill-btn yt-link" href="https://www.youtube.com/watch?v=aV26V1UvkJw&t=3740s" target="_blank" rel="noopener">Source Video ↗</a>
+  </div>
+</header>
+
+<section class="telemetry-bar">
+  <div class="headline-compact">
+    <h1>Where Does AI Money Actually Compound?</h1>
+    <span class="sub-clause">Testing the Aug 25, 2026 podcast against Dec 2026 filings, yields &amp; multiples. Click any node to drill down.</span>
+  </div>
+  <div class="score-strip">
+    <div class="stat-chip"><span class="dot" style="background:var(--accent-empirical)"></span>4 Validated</div>
+    <div class="stat-chip"><span class="dot" style="background:var(--accent-forecast)"></span>3 Nuanced</div>
+    <div class="stat-chip"><span class="dot" style="background:var(--accent-risk)"></span>3 Contradicted</div>
+    <div class="stat-chip"><span class="dot" style="background:var(--accent-reason)"></span>5 Stack Verdicts</div>
+  </div>
+</section>
+
+<!-- VIEW 1: SPATIAL AUDIT MAP -->
+<main id="view-map" class="view-panel active">
+  <div class="map-shell">
+    <div class="map-stage" id="mapStage">
+      <svg id="wireLayer" aria-hidden="true"></svg>
+
+      <!-- STAGE 01 -->
+      <div class="stage-col" id="col-claims">
+        <div class="col-header">
+          <div class="col-title"><strong>01</strong> Podcast Claims (Aug '26)</div>
+        </div>
+        <div class="filter-row" role="group" aria-label="Filter podcast claims">
+          <button class="filter-pill active" data-filter="all">All (10)</button>
+          <button class="filter-pill" data-filter="validated">Validated (4)</button>
+          <button class="filter-pill" data-filter="partial">Nuanced (3)</button>
+          <button class="filter-pill" data-filter="contradicted">Contradicted (3)</button>
+        </div>
+        <div id="nodes-claims" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+
+      <!-- STAGE 02 -->
+      <div class="stage-col col-spacer-mid" id="col-mechanisms">
+        <div class="col-header">
+          <div class="col-title"><strong>02</strong> Investor Mechanics</div>
+        </div>
+        <div id="nodes-mechanisms" style="display:flex;flex-direction:column;gap:12px;"></div>
+      </div>
+
+      <!-- STAGE 03 -->
+      <div class="stage-col col-spacer-right" id="col-verdicts">
+        <div class="col-header">
+          <div class="col-title"><strong>03</strong> AI-Stack Verdicts</div>
+        </div>
+        <div id="nodes-verdicts" style="display:flex;flex-direction:column;gap:14px;"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- VIEW 2: VALUATION & STACK LAB -->
+<section id="view-lab" class="view-panel">
+  <div class="lab-shell">
+    <div class="lab-grid">
+      <div class="panel-card">
+        <h2>AI Value Chain: Margin Reality vs. Forward P/E (Dec 2026)</h2>
+        <p class="panel-sub">Contradicts the "all stocks crash to 2–3× from high rates" claim: Memory &amp; NVDA face cyclical-peak discounts while JNJ trades at ~40× trailing / ~22× forward.</p>
+        <div id="chartStackMatrix" class="plot-box"></div>
+      </div>
+      <div class="panel-card">
+        <h2>Credit Crowding-Out Test: Podcast Forecast vs. Dec 2026 Tape</h2>
+        <p class="panel-sub">Hyperscalers shifted to 30–35% debt financing ($750–900B '26 capex), yet US 10Y (~4.99%) and IG OAS (94 bps) have not blown out to 8%+.</p>
+        <div id="chartCreditTest" class="plot-box"></div>
+      </div>
+    </div>
+
+    <div class="panel-card">
+      <h2>Interactive Discount-Rate vs. Shortage-Duration Lab (Stress-Testing t=3740s)</h2>
+      <p class="panel-sub">Test Dylan's core equity argument: does an 8–10% discount rate explain Micron/SK Hynix at 3–4× P/E, or is it Wall Street pricing a 2-year hardware bust?</p>
+      <div class="sim-grid">
+        <div>
+          <div class="slider-group">
+            <div class="slider-row"><span>Risk-Free + Spread (Discount Rate)</span><strong id="lblRate">6.0%</strong></div>
+            <input type="range" id="slRate" min="4.0" max="12.0" step="0.5" value="6.0">
+          </div>
+          <div class="slider-group">
+            <div class="slider-row"><span>Peak HBM / Compute Shortage Duration</span><strong id="lblCycle">2.5 yrs</strong></div>
+            <input type="range" id="slCycle" min="1.0" max="6.0" step="0.5" value="2.5">
+          </div>
+          <div class="slider-group">
+            <div class="slider-row"><span>Post-Peak Memory Earnings Retention</span><strong id="lblRetain">35%</strong></div>
+            <input type="range" id="slRetain" min="15" max="85" step="5" value="35">
+          </div>
+          <div class="slider-group">
+            <div class="slider-row"><span>Frontier Lab Compute Gross Margin</span><strong id="lblLabGm">42%</strong></div>
+            <input type="range" id="slLabGm" min="25" max="75" step="1" value="42">
+          </div>
+        </div>
+        <div>
+          <div class="sim-kpis">
+            <div class="kpi-tile">
+              <div class="kpi-label">Implied Memory P/E</div>
+              <div class="kpi-val" id="kpiMemPe">5.6×</div>
+              <div class="kpi-note" id="kpiMemDiff">vs. ~3.7× MU / SK Hynix</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-label">Implied Non-AI Compounder (JNJ)</div>
+              <div class="kpi-val" id="kpiJnjPe">22.2×</div>
+              <div class="kpi-note" id="kpiJnjDiff">vs. ~22× Fwd / 40× TTM</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-label">Lab Operating Leverage</div>
+              <div class="kpi-val" id="kpiLabOp">-3.3%</div>
+              <div class="kpi-note" id="kpiLabNote">Q3 ANT actual: 42% GM → -$567M OP</div>
+            </div>
+          </div>
+          <div id="chartSim" style="width:100%;height:230px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIEW 3: SCORECARD GATE -->
+<section id="view-gate" class="view-panel">
+  <div class="lab-shell">
+    <div class="panel-card" style="margin-bottom:18px;overflow-x:auto;">
+      <h2>Exhaustive Claim-by-Claim Audit Scorecard (Aug 25 → Dec 9, 2026)</h2>
+      <p class="panel-sub">Click any row to open the full interactive trace &amp; primary evidence drawer on the Spatial Map.</p>
+      <table class="telemetry-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Timestamp</th>
+            <th>Verdict</th>
+            <th>Podcast Claim</th>
+            <th>Dec 2026 Verified Evidence</th>
+            <th>Investor Implication</th>
+          </tr>
+        </thead>
+        <tbody id="scorecardBody"></tbody>
+      </table>
+    </div>
+
+    <div class="panel-card">
+      <h2>Live Thesis Tripwires — What Would Flip Our Verdicts?</h2>
+      <p class="panel-sub">Objective market signals to monitor before rotating capital into or out of the podcast's macro and compute-scarcity theses.</p>
+      <div class="tripwire-grid">
+        <div class="tripwire-card">
+          <div class="tripwire-head"><span style="color:var(--accent-risk)">TRIPWIRE 01</span><span class="mono">NOW: 94 bps</span></div>
+          <div class="tripwire-title">US IG Corporate OAS &gt; 150 bps</div>
+          <p class="tripwire-desc">Validates Dylan's crowding-out thesis (P8). Watch Oracle &amp; Meta long-bond spreads as hyperscaler issuance hits 10%+ of IG supply.</p>
+        </div>
+        <div class="tripwire-card">
+          <div class="tripwire-head"><span style="color:var(--accent-risk)">TRIPWIRE 02</span><span class="mono">NOW: 4.99%</span></div>
+          <div class="tripwire-title">US 10Y Yield Sustained &gt; 5.75%</div>
+          <p class="tripwire-desc">Triggers real discount-rate compression on JNJ-style compounders (P10) and stress on US federal interest (&gt;22% of receipts).</p>
+        </div>
+        <div class="tripwire-card">
+          <div class="tripwire-head"><span style="color:var(--accent-empirical)">TRIPWIRE 03</span><span class="mono">NOW: 42% GM</span></div>
+          <div class="tripwire-title">Anthropic Compute GM &gt; 55%</div>
+          <p class="tripwire-desc">Proves lab pricing power is overcoming spot-compute inflation (P1/P4), unlocking true operating leverage above $895B lease commitments.</p>
+        </div>
+        <div class="tripwire-card">
+          <div class="tripwire-head"><span style="color:var(--accent-forecast)">TRIPWIRE 04</span><span class="mono">NOW: +HBM4</span></div>
+          <div class="tripwire-title">HBM4 / DRAM Contract ASP Rollover</div>
+          <p class="tripwire-desc">Tests whether 3–4× memory multiples are a value trap or mispriced supercycle (V1). Watch 2027 capex discipline at SK Hynix, MU, Samsung.</p>
+        </div>
+        <div class="tripwire-card">
+          <div class="tripwire-head"><span style="color:var(--accent-reason)">TRIPWIRE 05</span><span class="mono">NOW: BILL</span></div>
+          <div class="tripwire-title">MATCH Act Enactment (Tool Service Ban)</div>
+          <p class="tripwire-desc">Freezes SMIC/CXMT yield scaling into 2028 (P7), extending Western semi/memory pricing power—but risks ASML China service revenue.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLOATING SPECULAR GLASS TRACE DOCK -->
+<div class="trace-dock" id="traceDock" role="status" aria-live="polite">
+  <div class="dock-path" id="dockPath"></div>
+  <button class="dock-clear" id="dockClearBtn">Clear (Esc)</button>
+</div>
+
+<!-- SPRING INSPECTOR DRAWER -->
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="inspector-drawer" id="inspectorDrawer" aria-hidden="true">
+  <div class="drawer-head">
+    <div class="drawer-nav">
+      <button class="drawer-btn" id="drawerBackBtn" disabled>← Back</button>
+      <span class="mono" id="drawerIdTag" style="color:var(--ink-60)"></span>
+    </div>
+    <button class="drawer-btn" id="drawerCloseBtn">Close (Esc)</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+</aside>
+
+<script>
+const YT_BASE = 'https://www.youtube.com/watch?v=aV26V1UvkJw';
+
+const NODES = [
+  // STAGE 01: PODCAST CLAIMS
+  {
+    id: 'P1', stage: 'claims', status: 'partial',
+    title: 'Labs Profitable & Self-Funding',
+    metric: 'Q3 -$567M / $45B Burn',
+    ts: 90, tsLabel: '00:01:30',
+    claim: 'Dylan states Anthropic turned profitable in Q2 2026 and OpenAI could turn profitable in Q3, shifting from venture-funded losses to self-funded growth as revenue hit $50M/MW vs. $10–15M/MW base compute cost.',
+    reality: 'NUANCED / PARTIALLY CONTRADICTED. Anthropic\'s Nov 2026 Form 424B4 confirms Q2 operating profit (+$974M) and massive $17.0B Q3 revenue ($33.2B 9M26), BUT Q3 swung back to a −$567M operating loss as compute gross margin fell 52% → 42% on pricey spot leases, with $895.4B in non-cancelable obligations. OpenAI did NOT turn profitable: 2026 cash burn accelerated to ~$45B on ~$35–36B revenue.',
+    takeaway: 'Revenue scale is real, but "self-funding profit flywheel" is premature. Frontier labs are capital-hungry compute arbitrageurs whose margins compress whenever spot GPU rents jump.',
+    sources: [
+      { label: 'Dwarkesh Transcript (Aug 25, 2026) — 00:00:00', url: 'https://www.dwarkesh.com/p/dylan-patel-3' },
+      { label: 'Anthropic NASDAQ: ANT Form 424B4 (Nov 2026): $17.0B Q3 rev, 42% compute GM, -$567M Q3 OP, $895.4B commitments', url: 'https://www.sec.gov/edgar/searchedgar/companysearch' },
+      { label: 'OpenAI 2026 Financial Disclosures / Reporting: ~$35-36B 2026E rev, ~$45B cash burn', url: 'https://www.nasdaq.com/' }
+    ],
+    chart: {
+      type: 'bar',
+      title: 'Anthropic Q2 vs Q3 2026 Margin & Op Profit Shift',
+      x: ['Q2 2026', 'Q3 2026'],
+      y1: [52, 42], name1: 'Compute Gross Margin (%)', color1: '#FF640A',
+      y2: [0.974, -0.567], name2: 'Operating Income ($B)', color2: '#FF3B4E', dual: true
+    }
+  },
+  {
+    id: 'P2', stage: 'claims', status: 'validated',
+    title: 'Two Labs Taking 40–50% Compute',
+    metric: '25–40% Share · 40% RPO',
+    ts: 195, tsLabel: '00:03:15',
+    claim: 'OpenAI and Anthropic went from <2 GW to >5 GW each in 2026 (~30% of incremental global compute) and have signed contracts to take 40–50% of 2027 incremental compute—controlling most usable FLOPs by 2028.',
+    reality: 'VALIDATED CONTRACTUALLY. Independent tracking confirms OpenAI and Anthropic now account for ~25–40% of new global AI compute bookings and ~40% of Big Tech\'s multi-trillion-dollar cloud RPOs (Anthropic 3.5+ GW active/committed across AWS, Google TPU, SpaceX; OpenAI multi-GW Broadcom/Oracle/Microsoft deals).',
+    takeaway: 'Concentration is real—creating massive customer-concentration risk for cloud landlords (Oracle/CoreWeave/Microsoft RPOs) while giving the top two labs huge demand leverage.',
+    sources: [
+      { label: 'Dwarkesh Transcript — 00:02:30 to 00:07:00', url: 'https://www.dwarkesh.com/p/dylan-patel-3' },
+      { label: 'Anthropic AWS (up to 5 GW) & Google/Broadcom TPU multi-GW infrastructure filings', url: 'https://www.anthropic.com/' },
+      { label: 'OpenAI Broadcom 10 GW custom silicon partnership & Cloud RPO disclosures (2026)', url: 'https://qz.com/' }
+    ]
+  },
+  {
+    id: 'P3', stage: 'claims', status: 'validated',
+    title: 'ASML / Zeiss Mirror Bottleneck',
+    metric: '65–70 EUV \'26 → 100 \'30',
+    ts: 421, tsLabel: '00:07:01',
+    claim: '$6B of fab CapEx enables $1T+ of cumulative end AI revenue, yet Carl Zeiss optical/mirror lead times cap ASML at ~100 EUV tools/yr by 2030. TSMC raises wafer prices slowly while memory & substrates reprice rapidly.',
+    reality: 'STRONGLY VALIDATED. ASML is shipping ~65–70 Low-NA EUV tools in 2026 (slots booked through 2029–2030) while sole optics supplier Carl Zeiss SMT can expand EUV mirror capacity only ~20–25%/yr. TSMC raised 2nm/3nm prices a measured 3–10% (CoWoS bottlenecked at ~185k wpm; 2026 capex $60–64B), whereas memory makers surged to 77–80% operating margins.',
+    takeaway: 'Physical bottlenecks with 3–5 year lead times (EUV mirrors, CoWoS packaging, HBM4) capture durable scarcity rents without needing to bet on which single AI lab wins.',
+    sources: [
+      { label: 'Dwarkesh Transcript — 00:07:01 to 00:13:07', url: 'https://www.dwarkesh.com/p/dylan-patel-3' },
+      { label: 'ASML 2026 Shipments & Carl Zeiss SMT Optics Expansion Reports', url: 'https://www.tomshardware.com/' },
+      { label: 'TSMC 2026 CapEx ($60–64B), CoWoS Capacity & Advanced Node Pricing', url: 'https://www.futurumgroup.com/' }
+    ],
+    chart: {
+      type: 'bar',
+      title: '2026 Operating/Gross Margins Across Physical Bottlenecks (%)',
+      x: ['SK Hynix OP', 'Micron GM', 'Kioxia OP', 'Anthropic Compute GM'],
+      y1: [80, 80, 77, 42], name1: 'Margin (%)', color1: '#00C972'
+    }
+  },
+  {
+    id: 'P4', stage: 'claims', status: 'validated',
+    title: 'Compute Spot Prices Inflecting Up',
+    metric: '$20M+ ACV / $40M Spot',
+    ts: 788, tsLabel: '00:13:08',
+    claim: 'Base compute pricing ($10–15M/MW) is inflecting higher because labs monetize $50M+/MW; SpaceX rented GPUs to Anthropic & Google at $25–40M/MW equivalent while most pre-financed compute stays sub-$20M/MW.',
+    reality: 'STRONGLY VALIDATED. SpaceX leased Colossus 1 (~300+ MW / 220k GPUs) to Anthropic ($1.25B–$3.1B/mo) and ~110k GPUs to Google ($920M/mo through Jun 2029), generating $7.5B+ in Q3 alone. Nebius confirmed long-term ACV jumped from ~$12M/MW to $20M+/MW, and compressed scarcity slots touched ~$40M/MW.',
+    takeaway: 'Owners of energized, unencumbered GPU clusters enjoy massive spot windfalls—proving power-ready compute is an appreciating scarce asset, not a commodity, during acute shortages.',
+    sources: [
+      { label: 'Dwarkesh Transcript — 00:13:08 & 00:18:22', url: 'https://www.dwarkesh.com/p/dylan-patel-3' },
+      { label: 'SpaceX Colossus GPU Lease Deals (Anthropic May \'26 & Google Jun \'26)', url: 'https://www.anthropic.com/' },
+      { label: 'CoreWeave & Nebius 2026 ACV/MW & Blackwell Rental Pricing Benchmarks', url: 'https://www.coreweave.com/' }
+    ],
+    chart: {
+      type: 'bar',
+      title: 'Annualized Compute Pricing Ladder ($M per MW)',
+      x: ['Legacy Base', '2026 LT ACV (Nebius)', 'SpaceX / Spot Scarcity', 'Dylan Lab Rev/MW'],
+      y1: [12, 21, 40, 50], name1: '$M / MW / Yr', color1: '#3080FF'
+    }
+  },
+  {
+    id: 'P5', stage: 'claims', status: 'contradicted',
+    title: 'Safety Freezes Cap Model Releases',
+    metric: 'Nov \'26: Astra & Fable 5.2',
+    ts: 1540, tsLabel: '00:25:40',
+    claim: 'Dylan argued OpenAI isn\'t releasing Astra, Anthropic isn\'t releasing Model 2/Mythos, and regulatory freezes plus state data-center bans (NY, TX, OH) will cap revenue/MW growth.',
+    reality: 'CONTRADICTED ON MODEL FREEZE; VALIDATED ON DATA CENTERS. Within 3 months, OpenAI launched GPT-6 Astra (Sep 3) & GPT-6.2 Astra (Nov 17), and Anthropic launched Fable 5.2 & vetted Mythos 5.2 (Nov 9)—cutting API pricing 20% ($8/$40 per 1M tokens). However, physical permit pushback IS real: NY paused 50 MW+ state permits, ERCOT audited TX queues, and OH cut tax breaks.',
+    takeaway: 'Don\'t underwrite a model-release freeze—labs are shipping aggressively and cutting API prices via tiered safety gating. DO underwrite state power/permit friction, which protects incumbent energized sites.',
+    sources: [
+      { label: 'Dwarkesh Transcript — 00:15:30 & 00:25:40', url: 'https://www.dwarkesh.com/p/dylan-patel-3' },
+      { label: 'Anthropic Fable 5.2 / Mythos 5.2 (Nov 9, 2026) & OpenAI GPT-6.2 Astra (Nov 17, 2026) Releases', url: 'https://www.anthropic.com/' },
+      { label: 'NY 50 MW+ Executive Pause & Texas ERCOT Queue Audits (2026)', url: 'https://www.datacenterbans.com/' }
+    ]
+  },
+  {
+    id: 'P6', stage: 'claims', status: 'partial',
+    title: 'Labs Shifting Inference → R&D',
+    metric: '46% Serving vs 43% R&D',
+    ts: 1783, tsLabel: '00:29:43',
+    claim: 'Dylan\'s non-consensus call: labs are already cutting inference share to feed R&D/training, pointing to an alleged plateau in Anthropic\'s monthly ARR additions.',
+    reality: 'PARTIALLY CONTRADICTED. Anthropic\'s revenue did NOT plateau—Q3 2026 jumped +47% QoQ to $17.0B (~$68–110B ARR exit rate, 79% consumption-based), forcing emergency SpaceX spot rentals to serve external demand. Across ~31.5 GW global AI IT power, ~46% still serves external inference vs ~18% frontier training & ~25% internal R&D.',
+    takeaway: 'External inference demand is STILL compounding violently. Labs can\'t starve inference without losing enterprise share and cash needed to pay $895B+ compute obligations.',
+    sources: [
+      { label: 'Dwarkesh Transcript — 00:29:43 to 00:33:26', url: 'https://www.dwarkesh.com/p/dylan-patel-3' },
+      { label: 'Anthropic Q3 2026 S-1 / 424B4: +47% QoQ revenue growth ($17.0B)', url: 'https://www.renaissancecapital.com/' },
+      { label: 'Global AI Compute Split Audit (Dec 2026): 46% serving / 25% R&D / 18% training / 11% dark', url: 'https://amirahmedimtiaz.github.io/artifacts/ai-compute-dark-gpus-2026/' }
+    ]
+  },
+  {
+    id: 'P7', stage: 'claims', status: 'validated',
+    title: 'China <10% New Compute; MATCH Act',
+    metric: 'US ~75% · China ~4% Adv',
+    ts: 2007, tsLabel: '00:33:27',
+    claim: 'US deploys ~70% of new AI watts while China gets <10% of new compute with weaker domestic chips; SMIC/CXMT scale in 2027–28 unless the US passes the MATCH Act restricting tool servicing.',
+    reality: 'VALIDATED. The US holds ~75% of global AI compute, and Huawei/SMIC produce only ~4% of Nvidia/TSMC\'s advanced AI compute output. The MATCH Act explicitly designates SMIC, CXMT, Huawei, and YMTC as covered facilities to cut off ASML/TEL maintenance—though Dutch/allied diplomatic friction remains high.',
+    takeaway: 'Export controls create an asymmetric geopolitical floor protecting Western foundry, HBM, and accelerator pricing power through 2027–28—while making ASML service revenue sensitive to MATCH Act escalation.',
+    sources: [
+      { label: 'Dwarkesh Transcript — 00:33:27 to 00:46:00', url: 'https://www.dwarkesh.com/p/dylan-patel-3' },
+      { label: 'US Senate / CNAS MATCH Act Coverage (SMIC, CXMT, Huawei, YMTC)', url: 'https://www.cnas.org/' },
+      { label: 'Global AI Compute Share & Huawei/SMIC vs Nvidia/TSMC Output Benchmarks (2026)', url: 'https://www.thefai.org/' }
+    ]
+  },
+  {
+    id: 'P8', stage: 'claims', status: 'partial',
+    title: 'Hyperscaler Debt Crowds Out Credit',
+    metric: '30–35% Debt · 94 bps OAS',
+    ts: 2928, tsLabel: '00:48:48',
+    claim: 'Hyperscalers exhausted FCF and must raise ~$5T of debt out of $11T capex through 2029, pushing Meta/Amazon bond yields from 5–6% to 8%+ (+250 bps) and squeezing banks.',
+    reality: 'VALIDATED ON DEBT SHIFT; CONTRADICTED ON SPREAD BLOWOUT (SO FAR). 2026 hyperscaler capex hit $750–900B (AMZN ~$220B, GOOGL ~$205B, MSFT ~$170B, META ~$145B), FCF compressed sharply, and debt jumped from <10% to 30–35% of incremental capex (9–11% of US IG supply). YET credit markets absorbed it easily: US IG OAS sits at a tight 94 bps (5.93% effective yield) and Meta bonds still trade at 5–6%.',
+    takeaway: 'Debt-funded capex is undeniably here, increasing equity FCF risk for hyperscalers—but credit markets are NOT pricing a crowding-out shock yet. Monitor IG spreads, don\'t front-run an 8% yield panic.',
+    sources: [
+      { label: 'Dwarkesh Transcript — 00:46:30 to 00:58:00', url: 'https://www.dwarkesh.com/p/dylan-patel-3' },
+      { label: 'Goldman Sachs / S&P Global / FactSet 2026–2027 Hyperscaler CapEx & IG Debt Issuance', url: 'https://www.spglobal.com/' },
+      { label: 'ICE BofA US Corporate IG OAS (94 bps) & Meta Bond Yields (Dec 2026)', url: 'https://www.blackrock.com/' }
+    ],
+    chart: {
+      type: 'bar',
+      title: '2026 Hyperscaler CapEx Explosion ($B)',
+      x: ['Amazon', 'Alphabet', 'Microsoft', 'Meta'],
+      y1: [220, 205, 170, 145], name1: '2026E CapEx ($B)', color1: '#FF640A'
+    }
+  },
+  {
+    id: 'P9', stage: 'claims', status: 'contradicted',
+    title: 'AI Triggers Sovereign Debt Crisis',
+    metric: '19.5% US Int · 0 EM Wave',
+    ts: 3120, tsLabel: '00:52:00',
+    claim: 'US debt interest is ~20% of revenue (corporate tax <10%, payroll/income 80%+); AI-driven rate spikes cause a "second Volcker shock" bankrupting countries like Pakistan and Nigeria.',
+    reality: 'US FISCAL MATH VALIDATED; EM DEFAULT WAVE CONTRADICTED. CBO/Treasury FY2026 confirms US net interest reached 19.5% of receipts ($1.04–1.1T on $5.4T revenue; corporate tax 7.5%, income+payroll ~85%, deficit $2.0T). HOWEVER, the predicted EM sovereign cascade has NOT occurred: Pakistan avoided default via IMF consolidation and Nigeria rebuilt gross reserves past $54B while exiting the FATF grey list.',
+    takeaway: 'US fiscal math is genuinely fragile if yields jump above 5.75%—making Treasury duration risky—but shorting EM sovereigns on an "AI Volcker shock" has failed as EMs tightened early and stabilized.',
+    sources: [
+      { label: 'Dwarkesh Transcript — 00:50:00 to 01:01:00', url: 'https://www.dwarkesh.com/p/dylan-patel-3' },
+      { label: 'CBO / US Treasury FY2026 Budget & CRFB Interest Outlays (19.5% of revenue)', url: 'https://www.cbo.gov/' },
+      { label: 'IMF 2026 Sovereign Debt Reviews — Nigeria ($54B reserves) & Pakistan EFF', url: 'https://www.imf.org/' }
+    ]
+  },
+  {
+    id: 'P10', stage: 'claims', status: 'contradicted', anchor: true,
+    title: 'Rates Crash Equities; 2–3× Mem',
+    metric: 'MU 4× · JNJ 40×',
+    ts: 3740, tsLabel: '01:02:20 ★',
+    claim: 'EXACT t=3740s TALKING POINT: Rising 8–10% AI discount rates crash non-AI cash-flow stocks like J&J; Micron/SK Hynix/Kioxia trading at 2–3× earnings is "AI-pilled" discounting so memory shouldn\'t 10× again; Meta at $1.5T is "silly cheap."',
+    reality: 'CONTRADICTED ON MECHANISM; VALIDATED ON HARDWARE COMPRESSION. Non-AI equities have NOT crashed: Johnson & Johnson trades at ~40× trailing (~22× forward) P/E and the S&P 500 sits at 22–24× trailing (CAPE >30). Memory DOES trade at 2.5–4.3× forward P/E (SK Hynix ~2.5–5×, Micron ~3.7–4.3×; NVDA compressed to ~14×)—NOT from a 10% singularity discount rate, but because Wall Street applies a classic cyclical-peak bust discount! Meta remains ~$1.67T as $145B capex weighs on FCF.',
+    takeaway: 'CRITICAL INVESTOR EDGE: Because JNJ is still ~22× fwd / 40× TTM, the market is NOT pricing an AI discount-rate crash. Memory at 3–4× forward is a pure cyclical-skepticism mispricing—offering huge upside if HBM/DRAM tightness outlasts Wall Street\'s 18-month bust assumption.',
+    sources: [
+      { label: 'YouTube Video Exact Anchor — 01:02:20 (t=3740s)', url: 'https://www.youtube.com/watch?v=aV26V1UvkJw&t=3740s' },
+      { label: 'Dec 2026 Market Valuations: MU (3.7–4.3× fwd), SK Hynix (2.5–5× fwd), NVDA (14×), JNJ (40× TTM), S&P 500 (22–24×)', url: 'https://www.macrotrends.net/' },
+      { label: 'Meta Platforms Market Cap (~$1.67T) & CapEx Drag (Dec 2026)', url: 'https://stockanalysis.com/' }
+    ],
+    chart: {
+      type: 'bar',
+      title: 'Dec 2026 Forward P/E: Hardware Cyclical Discount vs. Non-AI',
+      x: ['SK Hynix', 'Micron', 'Nvidia', 'TSMC', 'S&P 500', 'J&J (Fwd)'],
+      y1: [3.8, 4.0, 13.7, 17.0, 17.2, 22.0], name1: 'Forward P/E (×)', color1: '#FF3B4E'
+    }
+  },
+
+  // STAGE 02: INVESTOR MECHANICS
+  {
+    id: 'M1', stage: 'mechanisms', status: 'mechanism',
+    title: 'Bottlenecks Beat Labs',
+    metric: '80% OP vs 42% GM',
+    claim: 'Synthesizes P1, P3, P4, P5 to map where economic surplus actually settles across the AI stack as of Dec 2026.',
+    reality: 'While Dylan rightly notes labs expanded from negative gross margins in 2024 to huge revenue in 2026, two opposing forces are squeezing lab margins right now: (1) upstream spot compute/memory inflation (SpaceX $40M/MW, HBM 80% OP margins) and (2) downstream API competition (Anthropic & OpenAI both cut flagship pricing ~20% to $8/$40 in Nov 2026).',
+    takeaway: 'Upstream physical chokepoints capture cleaner, higher-margin cash flows today than frontier model labs, which must re-spend every dollar of margin on next-gen training clusters.',
+    sources: [
+      { label: 'Anthropic 424B4 (42% Q3 GM) vs. SK Hynix / Micron / Kioxia (~77–80% margins)', url: 'https://www.renaissancecapital.com/' }
+    ]
+  },
+  {
+    id: 'M2', stage: 'mechanisms', status: 'mechanism',
+    title: '$1.5T Capex-to-Credit Test',
+    metric: 'CapEx > FCF · 94bps',
+    claim: 'Synthesizes P1, P8, P9 to separate verifiable balance-sheet strain from premature macro-apocalypse.',
+    reality: 'Hyperscaler capex ($750–900B in 2026 → $1.1–1.5T in 2027E) has genuinely crossed above operating cash flow, pushing incremental debt share to 30–35% and hyperscaler issuance to ~10% of US IG supply. Yet global savings + strong Big Tech core franchises keep IG OAS at 94 bps. The real risk isn\'t instant sovereign collapse—it\'s a 2027–28 capex digestion air-pocket if enterprise monetization lags.',
+    takeaway: 'Track credit spreads (Oracle/CoreWeave/IG OAS) and cloud RPO concentration—NOT sovereign default headlines—to time AI infrastructure risk.',
+    sources: [
+      { label: 'Morgan Stanley / Goldman Sachs 2026–27 AI CapEx & GDP Import-Drag Analysis', url: 'https://www.morganstanley.com/' }
+    ]
+  },
+  {
+    id: 'M3', stage: 'mechanisms', status: 'mechanism',
+    title: '3–4× Multiple Misdiagnosis',
+    metric: 'Cycle Fear ≠ 10%',
+    claim: 'Directly audits Dylan\'s 01:02:20 argument linking memory\'s 2–3× P/E to an "AI-pilled" high discount rate.',
+    reality: 'Simple cross-asset falsification: if equities were discounting an 8–10% AI-singularity risk-free rate, long-duration non-AI cash flows like Johnson & Johnson and the S&P 500 would trade at 6–10× earnings, not 22–40×. Instead, ONLY cyclical/hardware names (SK Hynix ~3.8×, Micron ~4.0×, NVDA ~14×) show severe multiple compression—proving the market is discounting peak-cycle earnings mean-reversion, not singularity interest rates.',
+    takeaway: 'This misdiagnosis is the single most actionable insight in the video: Wall Street is pricing a classic 18-month memory bust into a multi-year physical EUV/HBM bottleneck.',
+    sources: [
+      { label: 'Cross-asset valuation audit (Dec 2026): MU/SK Hynix vs. NVDA vs. JNJ/S&P 500', url: 'https://www.tikr.com/' }
+    ]
+  },
+  {
+    id: 'M4', stage: 'mechanisms', status: 'mechanism',
+    title: 'Fab Lead Times vs API Cuts',
+    metric: '4-Yr Fab · -20% API',
+    claim: 'Synthesizes P2, P3, P4, P5, P6 to contrast supply elasticity across hardware, power, and models.',
+    reality: 'Software weights are zero-marginal-cost to copy and compete aggressively (Fable 5.2, GPT-6.2 Astra, Gemini 4 Neon all clustered within ~1.5 ECI points by Nov 2026, driving -20% token price cuts). By contrast, Zeiss EUV mirrors, CoWoS lines, gas turbines, and state-permitted MWs face 3–5 year physical & regulatory walls.',
+    takeaway: 'In any gold rush where top models stay neck-and-neck, economic rent migrates to the most inelastic physical input.',
+    sources: [
+      { label: 'Epoch ECI Frontier Clustering (Nov 2026) & NY/TX Permit Constraints', url: 'https://amirahmedimtiaz.github.io/artifacts/anthropic-vs-openai-google-rd-2026/' }
+    ]
+  },
+  {
+    id: 'M5', stage: 'mechanisms', status: 'mechanism',
+    title: 'Hoarder Balance-Sheet Option',
+    metric: 'SpaceX $7.5B · META',
+    claim: 'Synthesizes P2, P4, P8, P10 on whether hoarding uncontracted compute (Meta, SpaceX) beats pre-selling capacity.',
+    reality: 'SpaceX proved Dylan\'s mechanism right in 2026: building unencumbered GPU clusters let it capture $40M/MW-equivalent emergency leases from Anthropic & Google ($7.5B+ in Q3). Meta (~$1.67T) holds similar optionality plus a massive ad-monetization engine, though public equity investors penalize near-term FCF dilution until ROIC shows up in earnings.',
+    takeaway: 'Balance-sheet compute hoarders hold a valuable call option on AI scarcity—best owned when FCF pessimism compresses their multiple.',
+    sources: [
+      { label: 'SpaceX Q3 2026 GPU Rental Revenue & Meta 2026 CapEx/Valuation', url: 'https://stockanalysis.com/' }
+    ]
+  },
+  {
+    id: 'M6', stage: 'mechanisms', status: 'mechanism',
+    title: 'Geopolitical Floor & 5% Cap',
+    metric: '75% US · 5% 10Y',
+    claim: 'Synthesizes P7 and P9 into the macro boundaries framing all AI equity multiples.',
+    reality: 'Export controls + the pending MATCH Act keep Chinese silicon from flooding global AI compute through 2028 (protecting Western semi/memory margins). Meanwhile, US net interest at 19.5% of federal revenue and $2.0T annual deficits establish a sticky ~4.5–5.5% 10Y floor—meaning high-multiple, zero-profit AI stories have zero room for error.',
+    takeaway: 'Prefer cash-generating Western hardware bottlenecks at single-digit to mid-teens multiples over long-duration, cash-burning stories vulnerable to 5%+ yields.',
+    sources: [
+      { label: 'CBO FY2026 Fiscal Baseline & MATCH Act Coverage', url: 'https://www.cbo.gov/' }
+    ]
+  },
+
+  // STAGE 03: INVESTOR VERDICTS
+  {
+    id: 'V1', stage: 'verdicts', status: 'validated',
+    title: 'OW: Bottleneck Tollbooths',
+    metric: '3.8–17× Fwd · Best R/R',
+    claim: 'Where to make money: Memory (SK Hynix, Micron, Kioxia), Lithography/WFE (ASML), Advanced Packaging (TSMC), and Energized Power/Turbines.',
+    reality: 'Best risk-adjusted layer in the AI stack. Validated by 77–80% memory operating margins, ASML bookings out to 2029–30, TSMC CoWoS tightness, and NY/TX grid barriers. Crucially, because Wall Street mispriced memory at 3–4× forward on cyclical-bust fears (not Dylan\'s 10% discount rate), just 2–3 years of sustained HBM4/DRAM pricing delivers massive cash returns & buybacks (e.g., Kioxia ¥2.2T program).',
+    takeaway: 'ACTION: Overweight bottleneck hardware & power tollbooths on pullbacks; track HBM4 contract ASPs and industry capex discipline (Tripwire 04) as the exit signal.',
+    sources: [
+      { label: 'Memory Cycle Supercycle & TSMC/ASML 2026–2030 Visibility', url: 'https://amirahmedimtiaz.github.io/artifacts/sk-hynix-memory-tracker/' }
+    ]
+  },
+  {
+    id: 'V2', stage: 'verdicts', status: 'partial',
+    title: 'SELECTIVE: Frontier Labs',
+    metric: '$895B Lease · 42% GM',
+    claim: 'How to underwrite Anthropic (NASDAQ: ANT) and OpenAI: explosive demand meets brutal capital obligations.',
+    reality: 'Demand is historic ($17B Q3 for ANT; ~$35–50B run-rate for OpenAI), validating enterprise adoption. Yet Dylan\'s "self-funding profit" framing is contradicted by ANT\'s Q3 margin drop (52% → 42%), −$567M operating loss, $895.4B non-cancelable purchase commitments, and OpenAI\'s $45B burn + 20% API price cuts amid fierce 3-way frontier competition (Fable 5.2 vs GPT-6.2 vs Gemini 4).',
+    takeaway: 'ACTION: Size strictly as high-beta venture-like equity; require proof of compute GM rebounding >55% (Tripwire 03) before paying SaaS-like multiples.',
+    sources: [
+      { label: 'Anthropic Form 424B4 (Nov 2026) & Frontier Lab R&D Parity Audit', url: 'https://amirahmedimtiaz.github.io/artifacts/anthropic-technical-analysis/' }
+    ]
+  },
+  {
+    id: 'V3', stage: 'verdicts', status: 'mechanism',
+    title: 'BARBELL: Compute Hoarders',
+    metric: 'Cash Engines > Debt',
+    claim: 'How to invest in Hyperscalers (META, GOOGL, AMZN, MSFT, ORCL), SpaceX, and Neoclouds (CoreWeave, Nebius).',
+    reality: 'Owning energized compute & custom silicon (TPU, Trainium, Colossus) gives real upside optionality—proven by SpaceX\'s $7.5B Q3 rental windfall and Nebius\'s $20M+/MW ACV jump. However, with Big Tech capex crossing $750–900B → $1.1–1.5T and ~40% of cloud RPO tied to two labs, balance-sheet quality separates compounders from leveraged traps.',
+    takeaway: 'ACTION: Favor self-monetizing compute hoarders with core cash engines (Meta, Alphabet, Amazon, Microsoft) over debt-heavy single-tenant landlords; watch Oracle & IG credit spreads closely.',
+    sources: [
+      { label: 'Hyperscaler CapEx, RPO Concentration & Credit Issuance Analysis (2026)', url: 'https://www.spglobal.com/' }
+    ]
+  },
+  {
+    id: 'V4', stage: 'verdicts', status: 'contradicted',
+    title: 'FADE: Volcker-2.0 Short',
+    metric: 'Keep JNJ / EM',
+    claim: 'Rejecting the podcast\'s t=3740s panic trade: crashing non-AI equities and mass EM sovereign defaults.',
+    reality: 'Both prongs of the macro-crash trade are contradicted by Dec 2026 market reality: JNJ sits at ~40× TTM (~22× fwd), S&P 500 is 22–24× TTM, US IG OAS is 94 bps, 10Y is ~4.99%, and Pakistan/Nigeria stabilized via IMF reforms. Selling quality non-AI cash-flow businesses or shorting EM debt prematurely destroys portfolio returns.',
+    takeaway: 'ACTION: Do NOT hedge for an 8–10% singularity discount rate today. Keep diversified non-AI compounders unless Tripwires 01 & 02 fire (IG OAS >150 bps & 10Y >5.75%).',
+    sources: [
+      { label: 'Dec 2026 Treasury/IG Spreads, S&P 500 / JNJ Multiples & IMF EM Resilience', url: 'https://www.imf.org/' }
+    ]
+  },
+  {
+    id: 'V5', stage: 'verdicts', status: 'contradicted',
+    title: 'UW: Thin Wrapper Apps',
+    metric: 'Squeezed Both Ends',
+    claim: 'Validating Dylan\'s structural skepticism toward thin AI application-layer software.',
+    reality: 'While end users (enterprises, quantitative traders, ad networks) capture huge surplus, thin app wrappers remain squeezed from below by labs bundling native coding/agent workflows (Codex, Claude Code, Fable 5.2) at 20% lower token prices and from above by enterprise buyers building internally.',
+    takeaway: 'ACTION: Avoid thin LLM wrappers; only own AI application companies with proprietary data moats, regulated workflow lock-in, or physical distribution.',
+    sources: [
+      { label: 'Dwarkesh Transcript (00:18:22) & Nov 2026 Frontier Lab Native Agent Launches', url: 'https://www.dwarkesh.com/p/dylan-patel-3' }
+    ]
+  }
+];
+
+const EDGES = [
+  // Stage 1 -> Stage 2
+  ['P1','M1'], ['P3','M1'], ['P4','M1'], ['P5','M1'],
+  ['P1','M2'], ['P8','M2'], ['P9','M2'],
+  ['P3','M3'], ['P10','M3'],
+  ['P2','M4'], ['P3','M4'], ['P4','M4'], ['P5','M4'], ['P6','M4'],
+  ['P2','M5'], ['P4','M5'], ['P8','M5'], ['P10','M5'],
+  ['P7','M6'], ['P9','M6'],
+  // Stage 2 -> Stage 3
+  ['M1','V1'], ['M3','V1'], ['M4','V1'], ['M6','V1'],
+  ['M1','V2'], ['M2','V2'], ['M4','V2'],
+  ['M2','V3'], ['M5','V3'],
+  ['M2','V4'], ['M3','V4'], ['M6','V4'],
+  ['M1','V5'], ['M4','V5']
+];
+
+const NODE_MAP = Object.fromEntries(NODES.map(n => [n.id, n]));
+const UPSTREAM = {};
+const DOWNSTREAM = {};
+NODES.forEach(n => { UPSTREAM[n.id] = []; DOWNSTREAM[n.id] = []; });
+EDGES.forEach(([u, v]) => {
+  DOWNSTREAM[u].push(v);
+  UPSTREAM[v].push(u);
+});
+
+let selectedId = null;
+let activeFilter = 'all';
+let navHistory = [];
+
+function statusLabel(s) {
+  if (s === 'validated') return 'Validated';
+  if (s === 'partial') return 'Nuanced / Partial';
+  if (s === 'contradicted') return 'Contradicted';
+  return 'Investor Mechanism';
+}
+
+function renderNodes() {
+  const containers = {
+    claims: document.getElementById('nodes-claims'),
+    mechanisms: document.getElementById('nodes-mechanisms'),
+    verdicts: document.getElementById('nodes-verdicts')
+  };
+  Object.values(containers).forEach(el => el.innerHTML = '');
+
+  NODES.forEach(n => {
+    const btn = document.createElement('button');
+    btn.className = 'node-card' + (n.anchor ? ' anchor-highlight' : '');
+    btn.dataset.id = n.id;
+    btn.dataset.status = n.status;
+    btn.setAttribute('aria-label', `${n.id}: ${n.title} (${n.metric})`);
+    btn.innerHTML = `
+      <div class="node-left">
+        <span class="node-id">${n.id}</span>
+        <span class="node-title">${n.title}</span>
+      </div>
+      <span class="node-metric">${n.metric}</span>
+    `;
+    btn.addEventListener('click', () => selectNode(n.id, true));
+    btn.addEventListener('mouseenter', () => { if (!selectedId) previewHover(n.id); });
+    btn.addEventListener('mouseleave', () => { if (!selectedId) clearHover(); });
+    containers[n.stage].appendChild(btn);
+  });
+}
+
+function drawWires() {
+  const svg = document.getElementById('wireLayer');
+  const stage = document.getElementById('mapStage');
+  if (!svg || !stage || window.innerWidth <= 1060) return;
+
+  const sRect = stage.getBoundingClientRect();
+  svg.setAttribute('viewBox', `0 0 ${sRect.width} ${sRect.height}`);
+  svg.innerHTML = '';
+
+  EDGES.forEach(([u, v]) => {
+    const elU = document.querySelector(`.node-card[data-id="${u}"]`);
+    const elV = document.querySelector(`.node-card[data-id="${v}"]`);
+    if (!elU || !elV || elU.classList.contains('hidden-node') || elV.classList.contains('hidden-node')) return;
+
+    const rU = elU.getBoundingClientRect();
+    const rV = elV.getBoundingClientRect();
+    const x1 = rU.right - sRect.left;
+    const y1 = rU.top + rU.height / 2 - sRect.top;
+    const x2 = rV.left - sRect.left;
+    const y2 = rV.top + rV.height / 2 - sRect.top;
+    const dx = Math.max(36, (x2 - x1) * 0.48);
+
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`);
+    path.setAttribute('class', 'wire');
+    path.dataset.u = u;
+    path.dataset.v = v;
+    svg.appendChild(path);
+  });
+
+  if (selectedId) applyTraceStyling(selectedId);
+}
+
+function bfs(startId, adj) {
+  const visited = new Set([startId]);
+  const queue = [startId];
+  while (queue.length) {
+    const cur = queue.shift();
+    for (const nxt of (adj[cur] || [])) {
+      if (!visited.has(nxt)) {
+        visited.add(nxt);
+        queue.push(nxt);
+      }
+    }
+  }
+  return visited;
+}
+
+function previewHover(id) {
+  document.querySelectorAll('.wire').forEach(w => {
+    if (w.dataset.u === id || w.dataset.v === id) w.classList.add('hover-lit');
+  });
+}
+
+function clearHover() {
+  document.querySelectorAll('.wire.hover-lit').forEach(w => w.classList.remove('hover-lit'));
+}
+
+function applyTraceStyling(id) {
+  const upSet = bfs(id, UPSTREAM);
+  const downSet = bfs(id, DOWNSTREAM);
+  const activeSet = new Set([...upSet, ...downSet]);
+  const selNode = NODE_MAP[id];
+
+  document.querySelectorAll('.node-card').forEach(el => {
+    const nid = el.dataset.id;
+    el.classList.remove('dimmed', 'traced', 'selected');
+    if (nid === id) el.classList.add('selected');
+    else if (activeSet.has(nid)) el.classList.add('traced');
+    else el.classList.add('dimmed');
+  });
+
+  document.querySelectorAll('.wire').forEach(w => {
+    w.classList.remove('dimmed', 'trace-up', 'trace-down', 'trace-risk', 'trace-partial', 'hover-lit');
+    const u = w.dataset.u, v = w.dataset.v;
+    const isUpEdge = upSet.has(u) && upSet.has(v);
+    const isDownEdge = downSet.has(u) && downSet.has(v);
+    if (isUpEdge) {
+      const srcStatus = NODE_MAP[u].status;
+      if (srcStatus === 'contradicted') w.classList.add('trace-risk');
+      else if (srcStatus === 'partial') w.classList.add('trace-partial');
+      else w.classList.add('trace-up');
+    } else if (isDownEdge) {
+      if (selNode.status === 'contradicted') w.classList.add('trace-risk');
+      else if (selNode.status === 'partial') w.classList.add('trace-partial');
+      else w.classList.add('trace-down');
+    } else {
+      w.classList.add('dimmed');
+    }
+  });
+
+  const upList = [...upSet].filter(x => x !== id);
+  const downList = [...downSet].filter(x => x !== id);
+  const dock = document.getElementById('traceDock');
+  const dockPath = document.getElementById('dockPath');
+  const upStr = upList.length ? upList.join(', ') + ' → ' : '';
+  const downStr = downList.length ? ' → ' + downList.join(', ') : '';
+  dockPath.innerHTML = `${upStr}<strong style="color:#fff">${id} (${selNode.title})</strong>${downStr}`;
+  dock.classList.add('visible');
+}
+
+function clearSelection() {
+  selectedId = null;
+  navHistory = [];
+  document.querySelectorAll('.node-card').forEach(el => el.classList.remove('dimmed', 'traced', 'selected'));
+  document.querySelectorAll('.wire').forEach(w => w.classList.remove('dimmed', 'trace-up', 'trace-down', 'trace-risk', 'trace-partial', 'hover-lit'));
+  document.getElementById('traceDock').classList.remove('visible');
+  closeDrawer(false);
+}
+
+function selectNode(id, pushHistory = true) {
+  if (pushHistory && selectedId && selectedId !== id) {
+    navHistory.push(selectedId);
+  }
+  // Ensure node isn't filtered out
+  const el = document.querySelector(`.node-card[data-id="${id}"]`);
+  if (el && el.classList.contains('hidden-node')) {
+    setFilter('all');
+  }
+  selectedId = id;
+  applyTraceStyling(id);
+  openDrawer(id);
+}
+
+function openDrawer(id) {
+  const n = NODE_MAP[id];
+  const drawer = document.getElementById('inspectorDrawer');
+  const backdrop = document.getElementById('drawerBackdrop');
+  const body = document.getElementById('drawerBody');
+  const backBtn = document.getElementById('drawerBackBtn');
+  document.getElementById('drawerIdTag').textContent = `${n.id} · ${n.stage.toUpperCase()}`;
+  backBtn.disabled = navHistory.length === 0;
+
+  const tsHtml = n.ts
+    ? `<a class="ts-link" href="${YT_BASE}&t=${n.ts}s" target="_blank" rel="noopener">YouTube ${n.tsLabel} ↗</a>`
+    : `<span>Cross-Episode Synthesis</span>`;
+
+  const upChips = UPSTREAM[id].map(uid =>
+    `<button class="hop-chip" onclick="selectNode('${uid}', true)"><span style="color:var(--ink-44)">←</span> ${uid}: ${NODE_MAP[uid].title}</button>`
+  ).join('');
+  const downChips = DOWNSTREAM[id].map(did =>
+    `<button class="hop-chip" onclick="selectNode('${did}', true)">${did}: ${NODE_MAP[did].title} <span style="color:var(--ink-44)">→</span></button>`
+  ).join('');
+
+  const leftLabel = n.stage === 'claims' ? 'Podcast Claim (Aug 25, 2026)' : (n.stage === 'mechanisms' ? 'Analytical Scope' : 'AI Stack Thesis');
+  const rightLabel = n.stage === 'claims' ? 'Verified Reality (Dec 2026)' : 'Empirical Evidence & Mechanics';
+
+  body.innerHTML = `
+    <span class="verdict-badge ${n.status}">${statusLabel(n.status)}</span>
+    <h2 class="drawer-title">${n.title}</h2>
+    <div class="drawer-meta">
+      <span class="mono" style="color:var(--ink-100)">${n.metric}</span>
+      <span>•</span>
+      ${tsHtml}
+    </div>
+
+    <div class="compare-grid">
+      <div class="compare-box">
+        <div class="compare-label">${leftLabel}</div>
+        <p class="compare-text">${n.claim}</p>
+      </div>
+      <div class="compare-box">
+        <div class="compare-label">${rightLabel}</div>
+        <p class="compare-text">${n.reality}</p>
+      </div>
+    </div>
+
+    <div class="section-block" style="margin-top:12px;padding-top:12px;">
+      <div class="section-label">Investor Lens — How to Make Money</div>
+      <div class="investor-callout">${n.takeaway}</div>
+    </div>
+
+    ${n.chart ? `<div id="drawerChart" class="drawer-chart"></div>` : ''}
+
+    ${upChips ? `
+      <div class="section-block">
+        <div class="section-label">Depends On (Upstream Evidence)</div>
+        <div class="hop-group">${upChips}</div>
+      </div>` : ''}
+
+    ${downChips ? `
+      <div class="section-block">
+        <div class="section-label">Feeds Into (Downstream Impact)</div>
+        <div class="hop-group">${downChips}</div>
+      </div>` : ''}
+
+    <div class="section-block">
+      <div class="section-label">Primary &amp; Verified Sources</div>
+      <ul class="source-list">
+        ${n.sources.map(s => `<li>• <a href="${s.url}" target="_blank" rel="noopener">${s.label}</a></li>`).join('')}
+      </ul>
+    </div>
+  `;
+
+  drawer.classList.add('open');
+  drawer.setAttribute('aria-hidden', 'false');
+  backdrop.classList.add('open');
+
+  if (n.chart) {
+    requestAnimationFrame(() => renderDrawerChart(n.chart));
+  }
+}
+
+function closeDrawer(keepTrace = false) {
+  document.getElementById('inspectorDrawer').classList.remove('open');
+  document.getElementById('inspectorDrawer').setAttribute('aria-hidden', 'true');
+  document.getElementById('drawerBackdrop').classList.remove('open');
+  if (!keepTrace && selectedId) {
+    // Keep trace highlighted on canvas so user can inspect wires; Esc clears both
+  }
+}
+
+function renderDrawerChart(cfg) {
+  const traces = [{
+    type: 'bar',
+    x: cfg.x,
+    y: cfg.y1,
+    name: cfg.name1,
+    marker: { color: cfg.color1, line: { width: 0 } },
+    text: cfg.y1.map(v => String(v)),
+    textposition: 'auto',
+    textfont: { family: 'Roboto Mono', size: 10.5, color: '#0A0A0A' }
+  }];
+  const layout = {
+    title: { text: cfg.title, font: { family: 'Inter', size: 12, color: '#F0F0FA' }, x: 0.03, y: 0.94 },
+    paper_bgcolor: '#181818',
+    plot_bgcolor: '#181818',
+    margin: { l: 38, r: cfg.dual ? 44 : 16, t: 36, b: 36 },
+    font: { family: 'Roboto Mono', size: 10, color: 'rgba(240,240,250,0.65)' },
+    xaxis: { gridcolor: 'rgba(255,255,255,0.06)', tickfont: { size: 10 } },
+    yaxis: { gridcolor: 'rgba(255,255,255,0.07)', zerolinecolor: 'rgba(255,255,255,0.18)' },
+    showlegend: !!cfg.dual,
+    legend: { orientation: 'h', y: -0.22, font: { size: 10 } }
+  };
+  if (cfg.dual) {
+    traces.push({
+      type: 'bar',
+      x: cfg.x,
+      y: cfg.y2,
+      name: cfg.name2,
+      yaxis: 'y2',
+      marker: { color: cfg.color2 },
+      text: cfg.y2.map(v => (v >= 0 ? '+$' : '-$') + Math.abs(v).toFixed(2) + 'B'),
+      textposition: 'auto',
+      textfont: { family: 'Roboto Mono', size: 10, color: '#FFFFFF' }
+    });
+    layout.yaxis2 = { overlaying: 'y', side: 'right', showgrid: false, zerolinecolor: 'rgba(255,255,255,0.22)' };
+    layout.barmode = 'group';
+  }
+  Plotly.newPlot('drawerChart', traces, layout, { displayModeBar: false, responsive: true });
+}
+
+function setFilter(filter) {
+  activeFilter = filter;
+  document.querySelectorAll('.filter-pill').forEach(p => p.classList.toggle('active', p.dataset.filter === filter));
+  document.querySelectorAll('#nodes-claims .node-card').forEach(el => {
+    const show = filter === 'all' || el.dataset.status === filter;
+    el.classList.toggle('hidden-node', !show);
+  });
+  requestAnimationFrame(drawWires);
+}
+
+// Lab Charts & Simulator
+let labsInitialized = false;
+function initLabs() {
+  if (labsInitialized) return;
+  labsInitialized = true;
+
+  // Chart 1: Valuation vs Margin Matrix
+  const companies = [
+    { name: 'SK Hynix', pe: 3.6, margin: 78, pos: 'bottom center', color: '#00C972', size: 22 },
+    { name: 'Micron (MU)', pe: 4.1, margin: 82, pos: 'middle right', color: '#00C972', size: 22 },
+    { name: 'Nvidia (NVDA)', pe: 13.7, margin: 73, pos: 'top center', color: '#3080FF', size: 28 },
+    { name: 'TSMC (TSM)', pe: 17.0, margin: 58, pos: 'bottom center', color: '#3080FF', size: 25 },
+    { name: 'Broadcom (AVGO)', pe: 21.0, margin: 65, pos: 'top center', color: '#3080FF', size: 22 },
+    { name: 'S&P 500', pe: 17.2, margin: 13, pos: 'top center', color: 'rgba(240,240,250,0.48)', size: 20 },
+    { name: 'J&J (JNJ Fwd)', pe: 22.0, margin: 28, pos: 'top center', color: '#FF3B4E', size: 22 },
+    { name: 'Anthropic (ANT)', pe: 26.7, margin: 42, pos: 'top center', color: '#FF640A', size: 24 }
+  ];
+
+  Plotly.newPlot('chartStackMatrix', [{
+    type: 'scatter',
+    mode: 'markers+text',
+    x: companies.map(c => c.pe),
+    y: companies.map(c => c.margin),
+    text: companies.map(c => c.name),
+    textposition: companies.map(c => c.pos),
+    textfont: { family: 'Roboto Mono', size: 10.5, color: '#F0F0FA' },
+    marker: {
+      size: companies.map(c => c.size),
+      color: companies.map(c => c.color),
+      opacity: 0.88,
+      line: { width: 1, color: 'rgba(255,255,255,0.4)' }
+    },
+    hovertemplate: '<b>%{text}</b><br>Multiple: %{x:.1f}×<br>Margin: %{y:.0f}%<extra></extra>'
+  }], {
+    paper_bgcolor: '#121212',
+    plot_bgcolor: '#121212',
+    margin: { l: 48, r: 22, t: 22, b: 44 },
+    font: { family: 'Roboto Mono', size: 10.5, color: 'rgba(240,240,250,0.68)' },
+    xaxis: { title: 'Forward P/E (or Fully Diluted P/ARR for ANT)', gridcolor: 'rgba(255,255,255,0.07)', range: [0, 32] },
+    yaxis: { title: 'Operating / Compute Gross Margin (%)', gridcolor: 'rgba(255,255,255,0.07)', range: [0, 98] },
+    annotations: [{
+      x: 7.4, y: 93, text: '← CYCLICAL SKEPTICISM ZONE (3–4×)', showarrow: false,
+      font: { family: 'Roboto Mono', size: 10, color: '#00C972' }
+    }]
+  }, { displayModeBar: false, responsive: true });
+
+  // Chart 2: Credit Crowding-Out Test
+  Plotly.newPlot('chartCreditTest', [
+    {
+      type: 'bar',
+      name: 'Dec 2026 Actual (%)',
+      x: ['US 10Y Treasury', 'US IG Corp Yield', 'Meta Corp Bonds', 'US IG OAS Spread'],
+      y: [4.99, 5.93, 5.75, 0.94],
+      marker: { color: '#00C972' },
+      text: ['4.99%', '5.93%', '~5.75%', '0.94%'],
+      textposition: 'outside',
+      textfont: { family: 'Roboto Mono', size: 10.5, color: '#F0F0FA' }
+    },
+    {
+      type: 'bar',
+      name: 'Podcast Stress Scenario (%)',
+      x: ['US 10Y Treasury', 'US IG Corp Yield', 'Meta Corp Bonds', 'US IG OAS Spread'],
+      y: [7.5, 8.5, 8.0, 2.5],
+      marker: { color: '#FF3B4E', opacity: 0.72 },
+      text: ['7.50%+', '8.50%+', '8.00%', '2.50%+'],
+      textposition: 'outside',
+      textfont: { family: 'Roboto Mono', size: 10.5, color: '#FF8A95' }
+    }
+  ], {
+    barmode: 'group',
+    paper_bgcolor: '#121212',
+    plot_bgcolor: '#121212',
+    margin: { l: 42, r: 16, t: 18, b: 44 },
+    font: { family: 'Roboto Mono', size: 10.5, color: 'rgba(240,240,250,0.68)' },
+    xaxis: { gridcolor: 'rgba(255,255,255,0.06)' },
+    yaxis: { title: 'Yield / Spread (%)', gridcolor: 'rgba(255,255,255,0.07)', range: [0, 10.2] },
+    legend: { orientation: 'h', y: 1.08, x: 0 }
+  }, { displayModeBar: false, responsive: true });
+
+  updateSimulator();
+}
+
+function updateSimulator() {
+  const r = parseFloat(document.getElementById('slRate').value) / 100;
+  const yrs = parseFloat(document.getElementById('slCycle').value);
+  const retain = parseFloat(document.getElementById('slRetain').value) / 100;
+  const labGm = parseFloat(document.getElementById('slLabGm').value);
+
+  document.getElementById('lblRate').textContent = (r * 100).toFixed(1) + '%';
+  document.getElementById('lblCycle').textContent = yrs.toFixed(1) + ' yrs';
+  document.getElementById('lblRetain').textContent = Math.round(retain * 100) + '%';
+  document.getElementById('lblLabGm').textContent = labGm + '%';
+
+  // Implied Memory P/E = PV of 1.0 peak EPS for `yrs` + PV of terminal `retain` EPS growing at 2% discounted at (r + 3.5% equity risk premium)
+  const keMem = r + 0.04;
+  let pvPeak = 0;
+  for (let t = 1; t <= Math.floor(yrs); t++) pvPeak += 1 / Math.pow(1 + keMem, t);
+  const frac = yrs - Math.floor(yrs);
+  if (frac > 0) pvPeak += frac / Math.pow(1 + keMem, Math.ceil(yrs));
+  const tvMem = (retain / Math.max(0.04, keMem - 0.02)) / Math.pow(1 + keMem, yrs);
+  const memPe = pvPeak + tvMem;
+
+  // Implied JNJ P/E = Gordon growth with 3.5% defensive growth, ERP 2.0%
+  const keJnj = r + 0.02;
+  const jnjPe = Math.min(45, 1 / Math.max(0.025, keJnj - 0.035));
+
+  // Implied Lab Operating Margin assuming ~45.3% non-compute OpEx/R&D share (calibrated to ANT Q3: 42% GM -> -3.3% OP)
+  const labOp = labGm - 45.3;
+
+  document.getElementById('kpiMemPe').textContent = memPe.toFixed(1) + '×';
+  document.getElementById('kpiMemDiff').textContent = memPe > 4.2 ? `+${((memPe/4.0 - 1)*100).toFixed(0)}% vs. MU ~4.0× fwd` : `Matches ~4.0× MU market pricing`;
+  document.getElementById('kpiJnjPe').textContent = jnjPe.toFixed(1) + '×';
+  document.getElementById('kpiJnjDiff').textContent = `vs. ~22× Fwd actual (${r >= 0.08 ? 'Dylan crash zone' : 'Healthy regime'})`;
+  document.getElementById('kpiLabOp').textContent = (labOp >= 0 ? '+' : '') + labOp.toFixed(1) + '%';
+  document.getElementById('kpiLabOp').style.color = labOp >= 0 ? '#00C972' : '#FF3B4E';
+
+  // Curve across discount rates 4%..12%
+  const rates = [4, 5, 6, 7, 8, 9, 10, 11, 12];
+  const memCurve = rates.map(rr => {
+    const k = rr / 100 + 0.04;
+    let p = 0;
+    for (let t = 1; t <= Math.floor(yrs); t++) p += 1 / Math.pow(1 + k, t);
+    if (frac > 0) p += frac / Math.pow(1 + k, Math.ceil(yrs));
+    return +(p + (retain / Math.max(0.04, k - 0.02)) / Math.pow(1 + k, yrs)).toFixed(2);
+  });
+  const jnjCurve = rates.map(rr => +Math.min(45, 1 / Math.max(0.025, rr / 100 + 0.02 - 0.035)).toFixed(2));
+
+  Plotly.react('chartSim', [
+    { x: rates, y: jnjCurve, mode: 'lines+markers', name: 'Non-AI Compounder P/E (JNJ)', line: { color: '#FF3B4E', width: 2.2 } },
+    { x: rates, y: memCurve, mode: 'lines+markers', name: 'Memory Bottleneck Fair P/E', line: { color: '#00C972', width: 2.2 } },
+    { x: [r * 100, r * 100], y: [0, 42], mode: 'lines', name: 'Selected Rate', line: { color: '#3080FF', width: 1.5, dash: 'dot' } }
+  ], {
+    paper_bgcolor: '#121212',
+    plot_bgcolor: '#121212',
+    margin: { l: 42, r: 16, t: 10, b: 38 },
+    font: { family: 'Roboto Mono', size: 10, color: 'rgba(240,240,250,0.68)' },
+    xaxis: { title: 'Benchmark Rate (%)', gridcolor: 'rgba(255,255,255,0.06)' },
+    yaxis: { title: 'Implied Fair P/E (×)', gridcolor: 'rgba(255,255,255,0.07)', range: [0, 42] },
+    legend: { orientation: 'h', y: 1.12, x: 0 }
+  }, { displayModeBar: false, responsive: true });
+}
+
+function renderScorecard() {
+  const tbody = document.getElementById('scorecardBody');
+  tbody.innerHTML = NODES.filter(n => n.stage === 'claims').map(n => `
+    <tr style="cursor:pointer;" onclick="jumpToNode('${n.id}')">
+      <td class="mono" style="color:#fff;font-weight:600;">${n.id}</td>
+      <td class="mono"><a class="ts-link" href="${YT_BASE}&t=${n.ts}s" target="_blank" rel="noopener" onclick="event.stopPropagation()">${n.tsLabel} ↗</a></td>
+      <td><span class="verdict-badge ${n.status}">${statusLabel(n.status)}</span></td>
+      <td><strong style="color:#fff">${n.title}</strong><br><span style="font-size:12px;color:var(--ink-60)">${n.claim}</span></td>
+      <td style="font-size:12.5px;">${n.reality}</td>
+      <td style="font-size:12.5px;color:#fff;">${n.takeaway}</td>
+    </tr>
+  `).join('');
+}
+
+window.jumpToNode = function(id) {
+  switchView('map');
+  setTimeout(() => selectNode(id, true), 60);
+};
+
+function switchView(viewName) {
+  document.querySelectorAll('.hud-tab').forEach(t => {
+    const active = t.dataset.view === viewName;
+    t.classList.toggle('active', active);
+    t.setAttribute('aria-selected', active ? 'true' : 'false');
+  });
+  document.querySelectorAll('.view-panel').forEach(p => p.classList.toggle('active', p.id === `view-${viewName}`));
+  if (viewName === 'map') {
+    requestAnimationFrame(drawWires);
+  } else if (viewName === 'lab') {
+    requestAnimationFrame(initLabs);
+  }
+}
+
+// Event Listeners
+document.querySelectorAll('.hud-tab').forEach(t => t.addEventListener('click', () => switchView(t.dataset.view)));
+document.querySelectorAll('.filter-pill').forEach(p => p.addEventListener('click', () => setFilter(p.dataset.filter)));
+document.getElementById('dockClearBtn').addEventListener('click', clearSelection);
+document.getElementById('drawerCloseBtn').addEventListener('click', () => closeDrawer(true));
+document.getElementById('drawerBackdrop').addEventListener('click', () => closeDrawer(true));
+document.getElementById('drawerBackBtn').addEventListener('click', () => {
+  if (navHistory.length) {
+    const prev = navHistory.pop();
+    selectNode(prev, false);
+  }
+});
+document.getElementById('jumpAnchorBtn').addEventListener('click', () => jumpToNode('P10'));
+['slRate', 'slCycle', 'slRetain', 'slLabGm'].forEach(id => {
+  document.getElementById(id).addEventListener('input', updateSimulator);
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    const drawerOpen = document.getElementById('inspectorDrawer').classList.contains('open');
+    if (drawerOpen) closeDrawer(true);
+    else if (selectedId) clearSelection();
+  }
+});
+
+// Boot
+renderNodes();
+renderScorecard();
+const ro = new ResizeObserver(() => requestAnimationFrame(drawWires));
+ro.observe(document.getElementById('mapStage'));
+window.addEventListener('resize', () => requestAnimationFrame(drawWires));
+window.addEventListener('load', () => requestAnimationFrame(drawWires));
+</script>
+</body>
+</html>
