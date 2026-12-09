@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SK hynix — Bits vs Price: 52 Quarters of QoQ Patterns (4Q13–3Q26)</title>
 <meta name="description" content="Every quarterly DRAM and NAND bit-shipment and blended-ASP change SK hynix disclosed from 4Q13 to 3Q26: seasonality, price runs, peak and trough signatures, and bit guidance versus actual, each linked to its source slide.">
+<link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@400;500&family=Barlow:wght@500;600&display=swap" rel="stylesheet">
@@ -520,7 +521,7 @@ const SURGE=[['2Q14','+54%','−19% (prior −14%) accelerating','−2%, −8%',
 /* ---------- map nodes ---------- */
 const TYPE={E:{c:'var(--emp)',bc:'rgba(0,201,114,.5)',lab:'Evidence'},P:{c:'var(--rs)',bc:'rgba(48,128,255,.55)',lab:'Pattern'},C:{c:'var(--fc)',bc:'rgba(255,100,10,.55)',lab:'Reading'},X:{c:'var(--risk)',bc:'rgba(255,59,78,.55)',lab:'Limit'}};
 const L=(q,p,txt)=>`<a href="${byQ[q]?src(byQ[q],p):'#'}" target="_blank" rel="noopener">${txt||q+' deck p.'+(p||byQ[q].p)}</a>`;
-const GL=(t)=>{const g=G.find(x=>x.t===t);return `<a href="${g.u}#page=${g.p}" target="_blank" rel="noopener">${g.src} deck p.${g.p}</a>`;};
+const GL=(t)=>{const g=G.find(x=>x.t===t);return `<a href="${g.u}#page=${g.p}" target="_blank" rel="noopener">${g.src} deck p.${g.p} · ${t} bit guidance</a>`;};
 const NODES=[
  {id:'E1',col:'E',type:'E',f:['bits','price'],t:'52-quarter QoQ series',m:'208 data points',deps:[],
   body:()=>`<p><span class="tag d">Disclosed</span>Each quarter SK hynix reports the QoQ change in DRAM and NAND bit shipments and blended ASP. Through 1Q21 these are exact percentages. From 2Q21 they are qualitative ranges (“Mid-teen%”, “Approx. 10%”), and 4Q22 omitted ASP entirely.</p><p><span class="tag c">Calculation</span>Ranges are plotted at their midpoints, and 4Q22 ASP is implied from the revenue mix (≈ −35% for both). The 2013–2019 deck figures match the press releases in all 24 quarters checked.</p>`,
