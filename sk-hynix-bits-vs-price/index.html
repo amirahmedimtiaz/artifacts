@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SK hynix — Bits vs Price: 52 Quarters of QoQ Patterns (4Q13–3Q26)</title>
+<meta name="description" content="Every quarterly DRAM and NAND bit-shipment and blended-ASP change SK hynix disclosed from 4Q13 to 3Q26: seasonality, price runs, peak and trough signatures, and bit guidance versus actual, each linked to its source slide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@400;500&family=Barlow:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --void:#000;--bg:#0a0a0a;--l1:#121212;--l2:#181818;--l3:#212121;--l4:#2a2a2a;
+  --ink:#F0F0FA;--ink80:rgba(240,240,250,.80);--ink60:rgba(240,240,250,.64);--ink44:rgba(240,240,250,.50);
+  --hair:rgba(255,255,255,.08);--line:rgba(255,255,255,.14);--strong:rgba(255,255,255,.30);
+  --bits:#338ced;--asp:#e76624;
+  --emp:#00C972;--fc:#FF640A;--rs:#3080FF;--risk:#FF3B4E;
+  --good:#0aac23;--warn:#fbb315;--crit:#dc3c3d;
+  --up:#2370cd;--dn:#c43a3b;--mid:#383838;
+  --spring:cubic-bezier(.22,1,.36,1);--std:cubic-bezier(.2,0,0,1);--sweep:cubic-bezier(.19,1,.22,1);
+  --mono:'Roboto Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --hud:'Barlow','Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--void);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-feature-settings:"liga" 1,"calt" 1;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--ink);text-decoration-color:var(--strong);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--ink)}
+button{font:inherit;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+/* nav */
+header.nav{position:sticky;top:0;z-index:60;background:rgba(0,0,0,.72);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);border-bottom:1px solid var(--hair)}
+.nav .wrap{display:flex;align-items:center;gap:22px;height:60px;overflow-x:auto;scrollbar-width:none}
+.nav .wrap::-webkit-scrollbar{display:none}
+.brand{font-weight:600;font-size:14px;white-space:nowrap;letter-spacing:-.01em;margin-right:8px}
+.brand span{color:var(--ink60);font-weight:500}
+.nav a.tab{font-family:var(--hud);font-size:12.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--ink60);text-decoration:none;white-space:nowrap;padding:6px 0;transition:color .18s var(--std)}
+.nav a.tab:hover,.nav a.tab.on{color:var(--ink)}
+/* hero */
+.hero{padding:104px 0 64px;border-bottom:1px solid var(--hair);background:radial-gradient(1200px 500px at 70% -10%,rgba(48,128,255,.10),transparent 60%)}
+.eyebrow{font-family:var(--hud);font-size:12.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--ink44)}
+h1{font-size:clamp(2.4rem,5.6vw,4.4rem);font-weight:500;letter-spacing:-.035em;line-height:1.04;margin:18px 0 22px;text-wrap:balance;max-width:24ch}
+h1 span,h2 span{color:var(--ink60)}
+h1 span{display:block}
+.lede{font-size:19px;line-height:1.55;color:var(--ink80);max-width:64ch;margin:0}
+.meta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--ink80)}
+.pill b{font-weight:500;color:var(--ink)}
+.answers{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--hair);border:1px solid var(--hair);border-radius:20px;overflow:hidden;margin:56px 0 0}
+.ans{background:var(--bg);padding:26px 24px 24px;cursor:pointer;transition:background .18s var(--std);text-align:left;border:0}
+.ans:hover,.ans:focus-visible{background:var(--l1);outline:none}
+.ans .q{font-size:13px;color:var(--ink60);margin-bottom:14px;min-height:40px}
+.ans .a{font-size:28px;font-weight:500;letter-spacing:-.025em;line-height:1.1;margin-bottom:10px}
+.ans .s{font-size:14px;color:var(--ink60);line-height:1.5}
+.ans .go{font-family:var(--mono);font-size:11px;color:var(--ink44);margin-top:16px;letter-spacing:.06em;text-transform:uppercase}
+/* sections */
+section.sec{padding:96px 0 40px;border-bottom:1px solid var(--hair)}
+.sec-head{display:grid;grid-template-columns:200px 1fr;gap:32px;margin-bottom:36px}
+.num{font-family:var(--hud);font-size:12.5px;font-weight:600;color:var(--ink44);letter-spacing:.09em;text-transform:uppercase;padding-top:12px}
+h2{font-size:clamp(1.8rem,3.4vw,2.7rem);font-weight:500;letter-spacing:-.03em;line-height:1.1;margin:0 0 14px;text-wrap:balance}
+.sec-head p{color:var(--ink80);font-size:17px;max-width:68ch;margin:0}
+h3{font-size:19px;font-weight:500;letter-spacing:-.015em;margin:0 0 6px}
+.card{background:var(--l1);border:1px solid var(--hair);border-radius:20px;padding:26px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.note{font-size:13px;color:var(--ink60);margin:12px 0 0}
+.tag{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-right:6px;color:var(--ink80);vertical-align:1px}
+.tag.d{border-color:rgba(0,201,114,.45);color:#7fe3b5}
+.tag.c{border-color:rgba(48,128,255,.5);color:#9cc2ff}
+.tag.i{border-color:rgba(255,100,10,.5);color:#ffb185}
+/* controls */
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 18px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;background:var(--bg)}
+.seg{max-width:100%;overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{border:0;background:transparent;border-radius:999px;padding:6px 14px;font-size:13px;color:var(--ink60);cursor:pointer;white-space:nowrap;flex:none;transition:all .18s var(--std)}
+.seg button:hover{color:var(--ink)}
+.seg button.on{background:var(--ink);color:#0a0a0a}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--ink80);margin-left:auto}
+.legend i{display:inline-block;width:18px;height:2px;border-radius:2px;vertical-align:4px;margin-right:7px}
+.legend i.box{height:10px;width:10px;border-radius:2px;vertical-align:-1px}
+/* charts */
+.chart{position:relative;width:100%}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.axis text{font-family:var(--mono);font-size:11px;fill:rgba(240,240,250,.55)}
+.grid line{stroke:rgba(255,255,255,.07)}
+.zero{stroke:rgba(240,240,250,.38)}
+#tip{position:fixed;z-index:200;pointer-events:none;max-width:320px;background:rgba(24,24,24,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.45;color:var(--ink80);box-shadow:0 8px 28px rgba(0,0,0,.5);opacity:0;transform:translateY(4px);transition:opacity .12s var(--std),transform .12s var(--std)}
+#tip.on{opacity:1;transform:none}
+#tip b{color:var(--ink);font-weight:500}
+#tip .k{display:flex;justify-content:space-between;gap:16px}
+#tip .k span:last-child{font-family:var(--mono);color:var(--ink)}
+#tip .sw{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+#tip .nt{margin-top:6px;color:var(--ink60);font-size:11.5px}
+/* heatmap */
+.hm{display:grid;grid-template-columns:64px repeat(4,1fr);gap:2px;font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:12.5px}
+.hm div{padding:7px 6px;text-align:center;border-radius:4px}
+.hm .h{color:var(--ink44);font-size:11px;letter-spacing:.06em;padding:4px}
+.hm .y{color:var(--ink60);text-align:left;padding-left:2px}
+.hm .c{color:#fff;cursor:default}
+.hm .c.r{font-style:italic}
+.hm .e{background:transparent}
+.hm .sum{background:var(--l2);color:var(--ink80);font-size:12px}
+.hm .sumh{color:var(--ink60);text-align:left;font-size:11px;padding-left:2px;letter-spacing:.04em;text-transform:uppercase}
+.hm .gap{grid-column:1/-1;height:8px;padding:0}
+.scale{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;color:var(--ink60);margin-top:14px}
+.scale .bar{height:8px;width:180px;border-radius:4px;background:linear-gradient(90deg,var(--dn),var(--mid) 50%,var(--up))}
+/* map */
+.map-shell{position:relative;background:var(--bg);border:1px solid var(--hair);border-radius:24px;padding:28px 24px 30px;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:22px 22px}
+.map-filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;position:relative;z-index:2}
+.chip{border:1px solid var(--line);background:rgba(10,10,10,.8);border-radius:999px;padding:5px 12px;font-size:12.5px;color:var(--ink60);cursor:pointer;transition:all .18s var(--std)}
+.chip:hover{color:var(--ink);border-color:var(--strong)}
+.chip.on{color:#0a0a0a;background:var(--ink);border-color:var(--ink)}
+.map{position:relative;display:grid;grid-template-columns:1fr 1fr 1fr;gap:72px;z-index:1}
+.col-h{font-family:var(--hud);font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--ink44);margin-bottom:12px}
+.map>div{display:flex;flex-direction:column}
+.col{display:flex;flex-direction:column;gap:12px;justify-content:center;flex:1}
+.node{position:relative;z-index:2;display:block;width:100%;text-align:left;background:var(--l2);border:1px solid var(--line);border-radius:14px;padding:12px 14px 12px;cursor:pointer;transition:opacity .18s var(--std),border-color .18s var(--std),background .18s var(--std),transform .18s var(--std)}
+.node:hover,.node:focus-visible{background:var(--l3);border-color:var(--strong);outline:none}
+.node .top{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.badge{font-family:var(--mono);font-size:11px;font-weight:500;padding:1px 7px;border-radius:6px;border:1px solid}
+.node .t{font-size:14.5px;font-weight:500;letter-spacing:-.01em;line-height:1.3}
+.node .m{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:12.5px;color:var(--ink60);margin-top:4px}
+.node.dim{opacity:.18}
+.node.lit{border-color:var(--rs);background:#152033}
+.node.sel{border-color:var(--ink);background:var(--l3)}
+.node[hidden]{display:none}
+.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
+.wires path{fill:none;stroke:rgba(240,240,250,.10);stroke-width:1.3;transition:stroke .18s var(--std),opacity .18s var(--std)}
+.wires path.hov{stroke:rgba(240,240,250,.42)}
+.wires path.lit{stroke:var(--rs);stroke-width:1.8}
+.wires path.dim{opacity:.15}
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .3s var(--std);z-index:80}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(560px,100vw);background:var(--l1);border-left:1px solid var(--line);z-index:90;transform:translateX(104%);transition:transform .4s var(--spring);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dr-head{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--hair)}
+.dr-head .sp{flex:1}
+.ibtn{border:1px solid var(--line);background:transparent;border-radius:999px;padding:5px 12px;font-size:12.5px;color:var(--ink80);cursor:pointer;transition:all .4s var(--sweep)}
+.ibtn:hover{background:var(--ink);color:#0a0a0a;border-color:var(--ink)}
+.ibtn[disabled]{opacity:.35;pointer-events:none}
+.dr-body{overflow-y:auto;padding:22px 22px 40px;flex:1}
+.dr-body h3{font-size:24px;letter-spacing:-.02em;margin:6px 0 4px}
+.dr-metric{font-family:var(--mono);font-size:14px;color:var(--ink80);margin-bottom:18px}
+.dr-body p{font-size:15px;color:var(--ink80);margin:0 0 12px}
+.dr-body ul{margin:0 0 14px;padding-left:18px;color:var(--ink80);font-size:14.5px}
+.dr-body li{margin:4px 0}
+.dr-chart{background:var(--bg);border:1px solid var(--hair);border-radius:14px;padding:14px 12px 10px;margin:16px 0}
+.dr-sec{font-family:var(--hud);font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--ink44);margin:22px 0 8px}
+.hops{display:flex;flex-wrap:wrap;gap:6px}
+.hop{border:1px solid var(--line);background:var(--l2);border-radius:999px;padding:4px 10px;font-size:12.5px;cursor:pointer;color:var(--ink80)}
+.hop:hover{border-color:var(--strong);color:var(--ink)}
+.hop b{font-family:var(--mono);font-weight:500;margin-right:5px}
+.mini-t{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0 14px}
+.mini-t th{font-weight:500;text-align:left;color:var(--ink60);border-bottom:1px solid var(--line);padding:6px 6px;font-size:12px}
+.mini-t td{border-bottom:1px solid var(--hair);padding:6px 6px;color:var(--ink80);font-variant-numeric:tabular-nums}
+.mini-t td.n{font-family:var(--mono);text-align:right}
+/* dock */
+.dock{position:fixed;left:50%;bottom:22px;transform:translate(-50%,140%);z-index:70;display:flex;align-items:center;gap:12px;background:rgba(40,39,38,.66);backdrop-filter:blur(36px) saturate(160%);-webkit-backdrop-filter:blur(36px) saturate(160%);box-shadow:0 0 0 .5px rgba(255,255,255,.28),0 1px 3px rgba(0,0,0,.24),inset 0 .55px 0 rgba(255,255,255,.2);border-radius:999px;padding:8px 8px 8px 18px;font-size:13px;max-width:calc(100vw - 24px);transition:transform .4s var(--spring)}
+.dock.on{transform:translate(-50%,0)}
+.dock .path{font-family:var(--mono);font-size:12px;color:var(--ink80);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* status */
+.vd{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:11px;letter-spacing:.04em;border-radius:999px;padding:2px 9px;border:1px solid;white-space:nowrap}
+.vd.EXCEEDED{color:#7ee08c;border-color:rgba(10,172,35,.5);background:rgba(10,172,35,.08)}
+.vd.HIT{color:var(--ink80);border-color:var(--line)}
+.vd.MISSED{color:#ff8c8d;border-color:rgba(220,60,61,.55);background:rgba(220,60,61,.08)}
+.vd.PENDING{color:#ffd27a;border-color:rgba(251,179,21,.45)}
+/* tables */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--hair);border-radius:16px}
+table.dt{width:100%;border-collapse:collapse;font-size:13.5px;min-width:860px}
+table.dt th{position:sticky;top:0;background:var(--l2);font-weight:500;text-align:left;color:var(--ink60);font-size:12px;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.dt td{padding:9px 12px;border-bottom:1px solid var(--hair);color:var(--ink80);vertical-align:top}
+table.dt tr:hover td{background:rgba(255,255,255,.02)}
+table.dt td.q{font-family:var(--mono);color:var(--ink);white-space:nowrap}
+table.dt td.nw{white-space:nowrap}
+table.dt .v{display:block;font-family:var(--mono);font-size:11.5px;color:var(--ink44)}
+table.dt .up{color:#8ab8f5}
+table.dt .dn{color:#f29b9b}
+.counts{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
+.stack{display:flex;height:30px;border-radius:6px;overflow:hidden;gap:2px;margin:10px 0 8px}
+.stack div{display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;color:#fff}
+.signals{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.sig{background:var(--l1);border:1px solid var(--hair);border-radius:18px;padding:22px}
+.sig .st{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+.sig .st.ok{color:#7ee08c}.sig .st.wt{color:#ffd27a}.sig .st.na{color:var(--ink60)}
+.sig .big{font-family:var(--mono);font-size:22px;letter-spacing:-.01em;margin:4px 0 8px;color:var(--ink)}
+.sig p{font-size:14px;color:var(--ink80);margin:0}
+.src-list{columns:2;column-gap:32px;font-size:14px;color:var(--ink80);padding-left:18px}
+.src-list li{margin:0 0 8px;break-inside:avoid}
+footer{padding:48px 0 120px;color:var(--ink44);font-size:13px}
+@media (max-width:980px){
+  .answers{grid-template-columns:1fr 1fr}
+  .map{grid-template-columns:1fr;gap:26px}
+  .wires{display:none}
+  .sec-head{grid-template-columns:1fr;gap:8px}
+  .grid2,.counts{grid-template-columns:1fr}
+  .signals{grid-template-columns:1fr}
+  .src-list{columns:1}
+}
+@media (max-width:560px){
+  .answers{grid-template-columns:1fr}
+  .wrap{padding:0 16px}
+  .hero{padding:72px 0 48px}
+  .drawer{top:auto;bottom:0;height:88dvh;width:100vw;border-left:0;border-top:1px solid var(--line);border-radius:20px 20px 0 0;transform:translateY(104%)}
+  .legend{margin-left:0}
+  .card{padding:18px 14px}
+  .hm{grid-template-columns:50px repeat(4,1fr);font-size:11px}
+  .hm div{padding:6px 2px}
+  .hm .sumh{font-size:9.5px;letter-spacing:0}
+  .seg button{padding:6px 11px;font-size:12.5px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <div class="brand">SK hynix <span>· Bits × Price</span></div>
+  <a class="tab" href="#map">Pattern map</a>
+  <a class="tab" href="#series">Series</a>
+  <a class="tab" href="#season">Seasonality</a>
+  <a class="tab" href="#runs">Price runs</a>
+  <a class="tab" href="#lever">One lever</a>
+  <a class="tab" href="#guidance">Guidance</a>
+  <a class="tab" href="#now">3Q26</a>
+  <a class="tab" href="#data">Data</a>
+  <a class="tab" href="#method">Method</a>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div class="eyebrow">SK hynix · 52 earnings decks · 4Q13 → 3Q26</div>
+  <h1>Price moves the revenue. <span>Bits follow the calendar.</span></h1>
+  <p class="lede">Every quarter-on-quarter change in DRAM and NAND bit shipments and blended ASP that SK hynix has disclosed since 4Q13, read the way a long-term owner would: what repeats, what has come before turns, and where 3Q26 sits. Every figure links to its source slide.</p>
+  <div class="meta-row">
+    <span class="pill"><b>52</b> quarters · <b>208</b> data points</span>
+    <span class="pill">Exact % to 1Q21 · ranges after</span>
+    <span class="pill">Bit guidance vs actual · 1Q21–3Q26</span>
+    <span class="pill">As of <b>9 Dec 2026</b></span>
+  </div>
+  <div class="answers">
+    <button class="ans" data-open="P1"><div class="q">What moves DRAM revenue quarter to quarter?</div><div class="a">Price, ~⅔</div><div class="s">ASP accounts for ~66% of the variance in DRAM revenue change; bits ~28%.</div><div class="go">Open P1 →</div></button>
+    <button class="ans" data-open="P2"><div class="q">What is the most reliable bit pattern?</div><div class="a">Q2 ↑ 13 / 13</div><div class="s">DRAM bits fell in Q1 in 10 of 13 years and rose in every Q2 (avg +13%).</div><div class="go">Open P2 →</div></button>
+    <button class="ans" data-open="P4"><div class="q">Do bits and price surge in the same quarter?</div><div class="a">Rarely</div><div class="s">Top-8 DRAM price quarters averaged +0.9% bits; top-8 bit quarters averaged +0.6% price.</div><div class="go">Open P4 →</div></button>
+    <button class="ans" data-open="C1"><div class="q">Where does 3Q26 sit?</div><div class="a">+28% · +25%</div><div class="s">DRAM · NAND ASP, still rising but slowing from +65% · +75% in 1Q26.</div><div class="go">Open C1 →</div></button>
+  </div>
+</div></section>
+
+<section class="sec" id="map"><div class="wrap">
+  <div class="sec-head"><div class="num">01 · Pattern map</div><div>
+    <h2>Evidence → patterns → readings. <span>Click any node.</span></h2>
+    <p>Each node shows only a title and one figure. Clicking a node traces its full chain and opens the evidence, a chart and source links. Press Esc to clear.</p>
+  </div></div>
+  <div class="map-shell">
+    <div class="map-filters" id="filters">
+      <button class="chip on" data-f="all">All</button>
+      <button class="chip" data-f="bits">Bits</button>
+      <button class="chip" data-f="price">Price</button>
+      <button class="chip" data-f="signal">Turn signals</button>
+      <button class="chip" data-f="guide">Guidance</button>
+    </div>
+    <div class="map" id="mapGrid">
+      <div><div class="col-h">Stage 01 · Evidence</div><div class="col" id="colE"></div></div>
+      <div><div class="col-h">Stage 02 · Patterns</div><div class="col" id="colP"></div></div>
+      <div><div class="col-h">Stage 03 · Readings</div><div class="col" id="colC"></div></div>
+      <svg class="wires" id="wires" aria-hidden="true"></svg>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="series"><div class="wrap">
+  <div class="sec-head"><div class="num">02 · The series</div><div>
+    <h2>52 quarters of bits and price. <span>Same unit, one axis.</span></h2>
+    <p>QoQ % change in bit shipments and blended ASP. Hover for the disclosed wording; click a quarter to open its source slide. The shaded area marks quarters disclosed as ranges, which are plotted at the midpoint.</p>
+  </div></div>
+  <div class="card">
+    <div class="controls">
+      <div class="seg" id="segSeries"><button class="on" data-p="d">DRAM</button><button data-p="n">NAND</button></div>
+      <div class="legend"><span><i style="background:var(--bits)"></i>Bit growth QoQ</span><span><i style="background:var(--asp)"></i>Blended ASP QoQ</span></div>
+    </div>
+    <div class="chart" id="chMain"></div>
+    <p class="note">4Q22 ASP (hollow marker) was not disclosed. It is implied from the appendix revenue mix; see Method. 1Q22 NAND bits include the first consolidated quarter of Solidigm.</p>
+  </div>
+</div></section>
+
+<section class="sec" id="season"><div class="wrap">
+  <div class="sec-head"><div class="num">03 · Seasonality</div><div>
+    <h2>Bits follow the calendar. <span>Price doesn't.</span></h2>
+    <p>Year × quarter grid. Blue means up and red means down; the deeper the colour, the bigger the move. Italic cells are range midpoints. The summary rows show that Q1 is the weak bit quarter and Q2 the strong one, while price has no quarter-of-year pattern.</p>
+  </div></div>
+  <div class="card">
+    <div class="controls">
+      <div class="seg" id="segHm"><button class="on" data-k="db">DRAM bits</button><button data-k="da">DRAM ASP</button><button data-k="nb">NAND bits</button><button data-k="na">NAND ASP</button></div>
+    </div>
+    <div id="hm"></div>
+    <div class="scale"><span>−30%+</span><span class="bar"></span><span>+30%+</span><span style="margin-left:10px">capped at ±30% for colour; values shown in full</span></div>
+  </div>
+</div></section>
+
+<section class="sec" id="runs"><div class="wrap">
+  <div class="sec-head"><div class="num">04 · Price runs</div><div>
+    <h2>Price trends persist. <span>The current DRAM run is the longest on record.</span></h2>
+    <p>Consecutive quarters of rising (▲), falling (▼) or flat (■) blended ASP. Each quarter's change is strongly correlated with the previous one (lag-1 autocorrelation 0.74 for DRAM, 0.70 for NAND). Hover a run for its range and values.</p>
+  </div></div>
+  <div class="card">
+    <div class="chart" id="chRuns"></div>
+    <div class="legend" style="margin:12px 0 0"><span><i class="box" style="background:var(--up)"></i>▲ ASP up</span><span><i class="box" style="background:var(--dn)"></i>▼ ASP down</span><span><i class="box" style="background:#4a4a4a"></i>■ flat</span></div>
+  </div>
+  <div class="grid2" style="margin-top:20px">
+    <div class="card"><h3>Peaks: who turned down first?</h3><p class="note" style="margin-top:0">First quarter of negative blended ASP.</p><div id="tPeaks"></div></div>
+    <div class="card"><h3>Troughs: who turned up first?</h3><p class="note" style="margin-top:0">First quarter of positive blended ASP.</p><div id="tTroughs"></div></div>
+  </div>
+</div></section>
+
+<section class="sec" id="lever"><div class="wrap">
+  <div class="sec-head"><div class="num">05 · One lever at a time</div><div>
+    <h2>Big price quarters ship few extra bits. <span>Big bit quarters earn little price.</span></h2>
+    <p>Each dot is one quarter. Orange rings mark the 8 biggest ASP quarters and blue rings the 8 biggest bit quarters. Few dots sit in the top-right corner: in tight markets SK hynix gets paid on price, and in loose markets it ships volume.</p>
+  </div></div>
+  <div class="card">
+    <div class="controls">
+      <div class="seg" id="segSc"><button class="on" data-p="d">DRAM</button><button data-p="n">NAND</button></div>
+      <div class="legend"><span><i class="box" style="background:transparent;border:2px solid var(--asp);border-radius:50%"></i>Top-8 ASP quarters</span><span><i class="box" style="background:transparent;border:2px solid var(--bits);border-radius:50%"></i>Top-8 bit quarters</span></div>
+    </div>
+    <div class="chart" id="chScatter"></div>
+    <p class="note" id="scNote"></p>
+  </div>
+</div></section>
+
+<section class="sec" id="guidance"><div class="wrap">
+  <div class="sec-head"><div class="num">06 · Guidance vs actual</div><div>
+    <h2>DRAM bit guidance is dependable. <span>NAND's is not.</span></h2>
+    <p>Each deck from 4Q20 onward guides next-quarter bit growth. Each guide is scored against the following quarter's disclosed wording: EXCEEDED, HIT, MISSED or PENDING. Because both sides are qualitative ranges, the verdicts are judgements. Click a quarter to open the guidance slide.</p>
+  </div></div>
+  <div class="counts" id="gCounts"></div>
+  <div class="tbl-wrap"><table class="dt" id="gTable"></table></div>
+  <p class="note">The 2Q22 and 3Q22 decks gave no quarterly bit guidance, so 3Q22 and 4Q22 are not scored. Verdicts compare like with like: next-quarter QoQ bit growth for the same product and scope (NAND includes Solidigm where stated).</p>
+</div></section>
+
+<section class="sec" id="now"><div class="wrap">
+  <div class="sec-head"><div class="num">07 · Where 3Q26 sits</div><div>
+    <h2>Past warning signs, checked against 3Q26. <span>Observations, not a forecast.</span></h2>
+    <p>Each card compares a signal that came before past turns with the latest disclosed quarter. Patterns from 4–5 cycles are not rules.</p>
+  </div></div>
+  <div class="signals" id="signals"></div>
+</div></section>
+
+<section class="sec" id="data"><div class="wrap">
+  <div class="sec-head"><div class="num">08 · Data</div><div>
+    <h2>All 52 quarters, as disclosed. <span>Linked to the slide.</span></h2>
+    <p>Disclosed wording first, with the number used in the charts beneath it. From 2Q21 the company reports ranges, and the number shown is the midpoint used.</p>
+  </div></div>
+  <div class="tbl-wrap"><table class="dt" id="dTable"></table></div>
+</div></section>
+
+<section class="sec" id="method"><div class="wrap">
+  <div class="sec-head"><div class="num">09 · Method &amp; sources</div><div>
+    <h2>How the numbers were built. <span>And what they can't show.</span></h2>
+  </div></div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Method</h3>
+      <ul style="color:var(--ink80);font-size:14.5px;padding-left:18px;margin:10px 0 0">
+        <li><span class="tag d">Disclosed</span>Figures come from the bit-growth / ASP block of each deck's Sales or Revenue Analysis slide: p.5 for 4Q13–3Q20 (p.3 in 2Q14), p.4–7 from 4Q20. The 2013–2019 deck figures match the earnings press releases in all 24 quarters checked.</li>
+        <li><span class="tag c">Calculation</span>Ranges are mapped to midpoints: low / mid / high single = 2 / 5 / 8%; low / mid / high teens = 12 / 15 / 18%; low / mid / high 20s = 22 / 25 / 28%; “slight” = ±2%; “approx. / around X%” = X%; “over X%” or “X%+” = X + 2%.</li>
+        <li><span class="tag c">Calculation</span>4Q22 ASP (not disclosed): DRAM revenue = 64% × ₩10,983B → 60% × ₩7,672B (−34.5%) with flat bits, giving ≈ −35%. NAND = 31% → 31% (−30.2%) with ~+8% bits, giving ≈ −35%. Revenue-mix shares are rounded, so ±2pp. This matches analysts' estimates (DRAM ≈ −35%, NAND mid-30s) <a href="https://www.theregister.com/2023/02/01/sk_hynix_q4_22/" target="_blank" rel="noopener">reported by The Register</a>.</li>
+        <li><span class="tag c">Calculation</span>Revenue-variance shares use log(1+bits) + log(1+ASP) ≈ log revenue change. Shares = var(bits) / var(rev), var(ASP) / var(rev) and 2·cov / var(rev). All statistics use the range midpoints for 2Q21–3Q26.</li>
+        <li><span class="tag i">Inference</span>Statements labelled as inference (signals, “what to watch”) are readings of the pattern, not management claims and not forecasts.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Limitations</h3>
+      <ul style="color:var(--ink80);font-size:14.5px;padding-left:18px;margin:10px 0 0">
+        <li>Blended ASP is SK hynix's own, so mix moves it as well as market price: HBM (2023+), eMCP and high-density mobile (2016–17), TLC (2015–16), and Solidigm from 1Q22. 2Q23 DRAM ASP rose while commodity DRAM prices were still weak.</li>
+        <li>The decks don't state the currency basis of ASP.</li>
+        <li>From 2Q21 the disclosures are ranges. Midpoints can be off by ±2–3pp, which blurs small differences.</li>
+        <li>The data covers about 4–5 DRAM price cycles, so lead and lag “patterns” rest on few cases.</li>
+        <li>Guidance verdicts compare qualitative wording on both sides, so they are judgements.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card" style="margin-top:20px">
+    <h3>Primary sources</h3>
+    <ul class="src-list" style="margin-top:12px">
+      <li><a href="https://www.skhynix.com/ir/UI-FR-IR06/" target="_blank" rel="noopener">SK hynix IR: earnings releases archive</a>. All 52 decks are linked per quarter in the data table.</li>
+      <li><a id="lk3q26" target="_blank" rel="noopener">3Q26 deck: Revenue Analysis p.4, Q4 bit guidance p.10</a></li>
+      <li><a id="lk4q22" target="_blank" rel="noopener">4Q22 deck: Revenue Analysis p.4, revenue by product p.18</a></li>
+      <li><a id="lk1q21" target="_blank" rel="noopener">1Q21 deck: last exact-% disclosure, p.5</a></li>
+      <li><a id="lk2q21" target="_blank" rel="noopener">2Q21 deck: first range disclosure, p.5</a></li>
+      <li><a href="https://www.theregister.com/2023/02/01/sk_hynix_q4_22/" target="_blank" rel="noopener">The Register, 1 Feb 2023: 4Q22 ASPs not in the deck; analyst estimates</a></li>
+    </ul>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap">Prepared 9 Dec 2026 from SK hynix's earnings presentations (4Q13–3Q26). Blended company ASPs, not market contract prices. Observations of past patterns, not forecasts or recommendations.</div></footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drTitle">
+  <div class="dr-head"><button class="ibtn" id="drBack" disabled>← Back</button><div class="sp"></div><button class="ibtn" id="drClose">Close · Esc</button></div>
+  <div class="dr-body" id="drBody"></div>
+</aside>
+<div class="dock" id="dock"><span class="path" id="dockPath"></span><button class="ibtn" id="dockClear">Clear · Esc</button></div>
+<div id="tip"></div>
+
+<script>
+const DATA = {"rows":[{"q":"4Q13","db":-13,"da":1,"nb":-14,"na":-5,"ex":1,"w":["−13%","+1%","−14%","−5%"],"u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/4678847458377574.pdf","p":5,"n":"Bit shipments fell 13%; the 1Q14 press release attributes the next-quarter rebound to the ‘normalized Wuxi fab’."},{"q":"1Q14","db":20,"da":0,"nb":-8,"na":-14,"ex":1,"w":["+20%","0% (flat)","−8%","−14%"],"u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/4678958595011618.pdf","p":5,"n":"Rebound from Wuxi fab normalisation (1Q14 press release)."},{"q":"2Q14","db":13,"da":-5,"nb":54,"na":-19,"ex":1,"w":["+13%","−5%","+54%","−19%"],"u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/4679067098449982.pdf","p":3,"n":""},{"q":"3Q14","db":7,"da":0,"nb":26,"na":-2,"ex":1,"w":["+7%","0% (flat)","+26%","−2%"],"u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/4679150122756069.pdf","p":5,"n":""},{"q":"4Q14","db":18,"da":-3,"nb":30,"na":-8,"ex":1,"w":["+18%","−3%","+30%","−8%"],"u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/4679244520841752.pdf","p":5,"n":""},{"q":"1Q15","db":-5,"da":-4,"nb":0,"na":-7,"ex":1,"w":["−5%","−4%","0% (flat)","−7%"],"u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/4679363977413106.pdf","p":5,"n":""},{"q":"2Q15","db":4,"da":-8,"nb":8,"na":-6,"ex":1,"w":["+4%","−8%","+8%","−6%"],"u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/4679457014933035.pdf","p":5,"n":""},{"q":"3Q15","db":11,"da":-11,"nb":15,"na":-15,"ex":1,"w":["+11%","−11%","+15%","−15%"],"u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/1963127302079705.pdf","p":5,"n":""},{"q":"4Q15","db":-1,"da":-10,"nb":4,"na":-15,"ex":1,"w":["−1%","−10%","+4%","−15%"],"u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/6703026104415372.pdf","p":5,"n":""},{"q":"1Q16","db":-3,"da":-14,"nb":-11,"na":-12,"ex":1,"w":["−3%","−14%","−11%","−12%"],"u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/4130667051041126.pdf","p":5,"n":""},{"q":"2Q16","db":18,"da":-11,"nb":52,"na":-11,"ex":1,"w":["+18%","−11%","+52%","−11%"],"u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/11993982920956834.pdf","p":5,"n":""},{"q":"3Q16","db":8,"da":0,"nb":12,"na":7,"ex":1,"w":["+8%","0% (flat)","+12%","+7%"],"u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/4824994351515485.pdf","p":5,"n":""},{"q":"4Q16","db":13,"da":14,"nb":-3,"na":14,"ex":1,"w":["+13%","+14%","−3%","+14%"],"u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/13837366719520532.pdf","p":5,"n":""},{"q":"1Q17","db":-5,"da":24,"nb":-3,"na":15,"ex":1,"w":["−5%","+24%","−3%","+15%"],"u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/3612965138885248.pdf","p":5,"n":""},{"q":"2Q17","db":3,"da":11,"nb":-6,"na":8,"ex":1,"w":["+3%","+11%","−6%","+8%"],"u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/595060024676387.pdf","p":5,"n":""},{"q":"3Q17","db":17,"da":6,"nb":16,"na":-3,"ex":1,"w":["+17%","+6%","+16%","−3%"],"u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/3619599386183211.pdf","p":5,"n":""},{"q":"4Q17","db":3,"da":9,"nb":16,"na":4,"ex":1,"w":["+3%","+9%","+16%","+4%"],"u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/4383603618992379.pdf","p":5,"n":""},{"q":"1Q18","db":-5,"da":9,"nb":-10,"na":-1,"ex":1,"w":["−5%","+9%","−10%","−1%"],"u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/3442825892207149.pdf","p":5,"n":""},{"q":"2Q18","db":16,"da":4,"nb":19,"na":-9,"ex":1,"w":["+16%","+4%","+19%","−9%"],"u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/4220230707889475.pdf","p":5,"n":""},{"q":"3Q18","db":5,"da":1,"nb":19,"na":-10,"ex":1,"w":["+5%","+1%","+19%","−10%"],"u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/3096783810190286.pdf","p":5,"n":""},{"q":"4Q18","db":-2,"da":-11,"nb":10,"na":-21,"ex":1,"w":["−2%","−11%","+10%","−21%"],"u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/10958663385996626.pdf","p":5,"n":""},{"q":"1Q19","db":-8,"da":-27,"nb":-6,"na":-32,"ex":1,"w":["−8%","−27%","−6%","−32%"],"u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/4664405615596862.pdf","p":5,"n":""},{"q":"2Q19","db":13,"da":-24,"nb":40,"na":-25,"ex":1,"w":["+13%","−24%","+40%","−25%"],"u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/11133204797233657.pdf","p":5,"n":""},{"q":"3Q19","db":23,"da":-16,"nb":-1,"na":4,"ex":1,"w":["+23%","−16%","−1%","+4%"],"u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/11133541650387289.pdf","p":5,"n":""},{"q":"4Q19","db":8,"da":-7,"nb":10,"na":0,"ex":1,"w":["+8%","−7%","+10%","0% (flat)"],"u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/11133586214958018.pdf","p":5,"n":""},{"q":"1Q20","db":-4,"da":3,"nb":12,"na":7,"ex":1,"w":["−4%","+3%","+12%","+7%"],"u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/9519079513568522.pdf","p":5,"n":""},{"q":"2Q20","db":2,"da":15,"nb":5,"na":8,"ex":1,"w":["+2%","+15%","+5%","+8%"],"u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/10873716960439820.pdf","p":5,"n":""},{"q":"3Q20","db":4,"da":-7,"nb":9,"na":-10,"ex":1,"w":["+4%","−7%","+9%","−10%"],"u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/19891220327578851.pdf","p":5,"n":""},{"q":"4Q20","db":11,"da":-7,"nb":8,"na":-8,"ex":1,"w":["+11%","−7%","+8%","−8%"],"u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/4322951995425300.pdf","p":7,"n":""},{"q":"1Q21","db":4,"da":4,"nb":21,"na":-7,"ex":1,"w":["+4%","+4%","+21%","−7%"],"u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/7585763256709093.pdf","p":5,"n":"Last quarter disclosed as exact percentages."},{"q":"2Q21","db":5,"da":18,"nb":2,"na":10,"ex":0,"w":["+Mid Single%","+High Teen%","+Low Single%","Approx. +10%"],"u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/7585812176834789.pdf","p":5,"n":"First quarter disclosed as ranges (midpoints used)."},{"q":"3Q21","db":-2,"da":8,"nb":22,"na":5,"ex":0,"w":["−Low Single%","+High Single%","+Low 20%","+Mid Single%"],"u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/7585901605977905.pdf","p":4,"n":""},{"q":"4Q21","db":6.5,"da":-5,"nb":12,"na":-10,"ex":0,"w":["+Mid~High Single%","−Mid Single%","+Low Teen%","Around −10%"],"u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/7604341504857107.pdf","p":7,"n":""},{"q":"1Q22","db":-8,"da":-3.5,"nb":18,"na":2,"ex":0,"w":["High Single% ↓","Low~Mid Single% ↓","High Teen% ↑ (ex-Solidigm: Mid Teen% ↓)","Low Single% ↑ (ex-Solidigm: Low Single% ↓)"],"u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/1231150849532441.pdf","p":5,"n":"Solidigm consolidated from this quarter; ex-Solidigm NAND bits fell mid-teens %."},{"q":"2Q22","db":10,"da":-2,"nb":8,"na":2,"ex":0,"w":["Around 10% ↑","Low Single% ↓","High Single% ↑ (ex-Solidigm: Low Teen% ↑)","Low Single% ↑"],"u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/3019171149111090.pdf","p":5,"n":""},{"q":"3Q22","db":-5,"da":-20,"nb":-12,"na":-22,"ex":0,"w":["Mid Single% ↓","Around 20% ↓","Low Teen% ↓ (ex-Solidigm: High Single% ↓)","Over 20% ↓"],"u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/766106284610273.pdf","p":4,"n":""},{"q":"4Q22","db":0,"da":-35,"nb":8,"na":-35,"ex":0,"w":["QoQ Flat","Not disclosed · implied ≈ −35%","QoQ +High Single%","Not disclosed · implied ≈ −35%"],"u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/24434428074035670.pdf","p":4,"n":"ASP not disclosed. Implied from appendix revenue mix (p.18): DRAM 64%→60% of ₩10.98T→₩7.67T with flat bits; NAND 31%→31% with +high-single bits."},{"q":"1Q23","db":-20,"da":-18,"nb":-15,"na":-10,"ex":0,"w":["Around 20% ↓","High Teen% ↓","Mid Teen% ↓","Around 10% ↓"],"u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/29911794722201356.pdf","p":4,"n":""},{"q":"2Q23","db":35,"da":8,"nb":50,"na":-10,"ex":0,"w":["Mid 30% ↑","High Single% ↑","Around 50% ↑","Around 10% ↓"],"u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/34468093604369739.pdf","p":4,"n":"Blended DRAM ASP rose on HBM/DDR5 mix while commodity prices were still weak."},{"q":"3Q23","db":20,"da":10,"nb":5,"na":-2,"ex":0,"w":["Around 20% ↑","Around 10% ↑","Mid Single% ↑","Slightly ↓"],"u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/32304484452409020.pdf","p":4,"n":""},{"q":"4Q23","db":2,"da":18,"nb":-2,"na":42,"ex":0,"w":["Low Single% ↑","High Teen% ↑","Low Single% ↓","40%+ ↑"],"u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/53459886915120783.pdf","p":4,"n":""},{"q":"1Q24","db":-15,"da":22,"nb":0,"na":32,"ex":0,"w":["Mid Teen% ↓","20%+ ↑","Flat","30%+ ↑"],"u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/61321621157035970.pdf","p":4,"n":""},{"q":"2Q24","db":22,"da":15,"nb":-2,"na":16.5,"ex":0,"w":["Low 20% ↑","Mid Teen% ↑","Low Single% ↓","Mid~High Teen% ↑"],"u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/66003067237742062.pdf","p":4,"n":""},{"q":"3Q24","db":-2,"da":15,"nb":-15,"na":15,"ex":0,"w":["Slight Decrease","Mid Teen% ↑","Mid Teen% ↓","Mid Teen% ↑"],"u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/77045741902433810.pdf","p":4,"n":""},{"q":"4Q24","db":5,"da":10,"nb":-5,"na":-5,"ex":0,"w":["Mid Single% ↑","Approx. 10% ↑","Mid Single% ↓","Mid Single% ↓"],"u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/81727201766385339.pdf","p":4,"n":""},{"q":"1Q25","db":-8,"da":0,"nb":-18,"na":-20,"ex":0,"w":["High Single% ↓","Flat","High Teen% ↓","Approx. 20% ↓"],"u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/5001632852769028.pdf","p":4,"n":""},{"q":"2Q25","db":25,"da":2,"nb":72,"na":-8,"ex":0,"w":["Mid-20% ↑","Low-Single% ↑","Over 70% ↑","High-Single% ↓"],"u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/40103454849895488.pdf","p":4,"n":""},{"q":"3Q25","db":8,"da":5,"nb":-5,"na":12,"ex":0,"w":["High-Single% ↑","Mid-Single% ↑","Mid-Single% ↓","Low-Teen% ↑"],"u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/3127648149034921.pdf","p":4,"n":""},{"q":"4Q25","db":2,"da":25,"nb":10,"na":32,"ex":0,"w":["Low-Single% ↑","Mid-20% ↑","Approx. 10% ↑","Low-30% ↑"],"u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/116964051831620258.pdf","p":4,"n":""},{"q":"1Q26","db":0,"da":65,"nb":-10,"na":75,"ex":0,"w":["Flat","Mid-60% ↑","Approx. 10% ↓","Mid-70% ↑"],"u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/18333727317328069.pdf","p":4,"n":""},{"q":"2Q26","db":8,"da":30,"nb":15,"na":55,"ex":0,"w":["High-Single% ↑","Approx. 30% ↑","Mid-Teen% ↑","Mid-50% ↑"],"u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/21385145622881753.pdf","p":4,"n":""},{"q":"3Q26","db":10,"da":28,"nb":-2,"na":25,"ex":0,"w":["Approx. 10% ↑","High-20% ↑","Slight Decrease","Mid-20% ↑"],"u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/21453379321009165.pdf","p":4,"n":""}],"guid":[{"t":"1Q21","src":"4Q20","u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/4322951995425300.pdf","p":15,"dg":"Flat","dm":0,"dv":"EXCEEDED","da":"+4%","dan":4,"ng":"+Mid-single %","nm":5,"nv":"EXCEEDED","na":"+21%","nan":21,"au":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/7585763256709093.pdf","ap":5},{"t":"2Q21","src":"1Q21","u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/7585763256709093.pdf","p":11,"dg":"+Low single digit %","dm":2,"dv":"EXCEEDED","da":"+Mid Single%","dan":5,"ng":"Flat","nm":0,"nv":"EXCEEDED","na":"+Low Single%","nan":2,"au":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/7585812176834789.pdf","ap":5},{"t":"3Q21","src":"2Q21","u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/7585812176834789.pdf","p":11,"dg":"+Low single digit %","dm":2,"dv":"MISSED","da":"−Low Single%","dan":-2,"ng":"+High teen %","nm":18,"nv":"EXCEEDED","na":"+Low 20%","nan":22,"au":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/7585901605977905.pdf","ap":4},{"t":"4Q21","src":"3Q21","u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/7585901605977905.pdf","p":10,"dg":"+Mid~high single digit %","dm":6.5,"dv":"HIT","da":"+Mid~High Single%","dan":6.5,"ng":"+Double digit %","nm":12,"nv":"HIT","na":"+Low Teen%","nan":12,"au":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/7604341504857107.pdf","ap":7},{"t":"1Q22","src":"4Q21","u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/7604341504857107.pdf","p":14,"dg":"Mid~high single % decrease","dm":-6.5,"dv":"HIT","da":"High Single% ↓","dan":-8,"ng":"Around 20% increase (incl. Solidigm)","nm":20,"nv":"HIT","na":"High Teen% ↑ (ex-Solidigm: Mid Teen% ↓)","nan":18,"au":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/1231150849532441.pdf","ap":5},{"t":"2Q22","src":"1Q22","u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/1231150849532441.pdf","p":11,"dg":"+Mid teen %","dm":15,"dv":"MISSED","da":"Around 10% ↑","dan":10,"ng":"More than 20% (incl. Solidigm)","nm":22,"nv":"MISSED","na":"High Single% ↑ (ex-Solidigm: Low Teen% ↑)","nan":8,"au":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/3019171149111090.pdf","ap":5},{"t":"1Q23","src":"4Q22","u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/24434428074035670.pdf","p":13,"dg":"Double digit % decrease","dm":-10,"dv":"HIT","da":"Around 20% ↓","dan":-20,"ng":"High-single digit % decrease","nm":-8,"nv":"MISSED","na":"Mid Teen% ↓","nan":-15,"au":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/29911794722201356.pdf","ap":4},{"t":"2Q23","src":"1Q23","u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/29911794722201356.pdf","p":10,"dg":"Double digit % increase","dm":10,"dv":"EXCEEDED","da":"Mid 30% ↑","dan":35,"ng":"Double digit % increase","nm":10,"nv":"EXCEEDED","na":"Around 50% ↑","nan":50,"au":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/34468093604369739.pdf","ap":4},{"t":"3Q23","src":"2Q23","u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/34468093604369739.pdf","p":11,"dg":"Low~mid teen % increase","dm":13.5,"dv":"EXCEEDED","da":"Around 20% ↑","dan":20,"ng":"Similar level of shipments to Q2","nm":0,"nv":"EXCEEDED","na":"Mid Single% ↑","nan":5,"au":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/32304484452409020.pdf","ap":4},{"t":"4Q23","src":"3Q23","u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/32304484452409020.pdf","p":11,"dg":"Increase around 10%","dm":10,"dv":"MISSED","da":"Low Single% ↑","dan":2,"ng":"Decrease in teens %","nm":-15,"nv":"EXCEEDED","na":"Low Single% ↓","nan":-2,"au":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/53459886915120783.pdf","ap":4},{"t":"1Q24","src":"4Q23","u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/53459886915120783.pdf","p":12,"dg":"Decrease by mid-teen %","dm":-15,"dv":"HIT","da":"Mid Teen% ↓","dan":-15,"ng":"Increase by mid-single %","nm":5,"nv":"MISSED","na":"Flat","nan":0,"au":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/61321621157035970.pdf","ap":4},{"t":"2Q24","src":"1Q24","u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/61321621157035970.pdf","p":10,"dg":"Mid-teen % increase","dm":15,"dv":"EXCEEDED","da":"Low 20% ↑","dan":22,"ng":"Flat (incl. Solidigm)","nm":0,"nv":"MISSED","na":"Low Single% ↓","nan":-2,"au":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/66003067237742062.pdf","ap":4},{"t":"3Q24","src":"2Q24","u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/66003067237742062.pdf","p":10,"dg":"Low single % increase","dm":2,"dv":"MISSED","da":"Slight Decrease","dan":-2,"ng":"Mid single % decrease","nm":-5,"nv":"MISSED","na":"Mid Teen% ↓","nan":-15,"au":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/77045741902433810.pdf","ap":4},{"t":"4Q24","src":"3Q24","u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/77045741902433810.pdf","p":10,"dg":"Mid-single % increase","dm":5,"dv":"HIT","da":"Mid Single% ↑","dan":5,"ng":"Low-teen % increase","nm":12,"nv":"MISSED","na":"Mid Single% ↓","nan":-5,"au":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/81727201766385339.pdf","ap":4},{"t":"1Q25","src":"4Q24","u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/81727201766385339.pdf","p":13,"dg":"Low-teen % decrease","dm":-12,"dv":"EXCEEDED","da":"High Single% ↓","dan":-8,"ng":"High-teen % decrease","nm":-18,"nv":"HIT","na":"High Teen% ↓","nan":-18,"au":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/5001632852769028.pdf","ap":4},{"t":"2Q25","src":"1Q25","u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/5001632852769028.pdf","p":10,"dg":"Low-teen % increase","dm":12,"dv":"EXCEEDED","da":"Mid-20% ↑","dan":25,"ng":"More than 20% increase","nm":22,"nv":"EXCEEDED","na":"Over 70% ↑","nan":72,"au":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/40103454849895488.pdf","ap":4},{"t":"3Q25","src":"2Q25","u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/40103454849895488.pdf","p":10,"dg":"Low-to-mid single % increase","dm":3.5,"dv":"EXCEEDED","da":"High-Single% ↑","dan":8,"ng":"Limited increase","nm":1,"nv":"MISSED","na":"Mid-Single% ↓","nan":-5,"au":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/3127648149034921.pdf","ap":4},{"t":"4Q25","src":"3Q25","u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/3127648149034921.pdf","p":10,"dg":"Low-single % increase","dm":2,"dv":"HIT","da":"Low-Single% ↑","dan":2,"ng":"Low-single % increase","nm":2,"nv":"EXCEEDED","na":"Approx. 10% ↑","nan":10,"au":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/116964051831620258.pdf","ap":4},{"t":"1Q26","src":"4Q25","u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/116964051831620258.pdf","p":12,"dg":"Flat","dm":0,"dv":"HIT","da":"Flat","dan":0,"ng":"Slight decrease","nm":-2,"nv":"MISSED","na":"Approx. 10% ↓","nan":-10,"au":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/18333727317328069.pdf","ap":4},{"t":"2Q26","src":"1Q26","u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/18333727317328069.pdf","p":10,"dg":"High single % increase","dm":8,"dv":"HIT","da":"High-Single% ↑","dan":8,"ng":"Mid teen % increase","nm":15,"nv":"HIT","na":"Mid-Teen% ↑","nan":15,"au":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/21385145622881753.pdf","ap":4},{"t":"3Q26","src":"2Q26","u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/21385145622881753.pdf","p":10,"dg":"Approx. 10% increase","dm":10,"dv":"HIT","da":"Approx. 10% ↑","dan":10,"ng":"Low-single % increase","nm":2,"nv":"MISSED","na":"Slight Decrease","nan":-2,"au":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/21453379321009165.pdf","ap":4},{"t":"4Q26","src":"3Q26","u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/21453379321009165.pdf","p":10,"dg":"Mid-20% increase","dm":25,"dv":"PENDING","da":"—","dan":null,"ng":"Mid-single % increase (incl. Solidigm)","nm":5,"nv":"PENDING","na":"—","nan":null,"au":null,"ap":null}]};
+const R = DATA.rows, G = DATA.guid, N = R.length;
+const byQ = Object.fromEntries(R.map((r,i)=>[r.q,{...r,i}]));
+const NS='http://www.w3.org/2000/svg';
+const $=s=>document.querySelector(s);
+function S(tag,attrs={},parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function H(tag,attrs={},html){const e=document.createElement(tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(html!=null)e.innerHTML=html;return e;}
+const pct=v=>v==null?'—':(v>0?'+':v<0?'−':'')+Math.abs(v).toString().replace(/\.0$/,'')+'%';
+const src=(r,p)=>`${r.u}#page=${p||r.p}`;
+const KEYS={db:['DRAM','bits',0],da:['DRAM','ASP',1],nb:['NAND','bits',2],na:['NAND','ASP',3]};
+/* tooltip */
+const tip=$('#tip');
+function showTip(html,x,y){tip.innerHTML=html;tip.classList.add('on');const w=tip.offsetWidth,h=tip.offsetHeight;let left=x+16,top=y+16;if(left+w>innerWidth-8)left=x-w-16;if(top+h>innerHeight-8)top=y-h-16;tip.style.left=Math.max(8,left)+'px';tip.style.top=Math.max(8,top)+'px';}
+function hideTip(){tip.classList.remove('on');}
+function qTip(r,p){const pfx=p==='d'?['db','da']:['nb','na'];return `<b>${r.q}</b> · ${p==='d'?'DRAM':'NAND'}<div class="k" style="margin-top:6px"><span><i class="sw" style="background:var(--bits)"></i>Bits</span><span>${r.w[KEYS[pfx[0]][2]]}</span></div><div class="k"><span><i class="sw" style="background:var(--asp)"></i>ASP</span><span>${r.w[KEYS[pfx[1]][2]]}</span></div>${r.ex?'':`<div class="nt">Range → plotted at ${pct(r[pfx[0]])} / ${pct(r[pfx[1]])}</div>`}${r.n?`<div class="nt">${r.n}</div>`:''}<div class="nt">Source: ${r.q} deck p.${r.p}, click to open</div>`;}
+/* scales */
+function niceDomain(vals,step=10){let lo=Math.min(0,...vals),hi=Math.max(0,...vals);lo=Math.floor(lo/step)*step;hi=Math.ceil(hi/step)*step;return [lo,hi];}
+/* ---------- line chart ---------- */
+function lineChart(host,{prod='d',mini=false,only=null,bands=[]}={}){
+  host.innerHTML='';const W=Math.max(320,host.clientWidth),Hh=mini?200:Math.min(420,Math.max(300,W*0.42));
+  const m={l:mini?34:44,r:mini?14:72,t:mini?16:26,b:30};
+  const keys=prod==='d'?['db','da']:['nb','na'];const ser=[{k:keys[0],c:'var(--bits)',lab:'Bits'},{k:keys[1],c:'var(--asp)',lab:'ASP'}].filter(s=>!only||only.includes(s.lab));
+  const vals=ser.flatMap(s=>R.map(r=>r[s.k]));const [lo,hi]=niceDomain(vals,20);
+  const svg=S('svg',{viewBox:`0 0 ${W} ${Hh}`,role:'img','aria-label':`${prod==='d'?'DRAM':'NAND'} QoQ bit growth and ASP, 4Q13 to 3Q26`},host);
+  const x=i=>m.l+i*(W-m.l-m.r)/(N-1),y=v=>m.t+(hi-v)*(Hh-m.t-m.b)/(hi-lo);
+  const i2=R.findIndex(r=>r.q==='2Q21');
+  if(!mini){S('rect',{x:x(i2)-((W-m.l-m.r)/(N-1))/2,y:m.t,width:x(N-1)-x(i2)+((W-m.l-m.r)/(N-1))/2,height:Hh-m.t-m.b,fill:'rgba(255,255,255,.035)'},svg);const t=S('text',{x:x(i2)+6,y:m.t+12,'font-family':'Roboto Mono','font-size':10.5,fill:'rgba(240,240,250,.5)'},svg);t.textContent='RANGES → MIDPOINTS';}
+  for(const b of bands){const a=byQ[b[0]].i,z=byQ[b[1]].i,st=(W-m.l-m.r)/(N-1);S('rect',{x:x(a)-st/2,y:m.t,width:x(z)-x(a)+st,height:Hh-m.t-m.b,fill:'rgba(48,128,255,.12)'},svg);if(b[2]){const t=S('text',{x:x(a)-st/2+3,y:Hh-m.b-6,'font-family':'Roboto Mono','font-size':10,fill:'rgba(240,240,250,.6)'},svg);t.textContent=b[2];}}
+  const g=S('g',{class:'grid'},svg),ax=S('g',{class:'axis'},svg);const step=(hi-lo)>160?40:20;
+  for(let v=lo;v<=hi;v+=step){S('line',{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v),class:v===0?'zero':''},g);const t=S('text',{x:m.l-8,y:y(v)+4,'text-anchor':'end'},ax);t.textContent=(v>0?'+':'')+v+'%';}
+  const narrow=mini||W<760;R.forEach((r,i)=>{if(r.q[0]==='1'){const yr='20'+r.q.slice(2);if(narrow&&+yr%2)return;const t=S('text',{x:x(i),y:Hh-m.b+18,'text-anchor':'middle'},ax);t.textContent=narrow?"'"+r.q.slice(2):yr;}});
+  ser.forEach(s=>{let d='';R.forEach((r,i)=>{d+=(i?'L':'M')+x(i).toFixed(1)+','+y(r[s.k]).toFixed(1);});S('path',{d,fill:'none',stroke:s.c,'stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'},svg);});
+  const i22=byQ['4Q22'].i;if(ser.find(s=>s.lab==='ASP'))S('circle',{cx:x(i22),cy:y(R[i22][keys[1]]),r:4.5,fill:'#0a0a0a',stroke:'var(--asp)','stroke-width':2},svg);
+  if(!mini){const ends=ser.map(s=>({s,v:R[N-1][s.k],yy:y(R[N-1][s.k])}));if(ends.length===2&&Math.abs(ends[0].yy-ends[1].yy)<16){const up=ends[0].yy<ends[1].yy?0:1;ends[up].yy-=8;ends[1-up].yy+=8;}
+    ends.forEach(e=>{const t=S('text',{x:x(N-1)+10,y:e.yy+4,'font-family':'Inter','font-size':12,fill:'#F0F0FA'},svg);t.textContent=`${e.s.lab} ${pct(e.v)}`;S('circle',{cx:x(N-1),cy:y(e.v),r:3.5,fill:e.s.c},svg);});}
+  const cross=S('line',{y1:m.t,y2:Hh-m.b,stroke:'rgba(240,240,250,.35)','stroke-width':1,opacity:0},svg);
+  const dots=ser.map(s=>S('circle',{r:4.5,fill:s.c,stroke:'#0a0a0a','stroke-width':2,opacity:0},svg));
+  const ov=S('rect',{x:m.l-6,y:m.t,width:W-m.l-m.r+12,height:Hh-m.t-m.b,fill:'transparent',style:'cursor:pointer'},svg);
+  const idx=ev=>{const pt=svg.getBoundingClientRect();const sx=(ev.clientX-pt.left)*W/pt.width;return Math.max(0,Math.min(N-1,Math.round((sx-m.l)/((W-m.l-m.r)/(N-1)))));};
+  ov.addEventListener('mousemove',ev=>{const i=idx(ev);cross.setAttribute('x1',x(i));cross.setAttribute('x2',x(i));cross.setAttribute('opacity',1);ser.forEach((s,j)=>{dots[j].setAttribute('cx',x(i));dots[j].setAttribute('cy',y(R[i][s.k]));dots[j].setAttribute('opacity',1);});showTip(qTip(R[i],prod),ev.clientX,ev.clientY);});
+  ov.addEventListener('mouseleave',()=>{cross.setAttribute('opacity',0);dots.forEach(d=>d.setAttribute('opacity',0));hideTip();});
+  ov.addEventListener('click',ev=>{const r=R[idx(ev)];window.open(src(r),'_blank','noopener');});
+}
+/* ---------- heatmap ---------- */
+function mix(a,b,t){const pa=a.match(/\w\w/g).map(h=>parseInt(h,16)),pb=b.match(/\w\w/g).map(h=>parseInt(h,16));return '#'+pa.map((v,i)=>Math.round(v+(pb[i]-v)*t).toString(16).padStart(2,'0')).join('');}
+function divColor(v,cap=30){const t=Math.min(1,Math.abs(v)/cap);if(v===0)return '#383838';return v>0?mix('383838','2370cd',.25+.75*t):mix('383838','c43a3b',.25+.75*t);}
+function heatmap(host,k){
+  host.innerHTML='';const grid=H('div',{class:'hm',role:'table','aria-label':`${KEYS[k][0]} ${KEYS[k][1]} QoQ by year and quarter`});
+  ['YEAR','Q1','Q2','Q3','Q4'].forEach(h=>grid.appendChild(H('div',{class:'h'},h)));
+  for(let yr=2013;yr<=2026;yr++){grid.appendChild(H('div',{class:'y'},yr));for(let q=1;q<=4;q++){const r=byQ[q+'Q'+String(yr).slice(2)];if(!r){grid.appendChild(H('div',{class:'e'},(yr===2026&&q===4)?'<span style="color:var(--ink44);font-size:11px">'+(k==='db'?'guide ~+25':k==='nb'?'guide ~+5':'—')+'</span>':''));continue;}
+      const v=r[k];const c=H('div',{class:'c'+(r.ex?'':' r'),style:`background:${divColor(v)}`,tabindex:0},(r.ex?'':'~')+pct(v));
+      const showT=ev=>showTip(`<b>${r.q}</b> · ${KEYS[k][0]} ${KEYS[k][1]}<div class="k" style="margin-top:6px"><span>Disclosed</span><span>${r.w[KEYS[k][2]]}</span></div>${r.n?`<div class="nt">${r.n}</div>`:''}`,ev.clientX,ev.clientY);
+      c.addEventListener('mousemove',showT);c.addEventListener('mouseleave',hideTip);grid.appendChild(c);}}
+  grid.appendChild(H('div',{class:'gap'}));
+  const stats=[['Mean',a=>(a.reduce((s,v)=>s+v,0)/a.length).toFixed(1)],['Median',a=>{const s=[...a].sort((x,y)=>x-y),n=s.length;return (n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2).toFixed(1);}],['Up / n',a=>a.filter(v=>v>0).length+' / '+a.length]];
+  stats.forEach(([lab,f])=>{grid.appendChild(H('div',{class:'sumh'},lab.replace(' / ','/')));for(let q=1;q<=4;q++){const a=R.filter(r=>r.q[0]==String(q)).map(r=>r[k]);let s=f(a);if(lab!=='Up / n')s=(+s>0?'+':'')+s+'%';grid.appendChild(H('div',{class:'sum'},s));}});
+  host.appendChild(grid);
+}
+/* ---------- runs strip ---------- */
+function runsOf(k){const out=[];R.forEach((r,i)=>{const s=Math.sign(r[k]);const last=out[out.length-1];if(last&&last.s===s){last.b=i;}else out.push({s,a:i,b:i});});return out;}
+function runsChart(host,{mini=false}={}){
+  host.innerHTML='';const W=Math.max(320,host.clientWidth),rowH=mini?26:34,m={l:mini?42:56,r:6,t:18,b:22};const Hh=m.t+rowH*2+10+m.b;
+  const svg=S('svg',{viewBox:`0 0 ${W} ${Hh}`,role:'img','aria-label':'Runs of rising and falling blended ASP, DRAM and NAND'},host);
+  const cw=(W-m.l-m.r)/N;const ax=S('g',{class:'axis'},svg);
+  R.forEach((r,i)=>{if(r.q[0]==='1'){const yr=r.q.slice(2);if(mini&&+yr%2)return;const t=S('text',{x:m.l+i*cw+2,y:12},ax);t.textContent="'"+yr;S('line',{x1:m.l+i*cw,x2:m.l+i*cw,y1:15,y2:Hh-m.b,stroke:'rgba(255,255,255,.06)'},svg);}});
+  [['da','DRAM'],['na','NAND']].forEach(([k,lab],row)=>{const y0=m.t+row*(rowH+10);const t=S('text',{x:0,y:y0+rowH/2+4,'font-family':'Roboto Mono','font-size':11,fill:'rgba(240,240,250,.7)'},svg);t.textContent=lab;
+    runsOf(k).forEach(run=>{const n=run.b-run.a+1;const col=run.s>0?'#2370cd':run.s<0?'#c43a3b':'#4a4a4a';const rx=m.l+run.a*cw+1,rw=n*cw-2;
+      const rect=S('rect',{x:rx,y:y0,width:Math.max(1,rw),height:rowH,rx:4,fill:col,style:'cursor:default'},svg);
+      const sym=run.s>0?'▲':run.s<0?'▼':'■';if(rw>(mini?16:22)){const tt=S('text',{x:rx+rw/2,y:y0+rowH/2+4,'text-anchor':'middle','font-family':'Roboto Mono','font-size':mini?10:11.5,fill:'#fff','pointer-events':'none'},svg);tt.textContent=rw>(mini?26:36)?`${sym} ${n}`:sym;}
+      rect.addEventListener('mousemove',ev=>{const vals=R.slice(run.a,run.b+1).map(r=>`${r.q} ${pct(r[k])}`).join(' · ');showTip(`<b>${lab} ASP ${sym} ${n} quarter${n>1?'s':''}</b><div class="nt" style="margin-top:4px">${R[run.a].q} → ${R[run.b].q}</div><div class="nt">${vals}</div>`,ev.clientX,ev.clientY);});
+      rect.addEventListener('mouseleave',hideTip);});});
+}
+/* ---------- scatter ---------- */
+function scatter(host,prod,{mini=false}={}){
+  host.innerHTML='';const W=Math.max(320,host.clientWidth),Hh=mini?240:Math.min(460,Math.max(320,W*0.5)),m={l:46,r:16,t:16,b:40};
+  const kb=prod==='d'?'db':'nb',ka=prod==='d'?'da':'na';
+  const [xl,xh]=niceDomain(R.map(r=>r[kb]),10),[yl,yh]=niceDomain(R.map(r=>r[ka]),10);
+  const svg=S('svg',{viewBox:`0 0 ${W} ${Hh}`,role:'img','aria-label':`${prod==='d'?'DRAM':'NAND'} bit growth versus ASP, each quarter`},host);
+  const x=v=>m.l+(v-xl)*(W-m.l-m.r)/(xh-xl),y=v=>m.t+(yh-v)*(Hh-m.t-m.b)/(yh-yl);
+  const g=S('g',{class:'grid'},svg),ax=S('g',{class:'axis'},svg);const sx=(xh-xl)>60?20:10,sy=(yh-yl)>60?20:10;
+  for(let v=xl;v<=xh;v+=sx){S('line',{x1:x(v),x2:x(v),y1:m.t,y2:Hh-m.b,class:v===0?'zero':''},g);const t=S('text',{x:x(v),y:Hh-m.b+16,'text-anchor':'middle'},ax);t.textContent=(v>0?'+':'')+v;}
+  for(let v=yl;v<=yh;v+=sy){S('line',{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v),class:v===0?'zero':''},g);const t=S('text',{x:m.l-8,y:y(v)+4,'text-anchor':'end'},ax);t.textContent=(v>0?'+':'')+v;}
+  const xt=S('text',{x:W-m.r,y:Hh-6,'text-anchor':'end'},ax);xt.textContent='bit growth QoQ % →';const yt=S('text',{x:m.l+4,y:m.t+10},ax);yt.textContent='↑ ASP QoQ %';
+  const topA=[...R].sort((a,b)=>b[ka]-a[ka]).slice(0,8).map(r=>r.q),topB=[...R].sort((a,b)=>b[kb]-a[kb]).slice(0,8).map(r=>r.q);
+  R.forEach(r=>{const isA=topA.includes(r.q),isB=topB.includes(r.q);const cx=x(r[kb]),cy=y(r[ka]);
+    const c=S('circle',{cx,cy,r:4.5,fill:'rgba(240,240,250,.55)',stroke:isA?'var(--asp)':isB?'var(--bits)':'#0a0a0a','stroke-width':isA||isB?2.5:1.5},svg);
+    if(isA||isB){if(isA&&isB)S('circle',{cx,cy,r:8,fill:'none',stroke:'var(--bits)','stroke-width':1.5},svg);if(!mini){const t=S('text',{x:cx+8,y:cy-7,'font-family':'Roboto Mono','font-size':10.5,fill:'rgba(240,240,250,.75)'},svg);t.textContent=r.q;}}
+    const hit=S('circle',{cx,cy,r:10,fill:'transparent',style:'cursor:pointer'},svg);
+    hit.addEventListener('mousemove',ev=>showTip(qTip(r,prod),ev.clientX,ev.clientY));hit.addEventListener('mouseleave',hideTip);hit.addEventListener('click',()=>window.open(src(r),'_blank','noopener'));});
+  const avg=(qs,k)=>qs.map(q=>byQ[q][k]).reduce((s,v)=>s+v,0)/qs.length;
+  return {aB:avg(topA,kb),bA:avg(topB,ka),topA,topB};
+}
+/* ---------- small bar list ---------- */
+function barList(host,items,{max=100,unit='%',signed=false}={}){
+  host.innerHTML='';items.forEach(it=>{const row=H('div',{style:'display:grid;grid-template-columns:110px 1fr 56px;gap:10px;align-items:center;margin:6px 0;font-size:13px'});
+    row.appendChild(H('div',{style:'color:var(--ink80)'},it.l));const track=H('div',{style:'position:relative;height:12px;background:var(--l3);border-radius:4px'});
+    const w=Math.min(100,Math.abs(it.v)/max*100);track.appendChild(H('div',{style:`position:absolute;${signed&&it.v<0?'right:50%':'left:'+(signed?'50%':'0')};width:${signed?w/2:w}%;height:12px;border-radius:4px;background:${it.c||'var(--bits)'}`}));
+    row.appendChild(track);row.appendChild(H('div',{class:'mono',style:'text-align:right;color:var(--ink)'},(signed&&it.v>0?'+':'')+(it.t??(it.v+unit))));host.appendChild(row);});
+}
+/* ---------- strip plot (seasonality) ---------- */
+function stripPlot(host,k){
+  host.innerHTML='';const W=Math.max(300,host.clientWidth),Hh=220,m={l:40,r:10,t:12,b:26};const vals=R.map(r=>r[k]);const [lo,hi]=niceDomain(vals,10);
+  const svg=S('svg',{viewBox:`0 0 ${W} ${Hh}`,role:'img','aria-label':'Bit growth by quarter of year'},host);const y=v=>m.t+(hi-v)*(Hh-m.t-m.b)/(hi-lo);const cw=(W-m.l-m.r)/4;
+  const g=S('g',{class:'grid'},svg),ax=S('g',{class:'axis'},svg);const st=(hi-lo)>80?20:10;
+  for(let v=lo;v<=hi;v+=st){S('line',{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v),class:v===0?'zero':''},g);const t=S('text',{x:m.l-6,y:y(v)+4,'text-anchor':'end'},ax);t.textContent=(v>0?'+':'')+v;}
+  for(let q=1;q<=4;q++){const cx=m.l+cw*(q-.5);const t=S('text',{x:cx,y:Hh-8,'text-anchor':'middle'},ax);t.textContent='Q'+q;const rs=R.filter(r=>r.q[0]==String(q));
+    rs.forEach((r,j)=>{const c=S('circle',{cx:cx+(j-6)*Math.min(5,cw/30),cy:y(r[k]),r:4,fill:'var(--bits)','fill-opacity':.75,stroke:'#0a0a0a','stroke-width':1},svg);c.addEventListener('mousemove',ev=>showTip(`<b>${r.q}</b> ${pct(r[k])} <div class="nt">${r.w[KEYS[k][2]]}</div>`,ev.clientX,ev.clientY));c.addEventListener('mouseleave',hideTip);});
+    const mean=rs.reduce((s,r)=>s+r[k],0)/rs.length;S('line',{x1:cx-cw*.32,x2:cx+cw*.32,y1:y(mean),y2:y(mean),stroke:'#F0F0FA','stroke-width':2},svg);}
+}
+/* ---------- tables used in drawer & sections ---------- */
+const PEAKS=[['2018','1Q18 (−1%)','4Q18 (−11%)','NAND by 3Q'],['2020','3Q20 (−10%)','3Q20 (−7%)','Same quarter'],['2021','4Q21 (≈−10%)','4Q21 (≈−5%)','Same quarter'],['2024–25','4Q24 (≈−5%)','1Q25 flat; never negative','NAND only']];
+const TROUGHS=[['2016','3Q16 (+7%)','4Q16 (+14%; 3Q16 flat)','NAND by 1Q'],['2019–20','3Q19 (+4%)','1Q20 (+3%)','NAND by 2Q'],['2021','2Q21 (≈+10%)','1Q21 (+4%)','DRAM by 1Q'],['2023','4Q23 (≈+42%)','2Q23 (≈+8%)','DRAM by 2Q'],['2025','3Q25 (≈+12%)','2Q25 (≈+2%)','DRAM by 1Q']];
+function miniTable(head,rows){return `<table class="mini-t"><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map((c,i)=>`<td${i&&/^[−+~≈\d]/.test(c)?' class="n"':''}>${c}</td>`).join('')}</tr>`).join('')}</table>`;}
+const SURGE=[['2Q14','+54%','−19% (prior −14%) accelerating','−2%, −8%','No'],['3Q14','+26%','−2% (prior −19%) slowing','−8%','No'],['4Q14','+30%','−8% (prior −2%) accelerating','−7%','No'],['2Q16','+52%','−11% (prior −12%) slowing','+7%','Yes, next Q'],['2Q19','+40%','−25% (prior −32%) slowing','+4%','Yes, next Q'],['1Q21','+21%','−7% (prior −8%) slowing','≈+10%','Yes, next Q'],['2Q23','≈+50%','≈−10% (prior ≈−10%) not accelerating','≈−2%, then ≈+42%','Yes, in 2Q'],['2Q25','>+70%','≈−8% (prior ≈−20%) slowing','≈+12%','Yes, next Q']];
+/* ---------- map nodes ---------- */
+const TYPE={E:{c:'var(--emp)',bc:'rgba(0,201,114,.5)',lab:'Evidence'},P:{c:'var(--rs)',bc:'rgba(48,128,255,.55)',lab:'Pattern'},C:{c:'var(--fc)',bc:'rgba(255,100,10,.55)',lab:'Reading'},X:{c:'var(--risk)',bc:'rgba(255,59,78,.55)',lab:'Limit'}};
+const L=(q,p,txt)=>`<a href="${byQ[q]?src(byQ[q],p):'#'}" target="_blank" rel="noopener">${txt||q+' deck p.'+(p||byQ[q].p)}</a>`;
+const GL=(t)=>{const g=G.find(x=>x.t===t);return `<a href="${g.u}#page=${g.p}" target="_blank" rel="noopener">${g.src} deck p.${g.p}</a>`;};
+const NODES=[
+ {id:'E1',col:'E',type:'E',f:['bits','price'],t:'52-quarter QoQ series',m:'208 data points',deps:[],
+  body:()=>`<p><span class="tag d">Disclosed</span>Each quarter SK hynix reports the QoQ change in DRAM and NAND bit shipments and blended ASP. Through 1Q21 these are exact percentages. From 2Q21 they are qualitative ranges (“Mid-teen%”, “Approx. 10%”), and 4Q22 omitted ASP entirely.</p><p><span class="tag c">Calculation</span>Ranges are plotted at their midpoints, and 4Q22 ASP is implied from the revenue mix (≈ −35% for both). The 2013–2019 deck figures match the press releases in all 24 quarters checked.</p>`,
+  chart:h=>lineChart(h,{prod:'d',mini:true}),cap:'DRAM bits (blue) vs ASP (orange)',
+  ev:()=>[L('1Q21',5,'1Q21 deck p.5 · last exact-% quarter'),L('2Q21',5,'2Q21 deck p.5 · first range quarter'),L('4Q22',18,'4Q22 deck p.18 · revenue mix used for implied ASP')]},
+ {id:'E2',col:'E',type:'E',f:['bits'],t:'Bits by quarter of year',m:'Q2 ↑ 13/13',deps:[],
+  body:()=>`<p><span class="tag d">Disclosed</span><b>DRAM bits:</b> Q1 fell in 10 of 13 years (median −5%); Q2 rose in 13 of 13 (mean +13%); Q3 rose in 10 of 13; Q4 rose in 9 of 13 (mean +4%).</p><p><b>NAND bits:</b> Q2 mean +24% (median +15%), up in 11 of 13 years; Q1 fell in 8 of 13.</p><p>The Q1 DRAM exceptions are 1Q14 (+20%, rebound after the Wuxi fab normalised), 1Q21 (+4%) and 1Q26 (flat).</p>`,
+  chart:h=>stripPlot(h,'db'),cap:'DRAM bit growth by quarter of year · line = mean',
+  ev:()=>[L('1Q14',5,'1Q14 deck p.5'),L('2Q23',4,'2Q23 deck p.4 · +Mid 30% bits'),L('1Q24',4,'1Q24 deck p.4 · Mid-teen% decline')]},
+ {id:'E3',col:'E',type:'E',f:['price'],t:'Price run lengths',m:'13 of 14 ↑ since 2Q23',deps:[],
+  body:()=>`<p><span class="tag d">Disclosed</span><b>DRAM ASP runs:</b> ▼7 (4Q14–2Q16) · ▲8 (4Q16–3Q18) · ▼5 (4Q18–4Q19) · ▲2 · ▼2 · ▲3 (1Q21–3Q21) · ▼6 (4Q21–1Q23) · ▲7 (2Q23–4Q24) · ■ 1Q25 · ▲6 (2Q25–3Q26).</p><p><b>NAND ASP runs:</b> ▼11 (4Q13–2Q16) · ▲4 (3Q16–2Q17) · ▼6 (1Q18–2Q19) · … · ▼5 (3Q22–3Q23) · ▲4 (4Q23–3Q24) · ▼3 (4Q24–2Q25) · ▲5 (3Q25–3Q26).</p>`,
+  chart:h=>runsChart(h,{mini:true}),cap:'Runs of blended ASP · DRAM (top) and NAND',
+  ev:()=>[L('4Q16',5,'4Q16 deck p.5 · DRAM run begins'),L('2Q23',4,'2Q23 deck p.4 · current run begins'),L('3Q26',4,'3Q26 deck p.4 · latest')]},
+ {id:'E4',col:'E',type:'E',f:['price','signal'],t:'Turning points, DRAM vs NAND',m:'4 peaks · 5 troughs',deps:[],
+  body:()=>`<p><span class="tag d">Disclosed</span>First quarter of falling (peaks) or rising (troughs) blended ASP in each cycle.</p>${miniTable(['Peak','NAND first ▼','DRAM first ▼','Lead'],PEAKS)}${miniTable(['Trough','NAND first ▲','DRAM first ▲','Lead'],TROUGHS)}<p class="note">1Q22 and 2Q22 NAND “+2%” are excluded: those quarters reflect Solidigm consolidation mix.</p>`,
+  ev:()=>[L('1Q18',5,'1Q18 deck p.5'),L('4Q18',5,'4Q18 deck p.5'),L('4Q24',4,'4Q24 deck p.4'),L('1Q25',4,'1Q25 deck p.4')]},
+ {id:'E5',col:'E',type:'E',f:['guide','bits','signal'],t:'Bit guidance vs actual',m:'DRAM 17/21 met',deps:[],
+  body:()=>`<p><span class="tag d">Disclosed</span><span class="tag c">Judgement</span>21 scored quarters (1Q21–3Q26). <b>DRAM:</b> 8 EXCEEDED · 9 HIT · 4 MISSED (3Q21, 2Q22, 4Q23, 3Q24). <b>NAND:</b> 8 EXCEEDED · 4 HIT · 9 MISSED, including 3Q25, 1Q26 and 3Q26 (3 of the last 5). 4Q26 is PENDING: DRAM guide mid-20%, NAND mid-single %.</p><p>DRAM has landed HIT for four straight quarters (4Q25–3Q26), consistent with a supply-limited market where SK hynix ships what it makes.</p>`,
+  chart:h=>{barList(h,[{l:'DRAM met',v:17,t:'17 / 21',c:'var(--bits)'},{l:'DRAM missed',v:4,t:'4 / 21',c:'#c43a3b'},{l:'NAND met',v:12,t:'12 / 21',c:'var(--bits)'},{l:'NAND missed',v:9,t:'9 / 21',c:'#c43a3b'}],{max:21});},cap:'Met = EXCEEDED + HIT',
+  ev:()=>[GL('3Q26'),GL('4Q26'),GL('3Q24')]},
+ {id:'E6',col:'E',type:'X',f:['bits','price'],t:'Disclosure & mix limits',m:'Blended, not market',deps:[],
+  body:()=>`<ul><li>Blended ASP moves with mix as well as price: HBM from 2023, eMCP and high-density mobile in 2016–17, TLC in 2015–16, Solidigm from 1Q22.</li><li>Ranges from 2Q21 make midpoints uncertain by about ±2–3pp.</li><li>4Q22 ASP is a calculation, not a disclosure.</li><li>The decks don't state the currency basis of ASP.</li><li>The data covers only about 4–5 price cycles.</li></ul>`,
+  ev:()=>[L('2Q23',4,'2Q23 deck p.4 · ASP up on mix'),L('1Q22',5,'1Q22 deck p.5 · Solidigm split')]},
+ {id:'P1',col:'P',type:'P',f:['price'],t:'Price drives revenue',m:'~⅔ of DRAM variance',deps:['E1'],
+  body:()=>`<p><span class="tag c">Calculation</span>Splitting log revenue change into log(1+bits) + log(1+ASP): <b>DRAM</b>, ASP 66% · bits 28% · covariance 6%. <b>NAND</b>, ASP 71% · bits 53% · covariance −24%. The negative covariance means NAND trades volume against price. DRAM ASP swings are about 1.5× bit swings (σ 15.8 vs 10.2 log-points).</p><p><span class="tag i">Inference</span>For an owner, the earnings-power question is mostly a price question. Bit growth is the steadier, slower variable, and it is shaped by capex and technology migration.</p>`,
+  chart:h=>barList(h,[{l:'DRAM · ASP',v:66,c:'var(--asp)'},{l:'DRAM · bits',v:28,c:'var(--bits)'},{l:'NAND · ASP',v:71,c:'var(--asp)'},{l:'NAND · bits',v:53,c:'var(--bits)'}],{max:80}),cap:'Share of QoQ revenue variance (NAND covariance −24%)',
+  ev:()=>[L('1Q26',4,'1Q26 deck p.4 · DRAM ASP mid-60% on flat bits')]},
+ {id:'P2',col:'P',type:'P',f:['bits'],t:'Bits are seasonal',m:'DRAM Q1 ↓ 10/13',deps:['E2'],
+  body:()=>`<p><span class="tag d">Disclosed</span>DRAM bits fell in Q1 in 10 of 13 years and rose in every Q2. NAND's Q2 jump averages +24%.</p><p>Price shows no such pattern: DRAM ASP rose in 6 / 8 / 7 / 6 of 13 Q1s / Q2s / Q3s / Q4s.</p><p><span class="tag i">Inference</span>A Q1 bit decline is not a cycle signal by itself; judge it against the Q1 median of −5%. Equally, a strong Q2 bit print is the norm.</p>`,
+  chart:h=>stripPlot(h,'db'),cap:'DRAM bit growth by quarter of year · line = mean',
+  ev:()=>[L('2Q25',4,'2Q25 deck p.4 · Mid-20% DRAM, >70% NAND'),L('1Q25',4,'1Q25 deck p.4 · High-single% decline')]},
+ {id:'P3',col:'P',type:'P',f:['price'],t:'Price trends persist',m:'lag-1 ρ 0.74',deps:['E1','E3'],
+  body:()=>`<p><span class="tag c">Calculation</span>Lag-1 autocorrelation of blended ASP change: DRAM 0.74, NAND 0.70. Price moves come in runs, not random quarters.</p><p><span class="tag d">Disclosed</span>The current DRAM run (2Q23–3Q26) is 13 of 14 quarters up with one flat quarter (1Q25). That is the longest in the data; the previous record was 8 (4Q16–3Q18).</p>`,
+  chart:h=>runsChart(h,{mini:true}),cap:'Runs of blended ASP',
+  ev:()=>[L('1Q25',4,'1Q25 deck p.4 · the flat quarter'),L('3Q26',4,'3Q26 deck p.4')]},
+ {id:'P4',col:'P',type:'P',f:['bits','price'],t:'One lever at a time',m:'+0.9% bits in top price qtrs',deps:['E1'],
+  body:()=>`<p><span class="tag c">Calculation</span>The 8 biggest DRAM ASP quarters (1Q26 +65, 2Q26 +30, 3Q26 +28, 4Q25 +25, 1Q17 +24, 1Q24 +22, 2Q21 +18, 4Q23 +18) averaged <b>+0.9%</b> bit growth. The 8 biggest bit quarters (2Q23 +35, 2Q25 +25, 3Q19 +23, 2Q24 +22, 1Q14 +20, 3Q23 +20, 2Q16 +18, 4Q14 +18) averaged <b>+0.6%</b> ASP. Same-quarter correlation: DRAM 0.07, NAND −0.20.</p><p>2Q24 (+22% bits, +15% ASP, HBM-led) is the main exception.</p><p><span class="tag i">Inference</span>Tight markets ration volume and pay on price. Loose markets clear volume.</p>`,
+  chart:h=>scatter(h,'d',{mini:true}),cap:'DRAM: bits (x) vs ASP (y), each quarter',
+  ev:()=>[L('1Q24',4,'1Q24 deck p.4 · bits −mid-teen, ASP +20%+'),L('2Q23',4,'2Q23 deck p.4 · bits +mid-30, ASP +high-single')]},
+ {id:'P5',col:'P',type:'P',f:['price','signal','guide'],t:'Peak warning signs',m:'2018 · 2021',deps:['E3','E5','E1'],
+  body:()=>`<p><span class="tag d">Disclosed</span><b>Price slowing.</b> DRAM ASP gains shrank to low single digits before the 2018 turn (+9 → +4 → +1 → <b>−11</b>). Before the 2021 turn they went +18 → +8 → <b>−5</b>.</p><p><b>Bit misses.</b> DRAM bit-guidance misses in 3Q21, 2Q22 and 3Q24 were each followed within 1–2 quarters by a price drop or stall: 4Q21 −5%, 3Q22 −20%, 1Q25 flat.</p><p><span class="tag i">Counter-evidence</span>The 3Q20 drop had no warning (+15 → −7). The slowdown to flat in 1Q25 never became a downturn (HBM). The 4Q23 miss was followed by +22%.</p>`,
+  chart:h=>lineChart(h,{prod:'d',mini:true,only:['ASP'],bands:[['1Q18','4Q18','2018'],['2Q21','4Q21','2021'],['3Q24','1Q25','24–25']]}),cap:'DRAM blended ASP QoQ · shaded = pre-turn windows',
+  ev:()=>[L('3Q18',5,'3Q18 deck p.5 · +1%'),L('4Q18',5,'4Q18 deck p.5 · −11%'),GL('3Q21'),GL('3Q24')]},
+ {id:'P6',col:'P',type:'P',f:['price','signal'],t:'NAND turns first at peaks',m:'led by 3Q in 2018',deps:['E4'],
+  body:()=>`<p><span class="tag d">Disclosed</span>At peaks, NAND ASP turned negative first or in the same quarter: 3 quarters early in 2018, same quarter in 2020 and 2021, and in 2024 NAND fell while DRAM only went flat.</p><p>At troughs the order varies: NAND led in 2016 and 2019. DRAM led in 2021, 2023 and 2025, when HBM and server demand drove the recoveries.</p>${miniTable(['Peak','NAND ▼','DRAM ▼','Lead'],PEAKS)}`,
+  ev:()=>[L('1Q18',5,'1Q18 deck p.5 · NAND −1%'),L('4Q24',4,'4Q24 deck p.4 · NAND −mid-single')]},
+ {id:'P7',col:'P',type:'P',f:['bits','price','signal'],t:'Trough signature',m:'5 of 6 NAND cases',deps:['E1','E4'],
+  body:()=>`<p><span class="tag c">Calculation</span>NAND quarters with bits ≥ +20% while ASP fell. When the price fall was <b>slowing or steady</b> (6 cases), ASP turned up within 2 quarters 5 times; the exception was 3Q14. When the fall was <b>accelerating</b> (2Q14, 4Q14), no turn followed.</p>${miniTable(['Qtr','Bits','ASP (prior)','Next ASP','Turn?'],SURGE)}<p><span class="tag i">Inference</span>A volume surge into a slowing price decline looks like inventory clearing near the bottom. DRAM showed the same in 2Q16 and 3Q19.</p>`,
+  ev:()=>[L('2Q19',5,'2Q19 deck p.5'),L('2Q25',4,'2Q25 deck p.4'),L('3Q25',4,'3Q25 deck p.4')]},
+ {id:'C1',col:'C',type:'C',f:['price','signal'],t:'Where 3Q26 sits',m:'DRAM +28% · NAND +25%',deps:['P3','P5','P6','P7'],
+  body:()=>`<p><span class="tag d">Disclosed</span>DRAM ASP: Mid-60% → Approx. 30% → High-20% (1Q26 → 3Q26). NAND ASP: Mid-70% → Mid-50% → Mid-20%. DRAM bits HIT guidance; NAND bits MISSED (slight decrease vs guide of low-single % increase).</p><p><span class="tag i">Reading</span><b>P5 (price slowing):</b> slowing, but far from the low-single-digit level seen before past turns. <b>P5 (bit miss):</b> none for DRAM. <b>P6 (NAND first):</b> NAND is slowing faster but is still +25%. <b>P7:</b> not relevant at this point in the cycle. In 3Q24 a NAND miss came one quarter before NAND ASP turned, but in 3Q25 and 1Q26 NAND misses came with prices surging, so on its own it is ambiguous.</p>`,
+  chart:h=>lineChart(h,{prod:'n',mini:true,only:['ASP'],bands:[['1Q26','3Q26','2026']]}),cap:'NAND blended ASP QoQ',
+  ev:()=>[L('1Q26',4,'1Q26 deck p.4'),L('2Q26',4,'2Q26 deck p.4'),L('3Q26',4,'3Q26 deck p.4')]},
+ {id:'C2',col:'C',type:'C',f:['bits','guide'],t:'What the 4Q26 print tests',m:'DRAM bits guided ~+25%',deps:['P2','P4','E5'],
+  body:()=>`<p><span class="tag d">Disclosed</span>The 3Q26 deck guides 4Q26 DRAM bits up <b>mid-20%</b> QoQ (1c-nm expansion, M15X ramp) and NAND up mid-single % (incl. Solidigm). This is the largest DRAM bit guide in the 22 deck guides since 4Q20, and above any Q4 actual in the series (max +18%, 4Q14).</p><p><span class="tag i">Inference</span>Under pattern P4, quarters with very large bit growth have rarely also had large price gains (2Q24 was the exception). If 4Q26 delivers the bits, it is a test of whether pricing can stay strong at the same time.</p>`,
+  chart:h=>barList(h,G.map(g=>({l:g.t+' guide',v:g.dm,c:g.t==='4Q26'?'var(--asp)':'var(--bits)'})),{max:25,signed:true}),cap:'DRAM next-quarter bit guidance, range midpoint',
+  ev:()=>[GL('4Q26')]},
+ {id:'C3',col:'C',type:'X',f:['price','bits'],t:'What this can’t tell you',m:'Mix ≠ market price',deps:['E6','P1'],
+  body:()=>`<ul><li>Blended ASP is not contract price. HBM mix lifted DRAM ASP in 2Q23 while commodity prices were weak.</li><li>4–5 cycles is a small sample: the lead and lag signals are tendencies with counterexamples.</li><li>Nothing here models supply additions, customer inventories or capex. Those are the drivers behind the pattern.</li><li>Not a forecast or a recommendation.</li></ul>`,
+  ev:()=>[L('2Q23',4,'2Q23 deck p.4')]},
+];
+const NODE=Object.fromEntries(NODES.map(n=>[n.id,n]));
+NODES.forEach(n=>n.out=NODES.filter(m=>m.deps.includes(n.id)).map(m=>m.id));
+function buildMap(){
+  const cols={E:$('#colE'),P:$('#colP'),C:$('#colC')};
+  NODES.forEach(n=>{const T=TYPE[n.type];const b=H('button',{class:'node',id:'n-'+n.id,'data-id':n.id,'aria-label':`${n.id} ${n.t}: ${n.m}`},
+    `<div class="top"><span class="badge" style="color:${T.c};border-color:${T.bc}">${n.id}</span><span class="mono" style="font-size:10.5px;color:var(--ink44);letter-spacing:.06em;text-transform:uppercase">${T.lab}</span></div><div class="t">${n.t}</div><div class="m">${n.m}</div>`);
+    b.addEventListener('click',()=>openNode(n.id,true));b.addEventListener('mouseenter',()=>hoverWires(n.id,true));b.addEventListener('mouseleave',()=>hoverWires(n.id,false));cols[n.col].appendChild(b);});
+}
+let edges=[];
+function drawWires(){
+  const svg=$('#wires'),grid=$('#mapGrid');svg.innerHTML='';edges=[];if(getComputedStyle(svg).display==='none')return;
+  const gr=grid.getBoundingClientRect();svg.setAttribute('viewBox',`0 0 ${gr.width} ${gr.height}`);
+  NODES.forEach(n=>n.deps.forEach(d=>{const a=$('#n-'+d),b=$('#n-'+n.id);if(a.hidden||b.hidden)return;const ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect();
+    const x1=ra.right-gr.left,y1=ra.top+ra.height/2-gr.top,x2=rb.left-gr.left,y2=rb.top+rb.height/2-gr.top,dx=Math.max(30,(x2-x1)*.5);
+    const p=S('path',{d:`M${x1},${y1} C${x1+dx},${y1} ${x2-dx},${y2} ${x2},${y2}`},svg);edges.push({a:d,b:n.id,p});}));
+  if(locked)applyTrace(locked);
+}
+function hoverWires(id,on){if(locked)return;edges.forEach(e=>{if(e.a===id||e.b===id)e.p.classList.toggle('hov',on);});}
+let locked=null;
+function trace(id){const up=new Set(),dn=new Set();const st=[id];while(st.length){const c=st.pop();NODE[c].deps.forEach(d=>{if(!up.has(d)){up.add(d);st.push(d);}});}const s2=[id];while(s2.length){const c=s2.pop();NODE[c].out.forEach(d=>{if(!dn.has(d)){dn.add(d);s2.push(d);}});}return {up,dn};}
+function applyTrace(id){const {up,dn}=trace(id);const lit=new Set([id,...up,...dn]);
+  NODES.forEach(n=>{const el=$('#n-'+n.id);el.classList.toggle('dim',!lit.has(n.id));el.classList.toggle('lit',lit.has(n.id)&&n.id!==id);el.classList.toggle('sel',n.id===id);});
+  edges.forEach(e=>{const on=lit.has(e.a)&&lit.has(e.b);e.p.classList.toggle('lit',on);e.p.classList.toggle('dim',!on);e.p.classList.remove('hov');});
+  const chain=[...[...up].sort(),id,...[...dn].sort()];$('#dockPath').textContent='Trace: '+chain.join(' → ');$('#dock').classList.add('on');}
+function clearTrace(){locked=null;NODES.forEach(n=>{const el=$('#n-'+n.id);el.classList.remove('dim','lit','sel');});edges.forEach(e=>e.p.classList.remove('lit','dim','hov'));$('#dock').classList.remove('on');}
+/* drawer */
+const hist=[];let cur=null;
+function openNode(id,fresh){
+  if(fresh)hist.length=0;else if(cur&&cur!==id)hist.push(cur);cur=id;locked=id;applyTrace(id);
+  const n=NODE[id],T=TYPE[n.type];const body=$('#drBody');
+  body.innerHTML=`<div><span class="badge" style="color:${T.c};border-color:${T.bc}">${n.id}</span> <span class="mono" style="font-size:11px;color:var(--ink44);letter-spacing:.06em;text-transform:uppercase;margin-left:6px">${T.lab}</span></div><h3 id="drTitle">${n.t}</h3><div class="dr-metric">${n.m}</div>${n.body()}${n.chart?`<div class="dr-chart"><div class="chart" id="drChart"></div><div class="note" style="margin-top:6px">${n.cap||''}</div></div>`:''}<div class="dr-sec">Evidence · primary sources</div><ul>${n.ev().map(e=>`<li>${e}</li>`).join('')}</ul>${n.deps.length?`<div class="dr-sec">Depends on</div><div class="hops">${n.deps.map(d=>`<button class="hop" data-hop="${d}"><b>${d}</b>${NODE[d].t}</button>`).join('')}</div>`:''}${n.out.length?`<div class="dr-sec">Feeds into</div><div class="hops">${n.out.map(d=>`<button class="hop" data-hop="${d}"><b>${d}</b>${NODE[d].t}</button>`).join('')}</div>`:''}`;
+  body.querySelectorAll('[data-hop]').forEach(b=>b.addEventListener('click',()=>openNode(b.dataset.hop,false)));
+  $('#drawer').classList.add('on');$('#scrim').classList.add('on');$('#drBack').disabled=!hist.length;body.scrollTop=0;
+  if(n.chart)requestAnimationFrame(()=>n.chart($('#drChart')));
+  $('#drClose').focus({preventScroll:true});
+}
+function closeDrawer(){$('#drawer').classList.remove('on');$('#scrim').classList.remove('on');hideTip();}
+$('#drBack').addEventListener('click',()=>{const p=hist.pop();if(p){cur=null;openNode(p,false);$('#drBack').disabled=!hist.length;}});
+$('#drClose').addEventListener('click',closeDrawer);$('#scrim').addEventListener('click',closeDrawer);
+$('#dockClear').addEventListener('click',()=>{clearTrace();closeDrawer();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#drawer').classList.contains('on'))closeDrawer();else clearTrace();}});
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('map').scrollIntoView({behavior:'smooth'});setTimeout(()=>openNode(b.dataset.open,true),350);}));
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;document.querySelectorAll('#filters .chip').forEach(c=>c.classList.toggle('on',c===b));const f=b.dataset.f;clearTrace();NODES.forEach(n=>{$('#n-'+n.id).hidden=!(f==='all'||n.f.includes(f));});requestAnimationFrame(drawWires);});
+/* ---------- sections ---------- */
+let mainProd='d',hmKey='db',scProd='d';
+function renderMain(){lineChart($('#chMain'),{prod:mainProd});}
+function renderScatter(){const r=scatter($('#chScatter'),scProd);$('#scNote').textContent=`${scProd==='d'?'DRAM':'NAND'}: the 8 biggest ASP quarters averaged ${pct(+r.aB.toFixed(1))} bit growth, and the 8 biggest bit quarters averaged ${pct(+r.bA.toFixed(1))} ASP. All-quarter means: bits ${pct(+(R.reduce((s,x)=>s+x[scProd==='d'?'db':'nb'],0)/N).toFixed(1))}, ASP ${pct(+(R.reduce((s,x)=>s+x[scProd==='d'?'da':'na'],0)/N).toFixed(1))}.`;}
+function seg(id,fn){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$(id).querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));fn(b);});}
+seg('#segSeries',b=>{mainProd=b.dataset.p;renderMain();});seg('#segHm',b=>{hmKey=b.dataset.k;heatmap($('#hm'),hmKey);});seg('#segSc',b=>{scProd=b.dataset.p;renderScatter();});
+function tbl(head,rows){return `<tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr>`+rows.join('');}
+function buildTables(){
+  $('#tPeaks').innerHTML=miniTable(['Cycle','NAND first ▼','DRAM first ▼','Lead'],PEAKS);$('#tTroughs').innerHTML=miniTable(['Cycle','NAND first ▲','DRAM first ▲','Lead'],TROUGHS);
+  const cell=(w,v)=>`<span class="${v>0?'up':v<0?'dn':''}">${w}</span>`;
+  $('#gTable').innerHTML=tbl(['Target qtr','Guided in','DRAM guide','DRAM actual','DRAM','NAND guide','NAND actual','NAND'],G.map(g=>`<tr><td class="q">${g.t}</td><td class="nw"><a href="${g.u}#page=${g.p}" target="_blank" rel="noopener">${g.src} p.${g.p}</a></td><td>${g.dg}</td><td>${g.au?`<a href="${g.au}#page=${g.ap}" target="_blank" rel="noopener">${g.da}</a>`:'—'}</td><td><span class="vd ${g.dv}">${ICON[g.dv]} ${g.dv}</span></td><td>${g.ng}</td><td>${g.au?`<a href="${g.au}#page=${g.ap}" target="_blank" rel="noopener">${g.na}</a>`:'—'}</td><td><span class="vd ${g.nv}">${ICON[g.nv]} ${g.nv}</span></td></tr>`));
+  const cnt=(k)=>{const c={EXCEEDED:0,HIT:0,MISSED:0};G.forEach(g=>{if(c[g[k]]!=null)c[g[k]]++;});return c;};
+  $('#gCounts').innerHTML=[['DRAM','dv'],['NAND','nv']].map(([lab,k])=>{const c=cnt(k),t=c.EXCEEDED+c.HIT+c.MISSED;return `<div class="card"><h3>${lab} · ${c.EXCEEDED+c.HIT} of ${t} met</h3><div class="stack">${[['EXCEEDED','#0a8a1f'],['HIT','#4a4a4a'],['MISSED','#b33435']].map(([s,col])=>c[s]?`<div style="flex:${c[s]};background:${col}" title="${s}">${c[s]}</div>`:'').join('')}</div><div class="legend" style="margin:0"><span>▲ EXCEEDED ${c.EXCEEDED}</span><span>● HIT ${c.HIT}</span><span>▼ MISSED ${c.MISSED}</span></div></div>`;}).join('');
+  $('#dTable').innerHTML=tbl(['Quarter','DRAM bits','DRAM ASP','NAND bits','NAND ASP','Note','Source'],[...R].reverse().map(r=>`<tr><td class="q">${r.q}</td>${['db','da','nb','na'].map(k=>`<td>${cell(r.w[KEYS[k][2]],r[k])}${r.ex?'':`<span class="v">≈ ${pct(r[k])}</span>`}</td>`).join('')}<td style="font-size:12.5px;color:var(--ink60);max-width:280px">${r.n||''}</td><td class="nw"><a href="${src(r)}" target="_blank" rel="noopener">Deck p.${r.p}</a></td></tr>`));
+  const sig=[
+    ['wt','Price slowing (P5)','DRAM +65 → +30 → +28%','Slowing from the 1Q26 peak, but far above the low-single-digit gains seen before the 2018 and 2021 turns.'],
+    ['ok','DRAM bit miss (P5)','HIT · 4 quarters running','In 3Q21, 2Q22 and 3Q24 a DRAM bit miss came before a price drop or stall. 3Q26 shipped as guided (Approx. 10%).'],
+    ['wt','NAND leads at peaks (P6)','NAND +75 → +55 → +25%','NAND is slowing faster than DRAM but is still clearly positive. Past peaks began with a NAND ASP decline.'],
+    ['wt','NAND bit miss','MISSED · 3 of last 5','In 3Q24 a NAND miss came one quarter before NAND ASP turned down. In 3Q25 and 1Q26, misses came with prices surging. Ambiguous on its own.'],
+    ['na','Trough signature (P7)','Not applicable','A bit surge into slowing price declines marks bottoms. Prices are rising, so this signal is not in play.'],
+    ['wt','4Q26 bit guidance (C2)','DRAM ~+25% · NAND ~+5%','The largest DRAM bit guide in the series. Under P4, a test of whether price and volume can both be strong.']];
+  $('#signals').innerHTML=sig.map(([s,t,b,p])=>`<div class="sig"><div class="st ${s}">${s==='ok'?'● Not triggered':s==='wt'?'◐ Watch':'○ N/A'}</div><h3>${t}</h3><div class="big">${b}</div><p>${p}</p></div>`).join('');
+  $('#lk3q26').href=src(byQ['3Q26'],4);$('#lk4q22').href=src(byQ['4Q22'],18);$('#lk1q21').href=src(byQ['1Q21'],5);$('#lk2q21').href=src(byQ['2Q21'],5);
+}
+const ICON={EXCEEDED:'▲',HIT:'●',MISSED:'▼',PENDING:'◌'};
+/* nav highlight */
+const secs=[...document.querySelectorAll('section.sec')];const tabs=[...document.querySelectorAll('.nav a.tab')];
+addEventListener('scroll',()=>{let cur='';secs.forEach(s=>{if(s.getBoundingClientRect().top<120)cur=s.id;});tabs.forEach(t=>t.classList.toggle('on',t.getAttribute('href')==='#'+cur));},{passive:true});
+/* init */
+function renderAll(){renderMain();heatmap($('#hm'),hmKey);runsChart($('#chRuns'));renderScatter();drawWires();}
+buildMap();buildTables();renderAll();
+let rt,lastW=document.body.clientWidth;new ResizeObserver(()=>{const w=document.body.clientWidth;if(w===lastW){requestAnimationFrame(drawWires);return;}lastW=w;clearTimeout(rt);rt=setTimeout(()=>requestAnimationFrame(renderAll),120);}).observe(document.body);
+if(document.fonts)document.fonts.ready.then(()=>requestAnimationFrame(drawWires));
+</script>
+</body>
+</html>
