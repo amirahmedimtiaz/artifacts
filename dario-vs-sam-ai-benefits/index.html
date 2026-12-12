@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dario Amodei vs Sam Altman — How AI Benefits Humanity (2014–2026)</title>
+<meta name="description" content="Source-linked comparison of Dario Amodei's and Sam Altman's statements on how AI could improve people's lives, from essays, testimony and about 95 reviewed interviews.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Barlow:wght@500;600;700&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --void:#000;--bg-base:#0A0A0A;--bg-l1:#121212;--bg-l2:#181818;--bg-l3:#212121;--bg-l4:#2A2A2A;
+  --ink-100:#F0F0FA;--ink-80:rgba(240,240,250,.80);--ink-60:rgba(240,240,250,.62);--ink-44:rgba(240,240,250,.50);
+  --border-subtle:rgba(255,255,255,.08);--border-default:rgba(255,255,255,.14);--border-strong:rgba(255,255,255,.30);
+  --dario:#FF640A;--sam:#3080FF;--both:#00C972;--risk:#FF3B4E;
+  --ease-spring:cubic-bezier(.22,1,.36,1);--ease-sweep:cubic-bezier(.19,1,.22,1);--ease-std:cubic-bezier(.2,0,0,1);
+}
+*{box-sizing:border-box}
+html,body{overflow-x:hidden;margin:0;background:var(--void);color:var(--ink-100);font-family:Inter,system-ui,sans-serif;font-feature-settings:"liga" on,"calt" on;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.mono{font-family:"Roboto Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.hud{font-family:Barlow,Inter,sans-serif;text-transform:uppercase;letter-spacing:.09em;font-weight:600}
+header{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:20px;padding:0 24px;height:60px;background:rgba(10,10,10,.82);backdrop-filter:blur(24px) saturate(160%);border-bottom:1px solid var(--border-subtle)}
+header .brand{font-size:13px;color:var(--ink-80);white-space:nowrap}
+header nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;min-width:0;scrollbar-width:none}
+header nav button{background:none;border:0;color:var(--ink-100);opacity:.42;font:600 12px Barlow,sans-serif;text-transform:uppercase;letter-spacing:.09em;padding:20px 10px;cursor:pointer;border-bottom:1px solid transparent;transition:opacity .18s var(--ease-std)}
+header nav button[aria-selected=true]{opacity:1;border-bottom-color:#fff}
+header nav button:hover{opacity:.85}
+.hero{padding:40px 24px 18px;max-width:1440px;margin:0 auto}
+.hero h1{font-size:clamp(1.8rem,3.6vw,3.2rem);font-weight:500;letter-spacing:-.03em;line-height:1.08;margin:0 0 12px;text-wrap:balance}
+.hero h1 span{color:var(--ink-60)}
+.hero .meta{color:var(--ink-44);font-size:12px}
+.kpis{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.kpi{border:1px solid var(--border-default);border-radius:4px;padding:8px 12px;font-size:12px;color:var(--ink-60);background:var(--bg-l1)}
+.kpi b{color:var(--ink-100);font-family:"Roboto Mono",monospace;font-weight:600;margin-right:6px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;font-size:12px;color:var(--ink-60)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:0}
+.view{display:none}.view.active{display:block}
+/* map */
+.canvas{position:relative;margin:0 auto;max-width:1440px;padding:10px 24px 120px;
+  background-image:radial-gradient(rgba(240,240,250,.07) 1px,transparent 1px);background-size:22px 22px}
+.cols>*{min-width:0}
+.cols{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr 1fr;gap:clamp(40px,7vw,120px)}
+.colhead{font-size:11px;color:var(--ink-44);margin:6px 0 12px;display:flex;justify-content:space-between}
+.colhead b{color:var(--ink-80);font-weight:600}
+.node{position:relative;display:block;width:100%;text-align:left;background:var(--bg-l2);border:1px solid var(--border-default);border-radius:10px;padding:10px 12px;margin-bottom:10px;color:var(--ink-100);cursor:pointer;font:inherit;
+  transition:opacity .18s var(--ease-std),border-color .18s var(--ease-std),background .18s var(--ease-std)}
+.node:hover,.node:focus-visible{background:var(--bg-l3);border-color:var(--border-strong);outline:none}
+.node .id{font:600 10px "Roboto Mono",monospace;padding:2px 6px;border-radius:4px;border:1px solid currentColor;margin-right:8px}
+.node .t{font-size:14px;font-weight:500;letter-spacing:-.01em}
+.node .m{display:block;margin-top:6px;font:500 12px "Roboto Mono",monospace;color:var(--ink-60)}
+.node.d .id{color:var(--dario)} .node.s .id{color:var(--sam)} .node.c .id{color:var(--both)}
+.node.c{background:var(--bg-l1);text-align:center}
+.node.c .m{color:var(--ink-80)}
+.node.dim{opacity:.18}
+.node.sel{border-color:#fff;background:var(--bg-l3)}
+.node.on{border-color:var(--border-strong)}
+svg#wires{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:visible}
+svg#wires path{fill:none;stroke:rgba(240,240,250,.10);stroke-width:1.2;transition:stroke .18s var(--ease-std),opacity .18s var(--ease-std)}
+svg#wires path.hot{stroke-width:1.8;opacity:1}
+svg#wires path.hot.d{stroke:var(--dario)} svg#wires path.hot.s{stroke:var(--sam)}
+svg#wires path.prev{stroke:rgba(240,240,250,.32)}
+svg#wires path.mute{opacity:.06}
+.dock{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(140%);z-index:40;display:flex;align-items:center;gap:14px;padding:10px 14px;border-radius:999px;background:rgba(40,39,38,.66);backdrop-filter:blur(36px) saturate(160%);
+  box-shadow:0 0 0 .5px rgba(255,255,255,.28),0 1px 3px rgba(0,0,0,.24),inset 0 .55px 0 rgba(255,255,255,.2);font-size:12px;color:var(--ink-80);transition:transform .38s var(--ease-spring);max-width:92vw}
+.dock.show{transform:translateX(-50%) translateY(0)}
+@media (min-width:821px){.drawer.open ~ .dock{left:calc((100vw - min(560px,100vw))/2)}}
+.dock button,.btn{background:rgba(0,0,0,.5);color:var(--ink-100);border:1px solid rgba(240,240,250,.35);border-radius:4px;padding:6px 10px;font:600 11px Barlow,sans-serif;text-transform:uppercase;letter-spacing:.09em;cursor:pointer;transition:background .4s var(--ease-sweep),color .4s var(--ease-sweep)}
+.dock button:hover,.btn:hover{background:#F0F0FA;color:#000}
+/* drawer */
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(560px,100vw);z-index:50;background:var(--bg-l1);border-left:1px solid var(--border-default);transform:translateX(102%);transition:transform .4s var(--ease-spring);display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.drawer .top{display:flex;gap:8px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--border-subtle)}
+.drawer .top .sp{flex:1}
+.drawer .body{overflow-y:auto;padding:20px 22px 60px}
+.drawer h2{font-size:22px;font-weight:500;letter-spacing:-.02em;margin:6px 0 8px}
+.drawer .lede{color:var(--ink-80);font-size:15px;line-height:1.6;margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 18px}
+.chip{font:500 11px "Roboto Mono",monospace;border:1px solid var(--border-default);border-radius:999px;padding:4px 10px;background:none;color:var(--ink-80);cursor:pointer}
+.chip:hover{border-color:var(--border-strong);color:#fff}
+.chip.d{border-color:rgba(255,100,10,.4)} .chip.s{border-color:rgba(48,128,255,.45)}
+.q{border-top:1px solid var(--border-subtle);padding:14px 0}
+.q .when{font:500 11px "Roboto Mono",monospace;color:var(--ink-44);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.q blockquote{margin:6px 0 6px;font-size:15px;line-height:1.55;color:var(--ink-100)}
+.q .note{font-size:13px;color:var(--ink-60);line-height:1.5}
+.q a{color:var(--ink-80);font-size:12px;text-decoration:underline;text-decoration-color:var(--border-strong);text-underline-offset:3px}
+.tag{font:600 9.5px "Roboto Mono",monospace;padding:1px 6px;border-radius:4px;border:1px solid var(--border-default);color:var(--ink-60);text-transform:uppercase}
+.tag.P{color:var(--both);border-color:rgba(0,201,114,.35)} .tag.T{color:#FF9800;border-color:rgba(255,152,0,.35)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.split > div{background:var(--bg-l2);border:1px solid var(--border-subtle);border-radius:10px;padding:12px}
+.split h4{margin:0 0 6px;font:600 11px Barlow,sans-serif;letter-spacing:.09em;text-transform:uppercase}
+.split p{margin:0;font-size:13.5px;line-height:1.5;color:var(--ink-80)}
+.sec{font:600 11px Barlow,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-44);margin:18px 0 4px}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:45;opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.show{opacity:1;pointer-events:auto}
+/* pages */
+.page{max-width:1100px;margin:0 auto;padding:10px 24px 100px}
+.page h2{font-size:clamp(1.4rem,2.4vw,2rem);font-weight:500;letter-spacing:-.03em;margin:10px 0 6px}
+.page h2 span{color:var(--ink-60)}
+.page p.sub{color:var(--ink-60);margin:0 0 20px;font-size:14px}
+.tl{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.tl h3{font:600 12px Barlow,sans-serif;letter-spacing:.09em;text-transform:uppercase;margin:0 0 10px}
+.ev{border-left:1px solid var(--border-default);padding:0 0 18px 16px;position:relative}
+.ev:before{content:"";position:absolute;left:-4px;top:5px;width:7px;height:7px;border-radius:50%;background:var(--c)}
+.ev .y{font:600 12px "Roboto Mono",monospace;color:var(--ink-60)}
+.ev p{margin:4px 0 0;font-size:14px;line-height:1.55;color:var(--ink-80)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font:600 11px "Roboto Mono",monospace;text-transform:uppercase;letter-spacing:.03em;color:var(--ink-44);padding:10px 8px;border-bottom:1px solid rgba(240,240,250,.30)}
+td{padding:12px 8px;border-bottom:1px solid var(--border-subtle);vertical-align:top;line-height:1.5;color:var(--ink-80)}
+td.who{font-weight:600;white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.card{background:var(--bg-l2);border:1px solid var(--border-subtle);border-radius:14px;padding:16px}
+.card h4{margin:0 0 6px;font-size:15px;font-weight:600}
+.card p{margin:0;font-size:14px;line-height:1.55;color:var(--ink-80)}
+ul.src{columns:2;column-gap:28px;padding-left:18px;font-size:13px;color:var(--ink-80);line-height:1.7}
+ul.src a{text-decoration-color:var(--border-strong);text-underline-offset:3px}
+footer{color:var(--ink-44);font-size:12px;text-align:center;padding:30px 20px 60px;border-top:1px solid var(--border-subtle)}
+@media (max-width:820px){
+  .cols{grid-template-columns:1fr;gap:4px}
+  .col-c{order:-1}
+  svg#wires{display:none}
+  .tl{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr}
+  ul.src{columns:1}
+  header{padding:0 12px}
+  header .brand{display:none}
+  header nav{margin-left:0}
+  .drawer{top:auto;bottom:0;height:88dvh;width:100vw;border-left:0;border-top:1px solid var(--border-default);border-radius:16px 16px 0 0;transform:translateY(102%)}
+  .drawer.open{transform:none}
+  table{font-size:12.5px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand hud">Dario × Sam · AI Benefits Record</div>
+  <nav role="tablist">
+    <button role="tab" aria-selected="true" data-view="map">Map</button>
+    <button role="tab" aria-selected="false" data-view="findings">Findings</button>
+    <button role="tab" aria-selected="false" data-view="timeline">Timeline</button>
+    <button role="tab" aria-selected="false" data-view="predictions">Predictions</button>
+    <button role="tab" aria-selected="false" data-view="sources">Sources &amp; Method</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>How will AI improve people's lives? <span>What Dario Amodei and Sam Altman have said, 2014–2026.</span></h1>
+  <div class="meta mono">Compiled 2026-12-12 · their own words only · every quote links to its source · these are claims and forecasts, not assessed outcomes</div>
+  <div class="kpis">
+    <div class="kpi"><b>~145</b>interviews &amp; appearances inventoried</div>
+    <div class="kpi"><b>~95</b>reviewed for benefit statements</div>
+    <div class="kpi"><b>10</b>benefit areas compared</div>
+    <div class="kpi"><b>2014→2026</b>Sam's record · <b style="margin-left:6px">2023→2026</b>Dario's</div>
+  </div>
+  <div class="legend"><span><i style="background:var(--dario)"></i>Dario Amodei (Anthropic)</span><span><i style="background:var(--sam)"></i>Sam Altman (OpenAI)</span><span><i style="background:var(--both)"></i>Benefit area</span><span class="mono" style="color:var(--ink-44)">Click any node · Esc to clear</span></div>
+</section>
+
+<main>
+<section class="view active" id="v-map">
+  <div class="canvas" id="canvas">
+    <svg id="wires" aria-hidden="true"></svg>
+    <div class="cols">
+      <div class="col col-d"><div class="colhead hud"><b style="color:var(--dario)">Dario Amodei</b><span>Stage 01 · Claim</span></div><div id="col-d"></div></div>
+      <div class="col col-c"><div class="colhead hud"><b>Benefit area</b><span>Stage 02 · Compare</span></div><div id="col-c"></div></div>
+      <div class="col col-s"><div class="colhead hud"><b style="color:var(--sam)">Sam Altman</b><span>Stage 01 · Claim</span></div><div id="col-s"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-findings"><div class="page">
+  <h2>Bottom line. <span>Same promises, different engines.</span></h2>
+  <p class="sub">Synthesis of the full record. Click through the Map for the quotes behind each point.</p>
+  <div class="cards">
+    <div class="card"><h4>The same headline outcomes</h4><p>Both promise cures for disease, much faster science, far more wealth, and lives whose meaning no longer depends on paid work. Both say the gains won't spread to everyone on their own.</p></div>
+    <div class="card"><h4 style="color:var(--dario)">Dario: biology first, with numbers</h4><p>Once AI is as capable as “a country of geniuses in a datacenter”, he expects a “compressed 21st century”: 50–100 years of biological progress in 5–10 years. That means most cancer and infectious disease beaten, most mental illness curable, and lifespan possibly doubled to 150. He has repeated this from 2024 to November 2026.</p></div>
+    <div class="card"><h4 style="color:var(--sam)">Sam: cost first, and broader</h4><p>If intelligence and energy become very cheap, the price of most things falls. He has said so for five years: “Moore's Law for Everything” (2021), the cost of intelligence converging “to near the cost of electricity” (2025), “AI is massively deflationary” (Dec 2026). He ranks science as the top benefit. Disease cures became a frequent theme only from 2025.</p></div>
+    <div class="card"><h4 style="color:var(--risk)">Their biggest clash: jobs</h4><p>On CNN in May 2025, Anderson Cooper read Sam's line to Dario: “nobody is looking back at the past, wishing they were a lamplighter.” Dario said “there are some things that I think are too optimistic”, and that segment covered his warning of possible 10–20% unemployment.</p></div>
+    <div class="card"><h4>Two theories of how AI helps</h4><p>Dario says the limit is how many brilliant researchers exist, and that physical limits still apply: intelligence “isn't magic fairy dust”. Sam says the limit is how scarce intelligence and energy are, so his benefit talk is tied to building infrastructure: “Maybe with 10 gigawatts of compute, AI can figure out how to cure cancer.”</p></div>
+    <div class="card"><h4>Different tone</h4><p>Dario says the upside “shouldn't be thought of in terms of a prophecy of salvation”. Sam writes that “the future is going to be so bright that no one can do it justice by trying to write about it now.”</p></div>
+    <div class="card"><h4>What only one of them stresses</h4><p>Only Sam makes a recurring theme of education (a tutor for every student), energy and climate, and space. Only Dario names specific numbers for mental illness, lifespan and developing-world growth, and treats democracy as a benefit area in its own right.</p></div>
+    <div class="card"><h4>How each would share the gains</h4><p>Sam has proposed concrete mechanisms: an American Equity Fund (2021), “universal basic compute” (2024), a “compute budget” (2025), and a “personal AGI” for everyone (2026). Dario mostly names the problem: “What will not come easily is distribution of benefits”. He floats an AI tax and long-term income support.</p></div>
+  </div>
+</div></section>
+
+<section class="view" id="v-timeline"><div class="page">
+  <h2>How each message changed. <span>Dated, source-linked.</span></h2>
+  <p class="sub">Sam has been talking about AI's upside since 2014. Dario's public benefit vision effectively starts in 2023 and takes full form in October 2024.</p>
+  <div class="tl" id="tl"></div>
+</div></section>
+
+<section class="view" id="v-predictions"><div class="page">
+  <h2>Dated predictions they've made. <span>Claims only.</span></h2>
+  <p class="sub">These are recorded as stated. Whether any came true has not been assessed here. Several 2026 milestones are now due.</p>
+  <table><thead><tr><th>Who</th><th>Said</th><th>Prediction</th><th>Source</th></tr></thead><tbody id="pred"></tbody></table>
+</div></section>
+
+<section class="view" id="v-sources"><div class="page">
+  <h2>Sources &amp; method. <span>What was checked, and what wasn't.</span></h2>
+  <div class="cards" style="margin-bottom:22px">
+    <div class="card"><h4>Coverage</h4><p>About 145 interviews and appearances were inventoried (about 47 for Dario, about 99 for Sam) and about 95 were reviewed. All of their personal essays (darioamodei.com, blog.samaltman.com), OpenAI posts with Sam's byline, and their US Senate testimony were also read. This is <b>not truly every interview</b>: Sam has given hundreds, and the NYT, Davos 2026 (WEF), Axios and Bloomberg pages were blocked.</p></div>
+    <div class="card"><h4>Source labels</h4><p><span class="tag P">Primary</span> the author's own page, an official transcript or the government record. <span class="tag T">Third-party</span> a transcript of the actual audio published by someone else (singjupost, ceointerviews.ai), or YouTube auto-captions. Captions are raw, so they may contain small transcription errors.</p></div>
+    <div class="card"><h4>Verification</h4><p>Every quote on this site was checked against the text of the page, transcript or captions. Items that could not be checked were left out: Sam's July 2024 TIME op-ed on AI health coaching, Dario's “living to 140–150 by 2037” remark (Economist, Jan 2025), Sam's “a cure for cancer is not enough” (press reports only), and Davos 2026.</p></div>
+    <div class="card"><h4>Read with care</h4><p>Both men run companies whose valuations benefit from this optimism. Quotes are short excerpts, so open the source for full context. Quotes are the speakers' claims; the short summaries and contrasts are this compiler's.</p></div>
+  </div>
+  <div class="sec">All sources cited</div>
+  <ul class="src" id="srclist"></ul>
+</div></section>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" role="dialog" aria-label="Details">
+  <div class="top"><button class="btn" id="back">← Back</button><span class="sp"></span><button class="btn" id="close">Close ✕</button></div>
+  <div class="body" id="dbody"></div>
+</aside>
+<div class="dock" id="dock"><span id="dockt" class="mono"></span><button id="clear">Clear (Esc)</button></div>
+
+<footer>Compiled 2026-12-12 from public essays, testimony and interviews. Quotes are the speakers' own words; summaries are the compiler's. Not affiliated with Anthropic or OpenAI.</footer>
+
+<script>
+const SRC={
+ mlg:["Machines of Loving Grace (essay)","https://www.darioamodei.com/essay/machines-of-loving-grace","P"],
+ adol:["The Adolescence of Technology (essay)","https://www.darioamodei.com/essay/the-adolescence-of-technology","P"],
+ policy:["Policy on the AI Exponential","https://www.darioamodei.com/post/policy-on-the-ai-exponential","P"],
+ pace1:["We Must Pace the Frontier","https://www.darioamodei.com/post/we-must-pace-the-frontier","P"],
+ pace2:["We Must Pace the Frontier, Part 2","https://www.darioamodei.com/post/we-must-pace-the-frontier-part-2","P"],
+ dsen:["US Senate Judiciary testimony","https://www.govinfo.gov/content/pkg/CHRG-118shrg53503/html/CHRG-118shrg53503.htm","P"],
+ logan:["Logan Bartlett Show (YouTube captions)","https://www.youtube.com/watch?v=gAaCqj6j5sQ","T"],
+ econ102:["Econ 102 with Noah Smith (YouTube captions)","https://www.youtube.com/watch?v=7xij6SoCClI","T"],
+ dlex:["Lex Fridman Podcast #452","https://lexfridman.com/dario-amodei-transcript/","P"],
+ cfr:["Council on Foreign Relations","https://www.cfr.org/event/ceo-speaker-series-dario-amodei-anthropic","P"],
+ cnn25:["CNN Anderson Cooper 360","https://transcripts.cnn.com/show/acd/date/2025-05-29/segment/01","P"],
+ dealbook:["NYT DealBook Summit (transcript)","https://singjupost.com/transcript-andrew-ross-sorkin-interviews-dario-amodei-at-dealbook-summit-2025/","T"],
+ dw26:["Dwarkesh Podcast","https://www.dwarkesh.com/p/dario-amodei-2","P"],
+ oprah:["The Oprah Podcast (transcript)","https://singjupost.com/oprah-podcast-w-co-founders-of-claude-ai-transcript/","T"],
+ cnn26:["CNN Anderson Cooper 360","https://transcripts.cnn.com/show/acd/date/2026-09-14/segment/01","P"],
+ cowen19:["Conversations with Tyler","https://conversationswithtyler.com/episodes/sam-altman/","P"],
+ moores:["Moore's Law for Everything (essay)","https://moores.samaltman.com/","P"],
+ klein:["The Ezra Klein Show (repost of transcript)","https://www.nytimes.com/2021/06/11/podcasts/transcript-ezra-klein-podcast-sam-altman.html","T"],
+ grey:["Greymatter with Reid Hoffman","https://greylock.com/greymatter/sam-altman-ai-for-the-next-era/","P"],
+ planning:["Planning for AGI and beyond (OpenAI, by Sam Altman)","https://openai.com/index/planning-for-agi-and-beyond/","P"],
+ abc:["ABC News interview","https://www.goodmorningamerica.com/news/story/openai-ceo-sam-altman-ai-reshape-society-acknowledges-97897122","P"],
+ ssen23:["US Senate Judiciary testimony","https://www.govinfo.gov/content/pkg/CHRG-118shrg52706/html/CHRG-118shrg52706.htm","P"],
+ nyrh:["New Yorker Radio Hour","https://wnycstudios.org/podcasts/tnyradiohour/segments/creator-chatgpt-rise","P"],
+ stripe23:["Stripe Sessions fireside","https://stripe.com/ie/sessions/2023/fireside-chat-with-sam-altman","P"],
+ slex:["Lex Fridman Podcast #419","https://lexfridman.com/sam-altman-2-transcript/","P"],
+ hbs:["Harvard Business School Q&A (YouTube captions)","https://www.youtube.com/watch?v=FVRHTWWEIz4","T"],
+ allin:["All-In Podcast (YouTube captions)","https://www.youtube.com/watch?v=nSM0xd8xHUM","T"],
+ aspen:["Aspen Ideas Festival (YouTube captions)","https://www.youtube.com/watch?v=Syt39QvVGOk","T"],
+ umich:["University of Michigan (YouTube captions)","https://www.youtube.com/watch?v=unKXfaxVRCk","T"],
+ ia:["The Intelligence Age (essay)","https://ia.samaltman.com/","P"],
+ refl:["Reflections (blog)","https://blog.samaltman.com/reflections","P"],
+ three:["Three Observations (blog)","https://blog.samaltman.com/three-observations","P"],
+ ted:["TED2025 with Chris Anderson (transcript)","https://singjupost.com/transcript-of-openais-sam-altman-on-the-future-of-ai-safety-and-power-live-at-ted2025/","T"],
+ ssen25:["US Senate Commerce testimony","https://www.govinfo.gov/content/pkg/CHRG-119shrg61426/html/CHRG-119shrg61426.htm","P"],
+ gs:["The Gentle Singularity (blog)","https://blog.samaltman.com/the-gentle-singularity","P"],
+ cleo:["Huge Conversations with Cleo Abram (transcript)","https://singjupost.com/transcript-openai-ceo-sam-altmans-interview-on-huge-conversations-podcast/","T"],
+ abund:["Abundant Intelligence (blog)","https://blog.samaltman.com/abundant-intelligence","P"],
+ cowen25:["Conversations with Tyler","https://conversationswithtyler.com/episodes/sam-altman-2/","P"],
+ princ:["Our principles (OpenAI, by Sam Altman)","https://openai.com/index/our-principles/","P"],
+ built:["Built to benefit everyone: our plan (Altman & Pachocki)","https://openai.com/index/built-to-benefit-everyone-our-plan/","P"],
+ dream:["Dreamforce with Marc Benioff (transcript)","https://singjupost.com/transcript-marc-benioff-interviews-sam-altman-at-dreamforce-2026/","T"],
+ vf:["Vanity Fair 'Fair Game' (transcript)","https://ceointerviews.ai/interview/2992705/","T"],
+ a16z:["a16z with Ben Horowitz (transcript)","https://ceointerviews.ai/interview/3510593/","T"]
+};
+// [date, srcKey, quote, note]
+const AREAS=[
+ {k:"disease",t:"Curing disease",short:"Disease",
+  sum:"Dario gives specific numbers by disease. Sam spoke about medical advice early on and about cures from 2025.",
+  d:"Health is Dario's central and most confident claim, with targets by disease: a 95%+ cut in cancer, nearly all infectious disease, Alzheimer's. In 2026 he still says most major diseases could be cured in 5–10 years.",
+  s:"Sam's claims grow over time: medical advice (2023), “maybe” cancer cures (2024), many diseases cured or treated by 2035 (2025), “some diseases” starting to be cured within a few years (2026).",
+  D:[["2024-10","mlg","Reductions of 95% or more in both mortality and incidence seem possible.","On cancer. He adds that cancer “is likely the hardest of these diseases to fully destroy.”"],
+     ["2024-10","mlg","Reliable prevention and treatment of nearly all natural infectious disease","One item in his list of what a “compressed 21st century” could deliver, along with preventing Alzheimer's."],
+     ["2025-03-10","cfr","I think we have an extraordinary opportunity, as I said, to cure major diseases, major complex diseases that have been with us for hundreds or thousands of years",""],
+     ["2026-02-13","dw26","assuming we can get access for everyone, which I care about greatly—we cure all of these diseases.","He adds that discovery, manufacturing and regulation still take time."],
+     ["2026-05-19","oprah","We could have the perfect world where many, many diseases are cured, people's lives are more joyful and meaningful.","He continues: “But if we get it wrong, it's easy to imagine things not going that way at all.”"],
+     ["2026-09-14","cnn26","I really believe A.I. could cure diseases like cancer.","He cites Claude being used for protein binding and drug development."],
+     ["2026-09","pace1","I believe that AI could cure most major diseases in the next 5–10 years","He gives his personal motive: his father died of a disease cured a few years later, and he survived an early-stage cancer."]],
+  S:[["2023-03","abc","We can have medical advice for everybody that is beyond what we can get today.",""],
+     ["2023-05-16","ssen23","address some of humanity's biggest challenges, like climate change and curing cancer.","He continues: “Our current systems aren't yet capable of doing these things.”"],
+     ["2024-06","aspen","maybe a future version will help uh discover cures for cancer","From YouTube captions. Said while noting Color Health already uses GPT-4 for cancer screening."],
+     ["2025-02","three","we can now imagine a world where we cure all diseases, have much more time to enjoy with our families",""],
+     ["2025-08","cleo","by 2035 I think we will be able to use these tools to cure a significant number or at least treat a significant number of diseases that currently plague us.","He calls it “one of the most viscerally felt benefits of AI.”"],
+     ["2025-09-23","abund","Maybe with 10 gigawatts of compute, AI can figure out how to cure cancer.","He frames it as a reason to build infrastructure."],
+     ["2025-11-05","cowen25","I bet there are a lot of diseases that we can just cure or come up with a very cheap treatment for","He also says: “I would bet healthcare gets cheaper.”"],
+     ["2026-10","vf","within the next few years some diseases can start to be cured.","He names this as what excites him most personally."]]},
+ {k:"life",t:"Longer lives",short:"Lifespan",
+  sum:"Only Dario gives a lifespan number (150). Sam talks about wanting cures, not about lifespan.",
+  d:"Lifespan doubling to about 150 is Dario's most radical claim. He calls it “on trend” with the 20th century, when life expectancy nearly doubled.",
+  s:"No lifespan figure was found in Sam's record. His closest statements are about ending everyday illness and wanting cures for cancer and Alzheimer's.",
+  D:[["2023-10","logan","if we can avoid the downsides then this stuff about you know about curing cancer extending the human lifespan","From YouTube captions. Said alongside his odds that things go well."],
+     ["2024-10","mlg","it's “on trend” that the “compressed 21st” would double it again to 150.","In a footnote he says it may be hard to know within 5–10 years that we have doubled the human lifespan."],
+     ["2025-12","dealbook","I wrote this whole essay, “Machines of Loving Grace,” where I said AI is going to extend and might even extend the human lifespan to 150",""]],
+  S:[["2026-10","vf","I want that cure for cancer. I want that cure for Alzheimer's.","Said while arguing against stopping technological progress."],
+     ["2026-12-06","a16z","I think that stuff will just be over.","About colds and flu."]]},
+ {k:"mind",t:"Mental health",short:"Mind",
+  sum:"Dario expects most mental illness to become curable. Sam mentions mental health only occasionally.",
+  d:"Dario's neuroscience background shows here. He groups depression and schizophrenia with cancer as “system-level diseases” AI can address.",
+  s:"Sam rarely raises mental health as a benefit. When he does, it is about ChatGPT's potential as a support tool.",
+  D:[["2024-10","mlg","Most mental illness can probably be cured.","He names PTSD, depression, schizophrenia and addiction, and also expects to raise the “human baseline experience.”"],
+     ["2025-03-10","cfr","Dealing with things like cancer, Alzheimer's, schizophrenia, major depression, these are system-level diseases. If we can solve these with AI … we will have a much better world.",""]],
+  S:[["2026-10","vf","it is possible to make ChatGPT and similar products into one of the greatest mental health tools ever","His answer when asked about protecting vulnerable users."]]},
+ {k:"sci",t:"Faster science",short:"Science",
+  sum:"Both put science at the centre. Dario ties it to biology and numbers; Sam defines AGI by how much it speeds up science.",
+  d:"Dario's main idea is that millions of AI researchers working in parallel give a 10x speed-up. He adds that labs, trials and regulation still limit how fast results arrive.",
+  s:"Since 2023 Sam has defined AGI as AI that greatly speeds up scientific discovery, and he calls science his “number one” benefit. In 2022 he predicted the experts would be wrong to think AI could not cure cancer.",
+  D:[["2024-08","econ102","could we make all the progress in biology that we were going to make in the 21st century using you know AI by you know kind of speeding things up 10x","From YouTube captions."],
+     ["2024-10","mlg","compress the progress that human biologists would have achieved over the next 50-100 years into 5-10 years.","His “compressed 21st century” idea, which assumes AI as capable as a “country of geniuses in a datacenter.”"],
+     ["2024-10","mlg","Intelligence may be very powerful, but it isn't magic fairy dust.","His caveat about physical-world limits."],
+     ["2024-11","dlex","do you get everything that was going to happen from here to 2100 instead happens from 2027 to 2032 or something?","Asked as a question, hedged by the role of the FDA and the law."],
+     ["2024-11","dlex","clinical trials that used to require 5,000 people … now they need 500 people in two months","Framed as a question about what AI could do."]],
+  S:[["2019-02-27","cowen19","I believe at this point, real economic sustainable growth comes from technology",""],
+     ["2022-09-13","grey","It's not going to cure cancer. It's not going to add to the sum total of human scientific knowledge.","He is quoting what skeptics believe, then says: “that is what I think will turn out to be wrong.”"],
+     ["2023-06","nyrh","My personal definition is systems that can really dramatically impact the rate that humans make scientific progress",""],
+     ["2024-03","slex","when a system can significantly increase the rate of scientific discovery in the world, that's a huge deal.",""],
+     ["2024-09","umich","number one thing I'm excited about is what AI will do for scientific progress","From YouTube captions."],
+     ["2025-04","ted","the most important driver of the world and people's lives getting better and better is new scientific discovery.",""],
+     ["2026-09","dream","So the science stuff, that's on lock at this point. That's on autopilot — that's going to happen.",""]]},
+ {k:"econ",t:"Growth & cost of living",short:"Economy",
+  sum:"Dario puts numbers on GDP growth. Sam focuses on prices falling and deflation.",
+  d:"Dario talks about growth rates: 20% a year in the developing world as a “dream scenario”, and 10–20% a year overall. He explicitly rules out the 300% a year some expect.",
+  s:"Sam's main lens has been cheaper goods from 2021 to 2026. He has said food prices should fall within a decade and that housing “looks super hard.”",
+  D:[["2024-10","mlg","a dream scenario—perhaps a goal to aim for—would be 20% annual GDP growth rate in the developing world","He also says he is less confident about economic development than about health."],
+     ["2025-03-10","cfr","let's say AI causes the economic growth rate to be 10 percent a year. Then suddenly the tax base is growing so much that, like, you can erase the deficit",""],
+     ["2025-05-29","cnn25","A.I., if we succeeded, it can grow the pie greatly","In the same answer he calls parts of Sam's optimism “too optimistic.”"],
+     ["2026-02-13","dw26","I think we may get 10-20% per year growth in the economy, but we're not gonna get 300% growth in the economy.",""],
+     ["2026-06","policy","it could result in extremely rapid and robust economic growth via the acceleration of science, technology, and operational efficiency.","He warns in the same passage of a “hypergrowth, hyper-inequality” setting."]],
+  S:[["2021-03","moores","The best way to increase societal wealth is to decrease the cost of goods, from food to video games.",""],
+     ["2021-06-11","klein","But maybe now it costs a couple of cents of electricity for the computer to think or less.","From a third-party copy of the transcript."],
+     ["2024-09-23","ia","a defining characteristic of the Intelligence Age will be massive prosperity.",""],
+     ["2025-02","three","The cost to use a given level of AI falls about 10x every 12 months",""],
+     ["2025-06-10","gs","the cost of intelligence should eventually converge to near the cost of electricity.",""],
+     ["2025-11-05","cowen25","If they're not down in a decade, I'd be very disappointed.","On food prices. He says housing “just looks super hard.”"],
+     ["2026-12-06","a16z","Yeah, my rough picture is that AI is massively deflationary. So society is going to get way richer.",""]]},
+ {k:"dist",t:"Who gets the gains",short:"Distribution",
+  sum:"Both say the gains won't spread on their own. Sam proposes specific schemes; Dario mostly names the problem.",
+  d:"Dario stresses the developing world and that distribution “will not come easily”. By 2026 he floats long-term income support, and in 2025 he did not rule out an AI tax.",
+  s:"Sam has proposed many mechanisms: an American Equity Fund (2021), universal basic compute (2024), a compute budget (2025), a personal AGI for everyone (2026).",
+  D:[["2024-10","mlg","The area where I am perhaps most optimistic is distributing health interventions throughout the world.","From his section on economic development and poverty."],
+     ["2024-11","dlex","assuming we can distribute the benefits of this technology to everywhere, their lives are going to get a hell of a lot better","About people “who spend a lot of their time scraping by to survive.”"],
+     ["2026-02-13","dw26","What will not come easily is distribution of benefits, distribution of wealth, political freedom.",""],
+     ["2026-06","policy","it will likely be necessary to go beyond mere incentive programs to long-term income support","He conditions this on job losses being large and lasting."]],
+  S:[["2021-03","moores","we need technology to create more wealth, and policy to fairly distribute it.","His proposed American Equity Fund (a 2.5% yearly tax on large companies and land) would pay about $13,500 per US adult per year after a decade."],
+     ["2023-06","nyrh","My dream is that we figure out a way to let the governance of these systems, the benefits they generate, and the access to them be equally spread across every person on earth.",""],
+     ["2024-05","hbs","the cost of cognitive labor is going to fall by a factor of a million maybe a billion … that should help poor people more than it helps rich people","From YouTube captions."],
+     ["2024-05","allin","I wonder if the future looks something like more like universal basic compute than universal basic income.","From YouTube captions. He continues: “everybody gets like a slice of GPT-7's compute”."],
+     ["2025-02","three","We are open to strange-sounding ideas like giving some “compute budget” to enable everyone on Earth to use a lot of AI",""],
+     ["2026-06-08","built","Everyone should have an opportunity for a meaningful share in the prosperity AI creates.","The same plan aims to “give everyone on Earth a personal AGI.”"],
+     ["2026-10","vf","I want everybody to get super rich and I think AI is the best way to make that happen.",""]]},
+ {k:"edu",t:"Education",short:"Education",
+  sum:"Education is one of Sam's main themes. Dario barely mentions it.",
+  d:"In this record Dario mentions education only in passing.",
+  s:"Sam's education theme is consistent: a personal tutor for everyone. He ranks it at or near second after science.",
+  D:[["2023-07-25","dsen","AI will help our country accelerate progress in medical research, education, and many other areas.",""]],
+  S:[["2019-02-27","cowen19","if AI really does disemploy 80 percent of the world, maybe we get a great teacher","He continues: “Not just a teacher, but someone to just care about and love and make that kid the best they can be.”"],
+     ["2023-03","abc","We can all have an incredible educator in our pocket that's customized for us, that helps us learn",""],
+     ["2024-09","umich","number two tied for number two at least is what I think this can do for Education","From YouTube captions."],
+     ["2025-09-23","abund","AI can figure out how to provide customized tutoring to every student on earth.","Introduced with “Or with 10 gigawatts of compute”."]]},
+ {k:"energy",t:"Energy, climate & space",short:"Energy",
+  sum:"These are Sam's themes. In Dario's record they barely appear.",
+  d:"Dario does not make energy, climate or space a central benefit in this record. He focuses on biology, the economy and governance.",
+  s:"Sam treats energy and intelligence as the two inputs everything else depends on. He has listed fixing the climate, a space colony and “the discovery of all of physics” as eventual achievements.",
+  D:[],
+  S:[["2019-02-27","cowen19","It's amazing to me, just studying history, how much the cost of energy correlates with the quality of life.",""],
+     ["2023","stripe23","we will get to a world where in addition to the cost of intelligence falling dramatically, the cost of energy falls dramatically too.",""],
+     ["2024-09","umich","I think Fusion will work and be the cheapest form of energy on Earth","From YouTube captions."],
+     ["2024-09-23","ia","astounding triumphs – fixing the climate, establishing a space colony, and the discovery of all of physics – will eventually become commonplace.",""],
+     ["2025-06-10","gs","In the 2030s, intelligence and energy—ideas, and the ability to make ideas happen—are going to become wildly abundant.",""]]},
+ {k:"work",t:"Work & meaning",short:"Meaning",
+  sum:"Both separate meaning from paid work. They disagree on how painful the job transition will be.",
+  d:"Dario is optimistic about meaning and worried about the economics: people “may not adapt fast enough”. In 2025 he warned of 10–20% unemployment.",
+  s:"Sam expects new jobs and points to past transitions (the lamplighter, the subsistence farmer). He grants “whole classes of jobs going away” but says the world will get much richer. In 2026 he describes an age of one-person companies.",
+  D:[["2024-10","mlg","I think meaning comes mostly from human relationships and connection, not from economic labor.",""],
+     ["2024-11","dlex","I am optimistic about meaning. I worry about economics and the concentration of power.",""],
+     ["2025-03-10","cfr","I am struck by how meaningful activities can be even when they are not generating economic value.",""],
+     ["2025-05-29","cnn25","people will adapt, but they may not adapt fast enough.","The segment covered his warning of possible 10–20% unemployment."],
+     ["2026-01","adol","We simply need to break the link between the generation of economic value and self-worth and meaning.",""],
+     ["2026-06","policy","I am actually very optimistic that, even in a world with AI's that are better than everyone at everything, humans can live lives of deep purpose",""]],
+  S:[["2024-09-23","ia","nobody is looking back at the past, wishing they were a lamplighter.","Dario was asked about this line on CNN in May 2025."],
+     ["2025-06-10","gs","There will be very hard parts like whole classes of jobs going away, but on the other hand the world will be getting so much richer so quickly",""],
+     ["2025-06-10","gs","A subsistence farmer from a thousand years ago would look at what many of us do and say we have fake jobs",""],
+     ["2026-04-26","princ","most people could live more meaningful lives than most are able to today.",""],
+     ["2026-09","dream","I cannot believe how good the company is I was able to start by myself, my one-person company.","What he hopes people will be saying by 2030."]]},
+ {k:"demo",t:"Democracy & power",short:"Democracy",
+  sum:"Dario treats democracy as a benefit area but holds it with the least confidence. Sam talks about power being widely shared.",
+  d:"In 2024 Dario saw “no strong reason” AI would advance democracy by itself. By 2026 he lists “a renaissance of democracy and freedom” among the benefits, if the technology is built carefully.",
+  s:"Sam's framing is that control of AI and its benefits should be widely spread, and that AI could help people make wiser decisions.",
+  D:[["2024-10","mlg","I see no strong reason to believe AI will preferentially or structurally advance democracy and peace","He still sketches ways AI could improve justice and democratic decision-making."],
+     ["2026-09","pace1","usher in a renaissance of democracy and freedom","One of the benefits he lists, which he says depend on building AI “carefully.”"]],
+  S:[["2023-02-24","planning","We believe that the future of humanity should be determined by humanity",""],
+     ["2025-04","ted","I am hopeful that AI can help us be wiser, make better decisions",""],
+     ["2025-05-08","ssen25","This future can be almost unimaginably bright, but only if we take concrete steps to ensure that an American-led version","From his Senate Commerce prepared statement."],
+     ["2026-06-08","built","A good AI future cannot be one where a small number of institutions control most of the capability and most of the upside.",""]]}
+];
+const TL={
+ d:[["2023","Benefits named in general terms, mostly while discussing risk: medical research and education (Senate, Jul 2023); curing cancer and extending lifespan “if we can avoid the downsides” (Logan Bartlett, Oct 2023)."],
+    ["Oct 2024","Machines of Loving Grace sets out the full vision: a compressed 21st century for biology, most mental illness curable, developing-world catch-up, democracy, work and meaning."],
+    ["Nov 2024","Lex Fridman: “I am optimistic about meaning. I worry about economics and the concentration of power.”"],
+    ["Early 2025","Repeats the vision in interviews (Davos, CFR): cures for major diseases and growth of 10% a year."],
+    ["May 2025","Pairs the upside with blunt job warnings on CNN (possible 10–20% unemployment) and calls parts of Sam's view “too optimistic.”"],
+    ["Jan 2026","The Adolescence of Technology: a risk essay that still points to Machines of Loving Grace as “the dream.”"],
+    ["Feb–Jun 2026","10–20% growth a year, while warning that distribution “will not come easily” (Dwarkesh). Proposes FDA reform and income support (Policy on the AI Exponential)."],
+    ["Sep–Nov 2026","We Must Pace the Frontier: AI “could cure most major diseases in the next 5–10 years.” Adds a personal motive (his father's death, his own cancer survival) and argues for pacing development to secure the benefits."]],
+ s:[["2014","Abstract: AI, if it works, “will be the biggest development in technology ever.”"],
+    ["2019","Tyler Cowen: “the upside of this is unbelievable”. Cheap energy and quality of life; UBI as unlocking human potential; AI as a “great teacher.”"],
+    ["2021","Moore's Law for Everything: falling prices plus an American Equity Fund to share AI wealth."],
+    ["2022","Greymatter: predicts experts will be wrong that AI can't add to scientific knowledge or cure cancer."],
+    ["2023","Practical benefits: a tutor in your pocket, medical advice for everybody, productivity. Climate and cancer as long-term goals (Senate). Defines AGI by how much it speeds up science."],
+    ["2024","Science first and education second (Michigan); universal basic compute; fusion. The Intelligence Age: “massive prosperity”, superintelligence in “a few thousand days.”"],
+    ["2025","Three Observations, The Gentle Singularity: cost curves and dated milestones (2026 novel insights, 2027 robots). Health rises: many diseases cured or treated by 2035 (Cleo Abram). Cheaper food within a decade (Cowen)."],
+    ["2026","A people-first framing: “Universal prosperity”, “personal AGI”, “I want everybody to get super rich”, one-person companies. December: “AI is massively deflationary.”"]]
+};
+const PRED=[
+ ["Sam","Mar 2021","American Equity Fund would pay each US adult about $13,500 a year after a decade (a policy proposal)","moores"],
+ ["Sam","Sep 2024","“It is possible that we will have superintelligence in a few thousand days (!)”","ia"],
+ ["Sam","Jan 2025","“in 2025, we may see the first AI agents ‘join the workforce’”","refl"],
+ ["Sam","Feb 2025","“Anyone in 2035 should be able to marshall the intellectual capacity equivalent to everyone in 2025”","three"],
+ ["Sam","Jun 2025","“2026 will likely see the arrival of systems that can figure out novel insights. 2027 may see the arrival of robots that can do tasks in the real world.”","gs"],
+ ["Sam","Aug 2025","By late 2027, most agree there has been an “AI-driven significant new discovery”; by 2035, cure or treat “a significant number” of diseases","cleo"],
+ ["Sam","Nov 2025","Food prices should be down within a decade","cowen25"],
+ ["Dario","Oct 2024","Powerful AI “could come as early as 2026”; then 50–100 years of biology in 5–10 years; lifespan to 150; 20% developing-world growth as a “dream scenario”","mlg"],
+ ["Dario","Nov 2024","Asked as a question: could everything due by 2100 happen “from 2027 to 2032”?","dlex"],
+ ["Dario","Mar 2025","As a hypothetical: AI-driven growth of “10 percent a year” could erase the deficit","cfr"],
+ ["Dario","Feb 2026","“we may get 10-20% per year growth in the economy”","dw26"],
+ ["Dario","Sep 2026","AI “could cure most major diseases in the next 5–10 years”","pace1"]
+];
+// ---------- build ----------
+const $=s=>document.querySelector(s);
+const nodes={}; const edges=[];
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function mk(col,id,cls,title,metric){
+  const b=document.createElement("button");b.className="node "+cls;b.id="n-"+id;b.dataset.id=id;
+  b.innerHTML=`<span class="id">${id}</span><span class="t">${esc(title)}</span><span class="m">${esc(metric)}</span>`;
+  document.getElementById(col).appendChild(b);nodes[id]=b;
+  b.addEventListener("click",()=>select(id,true));
+  b.addEventListener("mouseenter",()=>preview(id,true));b.addEventListener("mouseleave",()=>preview(id,false));
+}
+AREAS.forEach((a,i)=>{
+  const yr=arr=>{const a=arr[0][0].slice(0,4),b=arr[arr.length-1][0].slice(0,4);return a===b?a:a+"–"+b};
+  const n=i+1, D="D"+n, S="S"+n, C="A"+n;
+  a.ids={D,S,C};
+  mk("col-d",D,"d",a.t, a.D.length? `${a.D.length} quote${a.D.length>1?"s":""} · ${yr(a.D)}`:"not a theme");
+  mk("col-c",C,"c",a.t, a.short.toUpperCase());
+  mk("col-s",S,"s",a.t, a.S.length? `${a.S.length} quote${a.S.length>1?"s":""} · ${yr(a.S)}`:"not a theme");
+  edges.push({a:D,b:C,cls:"d"},{a:S,b:C,cls:"s"});
+});
+const byId={};AREAS.forEach(a=>{byId[a.ids.D]=[a,"D"];byId[a.ids.S]=[a,"S"];byId[a.ids.C]=[a,"C"]});
+function neighbors(id){return edges.filter(e=>e.a===id||e.b===id).map(e=>e.a===id?e.b:e.a)}
+function trace(id){const seen=new Set([id]);const q=[id];while(q.length){const x=q.shift();neighbors(x).forEach(y=>{if(!seen.has(y)){seen.add(y);q.push(y)}})}return seen}
+// wires
+const svg=$("#wires"),canvas=$("#canvas");
+function draw(){
+  const cr=canvas.getBoundingClientRect();svg.setAttribute("viewBox",`0 0 ${cr.width} ${cr.height}`);
+  svg.innerHTML="";
+  edges.forEach(e=>{
+    const A=nodes[e.a].getBoundingClientRect(),B=nodes[e.b].getBoundingClientRect();
+    let x1,x2; const y1=A.top+A.height/2-cr.top, y2=B.top+B.height/2-cr.top;
+    if(e.cls==="d"){x1=A.right-cr.left;x2=B.left-cr.left}else{x1=A.left-cr.left;x2=B.right-cr.left}
+    const dx=(x2-x1)*.5;
+    const p=document.createElementNS("http://www.w3.org/2000/svg","path");
+    p.setAttribute("d",`M${x1},${y1} C${x1+dx},${y1} ${x2-dx},${y2} ${x2},${y2}`);
+    p.dataset.a=e.a;p.dataset.b=e.b;p.classList.add(e.cls);svg.appendChild(p);e.el=p;
+  });
+  applyState();
+}
+let selected=null;
+function applyState(){
+  const set=selected?trace(selected):null;
+  Object.entries(nodes).forEach(([id,n])=>{n.classList.toggle("dim",!!set&&!set.has(id));n.classList.toggle("sel",id===selected)});
+  edges.forEach(e=>{if(!e.el)return;const hot=set&&set.has(e.a)&&set.has(e.b);e.el.classList.toggle("hot",!!hot);e.el.classList.toggle("mute",!!set&&!hot)});
+}
+function preview(id,on){if(selected)return;edges.forEach(e=>{if(e.el&&(e.a===id||e.b===id))e.el.classList.toggle("prev",on)})}
+const ro=new ResizeObserver(()=>requestAnimationFrame(draw));ro.observe(canvas);
+window.addEventListener("load",()=>requestAnimationFrame(draw));
+if(document.fonts)document.fonts.ready.then(()=>requestAnimationFrame(draw));
+// drawer
+const hist=[];
+function quoteHTML(q){const s=SRC[q[1]];return `<div class="q"><div class="when"><span>${q[0]}</span><span>·</span><span>${esc(s[0])}</span><span class="tag ${s[2]}">${s[2]==="P"?"Primary":"Third-party"}</span></div><blockquote>“${esc(q[2])}”</blockquote>${q[3]?`<div class="note">${esc(q[3])}</div>`:""}<a href="${s[1]}" target="_blank" rel="noopener">Open source ↗</a></div>`}
+function chip(id,label,cls){return `<button class="chip ${cls||""}" data-go="${id}">${id} · ${esc(label)}</button>`}
+function render(id){
+  const [a,kind]=byId[id];let h="";
+  if(kind==="C"){
+    h=`<div class="hud" style="font-size:11px;color:var(--both)">${id} · Benefit area</div><h2>${esc(a.t)}</h2><p class="lede">${esc(a.sum)}</p>
+    <div class="split"><div><h4 style="color:var(--dario)">Dario Amodei</h4><p>${esc(a.d)}</p></div><div><h4 style="color:var(--sam)">Sam Altman</h4><p>${esc(a.s)}</p></div></div>
+    <div class="chips">${chip(a.ids.D,"Dario's quotes","d")}${chip(a.ids.S,"Sam's quotes","s")}</div>
+    <div class="sec" style="color:var(--dario)">Dario — strongest quote</div>${a.D.length?quoteHTML(a.D[a.D.length-1]):'<p class="note" style="color:var(--ink-60)">Not a recurring theme in the reviewed record.</p>'}
+    <div class="sec" style="color:var(--sam)">Sam — strongest quote</div>${a.S.length?quoteHTML(a.S[a.S.length-1]):'<p class="note">Not a recurring theme.</p>'}`;
+  } else {
+    const isD=kind==="D", arr=isD?a.D:a.S, other=isD?a.ids.S:a.ids.D;
+    h=`<div class="hud" style="font-size:11px;color:${isD?"var(--dario)":"var(--sam)"}">${id} · ${isD?"Dario Amodei":"Sam Altman"}</div><h2>${esc(a.t)}</h2><p class="lede">${esc(isD?a.d:a.s)}</p>
+    <div class="chips"><span class="mono" style="font-size:11px;color:var(--ink-44);align-self:center">Feeds into</span>${chip(a.ids.C,a.t)}<span class="mono" style="font-size:11px;color:var(--ink-44);align-self:center;margin-left:6px">Compare</span>${chip(other,isD?"Sam":"Dario",isD?"s":"d")}</div>
+    <div class="sec">${arr.length} dated quote${arr.length===1?"":"s"}, oldest first</div>${arr.length?arr.map(quoteHTML).join(""):'<p class="note" style="color:var(--ink-60)">Not a recurring theme in the reviewed record.</p>'}`;
+  }
+  $("#dbody").innerHTML=h;$("#dbody").scrollTop=0;
+  $("#dbody").querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>select(b.dataset.go,true)));
+}
+function select(id,push){
+  if(push&&selected&&selected!==id)hist.push(selected);
+  selected=id;applyState();render(id);
+  $("#drawer").classList.add("open");$("#drawer").setAttribute("aria-hidden","false");
+  if(window.innerWidth<=820)$("#scrim").classList.add("show");
+  const [a,kind]=byId[id];$("#dockt").textContent=`TRACE  ${a.ids.D} → ${a.ids.C} ← ${a.ids.S}  ·  ${a.t}`;$("#dock").classList.add("show");
+  $("#back").style.visibility=hist.length?"visible":"hidden";
+}
+function clearAll(){selected=null;hist.length=0;applyState();$("#drawer").classList.remove("open");$("#drawer").setAttribute("aria-hidden","true");$("#scrim").classList.remove("show");$("#dock").classList.remove("show")}
+$("#close").onclick=clearAll;$("#clear").onclick=clearAll;$("#scrim").onclick=clearAll;
+$("#back").onclick=()=>{const p=hist.pop();if(p)select(p,false)};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")clearAll()});
+// tabs
+document.querySelectorAll("header nav button").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll("header nav button").forEach(x=>x.setAttribute("aria-selected",x===b));
+  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id==="v-"+b.dataset.view));
+  if(b.dataset.view!=="map")clearAll(); else requestAnimationFrame(draw);
+  window.scrollTo({top:0});
+}));
+// timeline, predictions, sources
+$("#tl").innerHTML=[["d","Dario Amodei","var(--dario)"],["s","Sam Altman","var(--sam)"]].map(([k,n,c])=>`<div><h3 style="color:${c}">${n}</h3>${TL[k].map(([y,t])=>`<div class="ev" style="--c:${c}"><div class="y">${y}</div><p>${esc(t)}</p></div>`).join("")}</div>`).join("");
+$("#pred").innerHTML=PRED.map(([w,d,p,s])=>`<tr><td class="who" style="color:${w==="Sam"?"var(--sam)":"var(--dario)"}">${w}</td><td class="mono">${d}</td><td>${esc(p)}</td><td><a href="${SRC[s][1]}" target="_blank" rel="noopener">${esc(SRC[s][0])}</a></td></tr>`).join("");
+$("#srclist").innerHTML=Object.values(SRC).map(([n,u,t])=>`<li><a href="${u}" target="_blank" rel="noopener">${esc(n)}</a> <span class="tag ${t}">${t==="P"?"Primary":"3rd-party"}</span></li>`).join("");
+</script>
+</body>
+</html>
