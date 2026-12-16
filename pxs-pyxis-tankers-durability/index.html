@@ -1,0 +1,1987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pyxis Tankers (PXS) — Business Durability, Industry &amp; Valuation Visual Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer></script>
+<style>
+:root {
+  --void: #000000;
+  --bg-base: #0A0A0A;
+  --bg-l1: #121212;
+  --bg-l2: #181818;
+  --bg-l3: #212121;
+  --bg-l4: #2A2A2A;
+  --ink-100: #F0F0FA;
+  --ink-80: rgba(240, 240, 250, 0.82);
+  --ink-60: rgba(240, 240, 250, 0.62);
+  --ink-44: rgba(240, 240, 250, 0.44);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-default: rgba(255, 255, 255, 0.14);
+  --border-strong: rgba(255, 255, 255, 0.30);
+  --accent-empirical: #00C972;
+  --accent-forecast: #FF640A;
+  --accent-reason: #3080FF;
+  --accent-risk: #FF3B4E;
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-sweep: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-std: cubic-bezier(0.2, 0, 0, 1);
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg-base);
+  color: var(--ink-100);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-feature-settings: "liga" 1, "calt" 1;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+body {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background-image: radial-gradient(rgba(240,240,250,0.085) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Header HUD */
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  height: 64px;
+  padding: 0 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  background: rgba(10, 10, 10, 0.86);
+  backdrop-filter: blur(20px) saturate(150%);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.brand {
+  display: flex; align-items: center; gap: 14px; min-width: 0;
+}
+.ticker-pill {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.06em;
+  padding: 5px 10px; border-radius: 4px;
+  background: rgba(48,128,255,0.14);
+  border: 1px solid rgba(48,128,255,0.42);
+  color: #82B6FF; white-space: nowrap;
+}
+.brand-title {
+  display: flex; flex-direction: column; min-width: 0;
+}
+.brand-title h1 {
+  margin: 0;
+  font-size: 15px; font-weight: 600; letter-spacing: -0.02em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.brand-title h1 span { color: var(--ink-60); font-weight: 400; }
+.brand-sub {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 11px; color: var(--ink-44);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* Navigation Tabs */
+.nav-tabs {
+  display: flex; align-items: center; gap: 4px;
+  background: var(--bg-l1); padding: 4px; border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+}
+.nav-tab {
+  font-family: 'Barlow', sans-serif;
+  font-size: 12.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 7px 14px; border-radius: 6px; border: 1px solid transparent;
+  background: transparent; color: var(--ink-60); cursor: pointer;
+  transition: all 0.18s var(--ease-std); white-space: nowrap;
+}
+.nav-tab:hover { color: var(--ink-100); background: var(--bg-l2); }
+.nav-tab.active {
+  color: var(--ink-100); background: var(--bg-l3);
+  border-color: var(--border-default);
+}
+
+/* Live Telemetry Strip */
+.hud-strip {
+  display: flex; align-items: center; gap: 16px;
+  font-family: 'Roboto Mono', monospace; font-size: 11.5px;
+  font-variant-numeric: tabular-nums; flex-shrink: 0;
+}
+.hud-metric { display: flex; flex-direction: column; align-items: flex-end; white-space: nowrap; }
+.hud-metric small { color: var(--ink-44); font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; }
+.hud-metric b { font-weight: 600; color: var(--ink-100); }
+.hud-metric b.emp { color: var(--accent-empirical); }
+.hud-metric b.for { color: var(--accent-forecast); }
+
+/* Views */
+.view { display: none; flex: 1; }
+.view.active { display: flex; flex-direction: column; }
+
+/* Toolbar above Map */
+.map-toolbar {
+  padding: 12px 24px;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: rgba(14, 14, 14, 0.72);
+}
+.headline-compact {
+  font-size: 14px; font-weight: 500; letter-spacing: -0.015em;
+}
+.headline-compact span { color: var(--ink-60); }
+.filter-group {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+}
+.filter-btn {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 11.5px; padding: 5px 11px; border-radius: 999px;
+  background: var(--bg-l2); color: var(--ink-60);
+  border: 1px solid var(--border-default); cursor: pointer;
+  transition: all 0.18s var(--ease-std);
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.filter-btn:hover { color: var(--ink-100); border-color: var(--border-strong); }
+.filter-btn.active {
+  background: var(--ink-100); color: var(--void); border-color: var(--ink-100); font-weight: 600;
+}
+.dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+.dot.emp { background: var(--accent-empirical); }
+.dot.rsn { background: var(--accent-reason); }
+.dot.for { background: var(--accent-forecast); }
+.dot.rsk { background: var(--accent-risk); }
+
+/* Spatial Canvas */
+.canvas-shell {
+  position: relative;
+  flex: 1;
+  padding: 20px 24px 86px;
+  overflow: auto;
+}
+.map-stage {
+  position: relative;
+  max-width: 1480px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(240px, 1fr));
+  gap: 34px;
+  align-items: start;
+}
+#wire-layer {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: visible;
+}
+.stage-col {
+  position: relative; z-index: 2;
+  display: flex; flex-direction: column; gap: 11px;
+}
+.stage-head {
+  padding: 0 2px 8px;
+  border-bottom: 1px solid var(--border-default);
+  margin-bottom: 2px;
+}
+.stage-num {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 10.5px; color: var(--ink-44); letter-spacing: 0.1em; text-transform: uppercase;
+}
+.stage-title {
+  font-family: 'Barlow', sans-serif;
+  font-size: 13.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink-100); margin-top: 2px;
+}
+
+/* Node Cards */
+.node-card {
+  position: relative;
+  text-align: left;
+  width: 100%;
+  background: var(--bg-l2);
+  border: 1px solid var(--border-default);
+  border-radius: 10px;
+  padding: 12px 14px;
+  cursor: pointer;
+  color: var(--ink-100);
+  transition: transform 0.18s var(--ease-std), border-color 0.18s var(--ease-std), background 0.18s var(--ease-std), opacity 0.2s var(--ease-std), box-shadow 0.18s var(--ease-std);
+  display: flex; flex-direction: column; gap: 6px;
+}
+.node-card:hover {
+  background: var(--bg-l3);
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+.node-card:focus-visible {
+  outline: 2px solid var(--accent-reason); outline-offset: 2px;
+}
+.node-card.dimmed { opacity: 0.18; }
+.node-card.hidden-filter { display: none; }
+.node-card.connected {
+  background: var(--bg-l3);
+  border-color: rgba(240, 240, 250, 0.34);
+}
+.node-card.selected {
+  background: var(--bg-l4);
+  border-color: var(--ink-100);
+  box-shadow: 0 0 0 1px rgba(240,240,250,0.45), 0 12px 32px rgba(0,0,0,0.55);
+}
+.node-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.node-id {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.04em;
+  padding: 2px 7px; border-radius: 4px;
+  border: 1px solid transparent;
+}
+.cat-empirical .node-id { color: var(--accent-empirical); background: rgba(0,201,114,0.11); border-color: rgba(0,201,114,0.28); }
+.cat-reason .node-id { color: #7EB3FF; background: rgba(48,128,255,0.12); border-color: rgba(48,128,255,0.32); }
+.cat-forecast .node-id { color: #FF9452; background: rgba(255,100,10,0.12); border-color: rgba(255,100,10,0.30); }
+.cat-risk .node-id { color: #FF7885; background: rgba(255,59,78,0.12); border-color: rgba(255,59,78,0.30); }
+
+.node-metric {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 11.5px; font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-80);
+  white-space: nowrap;
+}
+.node-title {
+  font-size: 13.5px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.3;
+  color: var(--ink-100);
+}
+.node-tag {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 10.5px; color: var(--ink-44);
+  letter-spacing: 0.02em;
+}
+
+/* Wire SVG Styling */
+.wire {
+  fill: none;
+  stroke: rgba(240, 240, 250, 0.09);
+  stroke-width: 1.35;
+  transition: stroke 0.18s var(--ease-std), stroke-opacity 0.18s var(--ease-std), stroke-width 0.18s var(--ease-std);
+}
+.wire.hover-hi { stroke: rgba(240, 240, 250, 0.44); stroke-width: 2; }
+.wire.dimmed { stroke: rgba(240, 240, 250, 0.03); stroke-width: 1; }
+.wire.trace-up { stroke: var(--accent-empirical); stroke-width: 2.1; stroke-opacity: 0.85; }
+.wire.trace-down { stroke: var(--accent-reason); stroke-width: 2.1; stroke-opacity: 0.85; }
+.wire.trace-risk { stroke: var(--accent-risk); stroke-width: 2.1; stroke-opacity: 0.85; }
+
+/* Floating Bottom Telemetry Dock */
+.hud-dock {
+  position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+  z-index: 45;
+  display: flex; align-items: center; gap: 14px;
+  padding: 9px 16px; border-radius: 999px;
+  background: rgba(34, 34, 36, 0.78);
+  backdrop-filter: blur(28px) saturate(160%);
+  border: 1px solid rgba(255,255,255,0.18);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.6), inset 0 0.55px 0 rgba(255,255,255,0.20);
+  font-family: 'Roboto Mono', monospace; font-size: 11.5px;
+  max-width: calc(100vw - 24px);
+}
+.dock-path {
+  color: var(--ink-80); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 720px;
+}
+.dock-btn {
+  font-family: 'Roboto Mono', monospace; font-size: 11px;
+  padding: 4px 10px; border-radius: 999px;
+  background: rgba(255,255,255,0.1); color: var(--ink-100);
+  border: 1px solid rgba(255,255,255,0.22); cursor: pointer;
+  white-space: nowrap; transition: all 0.2s var(--ease-sweep);
+}
+.dock-btn:hover { background: var(--ink-100); color: var(--void); }
+
+/* Right-Hand Drill-Down Inspector Drawer */
+.drawer-backdrop {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.45);
+  z-index: 50; opacity: 0; pointer-events: none;
+  transition: opacity 0.28s var(--ease-std);
+}
+.drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+.inspector {
+  position: fixed; top: 0; right: 0; bottom: 0;
+  width: min(640px, 100vw);
+  z-index: 60;
+  background: var(--bg-l1);
+  border-left: 1px solid var(--border-default);
+  box-shadow: -24px 0 64px rgba(0,0,0,0.75);
+  transform: translateX(102%);
+  transition: transform 0.38s var(--ease-spring);
+  display: flex; flex-direction: column;
+}
+.inspector.open { transform: translateX(0); }
+.insp-head {
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  background: var(--bg-l2);
+}
+.insp-head-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.insp-nav-btn {
+  font-family: 'Roboto Mono', monospace; font-size: 11.5px;
+  padding: 5px 10px; border-radius: 6px;
+  background: var(--bg-l3); color: var(--ink-80);
+  border: 1px solid var(--border-default); cursor: pointer;
+  transition: all 0.16s var(--ease-std);
+}
+.insp-nav-btn:hover:not(:disabled) { background: var(--ink-100); color: var(--void); }
+.insp-nav-btn:disabled { opacity: 0.3; cursor: default; }
+.insp-body {
+  flex: 1; overflow-y: auto; padding: 22px 24px 40px;
+}
+.insp-title {
+  font-size: 23px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.2;
+  margin: 0 0 8px;
+}
+.insp-lead {
+  font-size: 14.5px; line-height: 1.6; color: var(--ink-80); margin: 0 0 18px;
+}
+.kpi-row {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px;
+}
+.kpi-box {
+  background: var(--bg-l2); border: 1px solid var(--border-subtle);
+  border-radius: 8px; padding: 10px 12px;
+}
+.kpi-box small {
+  display: block; font-family: 'Roboto Mono', monospace;
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-44);
+  margin-bottom: 3px;
+}
+.kpi-box b {
+  font-family: 'Roboto Mono', monospace; font-size: 15px; font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.kpi-box b.emp { color: var(--accent-empirical); }
+.kpi-box b.for { color: var(--accent-forecast); }
+.kpi-box b.rsk { color: var(--accent-risk); }
+.kpi-box b.rsn { color: #7EB3FF; }
+
+.insp-section { margin: 20px 0; }
+.insp-section h4 {
+  font-family: 'Barlow', sans-serif; font-size: 12px; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-60);
+  margin: 0 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border-subtle);
+}
+.insp-section p, .insp-section li {
+  font-size: 14px; line-height: 1.62; color: var(--ink-80);
+}
+.insp-section ul { margin: 8px 0; padding-left: 18px; }
+.insp-section li { margin-bottom: 7px; }
+.insp-section strong { color: var(--ink-100); font-weight: 600; }
+
+.callout {
+  background: rgba(48,128,255,0.08);
+  border: 1px solid rgba(48,128,255,0.28);
+  border-left: 3px solid var(--accent-reason);
+  border-radius: 8px; padding: 12px 14px; margin: 14px 0;
+  font-size: 13.5px; line-height: 1.58; color: var(--ink-80);
+}
+.callout.warn {
+  background: rgba(255,100,10,0.08);
+  border-color: rgba(255,100,10,0.28);
+  border-left-color: var(--accent-forecast);
+}
+.callout.risk {
+  background: rgba(255,59,78,0.08);
+  border-color: rgba(255,59,78,0.28);
+  border-left-color: var(--accent-risk);
+}
+.callout.emp {
+  background: rgba(0,201,114,0.08);
+  border-color: rgba(0,201,114,0.28);
+  border-left-color: var(--accent-empirical);
+}
+
+/* Tables inside Drawer & Lab */
+.tbl-wrap { overflow-x: auto; margin: 12px 0; border: 1px solid var(--border-subtle); border-radius: 8px; }
+table.data-tbl {
+  width: 100%; border-collapse: collapse;
+  font-family: 'Roboto Mono', monospace; font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+table.data-tbl th, table.data-tbl td {
+  padding: 9px 10px; border-bottom: 1px solid var(--border-subtle); text-align: right;
+  white-space: nowrap;
+}
+table.data-tbl th:first-child, table.data-tbl td:first-child { text-align: left; white-space: normal; font-family: 'Inter', sans-serif; }
+table.data-tbl th {
+  font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em;
+  color: var(--ink-60); background: var(--bg-l2); font-weight: 600;
+}
+table.data-tbl tr:last-child td { border-bottom: 0; }
+table.data-tbl tr.hi-row { background: rgba(48,128,255,0.10); font-weight: 600; }
+table.data-tbl tr.tot-row { background: var(--bg-l2); font-weight: 600; color: var(--ink-100); }
+.c-emp { color: var(--accent-empirical); }
+.c-rsk { color: var(--accent-risk); }
+.c-for { color: var(--accent-forecast); }
+.c-rsn { color: #7EB3FF; }
+
+.chart-box {
+  width: 100%; height: 270px; margin: 12px 0;
+  background: var(--bg-l2); border: 1px solid var(--border-subtle); border-radius: 8px;
+  padding: 6px;
+}
+
+/* Hop Chips */
+.hop-group { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.hop-chip {
+  font-family: 'Roboto Mono', monospace; font-size: 11px;
+  padding: 5px 10px; border-radius: 6px;
+  background: var(--bg-l2); border: 1px solid var(--border-default);
+  color: var(--ink-80); cursor: pointer; transition: all 0.16s var(--ease-std);
+}
+.hop-chip:hover { background: var(--bg-l4); border-color: var(--ink-100); color: var(--ink-100); }
+.src-list { display: flex; flex-direction: column; gap: 7px; }
+.src-link {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  padding: 8px 11px; border-radius: 7px; text-decoration: none;
+  background: var(--bg-l2); border: 1px solid var(--border-subtle);
+  color: #82B6FF; font-size: 12.5px; transition: border-color 0.16s;
+}
+.src-link:hover { border-color: #82B6FF; }
+.src-link span { font-family: 'Roboto Mono', monospace; font-size: 10.5px; color: var(--ink-44); }
+
+/* Tab 2: Interactive Lab & Beginner Primer */
+.lab-wrap {
+  max-width: 1400px; width: 100%; margin: 0 auto;
+  padding: 26px 24px 64px;
+  display: flex; flex-direction: column; gap: 24px;
+}
+.lab-header {
+  display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 14px;
+  border-bottom: 1px solid var(--border-default); padding-bottom: 16px;
+}
+.lab-header h2 {
+  margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.03em;
+}
+.lab-header h2 span { color: var(--ink-60); font-weight: 400; }
+.lab-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px;
+}
+.panel {
+  background: var(--bg-l1); border: 1px solid var(--border-default);
+  border-radius: 14px; padding: 20px 22px;
+}
+.panel h3 {
+  font-family: 'Barlow', sans-serif; font-size: 14px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-100);
+  margin: 0 0 6px;
+}
+.panel .panel-sub { font-size: 13px; color: var(--ink-60); margin: 0 0 16px; }
+.preset-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.preset-btn {
+  font-family: 'Roboto Mono', monospace; font-size: 11px;
+  padding: 5px 10px; border-radius: 4px;
+  background: var(--bg-l2); color: var(--ink-80);
+  border: 1px solid var(--border-default); cursor: pointer;
+  transition: all 0.2s var(--ease-sweep);
+}
+.preset-btn:hover, .preset-btn.active {
+  background: var(--ink-100); color: var(--void); border-color: var(--ink-100);
+}
+.slider-row {
+  display: grid; grid-template-columns: 1fr auto; gap: 4px 12px;
+  margin-bottom: 12px; align-items: center;
+}
+.slider-row label { font-size: 12.5px; color: var(--ink-80); }
+.slider-row output {
+  font-family: 'Roboto Mono', monospace; font-size: 12.5px; font-weight: 600;
+  color: #82B6FF; font-variant-numeric: tabular-nums;
+}
+.slider-row input[type=range] {
+  grid-column: 1 / -1; width: 100%; accent-color: var(--accent-reason); cursor: pointer;
+}
+.sim-out-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px;
+}
+
+/* Beginner Glossary Cards */
+.glossary-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px;
+}
+.gloss-card {
+  background: var(--bg-l2); border: 1px solid var(--border-subtle);
+  border-radius: 10px; padding: 14px 16px;
+}
+.gloss-card .g-num {
+  font-family: 'Roboto Mono', monospace; font-size: 10.5px; color: var(--accent-reason);
+  text-transform: uppercase; letter-spacing: 0.08em;
+}
+.gloss-card h4 { margin: 4px 0 6px; font-size: 14.5px; color: var(--ink-100); }
+.gloss-card p { margin: 0; font-size: 13px; line-height: 1.56; color: var(--ink-60); }
+.gloss-card .g-ex {
+  margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border-subtle);
+  font-family: 'Roboto Mono', monospace; font-size: 11px; color: var(--ink-80);
+}
+
+/* Tab 3: 12-Month Falsification Gate */
+.gate-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.gate-card {
+  background: var(--bg-l1); border: 1px solid var(--border-default);
+  border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px;
+}
+.gate-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.gate-badge {
+  font-family: 'Roboto Mono', monospace; font-size: 11px; font-weight: 600;
+  padding: 3px 8px; border-radius: 4px; background: var(--bg-l3); color: var(--ink-80);
+}
+.gate-state-btns { display: flex; gap: 4px; }
+.gate-state-btn {
+  font-family: 'Roboto Mono', monospace; font-size: 10.5px; padding: 4px 8px;
+  border-radius: 4px; background: var(--bg-l2); color: var(--ink-60);
+  border: 1px solid var(--border-subtle); cursor: pointer;
+}
+.gate-state-btn.s-wait { background: rgba(255,100,10,0.18); color: #FFA26B; border-color: rgba(255,100,10,0.45); }
+.gate-state-btn.s-pass { background: rgba(0,201,114,0.18); color: #00C972; border-color: rgba(0,201,114,0.45); }
+.gate-state-btn.s-fail { background: rgba(255,59,78,0.18); color: #FF6B7B; border-color: rgba(255,59,78,0.45); }
+.gate-row { font-size: 13px; line-height: 1.55; color: var(--ink-80); }
+.gate-row b.g { color: var(--accent-empirical); }
+.gate-row b.r { color: var(--accent-risk); }
+
+/* Responsive */
+@media (max-width: 1180px) {
+  .hud-strip { display: none; }
+  .map-stage { grid-template-columns: repeat(2, minmax(220px, 1fr)); gap: 22px; }
+  .lab-grid, .gate-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .topbar { padding: 8px 12px; height: auto; min-height: 56px; flex-wrap: wrap; gap: 8px; max-width: 100vw; }
+  .brand { width: 100%; gap: 10px; }
+  .nav-tabs { width: 100%; justify-content: space-between; overflow-x: auto; }
+  .nav-tab { flex: 1; text-align: center; padding: 6px 8px; font-size: 11px; letter-spacing: 0.05em; }
+  .map-toolbar { padding: 10px 12px; max-width: 100vw; }
+  .filter-btn { font-size: 10.5px; padding: 4px 8px; }
+  .canvas-shell { padding: 14px 12px 90px; overflow-x: hidden; max-width: 100vw; }
+  .map-stage { grid-template-columns: minmax(0, 1fr); gap: 18px; width: 100%; }
+  .stage-col { min-width: 0; width: 100%; }
+  .node-card { width: 100%; max-width: 100%; }
+  .node-metric { font-size: 10.5px; }
+  #wire-layer { display: none; }
+  .kpi-row, .sim-out-grid { grid-template-columns: 1fr 1fr; }
+  .hud-dock { width: calc(100vw - 20px); border-radius: 14px; justify-content: space-between; padding: 8px 12px; }
+  .dock-path { max-width: calc(100vw - 56px); font-size: 10.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="ticker-pill">NASDAQ: PXS</span>
+    <div class="brand-title">
+      <h1>Pyxis Tankers Inc. <span>— Durability, Industry &amp; Valuation Map</span></h1>
+      <div class="brand-sub">DEC 17, 2026 · 3-AGENT SEC AUDIT · REF $5.04 (LIVE $4.88) · 10.24M SH</div>
+    </div>
+  </div>
+  <nav class="nav-tabs" role="tablist" aria-label="Primary Views">
+    <button class="nav-tab active" data-view="map" role="tab" aria-selected="true">Visual Map</button>
+    <button class="nav-tab" data-view="lab" role="tab" aria-selected="false">Economics &amp; NAV Lab</button>
+    <button class="nav-tab" data-view="gate" role="tab" aria-selected="false">12-Mo Checklist</button>
+  </nav>
+  <div class="hud-strip" aria-label="Key Telemetry">
+    <div class="hud-metric"><small>PF Cash/Sh</small><b class="emp">$7.09</b></div>
+    <div class="hud-metric"><small>Clean NAV</small><b class="emp">$17.69</b></div>
+    <div class="hud-metric"><small>Base NAV</small><b>$12.71</b></div>
+    <div class="hud-metric"><small>P/NAV ($5.04)</small><b class="for">0.28×</b></div>
+  </div>
+</header>
+
+<!-- VIEW 1: SPATIAL VISUAL MAP -->
+<section id="view-map" class="view active" aria-label="Causal Durability & Valuation Map">
+  <div class="map-toolbar">
+    <div class="headline-compact">
+      Fortress steel &amp; net cash <span>vs. related-party governance drag. Click any node to trace causes, charts &amp; SEC filings.</span>
+    </div>
+    <div class="filter-group" role="group" aria-label="Filter map nodes">
+      <button class="filter-btn active" data-filter="all">All (17)</button>
+      <button class="filter-btn" data-filter="empirical"><span class="dot emp"></span>Verified Facts</button>
+      <button class="filter-btn" data-filter="reason"><span class="dot rsn"></span>Economics &amp; Valuation</button>
+      <button class="filter-btn" data-filter="forecast"><span class="dot for"></span>Catalysts &amp; Inflection</button>
+      <button class="filter-btn" data-filter="risk"><span class="dot rsk"></span>Risks &amp; Discounts</button>
+    </div>
+  </div>
+
+  <div class="canvas-shell">
+    <div class="map-stage" id="map-stage">
+      <svg id="wire-layer" aria-hidden="true"></svg>
+
+      <div class="stage-col" data-stage="1">
+        <div class="stage-head">
+          <div class="stage-num">Stage 01</div>
+          <div class="stage-title">Business &amp; Industry</div>
+        </div>
+        <div id="col-1" class="stage-col"></div>
+      </div>
+
+      <div class="stage-col" data-stage="2">
+        <div class="stage-head">
+          <div class="stage-num">Stage 02</div>
+          <div class="stage-title">Durability &amp; Governance</div>
+        </div>
+        <div id="col-2" class="stage-col"></div>
+      </div>
+
+      <div class="stage-col" data-stage="3">
+        <div class="stage-head">
+          <div class="stage-num">Stage 03</div>
+          <div class="stage-title">Valuation &amp; Underpricing</div>
+        </div>
+        <div id="col-3" class="stage-col"></div>
+      </div>
+
+      <div class="stage-col" data-stage="4">
+        <div class="stage-head">
+          <div class="stage-num">Stage 04</div>
+          <div class="stage-title">Verdicts &amp; Gate</div>
+        </div>
+        <div id="col-4" class="stage-col"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIEW 2: ECONOMICS, NAV LAB & BEGINNER PRIMER -->
+<section id="view-lab" class="view" aria-label="Interactive Shipping Economics and NAV Lab">
+  <div class="lab-wrap">
+    <div class="lab-header">
+      <div>
+        <div class="stage-num">Interactive Stress-Test &amp; Beginner Workbench</div>
+        <h2>Test Pyxis’s 5-Ship Economics <span>&amp; Risk-Adjusted NAV Live</span></h2>
+      </div>
+      <div class="preset-row" style="margin:0">
+        <button class="preset-btn" data-lab-reset="all">Reset to Audited Base</button>
+      </div>
+    </div>
+
+    <div class="lab-grid">
+      <!-- Simulator 1: 5-Ship Earnings & Breakeven -->
+      <div class="panel">
+        <h3>01 / Pro Forma 5-Ship Earnings &amp; Cash Breakeven Lab</h3>
+        <p class="panel-sub">2 MR2 tankers (Lamda, Theta) + 3 mid-size bulkers (Ormi, Asteri, Venture), 100% owned, $71.04M debt, $72.62M cash, 0% tax.</p>
+        <div class="preset-row" id="econ-presets">
+          <button class="preset-btn" data-preset="trough">2018/21 Severe Trough</button>
+          <button class="preset-btn" data-preset="mid">Mid-Cycle Normal</button>
+          <button class="preset-btn active" data-preset="cons27">2027 Conservative</button>
+          <button class="preset-btn" data-preset="spot27">2027 Run-Rate</button>
+        </div>
+
+        <div class="slider-row">
+          <label for="sl-price">Reference Share Price ($/sh)</label>
+          <output id="out-price">$5.04</output>
+          <input id="sl-price" type="range" min="2.50" max="14.00" step="0.01" value="5.04">
+        </div>
+        <div class="slider-row">
+          <label for="sl-mr">MR2 Tanker Net Daily TCE ($/day · 2 ships)</label>
+          <output id="out-mr">$30,275/d</output>
+          <input id="sl-mr" type="range" min="10000" max="42000" step="250" value="30275">
+        </div>
+        <div class="slider-row">
+          <label for="sl-db">Dry-Bulk Net Daily TCE ($/day · 3 ships)</label>
+          <output id="out-db">$18,500/d</output>
+          <input id="sl-db" type="range" min="8000" max="30000" step="250" value="18500">
+        </div>
+        <div class="slider-row">
+          <label for="sl-util">Fleet Utilization (% of 1,825 ownership days)</label>
+          <output id="out-util">96.0%</output>
+          <input id="sl-util" type="range" min="85" max="100" step="0.5" value="96">
+        </div>
+        <div class="slider-row">
+          <label for="sl-ga">Annual Corporate G&amp;A ($M/yr · incl. $2.0M Maritime Admin)</label>
+          <output id="out-ga">$3.20M</output>
+          <input id="sl-ga" type="range" min="2.40" max="6.50" step="0.10" value="3.20">
+        </div>
+        <div class="slider-row">
+          <label for="sl-cy">Cash Deposit Interest Yield (% on $72.6M)</label>
+          <output id="out-cy">4.0%</output>
+          <input id="sl-cy" type="range" min="1.0" max="5.5" step="0.25" value="4.0">
+        </div>
+
+        <div class="sim-out-grid" id="econ-outputs"></div>
+      </div>
+
+      <!-- Simulator 2: Risk-Adjusted NAV & Steel Crash -->
+      <div class="panel">
+        <h3>02 / Risk-Adjusted NAV &amp; Steel-Crash Simulator</h3>
+        <p class="panel-sub">Starts from verified $178.35M 5-ship market value + $2.75M net non-fleet assets ($17.69/sh clean spot NAV). Stress steel values &amp; governance drag.</p>
+        <div class="preset-row" id="nav-presets">
+          <button class="preset-btn" data-nav="apoc">Apocalypse (-50% / -$35M)</button>
+          <button class="preset-btn" data-nav="bear">Bear (-35% / -$28M)</button>
+          <button class="preset-btn active" data-nav="base">Audited Base (-15% / -$17.5M)</button>
+          <button class="preset-btn" data-nav="spot">Clean Spot (0% / $0)</button>
+        </div>
+
+        <div class="slider-row">
+          <label for="sl-steel">Secondhand Vessel Value Change (% vs Nov '26 $178.4M)</label>
+          <output id="out-steel">-15%</output>
+          <input id="sl-steel" type="range" min="-65" max="20" step="1" value="-15">
+        </div>
+        <div class="slider-row">
+          <label for="sl-rp">Capitalized Related-Party &amp; Sub-Scale G&amp;A Penalty (NPV $M)</label>
+          <output id="out-rp">-$17.5M</output>
+          <input id="sl-rp" type="range" min="0" max="45" step="0.5" value="17.5">
+        </div>
+        <div class="slider-row">
+          <label for="sl-wc">JV Working-Capital + Q4 '26 Drydock Cash Outflows ($M)</label>
+          <output id="out-wc">-$4.2M</output>
+          <input id="sl-wc" type="range" min="0" max="8" step="0.2" value="4.2">
+        </div>
+        <div class="slider-row">
+          <label for="sl-mtm">Charter-Attached Mark-to-Market (Theta Offset, $M)</label>
+          <output id="out-mtm">-$2.5M</output>
+          <input id="sl-mtm" type="range" min="0" max="6" step="0.1" value="2.5">
+        </div>
+        <div class="slider-row">
+          <label for="sl-bb">Share Buyback Executed at Current Price ($M of $5M auth)</label>
+          <output id="out-bb">$0.0M</output>
+          <input id="sl-bb" type="range" min="0" max="5" step="0.5" value="0">
+        </div>
+
+        <div class="sim-out-grid" id="nav-outputs"></div>
+        <div id="lab-nav-chart" class="chart-box" style="height:215px;margin-top:14px;"></div>
+      </div>
+    </div>
+
+    <!-- Peer Valuation Wall Panel -->
+    <div class="panel">
+      <h3>03 / The Two-Tier Shipping Valuation Wall (10 Peers Audited from Q3 2026 SEC 6-Ks, Dec 16, 2026)</h3>
+      <p class="panel-sub">Tier-1 institutional payout leaders trade at 0.98×–1.93× P/B (~0.9× NAV). Every Tier-2 Greek microcap pays 0% common dividend and sits trapped at 0.18×–0.53× NAV.</p>
+      <div class="preset-row" id="peer-filters">
+        <button class="preset-btn active" data-pf="all">All 10 Peers</button>
+        <button class="preset-btn" data-pf="t1">Tier 1: Institutional Payout</button>
+        <button class="preset-btn" data-pf="t2">Tier 2: Greek Microcap Box</button>
+        <button class="preset-btn" data-pf="tanker">Product Tankers / Hybrid</button>
+        <button class="preset-btn" data-pf="bulk">Dry Bulk / Hybrid</button>
+      </div>
+      <div id="peer-scatter" class="chart-box" style="height:290px;"></div>
+      <div class="tbl-wrap"><table class="data-tbl" id="peer-table"></table></div>
+    </div>
+
+    <!-- Beginner's 10 Shipping Variables Decoder -->
+    <div class="panel">
+      <h3>04 / Beginner’s Plain-English Shipping Economics Decoder (The 10 Variables That Actually Matter)</h3>
+      <p class="panel-sub">New to maritime shipping? Master these 10 operational levers to read any tanker or dry-bulk earnings report like an industry insider.</p>
+      <div class="glossary-grid" id="glossary-grid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- VIEW 3: 12-MONTH FALSIFICATION CHECKLIST -->
+<section id="view-gate" class="view" aria-label="12-Month Monitoring and Falsification Checklist">
+  <div class="lab-wrap">
+    <div class="lab-header">
+      <div>
+        <div class="stage-num">Capital-Allocation &amp; Governance Monitoring Gate (Dec 2026 – Dec 2027)</div>
+        <h2>What Must Be True <span>— Six Concrete Pass / Fail Triggers</span></h2>
+      </div>
+      <div class="hud-metric" style="align-items:flex-end;">
+        <small>Active Gate Summary</small>
+        <b id="gate-summary" class="for">6 Pending · 0 Passed · 0 Tripped</b>
+      </div>
+    </div>
+    <div class="callout">
+      <strong>Core Principle:</strong> Buying PXS at ~$5.04 (~0.28× Audited NAV) does <em>not</em> require shipping rates to boom or PXS to rerate to 1.0× NAV. Re-rating merely to <strong>0.55×–0.65× Risk-Adjusted Base NAV ($7.00–$8.25)</strong> or <strong>0.55×–0.65× Spot NAV ($9.75–$11.50)</strong> delivers +40% to +130%. What <em>must</em> be true is that Chairman Eddie Valentis does not destroy or divert the $72.6M cash pile. Toggle each test below as Q4 2026 and 2027 SEC filings arrive.
+    </div>
+    <div class="gate-grid" id="gate-grid"></div>
+
+    <div class="panel">
+      <h3>Primary SEC EDGAR &amp; Market Source Index (Audited Through Dec 16, 2026)</h3>
+      <div class="src-list" id="master-sources"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Floating Bottom Trace Dock -->
+<div class="hud-dock" id="hud-dock">
+  <span class="dock-path" id="dock-path">Click any node to inspect primary SEC evidence, charts &amp; causal links · Press Esc to reset</span>
+  <button class="dock-btn" id="dock-clear" style="display:none">Clear (Esc)</button>
+</div>
+
+<!-- Drill-Down Inspector Drawer -->
+<div class="drawer-backdrop" id="drawer-backdrop"></div>
+<aside class="inspector" id="inspector" role="dialog" aria-modal="true" aria-labelledby="insp-title">
+  <div class="insp-head">
+    <div class="insp-head-left">
+      <button class="insp-nav-btn" id="btn-back" disabled>← Back</button>
+      <span id="insp-badge" class="node-id"></span>
+    </div>
+    <button class="insp-nav-btn" id="btn-close">Close (Esc)</button>
+  </div>
+  <div class="insp-body" id="insp-body"></div>
+</aside>
+
+<script>
+const SHARES = 10.239164;
+const FLEET_SPOT = 178.35;
+const NON_FLEET_NET = 2.75; // $72.62 PF cash + $1.35 restr + $3.87 WC - $4.06 other liab - $71.04 gross debt = $2.74M (~$2.75M)
+
+/* ===================== NODE GRAPH DATA ===================== */
+const NODES = [
+  /* STAGE 1: BUSINESS & INDUSTRY */
+  {
+    id: 'B1', stage: 1, cat: 'empirical', title: '5-Ship Hybrid Eco Fleet', metric: '2 MR2 + 3 Bulk',
+    tag: 'Post-Karteria 100% Owned',
+    lead: 'Pyxis Tankers is a floating logistics landlord owning five modern, eco-efficient merchant ships (after December 2026 delivery of sold Pyxis Karteria and closing of the final 40% Konkar Venture buyout), split across two distinct shipping sectors.',
+    kpis: [
+      { l: 'Pro Forma Fleet', v: '5 Ships', c: 'rsn' },
+      { l: 'Avg Vessel Age', v: '11.3 yrs', c: '' },
+      { l: 'Corporate Tax', v: '0% (§883)', c: 'emp' }
+    ],
+    body: `
+      <div class="insp-section">
+        <h4>What Pyxis Actually Owns &amp; Carries (Beginner Breakdown)</h4>
+        <p>Each ship sits inside its own single-purpose Marshall Islands subsidiary (a legal ring-fence so a spill or liability on one ship cannot seize the rest). International shipping income qualifies for <strong>0% corporate income tax</strong> under Marshall Islands law and U.S. IRC Section 883.</p>
+        <div class="tbl-wrap"><table class="data-tbl">
+          <thead><tr><th>Vessel</th><th>Class / DWT</th><th>Built / Yard</th><th>Eco / Spec</th><th>Charter (Nov ’26)</th><th>Redelivery</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Pyxis Lamda</strong></td><td>MR2 · 50.1k</td><td>2017 · S. Korea</td><td>Eco, BWTS</td><td class="c-emp">$38k Yr1 / $24k Yr2</td><td>Dec 2028</td></tr>
+            <tr><td><strong>Pyxis Theta</strong></td><td>MR2 · 51.8k</td><td>2013 · S. Korea</td><td>Eco, BWTS</td><td>$25,000/d avg</td><td>Jul–Sep '27</td></tr>
+            <tr><td><strong>Konkar Ormi ★</strong></td><td>Ultramax · 63.5k</td><td>2016 · Japan</td><td>Scrubber, 4 Cranes</td><td class="c-emp">$27,000/d</td><td>Jan 2027</td></tr>
+            <tr><td><strong>Konkar Asteri ★</strong></td><td>Kamsarmax · 82.0k</td><td>2015 · China</td><td>Scrubber, Gearless*</td><td>$18,000/d</td><td>Jan 2027</td></tr>
+            <tr><td><strong>Konkar Venture</strong></td><td>Kamsarmax · 82.1k</td><td>2015 · China</td><td>Eco, Gearless</td><td>$22,500/d</td><td>Dec 2026</td></tr>
+            <tr class="tot-row"><td><em>Sold: Karteria</em></td><td><em>MR2 · 46.7k</em></td><td><em>2013 · Hyundai</em></td><td><em>Sold $37.0M cash</em></td><td class="c-for"><em>$47.5k/d ext.</em></td><td><em>Dec 20 '26</em></td></tr>
+          </tbody>
+        </table></div>
+        <ul>
+          <li><strong>MR2 Product Tankers (~50k dwt):</strong> Epoxy-coated tanks haul <em>clean refined fuels</em> (gasoline, diesel, jet fuel, naphtha) &amp; veg oils—not raw crude. Small enough for almost any port globally, large enough for trans-oceanic voyages.</li>
+          <li><strong>Ultramax (63.5k dwt, Geared):</strong> <em>Konkar Ormi</em> has 4 deck cranes to self-load/unload grain, cement, steel &amp; fertilizers at emerging-market ports without shore cranes.</li>
+          <li><strong>Kamsarmax (82k dwt, Gearless):</strong> Elongated 229m Panamax built to maximize Guinea bauxite, South American grain &amp; coal liftings. <em>*Primary-source catch:</em> Form 20-F Note 5 mistakenly wrote <em>Asteri</em> had 4 cranes (copy-paste from <em>Ormi</em>); Item 4 (p.58) &amp; Konkar's spec sheet (IMO 9738040) confirm <em>Asteri</em> is gearless.</li>
+        </ul>
+      </div>
+      <div class="callout emp"><strong>Customer Base:</strong> Tankers serve blue-chip oil majors &amp; traders—ST Shipping/Glencore (22% FY25), Clearlake/Gunvor (20%), Chevron (11%), plus CITGO (new 2-yr $21.8M <em>Lamda</em> charter = ~25–30% of 5-ship rev). Dry bulk serves COFCO, Norden, Bunge, Oldendorff &amp; ADM. Hire is paid semi-monthly in advance.</div>
+    `,
+    sources: [
+      ['FY2025 Form 20-F · Item 4 Business & Fleet', 'https://www.sec.gov/Archives/edgar/data/1640043/000149315226014641/form20-f.htm'],
+      ['Q3 2026 Form 6-K Ex. 99.5 · Fleet Table', 'https://www.sec.gov/Archives/edgar/data/1640043/000149315226055177/ex99-5.htm'],
+      ['Nov 2026 Investor Deck · Slides 7–11', 'https://irp.cdn-website.com/fedb857f/files/uploaded/Pyxis+Q3+2026+Deck_Nov2026.pdf#page=7']
+    ]
+  },
+  {
+    id: 'B2', stage: 1, cat: 'reason', title: 'Time vs. Spot & Unit Leverage', metric: '+$0.17/sh / +$1k',
+    tag: 'TCE · Opex · Bunker Trap',
+    lead: 'Shipping ignores GAAP Revenue and lives on Time Charter Equivalent (TCE) per day. Because vessel costs are mostly fixed, every +$1,000/day across 5 ships adds ~$1.73M/yr (~$0.17/share) straight to untaxed cash flow.',
+    kpis: [
+      { l: 'Q3 Fleet TCE', v: '$23,786/d', c: 'emp' },
+      { l: '9M Vessel Opex', v: '$6,798/d', c: '' },
+      { l: '5-Ship Net Cash BE', v: '$14,930/d', c: 'rsn' }
+    ],
+    body: `
+      <div class="insp-section">
+        <h4>Time Charter vs. Spot Charter — Real Pyxis Proof</h4>
+        <ul>
+          <li><strong>Time Charter (100% of PXS in Q3 ’26):</strong> Renting a chauffeur-driven truck by the day. Charterer pays fuel (bunkers), port fees, and canal tolls. Pyxis pays crew, insurance, repairs ("Opex") &amp; management fees. Result: Q3 MR voyage costs were just <strong>$730/day</strong> (commissions), so $6.06M revenue became $5.87M TCE (<strong>$21,852/d</strong>).</li>
+          <li><strong>Spot/Voyage Charter (43% of PXS MRs in FY24):</strong> Fixed-price moving job—Pyxis paid fuel &amp; ports itself! GAAP Revenue looked giant ($38.4M), but voyage costs ate <strong>-$7.50M ($7,109/d)</strong>, leaving $30.9M TCE ($29,289/d). Never compare shipping GAAP revenues across periods without stripping voyage costs!</li>
+        </ul>
+      </div>
+      <div class="callout warn"><strong>Forensic Trap — Why Q3 ’26 Voyage Costs Were a +$646k CREDIT:</strong> On time charters, Pyxis buys leftover fuel from the outgoing charterer and resells it to the incoming charterer ("bunker differentials"). Because 2026 Hormuz tensions spiked VLSFO fuel prices, Pyxis pocketed a <strong>+$842k windfall</strong> on short-term bulker turnovers, artificially lifting Q3 dry-bulk TCE by <strong>+$3,096/day</strong> (to $25,695/d) and inflating management's annualized Slide 14 EPS by ~$0.20/sh. When fuel falls, this flips negative!</div>
+      <div class="insp-section">
+        <h4>Operating Leverage &amp; Hidden Cost Variables</h4>
+        <ul>
+          <li><strong>Extreme Leverage:</strong> 5 ships × 355 op days = 1,775 days. Every <strong>+$1,000/d</strong> fleet TCE = +$1.78M gross (+$1.73M net of 2.5% comm.) = <strong>+$0.17/share</strong>! <em>Lamda’s</em> new CITGO charter (+$8k/d avg; +$15k/d Yr 1) adds +$0.27/sh avg (+$0.51/sh Yr 1) alone.</li>
+          <li><strong>Scrubber Premium:</strong> <em>Ormi</em> &amp; <em>Asteri</em> burn cheaper high-sulfur HSFO fuel, earning ~$1,500–$2,000/day extra when the VLSFO–HSFO spread is ~$100/mt.</li>
+          <li><strong>Uninsured Loss-of-Hire &amp; Surveys:</strong> Pyxis carries <strong>zero loss-of-hire insurance</strong> (Form 20-F p.51). Mandatory 5-year special surveys cost $0.8M–$1.25M cash + 20–27 off-hire days (<em>Ormi</em> cost $950k / 27d in Nov ’26; <em>Lamda</em> due Dec ’26)—all invisible in Adjusted EBITDA!</li>
+        </ul>
+      </div>
+    `,
+    sources: [
+      ['Q3 2026 Form 6-K Ex. 99.5 · Segment TCE & Opex', 'https://www.sec.gov/Archives/edgar/data/1640043/000149315226055177/ex99-5.htm'],
+      ['Oct 6, 2026 Ex. 99.1 · Lamda CITGO Charter', 'https://www.sec.gov/Archives/edgar/data/1640043/000149315226055177/ex99-1.htm']
+    ]
+  },
+  {
+    id: 'B3', stage: 1, cat: 'risk', title: 'Zero-Moat Cycle & 2027 Supply Wall', metric: '18% MR / 15% DB',
+    tag: 'Tonne-Miles · Geopolitics · Regs',
+    lead: 'Ocean shipping has zero structural Buffett moat—Pyxis holds ~0.11% of global MRs and ~0.04% of mid-size bulkers. Late-2026 peak rates ($38k/d 1-yr MR TC, >2× 10-yr avg) face a 2027–28 newbuild wave and geopolitical normalization risk.',
+    kpis: [
+      { l: 'MR Orderbook', v: '~18% Fleet', c: 'rsk' },
+      { l: 'MR Fleet >20 Yrs', v: '23% Fleet', c: 'emp' },
+      { l: 'USTR 301 Truce', v: 'Jan 9, 2027', c: 'for' }
+    ],
+    body: `
+      <div class="insp-section">
+        <h4>Why Distance ("Tonne-Miles") Drives Rates — And Can Reverse Fast</h4>
+        <p>Demand = <code>Cargo Volume × Sailing Distance</code>. In 2025, global refined-product volume <em>fell</em> -1.3%, yet longer routes drove +1.0% tonne-mile growth. Late-2026 MR rates (~$38k/d 1-yr TC vs. $17.8k/d 10-yr avg) enjoy three huge tailwinds: (1) structural refinery shifts from Europe/US to Middle East/India/Asia, (2) EU bans on Russian diesel &amp; Russian-crude refined fuels (Jan 2026), and (3) Red Sea &amp; 2026 U.S./Israel–Iran Strait of Hormuz disruptions pulling larger LR2 tankers into crude.</p>
+        <p><strong>The Elephant in the Room:</strong> A Middle East ceasefire or Ukraine settlement would snap sailing distances shorter overnight right as <strong>5.1% YoY MR fleet growth</strong> (~18% orderbook) and <strong>3.5% YoY dry-bulk growth</strong> (15.4% orderbook) deliver in 2027–2028! Aging fleets (23% MRs &amp; 34% Panamaxes &gt;20 yrs; -41% active shipyards since 2008) soften the landing, but do not eliminate boom-bust cycles.</p>
+      </div>
+      <div class="insp-section">
+        <h4>Dry Bulk &amp; Regulatory Reality Check (Dec 2026 Verified)</h4>
+        <ul>
+          <li><strong>Dry Bulk Push-Pull:</strong> Guinea's <strong>Simandou</strong> iron-ore ramp (~3× Australian sailing distance) &amp; +28% bauxite exports pull Kamsarmaxes higher, while China's property slump (-4.5% '25 steel output; IMF GDP slowing 5.0%→4.0%) caps upside.</li>
+          <li><strong>IMO Carbon Levy Deferred Twice:</strong> At MEPC 85 (<strong>Dec 4, 2026</strong>), the IMO Net-Zero Framework vote was deferred again to Oct 2027 (enforcement pushed to 2029/2030), buying eco-conventional ships 2+ extra years. EU ETS (100% in '26), FuelEU Maritime &amp; CII favor eco vessels.</li>
+          <li><strong>Double U.S. Port-Fee Risk:</strong> (1) White House's Feb 13, 2026 <em>Maritime Action Plan</em> proposes universal fees on all foreign-built vessels calling U.S. ports (requires Congress); (2) <strong>USTR Section 301 Chinese-built ship fees</strong> truce expires <strong>January 9, 2027</strong>—directly exposing Chinese-built <em>Konkar Asteri</em> &amp; <em>Konkar Venture</em> if not renewed!</li>
+        </ul>
+      </div>
+    `,
+    sources: [
+      ['Nov 2026 Deck · Slides 16–18 Market Data', 'https://irp.cdn-website.com/fedb857f/files/uploaded/Pyxis+Q3+2026+Deck_Nov2026.pdf#page=16'],
+      ['FY2025 Form 20-F · Item 3D Risk Factors & Item 4 Industry', 'https://www.sec.gov/Archives/edgar/data/1640043/000149315226014641/form20-f.htm']
+    ]
+  },
+  {
+    id: 'B4', stage: 1, cat: 'empirical', title: '10-Peer Two-Tier Valuation Wall', metric: '0.27× vs 0.90×',
+    tag: 'Q3 ’26 SEC 6-Ks Audited',
+    lead: 'Benchmarking PXS against 9 listed tanker & dry-bulk rivals reveals a brutal two-tier market: institutional dividend payers trade near 1.0× NAV, while ALL 5 Greek microcaps pay 0% common dividend and sit at 0.18×–0.53× NAV.',
+    kpis: [
+      { l: 'Tier-1 Avg P/B', v: '1.30×', c: 'emp' },
+      { l: 'Tier-2 Greek Div', v: '0.0% (5/5)', c: 'rsk' },
+      { l: 'PXS vs STNG Opex', v: 'PXS Lower', c: 'emp' }
+    ],
+    chartId: 'drawer-peer-chart',
+    body: `
+      <div class="insp-section">
+        <h4>Operational Parity, Valuation Chasm (Dec 16, 2026 Live)</h4>
+        <div id="drawer-peer-chart" class="chart-box"></div>
+        <ul>
+          <li><strong>Tier 1 Institutional Leaders (0.98×–1.93× P/B; 0.88×–0.93× P/NAV):</strong> Scorpio (STNG), Ardmore (ASC), TORM (TRMD), Hafnia (HAFN), Star Bulk (SBLK). All boast $12M–$72M daily volume and explicit <strong>3%–15% cash dividend formulas</strong>.</li>
+          <li><strong>Tier 2 Greek Microcap Penalty Box (0.18×–0.92× P/B; 0.26×–0.53× P/NAV):</strong> PXS (0.27× NAV), Imperial Petroleum (IMPP, 0.26× basic / 0.33× dil. NAV), Performance Shipping (PSHG, 0.18× dil. P/B), Globus (GLBS, 0.33× P/B), EuroDry (EDRY, 0.53× NAV). <strong>All five pay 0% common dividend.</strong></li>
+          <li><strong>PXS's Surprising Relative Edge:</strong> On vessel Opex, Pyxis’s Q3 MR Opex ($8,170/d; 9M $7,610/d) actually <strong>beat Scorpio Tankers ($8,383/d)</strong>—and PXS has zero toxic convertible preferreds/warrants (unlike PSHG/IMPP) and net cash (unlike GLBS/EDRY). Its Achilles' heel is tiny 5-ship scale (<strong>~$2,700/d shoreside overhead</strong> vs. SBLK’s $1,260/d) and 0% dividend.</li>
+        </ul>
+      </div>
+    `,
+    sources: [
+      ['FY2025 Form 20-F · Item 4 Competition (p. 52)', 'https://www.sec.gov/Archives/edgar/data/1640043/000149315226014641/form20-f.htm']
+    ]
+  },
+
+  /* STAGE 2: DURABILITY & GOVERNANCE */
+  {
+    id: 'D1', stage: 2, cat: 'empirical', title: 'Fortress Pro Forma Balance Sheet', metric: '+$2.9M Net Cash',
+    tag: '7.7–24 Yr Trough Runway',
+    lead: 'Unlike 2016–2021 when high debt nearly wiped out shareholders, Pyxis’s pro forma balance sheet holds ~$73.97M total cash ($72.62M unrestricted) against $71.04M gross debt—with zero loan maturities until February 2029.',
+    kpis: [
+      { l: 'PF Gross Debt', v: '$71.04M', c: 'rsn' },
+      { l: 'Next Maturity', v: 'Feb 2029', c: 'emp' },
+      { l: 'Trough Runway', v: '7.7–24 Yrs', c: 'emp' }
+    ],
+    body: `
+      <div class="insp-section">
+        <h4>Exact Per-Vessel Debt Roll-Forward (H1 Note 7 → Sep 30 → Pro Forma)</h4>
+        <div class="tbl-wrap"><table class="data-tbl">
+          <thead><tr><th>Vessel SPV</th><th>Lender</th><th>Sep 30 Debt</th><th>PF Debt</th><th>Qtr Amort</th><th>Maturity (Balloon)</th><th>Margin</th></tr></thead>
+          <tbody>
+            <tr><td>Pyxis Theta</td><td>Alpha Bank</td><td>$13.40M</td><td>$13.40M</td><td>$450k</td><td>Dec 2030 ($5.75M)</td><td>SOFR+1.90%</td></tr>
+            <tr><td><em>Pyxis Karteria</em></td><td><em>Piraeus</em></td><td><em>$10.70M</em></td><td class="c-emp"><em>$0.00M</em></td><td><em>$0</em></td><td><em>Repaid Dec ’26</em></td><td><em>SOFR+1.80%</em></td></tr>
+            <tr><td>Pyxis Lamda</td><td>Alpha Bank</td><td>$17.48M</td><td>$17.48M</td><td>$375k</td><td>Dec 2030 ($11.10M)</td><td>SOFR+1.90%</td></tr>
+            <tr><td>Konkar Ormi</td><td>Piraeus</td><td>$15.00M</td><td>$15.00M</td><td>$300k</td><td>Mar 2029 ($12.00M)</td><td>SOFR+1.80%</td></tr>
+            <tr><td>Konkar Asteri</td><td>Alpha Bank</td><td>$11.50M</td><td>$11.50M</td><td>$300k</td><td>Feb 2029 ($8.50M)</td><td>SOFR+2.35%</td></tr>
+            <tr><td>Konkar Venture</td><td>Piraeus</td><td>$13.67M</td><td>$13.67M</td><td>$315k</td><td>Dec 2029 ($9.57M)</td><td>SOFR+1.80%</td></tr>
+            <tr class="tot-row"><td>Total Gross Debt</td><td>2 Greek Banks</td><td>$81.74M</td><td>$71.04M</td><td>$1,740k</td><td>First: Feb 2029</td><td>5.62% avg</td></tr>
+          </tbody>
+        </table></div>
+        <ul>
+          <li><strong>Massive Covenant Cushion:</strong> Minimum Security Cover (MSC) requires $90.2M vessel value vs. ~$178.4M actual (~250% cover; ships must crash ~49% to breach). Minimum liquidity covenant is $2.13M vs. $72.6M cash (<strong>34× cover</strong>!). Cash deposits also form a <strong>102% natural hedge</strong> against 100% floating-rate debt.</li>
+          <li><strong>Severe Trough Stress Test:</strong> Even returning to 2018/2021 apocalypse rates ($10.2k/d MR, $10.0k/d bulker, 92% util.), EBITDA stays slightly positive (+$0.21M) and post-amortization burn (-$9.1M/yr) leaves <strong>~7.7 years cash runway</strong> (~24 years at 2016–2020 avg trough rates!). Plus <strong>zero scheduled 2027 drydocks</strong> post-<em>Lamda</em>!</li>
+        </ul>
+      </div>
+      <div class="callout warn"><strong>Forensic Catch — Exhibit 4.20 Expiry:</strong> Management’s "$117.6M pro forma liquidity" headline includes Piraeus Bank's $45.0M "Hunting License" acquisition line. Pulling signed <strong>Exhibit 4.20</strong> proves all undrawn availability <strong>automatically cancels on January 31, 2027</strong> (Clauses 1 &amp; 2.7)—in ~6 weeks—unless formally extended!</div>
+    `,
+    sources: [
+      ['H1 2026 Form 6-K Ex. 99.3 · Note 7 Long-Term Debt', 'https://www.sec.gov/Archives/edgar/data/1640043/000149315226041540/ex99-3.htm'],
+      ['Q3 2026 Ex. 99.5 · Debt & Liquidity', 'https://www.sec.gov/Archives/edgar/data/1640043/000149315226055177/ex99-5.htm']
+    ]
+  },
+  {
+    id: 'D2', stage: 2, cat: 'empirical', title: '11-Year Boom-Bust Track Record', metric: '-$47M → +$74M',
+    tag: '2016–21 Losses · 2022–26 Surge',
+    lead: 'Pyxis’s SEC history splits cleanly in two: six consecutive loss years (2016–2021) ending in +93% rescue dilution and a 1-for-4 reverse split, followed by +$73.7M cumulative profit (2022–9M ’26) and genuinely skilled counter-cyclical tanker sales.',
+    kpis: [
+      { l: '2016–21 Cum. Loss', v: '-$46.84M', c: 'rsk' },
+      { l: '2022–9M26 Cum. NI', v: '+$73.65M', c: 'emp' },
+      { l: 'Karteria Equity IRR', v: '61% (6.3×)', c: 'emp' }
+    ],
+    chartId: 'drawer-hist-chart',
+    body: `
+      <div class="insp-section">
+        <h4>13-Year SEC XBRL Earnings &amp; Equity Trajectory (2014–9M 2026)</h4>
+        <div id="drawer-hist-chart" class="chart-box"></div>
+        <ul>
+          <li><strong>Phase 1 — Survival Grind (2015–2021):</strong> Entered Nasdaq via Oct 2015 LookSmart reverse merger with ~$80M debt and ~$1M–$4M cash. Bled -$46.84M across 6 consecutive loss years (2016–2021) as MR rates languished at $10k–$15k/d. In 2021, PXS nearly <strong>doubled share count (+93.3% dilution)</strong> via a $25M PIPE + discounted $20 Series A preferreds + <em>Lamda</em> RP drop-down, forcing a <strong>1-for-4 reverse split</strong> in May 2022.</li>
+          <li><strong>Phase 2 — Counter-Cyclical Vindication (2022–2026):</strong> The 2021 trough buys—<em>Karteria</em> ($20M) and <em>Lamda</em> ($32M)—became home runs. Pyxis harvested <strong>+$25.1M gains</strong> selling <em>Malou</em> ($24.8M) &amp; <em>Epsilon</em> ($40.75M) in 2023, redeemed 100% of Series A preferreds ($10.08M) in 2024, let all 1.70M warrants expire worthless (2025–26), and sold 13.5-yr-old <em>Karteria</em> for <strong>$37.0M (+$21.0M gain; 6.3× equity MOIC / 61% IRR)</strong>!</li>
+          <li><strong>Mixed Dry-Bulk Entry:</strong> Dry-bulk segment lost money in 2023 (-$0.52M), 2024 (-$1.35M), and 2025 (-$0.66M) before surging to +$3.40M profit in H1 2026 and driving Q3 2026’s 9-quarter EBITDA peak.</li>
+        </ul>
+      </div>
+    `,
+    sources: [
+      ['FY2025 Form 20-F · Item 4A & Note 5 Vessel Sales', 'https://www.sec.gov/Archives/edgar/data/1640043/000149315226014641/form20-f.htm'],
+      ['Nov 12, 2026 Ex. 99.3 · Karteria $37M Sale', 'https://www.sec.gov/Archives/edgar/data/1640043/000149315226055177/ex99-3.htm']
+    ]
+  },
+  {
+    id: 'D3', stage: 2, cat: 'risk', title: 'Related-Party Fee Toll & Overhead', metric: '$6.9M FY25 / $2.7k/d',
+    tag: 'Maritime · Konkar · $3M Bonus',
+    lead: 'CEO Eddie Valentis privately owns 100% of both ship managers (Pyxis Maritime & Konkar Agencies). Contractual fees plus June 2025’s unbudgeted $3.0M bonus drained $6.91M in FY2025—346% of GAAP net income—and shrinking to 5 ships inflates shoreside overhead to ~$2,700/vessel/day.',
+    kpis: [
+      { l: 'FY25 RP Extraction', v: '$6.91M', c: 'rsk' },
+      { l: '5-Ship Mgmt+G&A', v: '$2,693/d', c: 'rsk' },
+      { l: 'CoC Poison Pill', v: '$5.23M', c: 'for' }
+    ],
+    body: `
+      <div class="insp-section">
+        <h4>Complete Layered Fee Stack (Note 3 Verified)</h4>
+        <div class="tbl-wrap"><table class="data-tbl">
+          <thead><tr><th>Fee Stream</th><th>Payee</th><th>2026 Rate</th><th>Escalator / Lock-In</th></tr></thead>
+          <tbody>
+            <tr><td>Head Admin Fee</td><td>Maritime (CEO)</td><td>~$1,974k/yr</td><td>Upward-only Greek CPI; auto-renewed to <strong>Mar 2030</strong></td></tr>
+            <tr><td>MR Ship Mgmt</td><td>Maritime + ITM</td><td>$401 + $459 = $860/d</td><td>Upward-only CPI (ITM unaffiliated V.Ships)</td></tr>
+            <tr><td>Bulker Ship Mgmt</td><td>Konkar (CEO)</td><td>$896/d (+$150/d JV?)</td><td>Greek CPI; 5-yr terms to 2029–2030</td></tr>
+            <tr><td>Charter &amp; Sale Comm.</td><td>Maritime / Konkar</td><td>1.25% rev / 1.0% sale</td><td>~$515k/yr charter + $370k contractual on <em>Karteria</em>*</td></tr>
+            <tr class="hi-row"><td>June 2025 Bonus</td><td>Maritime (CEO)</td><td class="c-rsk">$3,000k (one-time)</td><td>Zero prior obligation; 155% of annual admin fee!</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="callout risk"><strong>Three Forensic Red Flags:</strong>
+        (1) <strong>KPMG Resignation Timing:</strong> The unbudgeted $3.0M cash bonus to Maritime was approved in June 2025 (by a Board with <em>no Compensation Committee</em>)—days before <strong>KPMG resigned as auditor on June 27, 2025</strong> (replaced by Deloitte Oct 2025; no Item 16F accounting disagreement reported).<br>
+        (2) <strong>Change-of-Control Poison Pill:</strong> Terminating Maritime on a takeover costs 2.5× Admin Fee + 12 mos MR Mgmt Fees = <strong>$5.23M (~10.4% of market cap!)</strong>.<br>
+        (3) <strong>CEO JV Round-Trip &amp; Conflicted Fleet:</strong> Konkar manages 2 private un-scrubbered bulkers owned by Mr. Valentis alongside un-scrubbered <em>Venture</em> (originally dropped down from Valentis’s Eightytwo Corp. for $30.0M vs. $21.0M seller book—$3.38M pricier than scrubber-fitted sister <em>Asteri</em>!). Across the 2026 JV buyouts + Q3 return, CEO affiliates collected <strong>$15.11M cash on $10.40M invested (+45.3%)</strong>, and <em>Ormi’s</em> $950k / 27-day special survey hit PXS days after the Oct 23 buyout!
+      </div>
+    `,
+    sources: [
+      ['FY2025 Form 20-F · Item 7B Related Party Transactions', 'https://www.sec.gov/Archives/edgar/data/1640043/000149315226014641/form20-f.htm'],
+      ['H1 2026 Ex. 99.3 · Note 3 Related Parties', 'https://www.sec.gov/Archives/edgar/data/1640043/000149315226041540/ex99-3.htm']
+    ]
+  },
+  {
+    id: 'D4', stage: 2, cat: 'risk', title: 'Control & Governance Entrenchment', metric: '58.7% CEO · 30 Sh',
+    tag: 'Marshall Islands · Audit Gap',
+    lead: 'Minority holders have zero power to force dividends, buybacks, or liquidation: Eddie Valentis controls 58.67% of votes, PXS employs zero direct staff, claims 10 Nasdaq FPI exemptions, and bought literally 30 shares ($125.40) in Q3 2026.',
+    kpis: [
+      { l: 'CEO Voting Stake', v: '58.67%', c: 'rsk' },
+      { l: 'Q3 ’26 Buyback', v: '30 sh ($125)', c: 'rsk' },
+      { l: 'Audit Committee', v: '2 Indep. (Gap)', c: 'for' }
+    ],
+    body: `
+      <div class="insp-section">
+        <h4>Why Minority Shareholders Cannot Unlock NAV Unilaterally</h4>
+        <ul>
+          <li><strong>58.67% Controlling Shareholder &amp; Zero Employees:</strong> Valentis holds 6,007,587 shares via Maritime Investors Corp. (MIC). PXS has <strong>0 direct employees</strong> (Form 20-F Item 6.D); all executives are supplied by Maritime. Alpha Bank loans even trigger a Change-of-Control default if Valentis drops below 25%.</li>
+          <li><strong>10 Nasdaq FPI Exemptions (Item 16G):</strong> No Compensation Committee; 50% executive Nominating Committee; no shareholder vote required for equity plans (Board unilaterally adopted a <strong>15% evergreen 2025 Equity Incentive Plan</strong> in Nov ’25 eligible to Maritime staff!); 50M blank-check preferred stock; staggered 3-year board; cause-only 2/3 director removal.</li>
+          <li><strong>7-Month Unfilled Audit Committee Vacancy (Nasdaq Rule 5605 Gap):</strong> Independent director Basil Mavroleon resigned <strong>May 18, 2026</strong> (4 days after AGM re-election), leaving only <strong>3 directors total</strong> and <strong>2 Audit Committee members</strong> (Robin Das &amp; Aristides Pittas—who is himself CEO of externally managed Greek shipper EuroDry!). FPIs are <em>not</em> exempt from Nasdaq's 3-member Audit Committee rule (cure period ends ~May 2027 AGM).</li>
+          <li><strong>0% Dividends Ever + Token Buyback + Series B Fiasco:</strong> Zero common dividends since 2015. In Q3 2026—while sitting on $60.2M cash at $4.18/sh (24% of NAV!)—PXS bought exactly <strong>30 shares ($125.40)</strong>, deploying only $0.9M of its $3.0M program (likely frozen by Reg M blackouts during its unpopular May–Nov 2026 <strong>$20M 7.00% ThinkEquity Series B Convertible Preferred F-1</strong> carrying ~8.5% upfront fee drag!).</li>
+        </ul>
+      </div>
+    `,
+    sources: [
+      ['FY2025 Form 20-F · Item 10B & Item 16G Governance', 'https://www.sec.gov/Archives/edgar/data/1640043/000149315226014641/form20-f.htm'],
+      ['Jul 23, 2026 Form F-1/A · Aborted Series B Preferred', 'https://www.sec.gov/Archives/edgar/data/1640043/000149315226034345/formf-1a.htm']
+    ]
+  },
+  {
+    id: 'D5', stage: 2, cat: 'forecast', title: 'H2 2026 Governance & Capital Pivot', metric: 'Ex-MS CFO + 100%',
+    tag: '6 Concrete Q4 Actions',
+    lead: 'Critically, Pyxis’s worst governance headlines occurred before or during its May 1, 2026 CFO transition. Following the appointment of former Morgan Stanley lead maritime analyst Fotis Giannakoulis as CFO, Pyxis executed six shareholder-friendly moves in Q4 2026.',
+    kpis: [
+      { l: 'New CFO (May ’26)', v: 'F. Giannakoulis', c: 'for' },
+      { l: 'Series B Preferred', v: 'Cancelled', c: 'emp' },
+      { l: 'Renewed Buyback', v: '$5.0M (~10%)', c: 'emp' }
+    ],
+    body: `
+      <div class="insp-section">
+        <h4>Six Concrete Actions (Not Just Presentation Slides)</h4>
+        <ul>
+          <li><strong>1. Institutional CFO Upgrade (May 1, 2026):</strong> Appointed <strong>Fotis Giannakoulis</strong> (25+ yrs maritime IB/research; former Morgan Stanley Lead Maritime &amp; LNG Research Analyst, Fearnley Securities Head of Shipping NY, ABN AMRO MD). Disclosure quality jumped immediately with transparent NAV, IRR, and hold-vs.-sell decks (note: he holds 0 PXS shares per Form 3 and works via Maritime).</li>
+          <li><strong>2. Killed the Dilutive Series B Preferred (Nov 25, 2026):</strong> Board formally decided not to proceed—zero shares issued, zero dilution (Form RW formal withdrawal still pending).</li>
+          <li><strong>3. Simplified to 100% Ownership Without Acquisition Fees:</strong> Bought out the remaining 40% JV stakes in <em>Ormi</em> ($6.83M) and <em>Venture</em> ($6.68M) strictly via independent-director approval, 3- and 4-broker independent appraisals, and <strong>$0 acquisition fees</strong>—eliminating ~$1.6M+/yr minority leakage.</li>
+          <li><strong>4. Monetized Peak Tanker Steel ($37.0M Cash):</strong> Sold oldest ship <em>Karteria</em> to an unaffiliated buyer at 2.37× book value (+$21.0M gain, 61% IRR), proving broker NAV is real cash and pushing debt maturities out to Feb 2029.</li>
+          <li><strong>5. Locked De-Risked 2027 Cash Flow &amp; Cut Debt Spreads:</strong> Fixed <em>Lamda</em> with CITGO at $38k/d Year 1 / $24k/d Year 2; cut loan spreads 50–90 bps to SOFR + 180–190 bps.</li>
+          <li><strong>6. Renewed &amp; Expanded Buyback to $5.0M:</strong> Covers ~9.7% of total shares (~23.4% of public float at $5.04). Now management must prove it will actually pull the trigger!</li>
+        </ul>
+      </div>
+    `,
+    sources: [
+      ['Q3 2026 Ex. 99.5 · Subsequent Events (p. 10)', 'https://www.sec.gov/Archives/edgar/data/1640043/000149315226055177/ex99-5.htm'],
+      ['Nov 2026 Deck · Slides 3–4, 15, 20', 'https://irp.cdn-website.com/fedb857f/files/uploaded/Pyxis+Q3+2026+Deck_Nov2026.pdf#page=3']
+    ]
+  },
+
+  /* STAGE 3: VALUATION & UNDERPRICING */
+  {
+    id: 'V1', stage: 3, cat: 'reason', title: 'Cash Fortress & EV-to-Steel Floor', metric: '28% EV / Fleet',
+    tag: '$7.09 Cash vs $5.04 Price',
+    lead: 'At $5.04/share ($51.61M market cap), Pyxis trades at 71% of its $7.09/share pro forma liquid cash while holding net cash—meaning investors pay ~$10.0M per ship for five modern vessels worth ~$35.7M each.',
+    kpis: [
+      { l: 'PF Liquid Cash', v: '$72.62M ($7.09)', c: 'emp' },
+      { l: 'PF EV (Ex-Restr.)', v: '$50.02M', c: 'rsn' },
+      { l: 'Implied Price/Ship', v: '$9.7–$10.0M', c: 'emp' }
+    ],
+    body: `
+      <div class="insp-section">
+        <h4>Lens 1 — The Simplest Proof of Why PXS Is Cheap</h4>
+        <p>Think of buying a business with a $51.6M price tag that comes with <strong>$72.6M cash in the checking account</strong> (plus $1.35M restricted deposits) and <strong>$71.0M of low-cost ship mortgages</strong>. Once cash cancels out debt, you are left with <strong>+$1.6M to +$2.9M of net cash</strong> and <strong>five modern, 100%-owned ships</strong> for an Enterprise Value of just <strong>$48.7M–$50.0M</strong>:</p>
+        <div class="tbl-wrap"><table class="data-tbl">
+          <thead><tr><th>EV-to-Steel Metric</th><th>At $5.04 (Atlas)</th><th>At $4.88 (Dec 16)</th><th>Per Share</th></tr></thead>
+          <tbody>
+            <tr><td>Market Cap (10.239M sh)</td><td>$51.61M</td><td>$49.97M</td><td>$5.04 / $4.88</td></tr>
+            <tr><td>Less: PF Unrestricted Liquid Cash</td><td class="c-emp">($72.62M)</td><td class="c-emp">($72.62M)</td><td>$7.09 (141% MCap)</td></tr>
+            <tr><td>Plus: PF Gross Debt (5 Ships)</td><td>$71.04M</td><td>$71.04M</td><td>$6.94</td></tr>
+            <tr class="hi-row"><td>Pro Forma EV (Excl. / Incl. $1.35M Restr.)</td><td>$50.02M / $48.67M</td><td>$48.39M / $47.04M</td><td>$4.89 / $4.75</td></tr>
+            <tr><td>Audited 5-Ship Market Value</td><td>$178.35M</td><td>$178.35M</td><td>$17.42</td></tr>
+            <tr class="tot-row"><td>EV / Fleet Market Value</td><td class="c-emp">28.0% / 27.3%</td><td class="c-emp">27.1% / 26.4%</td><td>~$9.7M–$10.0M/ship</td></tr>
+          </tbody>
+        </table></div>
+        <p>Even purely as <strong>demolition scrap metal</strong> (cutting up ~59.5k lightweight tons of steel at $340–$480/LDT), those five ships are worth <strong>$20.2M–$28.6M</strong>. The stock market is valuing 9-to-13-year-old working vessels at ~1.7×–2.4× pure scrap value—when their oldest sibling <em>Karteria</em> just sold for <strong>$37.0M</strong>!</p>
+      </div>
+    `,
+    sources: [
+      ['Nov 2026 Deck · Slides 12–13 Balance Sheet & EV/GAV', 'https://irp.cdn-website.com/fedb857f/files/uploaded/Pyxis+Q3+2026+Deck_Nov2026.pdf#page=12']
+    ]
+  },
+  {
+    id: 'V2', stage: 3, cat: 'reason', title: 'GAAP Book vs. Audited Broker NAV', metric: '$11.25 vs $17.69',
+    tag: '5 Forensic Audit Catches',
+    lead: 'Why does GAAP Book Value ($11.25/sh pro forma) sit ~$6.50/share below Audited Charter-Free Market NAV ($17.69/sh)? Three US GAAP rules—including a hidden $8.88M carryover write-down on Konkar Venture—plus we audited every line of Management’s $17.80 NAV claim.',
+    kpis: [
+      { l: 'PF GAAP Book (Atlas)', v: '$11.25/sh', c: 'rsn' },
+      { l: 'Audited Clean NAV', v: '$17.69/sh', c: 'emp' },
+      { l: 'Net of WC/DD/MTM', v: '$16.96/sh', c: 'emp' }
+    ],
+    chartId: 'drawer-nav-chart',
+    body: `
+      <div class="insp-section">
+        <h4>Beginner Analogy: Why Book Value &amp; Market Value Are $6.50/sh Apart</h4>
+        <div id="drawer-nav-chart" class="chart-box"></div>
+        <p>Imagine buying a house in 2017 for $320k. Under US GAAP, you can <em>never</em> mark the house up when neighborhood prices surge—instead, accountants force you to depreciate it down to $250k even if identical homes next door just sold for $460k! Specifically for Pyxis:</p>
+        <ul>
+          <li><strong>1. Historical Depreciation vs. Ship Inflation (+$55.6M / +$5.43/sh):</strong> Remaining 5 ships carry $113.9M on GAAP books vs. <strong>$178.35M</strong> in verified market value—grounded by 3 hard prints: <em>Karteria</em> $37.0M cash sale, <em>Ormi</em> 3-broker appraisal ($32.08M, &lt;1% spread), and <em>Venture</em> 4-broker appraisal ($30.37M reverse-engineered from <code>$6.68M/0.40 + $13.665M</code>).</li>
+          <li><strong>2. Hidden ASC 805-50 Quirk (+$8.88M / +$0.87/sh):</strong> Buried in 20-F Note 5 (p. F-23): when Pyxis bought <em>Venture</em> from Eddie Valentis’s affiliate for $30.0M in Jun 2024, GAAP forced booking it at the seller's old cost ($21.01M) and subtracting $8.88M directly out of equity!</li>
+          <li><strong>3. ASC 810 Buyout Accounting (-$7.31M / -$0.71/sh):</strong> Paying $13.51M fair value to retire $6.20M of historical-cost minority interest shrinks GAAP book by -$0.71/sh even at 0% NAV dilution.</li>
+        </ul>
+      </div>
+      <div class="callout warn"><strong>Audit Catches on Management’s Slide 13 ($17.80 NAV):</strong> (a) Slide 13's "$10.71 Book Value/sh" erroneously includes $6.20M minority interest (true pre-deal common book was <strong>$10.11</strong>); (b) "Other Assets ~$5.6M" <strong>double-counts $1.682M ($0.16/sh)</strong> of deferred dry-dock costs on top of charter-free vessel MV → Audited Clean NAV = <strong>$17.69/sh</strong>; (c) Slide 13 omits -$2.0M JV WC reserve, -$2.2M Q4 drydocks (<em>Ormi</em> $0.95M + <em>Lamda</em> ~$1.25M), and -$3.2M <em>Theta</em> below-market charter MTM → fully adjusted spot NAV is still <strong>$16.96/sh (3.37× $5.04)</strong>!</div>
+    `,
+    sources: [
+      ['FY2025 Form 20-F · Note 5 Common-Control Accounting', 'https://www.sec.gov/Archives/edgar/data/1640043/000149315226014641/form20-f.htm'],
+      ['Oct 13, 2026 Ex. 99.2 · Ormi 3-Broker Appraisal', 'https://www.sec.gov/Archives/edgar/data/1640043/000149315226055177/ex99-2.htm']
+    ]
+  },
+  {
+    id: 'V3', stage: 3, cat: 'reason', title: 'Risk-Adjusted NAV & 2027 FCF Power', metric: '$12.71 Base · 3.4×',
+    tag: 'Steel Crash × Governance Matrix',
+    lead: 'Even after docking Pyxis for cyclical ship-price reversion (-15% Base / -35% Bear) AND capitalizing excess related-party/G&A overhead (-$17.5M Base / -$28M Bear), intrinsic value sits at $8.13–$12.71/share, backed by a 41% 2027 Operating FCF yield.',
+    kpis: [
+      { l: 'Bear / Base / Bull NAV', v: '$8.13/$12.71/$16.64', c: 'emp' },
+      { l: '2027E Cons. EPS', v: '$1.46 (3.4×)', c: 'rsn' },
+      { l: '2027E Op FCF Yld', v: '41.4%', c: 'emp' }
+    ],
+    chartId: 'drawer-matrix-chart',
+    body: `
+      <div class="insp-section">
+        <h4>2D Stress-Test Heatmap: Risk-Adj. NAV/Sh (Includes -$4.2M WC/DD)</h4>
+        <div id="drawer-matrix-chart" class="chart-box"></div>
+        <p><strong>Asymmetry Proof:</strong> Even in the bottom-right apocalypse corner—a simultaneous <strong>-50% steel crash</strong> across all 5 vessels PLUS <strong>-$35.0M</strong> permanently destroyed via governance/G&A drag PLUS -$4.2M closing/drydock costs—intrinsic value is <strong>$5.15/share</strong> (still above $5.04!). The market at $5.04 prices in a <strong>-72.6% pure steel crash</strong>!</p>
+      </div>
+      <div class="insp-section">
+        <h4>Lens 4 — Bottom-Up 5-Ship Earnings &amp; FCF Scenarios (Excl. Q3 Bunker Windfall)</h4>
+        <div class="tbl-wrap"><table class="data-tbl">
+          <thead><tr><th>Scenario</th><th>MR / DB TCE</th><th>EBITDA</th><th>Net Inc.</th><th>EPS (P/E)</th><th>Op FCF (Yield)</th></tr></thead>
+          <tbody>
+            <tr><td>Bear Trough (2016–21)</td><td>$14.5k / $11.0k</td><td>$4.35M</td><td class="c-rsk">-$4.81M</td><td class="c-rsk">-$0.47 (N/M)</td><td>+$1.56M (3.0%)</td></tr>
+            <tr><td>Mid-Cycle Normal</td><td>$20.5k / $15.5k</td><td>$13.73M</td><td>$4.98M</td><td>$0.49 (10.4×)</td><td>+$11.35M (22.0%)</td></tr>
+            <tr class="hi-row"><td>2027 Conservative</td><td>$30.3k / $18.5k</td><td>$23.74M</td><td class="c-emp">$14.99M</td><td class="c-emp">$1.46 (3.4×)</td><td class="c-emp">+$21.36M (41.4%)</td></tr>
+            <tr><td>2027 Market Run-Rate</td><td>$30.8k / $20.9k</td><td>$27.08M</td><td class="c-emp">$18.62M</td><td class="c-emp">$1.82 (2.8×)</td><td class="c-emp">+$24.99M (48.4%)</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    `,
+    sources: [
+      ['Nov 2026 Deck · Slide 14 EPS Bridge (Audited)', 'https://irp.cdn-website.com/fedb857f/files/uploaded/Pyxis+Q3+2026+Deck_Nov2026.pdf#page=14']
+    ]
+  },
+  {
+    id: 'U1', stage: 3, cat: 'risk', title: 'Why Market Discounts PXS (Valid)', metric: '7 Structural Scars',
+    tag: 'Bucket A: Rational 30–45% Off',
+    lead: 'PXS is NOT cheap by accident. Seven rational, evidence-backed structural flaws justify a meaningful 30%–45% discount to spot NAV—putting fair equilibrium in the 0.55×–0.70× NAV range unless governance reforms prove durable.',
+    kpis: [
+      { l: 'Rational Discount', v: '30%–45%', c: 'for' },
+      { l: 'Fair Equil. P/NAV', v: '0.55×–0.70×', c: 'rsn' },
+      { l: 'Primary Risk', v: 'Cash Reinvest', c: 'rsk' }
+    ],
+    body: `
+      <div class="insp-section">
+        <h4>Bucket A — The Seven Legitimate Market Penalties</h4>
+        <ol style="padding-left:18px;font-size:13.5px;line-height:1.6;color:var(--ink-80);">
+          <li><strong>Related-Party Toll &amp; $3.0M Bonus Trust-Breaker:</strong> FY25 related-party outflows hit $6.91M (17.7% of revenue, 346% of net income), anchored by an upward-only CPI fee contract running to 2030 and a $5.23M CoC poison pill.</li>
+          <li><strong>58.67% Control &amp; Trapped NAV:</strong> Minorities cannot force dividends or liquidation; Marshall Islands FPI status waives key Nasdaq protections and the Audit Committee has been short a 3rd member since May 2026.</li>
+          <li><strong>Capital Allocation Scars:</strong> Zero dividends ever; spent only $125.40 (30 shares!) on buybacks in Q3 ’26; spent six months pursuing a costly 7% ThinkEquity Series B preferred while sitting on $60M cash; fear of overpaying for ships at peak 2026 prices to grow manager fee volume.</li>
+          <li><strong>2016–2021 Microcap Shipping PTSD:</strong> Six straight loss years (-$46.8M), +93% dilution in 2021, and a 1-for-4 reverse split in 2022 scarred retail and institutional shipping investors.</li>
+          <li><strong>2027 Supply Wall &amp; Peace Reversion:</strong> 18% MR &amp; 15.4% dry-bulk orderbooks plus risk that Red Sea/Hormuz/Ukraine normalization crushes 2026 peak rates and steel values.</li>
+          <li><strong>Sub-Scale 5-Ship Friction:</strong> ~$2,693/vessel/day combined shoreside overhead (vs. $1,260/d at Star Bulk), 53% top-3 customer concentration, and zero loss-of-hire insurance.</li>
+          <li><strong>Hybrid Sector Orphan:</strong> Neither pure tanker funds (STNG/TRMD/ASC) nor pure dry-bulk funds (SBLK/GNK) want a 2-tanker + 3-bulker hybrid.</li>
+        </ol>
+      </div>
+    `,
+    sources: [
+      ['FY2025 Form 20-F · Risk Factors & Governance', 'https://www.sec.gov/Archives/edgar/data/1640043/000149315226014641/form20-f.htm']
+    ]
+  },
+  {
+    id: 'U2', stage: 3, cat: 'forecast', title: 'Why 72% Off Is Overdone (Blind Spots)', metric: '$21M Float · 26× Trap',
+    tag: 'Bucket B: Market Inefficiencies',
+    lead: 'Even other flawed Greek microcap shippers (EDRY, PSHG, IMPP) trade at 0.33×–0.53× NAV. Four structural market blind spots explain why PXS fell to an extreme 0.27×–0.28× NAV—pricing in >70% capital destruction.',
+    kpis: [
+      { l: 'Public Free Float', v: '~$21.3M', c: 'for' },
+      { l: 'Daily Volume', v: '$0.53M/d', c: 'for' },
+      { l: 'Stale FY25 P/E', v: '26.5× vs 3.4×', c: 'emp' }
+    ],
+    body: `
+      <div class="insp-section">
+        <h4>Bucket B — Four Inefficiencies Driving Excess Underpricing</h4>
+        <ul>
+          <li><strong>1. Institutional Freeze-Out ($21M Float / $0.53M ADV):</strong> With 58.7% locked up by CEO Valentis and ~$160k–$540k daily volume, mainstream funds and ETFs literally cannot buy PXS without moving the stock 15%+. Only 1–2 boutique desks cover it; price is set by impatient retail flow.</li>
+          <li><strong>2. Four Severe Screener Distortions:</strong> Financial portals still show FY2025 GAAP P/E of <strong>26.5×</strong> (distorted by the one-off $3.0M bonus; ex-bonus was 10.5×, TTM is 4.7×, 2027E is 2.8×–3.4×!). Screeners have <em>not yet booked</em> the +$21.0M (+$2.05/sh) <em>Karteria</em> gain, the jump to $72.6M liquid cash / net cash, elimination of NCI leakage, or <em>Lamda’s</em> $38k/d Year-1 CITGO charter (+$0.51/sh EPS uplift!).</li>
+          <li><strong>3. Underappreciated H2 2026 Inflection:</strong> The market still prices PXS as if the dilutive Series B Preferred is alive and JVs are conflicted—ignoring Fotis Giannakoulis's CFO arrival, Series B cancellation, $0-fee independent-appraisal buyouts, and arms-length $37M proof of NAV.</li>
+          <li><strong>4. Passive Cash-Compounding Asymmetry:</strong> Even if management does nothing but run the 5 ships in 2027, conservative Operating FCF (~$21M; Levered FCFE ~$14.4M) adds <strong>+$1.40/sh of net cash in 2027 alone</strong>—pushing cash per share above $8.50 on a $5.04 stock!</li>
+        </ul>
+      </div>
+    `,
+    sources: [
+      ['Q3 2026 Ex. 99.5 · TTM & Forward Fixtures', 'https://www.sec.gov/Archives/edgar/data/1640043/000149315226055177/ex99-5.htm']
+    ]
+  },
+
+  /* STAGE 4: VERDICTS & GATE */
+  {
+    id: 'C1', stage: 4, cat: 'empirical', title: 'Durability Verdict: Split Personality', metric: 'High Survival · Med Trust',
+    tag: 'Balance Sheet vs. Governance',
+    lead: 'Pyxis’s business durability splits cleanly in two: FINANCIAL SURVIVAL DURABILITY is exceptionally high (virtually unkillable by freight downturns today), whereas COMPOUNDING DURABILITY is strictly conditional on insider capital-allocation discipline.',
+    kpis: [
+      { l: 'Survival Durability', v: 'HIGH (Fortress)', c: 'emp' },
+      { l: 'Industry Moat', v: 'NONE (Commodity)', c: 'rsk' },
+      { l: 'Compounding Test', v: 'Capital Alloc.', c: 'for' }
+    ],
+    body: `
+      <div class="insp-section">
+        <h4>The Definitive Durability Breakdown</h4>
+        <ul>
+          <li><strong>1. Industry Durability — Low (Commodity Cyclical):</strong> Zero pricing power, zero switching costs, fragmented 0.11% market share, exposed to 2027 newbuild waves and Middle East/Ukraine route normalization.</li>
+          <li><strong>2. Balance-Sheet Survival Durability — High (Fortress):</strong> Net cash (+$2.9M incl. restricted), $72.6M unrestricted cash vs. $71.0M debt, zero maturities until Feb 2029, 34× liquidity covenant cover, clean 2027 drydock calendar, and <strong>7.7–24 years of trough cash runway</strong>. Freight busts alone can no longer kill PXS.</li>
+          <li><strong>3. Governance &amp; Per-Share Compounding Durability — Fragile / On Probation:</strong> The #1 threat to long-term owners is no longer a shipping recession—it is <em>self-inflicted capital destruction</em>: overpaying for ships at peak 2026 valuations (to grow manager fee volume), repeating discretionary $3M bonuses, or hoarding $73M cash at 4% while ignoring a 0.28× NAV buyback.</li>
+        </ul>
+      </div>
+      <div class="callout"><strong>Owner's Framing:</strong> Treat PXS as an <strong>asymmetric, asset-backed deep-value / governance-inflection special situation</strong>—NOT a "buy and forget for 10 years" Warren Buffett moat compounder.</div>
+    `,
+    sources: [
+      ['FY2025 Form 20-F · Full Annual Report', 'https://www.sec.gov/Archives/edgar/data/1640043/000149315226014641/form20-f.htm'],
+      ['Q3 2026 Form 6-K Ex. 99.5', 'https://www.sec.gov/Archives/edgar/data/1640043/000149315226055177/ex99-5.htm']
+    ]
+  },
+  {
+    id: 'C2', stage: 4, cat: 'reason', title: 'Valuation Verdict: Extreme Asymmetry', metric: '60% Base MoS · 0.28×',
+    tag: 'Bear $8.13 · Base $12.71',
+    lead: 'At $5.04 (or $4.88 live), the market prices PXS for catastrophic steel collapse AND permanent governance failure simultaneously. Even a modest rerating to flawed Greek microcap peer norms (0.55×–0.65× NAV) yields +40% to +130% upside.',
+    kpis: [
+      { l: 'Atlas Book Base', v: '$9.56 (+90%)', c: 'rsn' },
+      { l: 'Risk-Adj Base NAV', v: '$12.71 (+152%)', c: 'emp' },
+      { l: 'Risk-Adj Bear NAV', v: '$8.13 (+61%)', c: 'emp' }
+    ],
+    body: `
+      <div class="insp-section">
+        <h4>Synthesis Across All 4 Valuation Frameworks (Ref: $5.04)</h4>
+        <div class="tbl-wrap"><table class="data-tbl">
+          <thead><tr><th>Framework</th><th>Bear</th><th>Base</th><th>Bull</th><th>Implied Discount @ $5.04</th></tr></thead>
+          <tbody>
+            <tr><td>1. Pro Forma Cash &amp; EV/Steel</td><td>29.6% EV/Fleet</td><td>28.0% EV/Fleet</td><td>27.3% EV/Fleet</td><td class="c-emp">72% off steel; 71% of cash</td></tr>
+            <tr><td>2. Microcap Atlas GAAP Book</td><td>$6.44</td><td>$9.56</td><td>$11.25 ($11.44 pure)</td><td class="c-rsn">47.3% off Base; 0.45× P/B</td></tr>
+            <tr class="hi-row"><td>3. Audited Risk-Adj. NAV</td><td class="c-emp">$8.13</td><td class="c-emp">$12.71</td><td class="c-emp">$16.64 ($17.69 spot)</td><td class="c-emp">60.3% Base MoS; 0.28× Spot</td></tr>
+            <tr><td>4. 5-Ship 2027 Earnings/FCF</td><td>-$0.47 (Trough)</td><td>$0.49 (Mid)</td><td>$1.46–$1.82 (2027E)</td><td class="c-emp">3.4× Cons. P/E; 41% FCF Yld</td></tr>
+          </tbody>
+        </table></div>
+        <p><strong>Why Rerating Doesn’t Require Perfection:</strong> Re-rating merely to <strong>0.55×–0.65× Risk-Adjusted Base NAV ($7.00–$8.25)</strong> delivers +39% to +64%, while matching EuroDry's 0.53×–0.65× Spot NAV ($9.40–$11.50) delivers +86% to +128%. Deploying the full $5.0M buyback at ~$5.04 retires 9.7% of shares (23.4% of float) and adds <strong>+$1.36/sh (+7.7%)</strong> to Audited NAV overnight!</p>
+      </div>
+    `,
+    sources: [
+      ['Nov 2026 Deck · Slide 13 NAV & Multiples', 'https://irp.cdn-website.com/fedb857f/files/uploaded/Pyxis+Q3+2026+Deck_Nov2026.pdf#page=13']
+    ]
+  },
+  {
+    id: 'C3', stage: 4, cat: 'forecast', title: '12-Month Falsification Gate', metric: '6 Pass/Fail Tests',
+    tag: 'Dec 2026 – Dec 2027 Watch',
+    lead: 'Six concrete, verifiable SEC-filing milestones over the next 12 months will prove whether H2 2026’s governance pivot is genuine—or trigger an immediate exit.',
+    kpis: [
+      { l: 'Immediate Check', v: 'Karteria Dec 20', c: 'for' },
+      { l: 'Buyback Proof', v: '≥$2M–$5M Spent', c: 'emp' },
+      { l: 'Hard Exit Trigger', v: 'RP Ship / Bonus', c: 'rsk' }
+    ],
+    body: `
+      <div class="insp-section">
+        <h4>Top 6 Monitoring Triggers (Full Interactive Checklist in Tab 3)</h4>
+        <ul>
+          <li><strong>1. Karteria Closing (~Dec 20, 2026):</strong> Confirm $37.0M gross delivery, $10.7M debt payoff, ~$25.9M net cash receipt &amp; ~$21.0M gain (verify whether Maritime waived/collected the $370k 1% S&amp;P fee).</li>
+          <li><strong>2. Venture Closing &amp; WC Settlement (Dec ’26 / Q4 6-K):</strong> Confirm $6.68M closing and combined <em>Ormi</em>+<em>Venture</em> working-capital settlements ≤$2.0M with zero hidden fees.</li>
+          <li><strong>3. Real $5.0M Buyback Execution:</strong> Spend $2M–$5M while stock sits &lt;$7.00—no repeat of Q3’s 30-share ($125.40) freeze!</li>
+          <li><strong>4. Disciplined $72.6M Cash Redeployment:</strong> Stay patient at ~4% yield until 2027 supply softens steel prices, buy unaffiliated eco ships at &gt;12–15% mid-cycle IRRs, or pay a dividend. <em>Hard exit:</em> buying vessels from a CEO affiliate or reviving preferred/equity dilution.</li>
+          <li><strong>5. Clean Governance &amp; Audit Cure:</strong> Zero repeat Maritime bonuses; appoint 3rd independent Audit Committee member before May 2027 AGM; watch Jan 31, 2027 $45M Hunting License expiry &amp; Jan 9, 2027 USTR Sec 301 truce.</li>
+          <li><strong>6. 2027 Operational Execution:</strong> Smooth <em>Lamda</em> Dec ’26 drydock (~$1.25M) → $38k/d CITGO launch; <em>Theta</em> Q3 ’27 recharter &gt;$22k/d; bulkers ≥$16k/d.</li>
+        </ul>
+      </div>
+      <p><button class="preset-btn active" onclick="switchView('gate')">Open Interactive 12-Month Checklist →</button></p>
+    `,
+    sources: [
+      ['SEC EDGAR CIK 0001640043 · All Filings', 'https://www.sec.gov/edgar/browse/?CIK=0001640043']
+    ]
+  }
+];
+
+/* Directed Causal Edges: [fromId, toId, edgeType] */
+const EDGES = [
+  ['B1', 'D1', 'std'], ['B1', 'D2', 'std'], ['B1', 'D3', 'risk'],
+  ['B2', 'D1', 'std'], ['B2', 'V3', 'std'],
+  ['B3', 'D2', 'risk'], ['B3', 'U1', 'risk'], ['B3', 'C1', 'risk'],
+  ['B4', 'U1', 'risk'], ['B4', 'U2', 'std'],
+  ['D1', 'V1', 'std'], ['D1', 'V3', 'std'], ['D1', 'C1', 'std'],
+  ['D2', 'V2', 'std'], ['D2', 'U1', 'risk'],
+  ['D3', 'V3', 'risk'], ['D3', 'U1', 'risk'], ['D3', 'C1', 'risk'],
+  ['D4', 'U1', 'risk'], ['D4', 'C1', 'risk'], ['D4', 'C3', 'risk'],
+  ['D5', 'V1', 'std'], ['D5', 'U2', 'std'], ['D5', 'C3', 'std'],
+  ['V1', 'C2', 'std'], ['V2', 'C2', 'std'], ['V3', 'C2', 'std'],
+  ['U1', 'C1', 'risk'], ['U1', 'C2', 'risk'], ['U1', 'C3', 'risk'],
+  ['U2', 'C2', 'std'], ['U2', 'C3', 'std']
+];
+
+const NODE_MAP = Object.fromEntries(NODES.map(n => [n.id, n]));
+
+/* ===================== PEER BENCHMARK DATA ===================== */
+const PEERS = [
+  { t:'PXS', name:'Pyxis Tankers', tier:'t2', sec:'Hybrid (MR+Bulk)', ships:'5 (PF)', p:4.88, mcap:50.0, pb:0.48, pnav:0.27, div:0.0, adv:0.53, mgmt:'Related-Party + ITM', opex:'$7,279' },
+  { t:'STNG', name:'Scorpio Tankers', tier:'t1', sec:'Product Tanker', ships:'74 (+17 NB)', p:73.73, mcap:3766, pb:0.98, pnav:0.92, div:2.8, adv:72.07, mgmt:'Related-Party (SCM/SSM)', opex:'$8,678' },
+  { t:'ASC', name:'Ardmore Shipping', tier:'t1', sec:'Product/Chem Tanker', ships:'24 (+6 NB)', p:17.26, mcap:705, pb:1.03, pnav:0.90, div:8.9, adv:12.10, mgmt:'In-House / 50% JV', opex:'$7,849' },
+  { t:'TRMD', name:'TORM plc', tier:'t1', sec:'Product Tanker', ships:'95 (+NBs)', p:34.85, mcap:3579, pb:1.42, pnav:0.88, div:14.8, adv:52.51, mgmt:'In-House ("One TORM")', opex:'Integrated' },
+  { t:'HAFN', name:'Hafnia Ltd', tier:'t1', sec:'Product Tanker', ships:'112 (+60 pool)', p:9.14, mcap:4893, pb:1.93, pnav:0.93, div:10.5, adv:24.83, mgmt:'In-House (BW Group)', opex:'Integrated' },
+  { t:'SBLK', name:'Star Bulk Carriers', tier:'t1', sec:'Dry Bulk', ships:'138', p:26.65, mcap:3093, pb:1.15, pnav:0.95, div:10.4, adv:41.19, mgmt:'In-House Subsidiaries', opex:'$5,266' },
+  { t:'IMPP', name:'Imperial Petroleum', tier:'t2', sec:'Hybrid (Tank+Bulk)', ships:'25 (0 debt)', p:3.90, mcap:181, pb:0.29, pnav:0.26, div:0.0, adv:1.33, mgmt:'Related-Party (Stealth)', opex:'~$6,000' },
+  { t:'PSHG', name:'Performance Shipping', tier:'t2', sec:'Crude/Prod Tanker', ships:'9 (+3 NB)', p:1.73, mcap:67.5, pb:0.18, pnav:0.25, div:0.0, adv:0.16, mgmt:'In-House (Diluted Ser C)', opex:'$8,975' },
+  { t:'GLBS', name:'Globus Maritime', tier:'t2', sec:'Dry Bulk', ships:'11', p:2.86, mcap:61.7, pb:0.33, pnav:0.38, div:0.0, adv:0.41, mgmt:'In-House (Class B Ctrl)', opex:'$5,338' },
+  { t:'EDRY', name:'EuroDry Ltd.', tier:'t2', sec:'Dry Bulk', ships:'11 (+3 NB)', p:35.55, mcap:107.3, pb:0.92, pnav:0.53, div:0.0, adv:3.90, mgmt:'Related-Party (Eurobulk)', opex:'$6,917' }
+];
+
+/* ===================== BEGINNER GLOSSARY (10 VARIABLES) ===================== */
+const GLOSSARY = [
+  { n:'01', t:'Daily TCE (Time Charter Equivalent)', d:'True daily net "rent" a ship earns after subtracting fuel, port & canal bills. Strips out accounting distortion between spot and time charters.', ex:'Q3 ’26 PXS: MR $21,852/d · Bulkers $25,695/d · Fleet $23,786/d' },
+  { n:'02', t:'Fleet Utilization & Off-Hire', d:'Operating days ÷ Available days. You pay Opex, crew, management & interest on EVERY ownership day—even when idle. PXS carries zero loss-of-hire insurance.', ex:'Q3 ’26: 99.3% (MR 100%, DB 98.6%) vs. 91.7% Q3 ’25' },
+  { n:'03', t:'Vessel Opex + Shoreside G&A', d:'Opex covers crew, insurance, repairs, lubes & spares (tankers cost ~$1.6k/d more than bulkers). Always add management fees & G&A to find true breakeven.', ex:'5-ship PF: $6,636 Opex + $882 Mgmt + $1,753 G&A = $9,271/d' },
+  { n:'04', t:'BOD / BOR Bunker Differentials', d:'Shipowners buy leftover fuel from outgoing charterers and resell it to incoming charterers. Rising fuel creates temporary credits; falling fuel creates losses.', ex:'Q3 ’26: +$842k DB credit (+$3,096/d) — DO NOT annualize!' },
+  { n:'05', t:'Eco-Design & Scrubbers (Hi5 Spread)', d:'Exhaust-gas scrubbers let ships burn cheap high-sulfur HSFO instead of pricier VLSFO. Worth ~$1.5k–$2.0k/d extra charter hire when spread is ~$100/mt.', ex:'Ormi & Asteri have scrubbers; Lamda, Theta & Venture do not' },
+  { n:'06', t:'Special Surveys & Dry-Docking', d:'Mandatory 5-year haul-outs (15–30 off-hire days; $0.8M–$1.5M cash) + 2.5-yr intermediates. Capitalized on GAAP books, so EBITDA ignores the cash hit!', ex:'Ormi Nov ’26: $950k / 27d · Lamda Dec ’26 · Clean 2027!' },
+  { n:'07', t:'SIRE 2.0 Vetting & Age-15/20 Cliff', d:'Oil majors rigorously inspect tankers. At age 15 drydock frequency doubles; by age 20 Western oil majors stop hiring the ship, pushing it to scrap or shadow trades.', ex:'Sold 2013 Karteria ahead of age-15; 2013 Theta hits 15 in 2028' },
+  { n:'08', t:'Tonne-Miles (Volume × Distance)', d:'Ships are absorbed by time at sea. Longer routes (Red Sea rerouting, Russian bans, Guinea Simandou ore) tighten supply even if global cargo volume is flat.', ex:'2025 refined volume -1.3% yet tonne-miles rose +1.0%' },
+  { n:'09', t:'Operating Leverage & Rollovers', d:'Once fixed costs are covered, ~97.5% of every extra $/day drops straight to untaxed profit (0% shipping tax). Charter renewal timing drives earnings.', ex:'+$1,000/d across 5 ships = +$1.73M/yr = +$0.17/sh EPS' },
+  { n:'10', t:'Counter-Cyclical Ship S&P', d:'10-yr MR prices swing 3× ($14M–$39M) across cycles. Selling old steel into booms and buying in slumps often beats years of operating profits.', ex:'Karteria: Bought $20M (’21) → Sold $37M (’26) = 6.3× / 61% IRR' }
+];
+
+/* ===================== 12-MONTH FALSIFICATION GATE ===================== */
+const GATES = [
+  { id:'G1', title:'1. Pyxis Karteria Closing & Cash Receipt', when:'Dec 2026 – Q1 2027',
+    green:'Delivery completes ~Dec 20 at $37.0M gross; $10.7M debt repaid; ~$25.9M net cash hits balance sheet; ~$21.0M gain booked cleanly (clarify if Maritime waived $370k 1% fee).',
+    red:'Buyer defaults or renegotiates >$2M below $37M, or sale collapses (reverts value toward Atlas Bear $6.44).' },
+  { id:'G2', title:'2. Konkar Venture Closing & JV Working Capital', when:'Dec 2026 – Q1 2027',
+    green:'Closes cleanly at $6.68M vessel equity; combined Ormi + Venture net working-capital closing settlements come in ≤$2.0M total with zero hidden fees.',
+    red:'Opaque working-capital settlement >$3.5M–$4.0M favoring CEO affiliate or undisclosed related-party adjustment.' },
+  { id:'G3', title:'3. Real Execution of the $5.0M Share Buyback', when:'Q4 2026 – Q3 2027',
+    green:'Management deploys $2.0M–$5.0M while shares trade <$7.00 (retiring 4%–10% of shares / 10%–23% of float), proving buybacks are real capital return.',
+    red:'Another "30-share quarter" (<$0.5M repurchased in H1 2027 while stock sits <$6.00 and cash exceeds $70M).' },
+  { id:'G4', title:'4. Discipline on $72.6M Cash & Expiring $45M Line', when:'Jan – Dec 2027',
+    green:'Patiently earns ~4% on cash until 2027 supply softens vessel values, buys unaffiliated modern eco ships at >12–15% mid-cycle IRRs, or initiates dividend/tender. Clarifies Jan 31, 2027 Hunting License expiry.',
+    red:'HARD EXIT: Buying vessels from a CEO affiliate at rich prices, paying >1% acquisition fees, or reviving dilutive preferred/equity offerings.' },
+  { id:'G5', title:'5. Zero Repeat Bonuses & Audit Committee Cure', when:'FY2026 20-F (Apr ’27) & May ’27 AGM',
+    green:'Zero discretionary Maritime bonuses; normalized G&A holds at $3.0M–$3.3M/yr; 3rd independent Audit Committee director appointed before May 2027 Nasdaq cure deadline; CFO Giannakoulis stays.',
+    red:'Another discretionary multi-million-dollar bonus to Maritime, failure to cure Nasdaq Audit Committee rule, or sudden CFO departure.' },
+  { id:'G6', title:'6. 2027 Operations & USTR Port-Fee Navigation', when:'Jan – Sep 2027',
+    green:'Lamda completes Dec ’26 survey (~$1.25M) and starts $38k/d CITGO charter smoothly; Theta recharters Q3 ’27 >$22k/d; bulkers average ≥$16k/d (navigating Jan 9 USTR Sec 301 ruling on Chinese-built Asteri/Venture).',
+    red:'Lamda drydock blowup (>$2.5M / >45d off-hire) paired with severe 2027 freight crash (<$15k MR / <$11k DB) and USTR penalties hitting Asteri/Venture.' }
+];
+
+const MASTER_SOURCES = [
+  ['FY2025 Form 20-F (Filed Apr 1, 2026) — Full Business, Risk Factors, Fleet, Item 7B Related Parties, Item 16G & Notes', 'https://www.sec.gov/Archives/edgar/data/1640043/000149315226014641/form20-f.htm', 'SEC EDGAR'],
+  ['Q3 2026 Form 6-K Exhibit 99.5 (Filed Dec 3, 2026) — Q3 & 9M 2026 Financials, Segment TCE, Buyback, Subsequent Events', 'https://www.sec.gov/Archives/edgar/data/1640043/000149315226055177/ex99-5.htm', 'SEC EDGAR'],
+  ['Q3 2026 Form 6-K Ex. 99.1 (Lamda CITGO Charter), Ex. 99.2 (Ormi 40% Buyout), Ex. 99.3 (Karteria $37M Sale)', 'https://www.sec.gov/Archives/edgar/data/1640043/000149315226055177/0001493152-26-055177-index.htm', 'SEC EDGAR'],
+  ['H1 2026 Form 6-K Exhibit 99.3 (Filed Sep 4, 2026) — Interim Financial Notes (Note 3 Related Parties, Note 7 Per-Vessel Debt)', 'https://www.sec.gov/Archives/edgar/data/1640043/000149315226041540/ex99-3.htm', 'SEC EDGAR'],
+  ['Form F-1/A Amendment No. 2 (Filed Jul 23, 2026) — Aborted 7.00% Series B Convertible Preferred Offering & Governance', 'https://www.sec.gov/Archives/edgar/data/1640043/000149315226034345/formf-1a.htm', 'SEC EDGAR'],
+  ['November 2026 Q3 Investor Presentation (22 Slides) — Management NAV Bridge, Market Data & Capital Allocation', 'https://irp.cdn-website.com/fedb857f/files/uploaded/Pyxis+Q3+2026+Deck_Nov2026.pdf', 'Issuer Deck'],
+  ['SEC EDGAR CIK 0001640043 — Complete Filing Archive (Incl. Exhibit 4.20 Piraeus Hunting License, Form 3, SC 13D/A)', 'https://www.sec.gov/edgar/browse/?CIK=0001640043', 'SEC EDGAR']
+];
+
+/* ===================== RENDER MAP & WIRES ===================== */
+let activeFilter = 'all';
+let selectedNodeId = null;
+let navHistory = [];
+
+function renderMapNodes() {
+  [1,2,3,4].forEach(s => { document.getElementById('col-' + s).innerHTML = ''; });
+  NODES.forEach(n => {
+    const btn = document.createElement('button');
+    btn.className = `node-card cat-${n.cat}`;
+    btn.id = 'node-' + n.id;
+    btn.dataset.id = n.id;
+    btn.dataset.cat = n.cat;
+    btn.innerHTML = `
+      <div class="node-top">
+        <span class="node-id">${n.id}</span>
+        <span class="node-metric">${n.metric}</span>
+      </div>
+      <div class="node-title">${n.title}</div>
+      <div class="node-tag">${n.tag}</div>
+    `;
+    btn.addEventListener('click', () => selectNode(n.id, true));
+    btn.addEventListener('mouseenter', () => previewHover(n.id, true));
+    btn.addEventListener('mouseleave', () => previewHover(n.id, false));
+    document.getElementById('col-' + n.stage).appendChild(btn);
+  });
+}
+
+function drawWires() {
+  const svg = document.getElementById('wire-layer');
+  const stage = document.getElementById('map-stage');
+  if (!svg || !stage || window.innerWidth <= 720) return;
+  const sRect = stage.getBoundingClientRect();
+  svg.setAttribute('viewBox', `0 0 ${sRect.width} ${sRect.height}`);
+  svg.innerHTML = '';
+
+  EDGES.forEach(([fromId, toId, type]) => {
+    const a = document.getElementById('node-' + fromId);
+    const b = document.getElementById('node-' + toId);
+    if (!a || !b || a.classList.contains('hidden-filter') || b.classList.contains('hidden-filter')) return;
+    const ar = a.getBoundingClientRect();
+    const br = b.getBoundingClientRect();
+    const x1 = ar.right - sRect.left;
+    const y1 = ar.top + ar.height / 2 - sRect.top;
+    const x2 = br.left - sRect.left;
+    const y2 = br.top + br.height / 2 - sRect.top;
+    const dx = Math.max(40, Math.abs(x2 - x1) * 0.46);
+    const d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${(x1 + dx).toFixed(1)} ${y1.toFixed(1)}, ${(x2 - dx).toFixed(1)} ${y2.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', d);
+    path.setAttribute('class', 'wire');
+    path.dataset.from = fromId;
+    path.dataset.to = toId;
+    path.dataset.type = type;
+    svg.appendChild(path);
+  });
+  if (selectedNodeId) applyTraceStyles(selectedNodeId);
+}
+
+function getTransitive(startId, dir) {
+  const visited = new Set();
+  const queue = [startId];
+  while (queue.length) {
+    const cur = queue.shift();
+    EDGES.forEach(([u, v]) => {
+      if (dir === 'up' && v === cur && !visited.has(u)) { visited.add(u); queue.push(u); }
+      if (dir === 'down' && u === cur && !visited.has(v)) { visited.add(v); queue.push(v); }
+    });
+  }
+  return visited;
+}
+
+function previewHover(id, on) {
+  if (selectedNodeId) return;
+  document.querySelectorAll('.wire').forEach(w => {
+    if (!on) { w.classList.remove('hover-hi'); return; }
+    if (w.dataset.from === id || w.dataset.to === id) w.classList.add('hover-hi');
+    else w.classList.remove('hover-hi');
+  });
+}
+
+function applyTraceStyles(id) {
+  const up = getTransitive(id, 'up');
+  const down = getTransitive(id, 'down');
+  const all = new Set([id, ...up, ...down]);
+
+  document.querySelectorAll('.node-card').forEach(el => {
+    const nid = el.dataset.id;
+    el.classList.remove('selected', 'connected', 'dimmed');
+    if (nid === id) el.classList.add('selected');
+    else if (all.has(nid)) el.classList.add('connected');
+    else el.classList.add('dimmed');
+  });
+
+  document.querySelectorAll('.wire').forEach(w => {
+    w.classList.remove('dimmed', 'trace-up', 'trace-down', 'trace-risk', 'hover-hi');
+    const f = w.dataset.from, t = w.dataset.to, tp = w.dataset.type;
+    const isUpEdge = (up.has(f) && (up.has(t) || t === id));
+    const isDownEdge = ((down.has(f) || f === id) && down.has(t));
+    if (isUpEdge) w.classList.add(tp === 'risk' ? 'trace-risk' : 'trace-up');
+    else if (isDownEdge) w.classList.add(tp === 'risk' ? 'trace-risk' : 'trace-down');
+    else w.classList.add('dimmed');
+  });
+
+  const upList = [...up].join(', ') || 'Root';
+  const dnList = [...down].join(', ') || 'Terminal Verdict';
+  document.getElementById('dock-path').textContent = `TRACE [${id}] ${NODE_MAP[id].title}  ·  Upstream: ${upList}  →  Downstream: ${dnList}`;
+  document.getElementById('dock-clear').style.display = 'inline-block';
+}
+
+function clearSelection() {
+  selectedNodeId = null;
+  document.querySelectorAll('.node-card').forEach(el => el.classList.remove('selected', 'connected', 'dimmed'));
+  document.querySelectorAll('.wire').forEach(w => w.classList.remove('dimmed', 'trace-up', 'trace-down', 'trace-risk', 'hover-hi'));
+  document.getElementById('dock-path').textContent = 'Click any node to inspect primary SEC evidence, charts & causal links · Press Esc to reset';
+  document.getElementById('dock-clear').style.display = 'none';
+  closeDrawer();
+}
+
+/* ===================== INSPECTOR DRAWER ===================== */
+function selectNode(id, pushHistory) {
+  if (pushHistory && selectedNodeId && selectedNodeId !== id) navHistory.push(selectedNodeId);
+  selectedNodeId = id;
+  applyTraceStyles(id);
+  openDrawer(id);
+}
+
+function openDrawer(id) {
+  const n = NODE_MAP[id];
+  const badge = document.getElementById('insp-badge');
+  badge.textContent = `${n.id} · ${n.tag}`;
+  badge.className = 'node-id';
+  const catColors = {
+    empirical: ['rgba(0,201,114,0.14)', '#00C972', 'rgba(0,201,114,0.35)'],
+    reason: ['rgba(48,128,255,0.14)', '#7EB3FF', 'rgba(48,128,255,0.35)'],
+    forecast: ['rgba(255,100,10,0.14)', '#FF9452', 'rgba(255,100,10,0.35)'],
+    risk: ['rgba(255,59,78,0.14)', '#FF7885', 'rgba(255,59,78,0.35)']
+  }[n.cat];
+  badge.style.background = catColors[0];
+  badge.style.color = catColors[1];
+  badge.style.borderColor = catColors[2];
+
+  document.getElementById('btn-back').disabled = navHistory.length === 0;
+
+  const upDirect = EDGES.filter(([,v]) => v === id).map(([u]) => u);
+  const dnDirect = EDGES.filter(([u]) => u === id).map(([,v]) => v);
+
+  const kpiHtml = `<div class="kpi-row">${n.kpis.map(k => `<div class="kpi-box"><small>${k.l}</small><b class="${k.c}">${k.v}</b></div>`).join('')}</div>`;
+  const upHtml = upDirect.length ? `<div class="insp-section"><h4>Depends On (Upstream Inputs)</h4><div class="hop-group">${upDirect.map(u => `<button class="hop-chip" onclick="selectNode('${u}', true)">← ${u}: ${NODE_MAP[u].title}</button>`).join('')}</div></div>` : '';
+  const dnHtml = dnDirect.length ? `<div class="insp-section"><h4>Feeds Into (Downstream Impact)</h4><div class="hop-group">${dnDirect.map(d => `<button class="hop-chip" onclick="selectNode('${d}', true)">${d}: ${NODE_MAP[d].title} →</button>`).join('')}</div></div>` : '';
+  const srcHtml = `<div class="insp-section"><h4>Verified Primary Sources</h4><div class="src-list">${n.sources.map(([lbl, url]) => `<a class="src-link" href="${url}" target="_blank" rel="noopener">${lbl}<span>SEC / Primary ↗</span></a>`).join('')}</div></div>`;
+
+  document.getElementById('insp-body').innerHTML = `
+    <h2 class="insp-title" id="insp-title">${n.title}</h2>
+    <p class="insp-lead">${n.lead}</p>
+    ${kpiHtml}
+    ${n.body}
+    ${upHtml}
+    ${dnHtml}
+    ${srcHtml}
+  `;
+  document.getElementById('insp-body').scrollTop = 0;
+  document.getElementById('inspector').classList.add('open');
+  document.getElementById('drawer-backdrop').classList.add('open');
+
+  if (n.chartId) setTimeout(() => renderDrawerChart(n.chartId), 60);
+}
+
+function closeDrawer() {
+  document.getElementById('inspector').classList.remove('open');
+  document.getElementById('drawer-backdrop').classList.remove('open');
+}
+
+/* ===================== PLOTLY DARK THEME CHARTS ===================== */
+const PLOT_BASE = {
+  paper_bgcolor: 'rgba(0,0,0,0)',
+  plot_bgcolor: 'rgba(0,0,0,0)',
+  font: { family: 'Roboto Mono, monospace', color: '#F0F0FA', size: 11 },
+  margin: { t: 28, r: 16, b: 38, l: 50 },
+  xaxis: { gridcolor: 'rgba(255,255,255,0.06)', zerolinecolor: 'rgba(255,255,255,0.16)' },
+  yaxis: { gridcolor: 'rgba(255,255,255,0.06)', zerolinecolor: 'rgba(255,255,255,0.16)' }
+};
+
+function renderDrawerChart(chartId) {
+  if (typeof Plotly === 'undefined' || !document.getElementById(chartId)) return;
+
+  if (chartId === 'drawer-hist-chart') {
+    const yrs = ['14','15','16','17','18','19','20','21','22','23','24','25','9M26'];
+    const ni = [-19.24, 3.50, -5.81, -5.24, -8.21, -8.33, -6.90, -12.34, 13.39, 37.04, 12.87, 1.99, 8.98];
+    const eq = [53.9, 54.6, 48.8, 48.2, 39.9, 32.0, 29.6, 48.9, 61.4, 96.5, 93.4, 95.2, 103.5];
+    Plotly.newPlot(chartId, [
+      { x: yrs, y: ni, type: 'bar', name: 'Net Income ($M)', marker: { color: ni.map(v => v >= 0 ? '#00C972' : '#FF3B4E') } },
+      { x: yrs, y: eq, type: 'scatter', mode: 'lines+markers', name: 'Common Equity ($M)', yaxis: 'y2', line: { color: '#3080FF', width: 2.2 }, marker: { size: 5 } }
+    ], {
+      ...PLOT_BASE,
+      title: { text: 'Net Income ($M) vs Common Equity ($M)', font: { size: 11.5, color: 'rgba(240,240,250,0.75)' } },
+      legend: { orientation: 'h', y: -0.22, font: { size: 10 } },
+      yaxis: { ...PLOT_BASE.yaxis, title: 'NI ($M)' },
+      yaxis2: { overlaying: 'y', side: 'right', gridcolor: 'rgba(0,0,0,0)', title: 'Eq ($M)' },
+      margin: { t: 30, r: 44, b: 52, l: 44 }
+    }, { displayModeBar: false, responsive: true });
+  }
+
+  if (chartId === 'drawer-nav-chart') {
+    Plotly.newPlot(chartId, [{
+      x: ['Price<br>$5.04', 'PF Cash<br>$7.09', 'Bear NAV<br>$8.13', 'PF GAAP<br>$11.25', 'Base NAV<br>$12.71', 'Clean NAV<br>$17.69'],
+      y: [5.04, 7.09, 8.13, 11.25, 12.71, 17.69],
+      type: 'bar',
+      text: ['$5.04','$7.09','$8.13','$11.25','$12.71','$17.69'],
+      textposition: 'outside',
+      marker: { color: ['#FF640A','#3080FF','#00C972','#6EA8FF','#00C972','#00E682'] }
+    }], {
+      ...PLOT_BASE,
+      title: { text: 'Share Price vs. Audited Value Benchmarks ($/sh)', font: { size: 11.5, color: 'rgba(240,240,250,0.75)' } },
+      yaxis: { ...PLOT_BASE.yaxis, range: [0, 21.5], tickprefix: '$' },
+      margin: { t: 30, r: 12, b: 46, l: 42 }
+    }, { displayModeBar: false, responsive: true });
+  }
+
+  if (chartId === 'drawer-matrix-chart') {
+    const z = [
+      [17.28, 16.30, 15.57, 14.54, 13.86],
+      [14.66, 13.69, 12.95, 11.93, 11.25],
+      [12.92, 11.95, 11.21, 10.19, 9.50],
+      [11.18, 10.20, 9.47, 8.45, 7.76],
+      [8.57, 7.59, 6.86, 5.83, 5.15]
+    ];
+    Plotly.newPlot(chartId, [{
+      z: z,
+      x: ['$0M', '-$10M', '-$17.5M', '-$28M', '-$35M'],
+      y: ['0% Spot', '-15% Mid', '-25% ’25', '-35% Trough', '-50% Crash'],
+      type: 'heatmap',
+      colorscale: [[0,'#2B181E'],[0.25,'#4B2420'],[0.5,'#193B5C'],[0.8,'#0D6E4E'],[1,'#00C972']],
+      text: z.map(r => r.map(v => '$' + v.toFixed(2))),
+      texttemplate: '%{text}',
+      textfont: { size: 11, color: '#F0F0FA' },
+      showscale: false
+    }], {
+      ...PLOT_BASE,
+      title: { text: 'Risk-Adj. NAV/Sh: Steel Haircut vs. Gov/G&A Drag', font: { size: 11.5, color: 'rgba(240,240,250,0.75)' } },
+      xaxis: { ...PLOT_BASE.xaxis, title: 'Capitalized RP/G&A Penalty' },
+      yaxis: { ...PLOT_BASE.yaxis, autorange: 'reversed' },
+      margin: { t: 30, r: 12, b: 46, l: 84 }
+    }, { displayModeBar: false, responsive: true });
+  }
+
+  if (chartId === 'drawer-peer-chart') {
+    const t1 = PEERS.filter(p => p.tier === 't1');
+    const t2 = PEERS.filter(p => p.tier === 't2' && p.t !== 'PXS');
+    const pxs = PEERS.filter(p => p.t === 'PXS');
+    Plotly.newPlot(chartId, [
+      { x: t1.map(p => p.div), y: t1.map(p => p.pb), text: t1.map(p => p.t), mode: 'markers+text', textposition: 'top center', name: 'Tier-1 Payout', marker: { size: 12, color: '#00C972' } },
+      { x: t2.map(p => p.div), y: t2.map(p => p.pb), text: t2.map(p => p.t), mode: 'markers+text', textposition: 'right', name: 'Tier-2 Greek (0% Div)', marker: { size: 10, color: '#FF3B4E' } },
+      { x: pxs.map(p => p.div), y: pxs.map(p => p.pb), text: ['PXS (0.48× P/B · 0.27× NAV)'], mode: 'markers+text', textposition: 'right', name: 'Pyxis (PXS)', marker: { size: 14, color: '#3080FF', line: { color: '#fff', width: 2 } } }
+    ], {
+      ...PLOT_BASE,
+      title: { text: 'Price / Book vs. TTM Dividend Yield (%)', font: { size: 11.5, color: 'rgba(240,240,250,0.75)' } },
+      xaxis: { ...PLOT_BASE.xaxis, title: 'TTM Dividend Yield (%)', range: [-1, 17] },
+      yaxis: { ...PLOT_BASE.yaxis, title: 'P/B Multiple', range: [0, 2.2] },
+      legend: { orientation: 'h', y: -0.25, font: { size: 10 } },
+      margin: { t: 30, r: 16, b: 56, l: 44 }
+    }, { displayModeBar: false, responsive: true });
+  }
+}
+
+/* ===================== LAB SIMULATORS ===================== */
+function updateEconSim() {
+  const price = +document.getElementById('sl-price').value;
+  const mr = +document.getElementById('sl-mr').value;
+  const db = +document.getElementById('sl-db').value;
+  const util = +document.getElementById('sl-util').value / 100;
+  const ga = +document.getElementById('sl-ga').value;
+  const cy = +document.getElementById('sl-cy').value / 100;
+
+  document.getElementById('out-price').textContent = '$' + price.toFixed(2);
+  document.getElementById('out-mr').textContent = '$' + mr.toLocaleString() + '/d';
+  document.getElementById('out-db').textContent = '$' + db.toLocaleString() + '/d';
+  document.getElementById('out-util').textContent = (util * 100).toFixed(1) + '%';
+  document.getElementById('out-ga').textContent = '$' + ga.toFixed(2) + 'M';
+  document.getElementById('out-cy').textContent = (cy * 100).toFixed(2) + '%';
+
+  const mcap = price * SHARES;
+  const mrRev = 2 * 365 * util * mr / 1e6;
+  const dbRev = 3 * 365 * util * db / 1e6;
+  const tceRev = mrRev + dbRev;
+
+  const opex = (2 * 7600 + 3 * 6000) * 365 / 1e6; // $12.118M
+  const mgmt = (2 * 860 + 3 * 896) * 365 / 1e6;   // $1.609M
+  const cashOp = opex + mgmt + ga;
+  const ebitda = tceRev - cashOp;
+  const da = 7.35; // $6.50M dep + $0.85M SS amort
+  const intExp = 4.20; // $3.98M cash int + $0.22M DFC
+  const cashInt = 72.62 * cy;
+  const ni = ebitda - da - intExp + cashInt;
+  const eps = ni / SHARES;
+  const pe = eps > 0 ? (price / eps).toFixed(1) + '×' : 'Loss';
+
+  const opFcf = ebitda - 3.98 + cashInt - 1.20; // pre-amort FCF after $1.2M DD reserve
+  const fcfYld = (opFcf / mcap) * 100;
+  const fcfe = opFcf - 6.96; // after $6.96M mandatory debt amort
+
+  const opDays = 1825 * util;
+  const netCashBe = ((cashOp + 3.98 - cashInt + 1.20 + 6.96) * 1e6) / opDays;
+  const runway = fcfe < 0 ? (70.5 / Math.abs(fcfe)).toFixed(1) + ' yrs' : 'Cash Gen.';
+
+  document.getElementById('econ-outputs').innerHTML = `
+    <div class="kpi-box"><small>TCE Revenue</small><b>$${tceRev.toFixed(2)}M</b></div>
+    <div class="kpi-box"><small>Adj. EBITDA</small><b class="${ebitda>=0?'emp':'rsk'}">$${ebitda.toFixed(2)}M</b></div>
+    <div class="kpi-box"><small>EPS / Implied P/E</small><b class="${eps>=0?'emp':'rsk'}">$${eps.toFixed(2)} (${pe})</b></div>
+    <div class="kpi-box"><small>Op. FCF (Yield)</small><b class="${opFcf>=0?'emp':'rsk'}">$${opFcf.toFixed(1)}M (${fcfYld.toFixed(0)}%)</b></div>
+    <div class="kpi-box"><small>Post-Amort FCFE</small><b class="${fcfe>=0?'rsn':'rsk'}">${fcfe>=0?'+':''}$${fcfe.toFixed(2)}M</b></div>
+    <div class="kpi-box"><small>Net Cash BE / Runway</small><b>$${Math.round(netCashBe).toLocaleString()}/d · ${runway}</b></div>
+  `;
+  updateNavSim();
+}
+
+function updateNavSim() {
+  const price = +document.getElementById('sl-price').value;
+  const steelPct = +document.getElementById('sl-steel').value;
+  const rpDrag = +document.getElementById('sl-rp').value;
+  const wcDd = +document.getElementById('sl-wc').value;
+  const mtm = +document.getElementById('sl-mtm').value;
+  const bb = +document.getElementById('sl-bb').value;
+
+  document.getElementById('out-steel').textContent = (steelPct > 0 ? '+' : '') + steelPct + '%';
+  document.getElementById('out-rp').textContent = '-$' + rpDrag.toFixed(1) + 'M';
+  document.getElementById('out-wc').textContent = '-$' + wcDd.toFixed(1) + 'M';
+  document.getElementById('out-mtm').textContent = '-$' + mtm.toFixed(1) + 'M';
+  document.getElementById('out-bb').textContent = '$' + bb.toFixed(1) + 'M';
+
+  const adjFleet = FLEET_SPOT * (1 + steelPct / 100);
+  const rawNav = adjFleet + NON_FLEET_NET - rpDrag - wcDd - mtm;
+  const shRetired = bb / price;
+  const remShares = Math.max(1, SHARES - shRetired);
+  const postBbNav = rawNav - bb;
+  const navPerSh = Math.max(0, postBbNav / remShares);
+  const mos = navPerSh > 0 ? ((1 - price / navPerSh) * 100) : -100;
+  const upside = navPerSh > 0 ? ((navPerSh / price - 1) * 100) : -100;
+  const pNav = navPerSh > 0 ? (price / navPerSh) : 99;
+  const baseNoBb = Math.max(0, rawNav / SHARES);
+  const bbAcc = navPerSh - baseNoBb;
+
+  document.getElementById('nav-outputs').innerHTML = `
+    <div class="kpi-box"><small>Adj. 5-Ship Steel</small><b>$${adjFleet.toFixed(1)}M</b></div>
+    <div class="kpi-box"><small>Intrinsic NAV / Sh</small><b class="${navPerSh>price?'emp':'rsk'}">$${navPerSh.toFixed(2)}</b></div>
+    <div class="kpi-box"><small>Price / Risk-Adj NAV</small><b class="rsn">${pNav.toFixed(2)}×</b></div>
+    <div class="kpi-box"><small>Margin of Safety</small><b class="${mos>=40?'emp':mos>0?'for':'rsk'}">${mos.toFixed(1)}%</b></div>
+    <div class="kpi-box"><small>Implied Upside</small><b class="${upside>=0?'emp':'rsk'}">${upside>=0?'+':''}${upside.toFixed(0)}%</b></div>
+    <div class="kpi-box"><small>Buyback NAV Lift</small><b class="emp">${bbAcc>=0?'+':''}$${bbAcc.toFixed(2)}/sh</b></div>
+  `;
+
+  if (typeof Plotly !== 'undefined' && document.getElementById('lab-nav-chart')) {
+    Plotly.react('lab-nav-chart', [{
+      x: ['Spot Clean', 'After Steel', 'After Gov', 'After WC/MTM', 'Current Price'],
+      y: [
+        (FLEET_SPOT + NON_FLEET_NET) / SHARES,
+        (adjFleet + NON_FLEET_NET) / SHARES,
+        Math.max(0, (adjFleet + NON_FLEET_NET - rpDrag) / SHARES),
+        navPerSh,
+        price
+      ],
+      type: 'bar',
+      marker: { color: ['#3080FF','#609BFF','#FF640A','#00C972','#F0F0FA'] },
+      text: [
+        '$' + ((FLEET_SPOT + NON_FLEET_NET) / SHARES).toFixed(2),
+        '$' + ((adjFleet + NON_FLEET_NET) / SHARES).toFixed(2),
+        '$' + Math.max(0, (adjFleet + NON_FLEET_NET - rpDrag) / SHARES).toFixed(2),
+        '$' + navPerSh.toFixed(2),
+        '$' + price.toFixed(2)
+      ],
+      textposition: 'outside'
+    }], {
+      ...PLOT_BASE,
+      margin: { t: 18, r: 10, b: 36, l: 38 },
+      yaxis: { ...PLOT_BASE.yaxis, range: [0, 22], tickprefix: '$' }
+    }, { displayModeBar: false, responsive: true });
+  }
+}
+
+/* ===================== PEERS, GLOSSARY & GATES ===================== */
+function renderPeers(filter = 'all') {
+  const rows = PEERS.filter(p => {
+    if (filter === 't1') return p.tier === 't1';
+    if (filter === 't2') return p.tier === 't2';
+    if (filter === 'tanker') return p.sec.includes('Tanker') || p.sec.includes('Hybrid');
+    if (filter === 'bulk') return p.sec.includes('Bulk') || p.sec.includes('Hybrid');
+    return true;
+  });
+
+  document.getElementById('peer-table').innerHTML = `
+    <thead><tr><th>Company</th><th>Sector</th><th>Ships</th><th>MCap ($M)</th><th>P/B</th><th>P/NAV</th><th>TTM Div</th><th>ADV ($M)</th><th>Management</th><th>Q3 Opex/d</th></tr></thead>
+    <tbody>${rows.map(p => `
+      <tr class="${p.t==='PXS'?'hi-row':''}">
+        <td><strong>${p.t}</strong> · ${p.name}</td>
+        <td>${p.sec}</td><td>${p.ships}</td><td>$${p.mcap.toLocaleString()}</td>
+        <td>${p.pb.toFixed(2)}×</td><td class="${p.pnav<0.4?'c-emp':''}">${p.pnav.toFixed(2)}×</td>
+        <td class="${p.div>0?'c-emp':'c-rsk'}">${p.div.toFixed(1)}%</td>
+        <td>$${p.adv.toFixed(2)}M</td><td>${p.mgmt}</td><td>${p.opex}</td>
+      </tr>`).join('')}
+    </tbody>`;
+
+  if (typeof Plotly !== 'undefined' && document.getElementById('peer-scatter')) {
+    const t1 = rows.filter(p => p.tier === 't1');
+    const t2 = rows.filter(p => p.tier === 't2' && p.t !== 'PXS');
+    const pxs = rows.filter(p => p.t === 'PXS');
+    const traces = [];
+    if (t1.length) traces.push({ x: t1.map(p=>p.adv), y: t1.map(p=>p.pnav), text: t1.map(p=>`${p.t} (${p.div}% div)`), mode:'markers+text', textposition:'top center', name:'Tier 1: Institutional Payout', marker:{ size:13, color:'#00C972' } });
+    if (t2.length) traces.push({ x: t2.map(p=>p.adv), y: t2.map(p=>p.pnav), text: t2.map(p=>`${p.t} (0% div)`), mode:'markers+text', textposition:'right', name:'Tier 2: Greek Microcap (0% Div)', marker:{ size:11, color:'#FF3B4E' } });
+    if (pxs.length) traces.push({ x: pxs.map(p=>p.adv), y: pxs.map(p=>p.pnav), text:['PXS · 0.27× NAV'], mode:'markers+text', textposition:'right', name:'Pyxis Tankers (PXS)', marker:{ size:15, color:'#3080FF', line:{ color:'#fff', width:2 } } });
+    Plotly.react('peer-scatter', traces, {
+      ...PLOT_BASE,
+      title: { text: 'P/NAV Multiple vs. Daily Stock Liquidity ($M ADV, Log Scale)', font: { size: 12, color: 'rgba(240,240,250,0.8)' } },
+      xaxis: { ...PLOT_BASE.xaxis, type: 'log', title: '3-Month Avg Daily Dollar Volume ($M, log)' },
+      yaxis: { ...PLOT_BASE.yaxis, title: 'Price / NAV', range: [0.15, 1.12] },
+      legend: { orientation: 'h', y: -0.22 },
+      margin: { t: 32, r: 20, b: 58, l: 48 }
+    }, { displayModeBar: false, responsive: true });
+  }
+}
+
+function renderGlossary() {
+  document.getElementById('glossary-grid').innerHTML = GLOSSARY.map(g => `
+    <div class="gloss-card">
+      <div class="g-num">Variable ${g.n}</div>
+      <h4>${g.t}</h4>
+      <p>${g.d}</p>
+      <div class="g-ex">${g.ex}</div>
+    </div>
+  `).join('');
+}
+
+const gateStates = Object.fromEntries(GATES.map(g => [g.id, 'wait']));
+function renderGates() {
+  document.getElementById('gate-grid').innerHTML = GATES.map(g => {
+    const st = gateStates[g.id];
+    return `
+      <div class="gate-card">
+        <div class="gate-top">
+          <div>
+            <div class="stage-num">${g.when}</div>
+            <strong style="font-size:15px;">${g.title}</strong>
+          </div>
+          <div class="gate-state-btns">
+            <button class="gate-state-btn ${st==='wait'?'s-wait':''}" onclick="setGate('${g.id}','wait')">Pending</button>
+            <button class="gate-state-btn ${st==='pass'?'s-pass':''}" onclick="setGate('${g.id}','pass')">Pass</button>
+            <button class="gate-state-btn ${st==='fail'?'s-fail':''}" onclick="setGate('${g.id}','fail')">Fail</button>
+          </div>
+        </div>
+        <div class="gate-row"><b class="g">GREEN LIGHT:</b> ${g.green}</div>
+        <div class="gate-row"><b class="r">RED LIGHT:</b> ${g.red}</div>
+      </div>
+    `;
+  }).join('');
+  const vals = Object.values(gateStates);
+  const w = vals.filter(v=>v==='wait').length, p = vals.filter(v=>v==='pass').length, f = vals.filter(v=>v==='fail').length;
+  const el = document.getElementById('gate-summary');
+  el.textContent = `${w} Pending · ${p} Passed · ${f} Tripped`;
+  el.className = f > 0 ? 'rsk' : p >= 4 ? 'emp' : 'for';
+}
+function setGate(id, st) { gateStates[id] = st; renderGates(); }
+
+function renderMasterSources() {
+  document.getElementById('master-sources').innerHTML = MASTER_SOURCES.map(([l, u, tag]) =>
+    `<a class="src-link" href="${u}" target="_blank" rel="noopener">${l}<span>${tag} ↗</span></a>`
+  ).join('');
+}
+
+/* ===================== VIEW SWITCHING & EVENTS ===================== */
+function switchView(name) {
+  document.querySelectorAll('.nav-tab').forEach(b => {
+    const on = b.dataset.view === name;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', on);
+  });
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + name));
+  document.getElementById('hud-dock').style.display = name === 'map' ? 'flex' : 'none';
+  if (name === 'map') requestAnimationFrame(drawWires);
+  if (name === 'lab') { setTimeout(() => { updateEconSim(); renderPeers('all'); }, 40); }
+}
+
+document.querySelectorAll('.nav-tab').forEach(b => b.addEventListener('click', () => switchView(b.dataset.view)));
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    activeFilter = btn.dataset.filter;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+    document.querySelectorAll('.node-card').forEach(el => {
+      const match = activeFilter === 'all' || el.dataset.cat === activeFilter;
+      el.classList.toggle('hidden-filter', !match);
+    });
+    requestAnimationFrame(drawWires);
+  });
+});
+
+document.getElementById('btn-close').addEventListener('click', clearSelection);
+document.getElementById('drawer-backdrop').addEventListener('click', clearSelection);
+document.getElementById('dock-clear').addEventListener('click', clearSelection);
+document.getElementById('btn-back').addEventListener('click', () => {
+  if (navHistory.length) selectNode(navHistory.pop(), false);
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') clearSelection(); });
+
+['sl-price','sl-mr','sl-db','sl-util','sl-ga','sl-cy'].forEach(id =>
+  document.getElementById(id).addEventListener('input', updateEconSim)
+);
+['sl-steel','sl-rp','sl-wc','sl-mtm','sl-bb'].forEach(id =>
+  document.getElementById(id).addEventListener('input', updateNavSim)
+);
+
+const ECON_PRESETS = {
+  trough: { mr: 10200, db: 10000, util: 92, ga: 3.0, cy: 3.5 },
+  mid:    { mr: 20500, db: 15500, util: 96, ga: 3.2, cy: 4.0 },
+  cons27: { mr: 30275, db: 18500, util: 96, ga: 3.2, cy: 4.0 },
+  spot27: { mr: 30800, db: 20900, util: 97, ga: 3.2, cy: 4.25 }
+};
+document.querySelectorAll('#econ-presets .preset-btn').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#econ-presets .preset-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    const p = ECON_PRESETS[b.dataset.preset];
+    document.getElementById('sl-mr').value = p.mr;
+    document.getElementById('sl-db').value = p.db;
+    document.getElementById('sl-util').value = p.util;
+    document.getElementById('sl-ga').value = p.ga;
+    document.getElementById('sl-cy').value = p.cy;
+    updateEconSim();
+  });
+});
+
+const NAV_PRESETS = {
+  apoc: { steel: -50, rp: 35.0, wc: 4.2, mtm: 0.0, bb: 0 },
+  bear: { steel: -35, rp: 28.0, wc: 4.2, mtm: 3.2, bb: 0 },
+  base: { steel: -15, rp: 17.5, wc: 4.2, mtm: 2.5, bb: 0 },
+  spot: { steel: 0,   rp: 0.0,  wc: 0.0, mtm: 0.0, bb: 0 }
+};
+document.querySelectorAll('#nav-presets .preset-btn').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#nav-presets .preset-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    const p = NAV_PRESETS[b.dataset.nav];
+    document.getElementById('sl-steel').value = p.steel;
+    document.getElementById('sl-rp').value = p.rp;
+    document.getElementById('sl-wc').value = p.wc;
+    document.getElementById('sl-mtm').value = p.mtm;
+    document.getElementById('sl-bb').value = p.bb;
+    updateNavSim();
+  });
+});
+
+document.querySelector('[data-lab-reset]').addEventListener('click', () => {
+  document.getElementById('sl-price').value = 5.04;
+  document.querySelector('[data-preset="cons27"]').click();
+  document.querySelector('[data-nav="base"]').click();
+});
+
+document.querySelectorAll('#peer-filters .preset-btn').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#peer-filters .preset-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    renderPeers(b.dataset.pf);
+  });
+});
+
+/* Init */
+renderMapNodes();
+renderGlossary();
+renderGates();
+renderMasterSources();
+const ro = new ResizeObserver(() => requestAnimationFrame(drawWires));
+ro.observe(document.getElementById('map-stage'));
+window.addEventListener('load', () => {
+  requestAnimationFrame(drawWires);
+  updateEconSim();
+  renderPeers('all');
+});
+</script>
+</body>
+</html>
