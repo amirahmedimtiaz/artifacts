@@ -732,23 +732,23 @@
 <section id="duel" aria-label="Subscription usage comparison">
 <div class="stage">
 <div class="tools">
-<label>Plans<select id="tiers"><option value="20">Pro vs Plus · $20 each</option><option value="100">Max vs Pro · $100 each</option><option value="mix">Claude $20 vs OpenAI $100</option></select></label>
+<label>Plans<select id="tiers"><option value="20">Pro vs Plus · $20 each</option><option value="100" selected>Max vs Pro · $100 each</option><option value="mix">Claude $20 vs OpenAI $100</option></select></label>
 <label>Effort<select id="level"><option>Low</option><option>Medium</option><option selected>High</option></select></label>
 <label>Claude quota<select id="season"><option>Dec 26 readings</option><option>Without 2× · scenario</option></select></label>
 </div>
 <div aria-live="polite"><h2 id="call"></h2><p id="story"></p><div id="pairs" class="rows"></div></div>
-<div class="legend"><span>20 coding prompts per run · bars show estimated weekly volume at $20</span><a href="#evidence">How this was measured ↓</a></div>
+<div class="legend"><span>20 coding prompts per run · AA scores come from a separate test</span><a href="#evidence">How this was measured ↓</a></div>
 </div>
-<details open id="bench"><summary>Peak capability · Opus 5.6 / Astra 6.3</summary>
+<details open id="bench"><summary>High effort · Opus 5.6 / Astra 6.3</summary>
 <div class="mini"></div>
-<p>Artificial Analysis gives Opus the lead on the overall index and terminal tasks. Astra leads on GDP PDF and finished the average index task in 18.5 minutes versus 26.5 for Opus. These are separate Max settings, independent of the effort selector above.</p>
+<p id="benchtext"></p>
 </details>
 <details id="evidence"><summary>Quota evidence, rounding and the holiday effect</summary>
 <p>AI Coding Daily repeated four prompts five times. It measured changes in the five-hour and weekly meters. The coding score is the source’s separate quality rating out of 100, not a count of correct answers. Compare scores and volume together. An index point is not a unit of work.</p>
 <p>Weekly prompt estimate = 20 × 100 ÷ weekly percentage used. This assumes enough sessions and similar tasks, no competing usage and no additional limits. Whole-point readings are coarse. For example, 5% ± 1 point implies about 333–500 prompts. For readings ≤1%, the chart withholds a precise estimate.</p>
 <p>Anthropic counts eligible usage at half rate until January 3 at 4 pm Pacific (January 4, 09:00 Tokyo). The scenario doubles the reported Claude burn if the test received the entire benefit. The tester has not confirmed that assumption. Raw readings are never doubled again to show the promotion.</p>
-<p>December 26 snapshot. The $20 Opus row was refreshed December 25, Astra December 26. The $100 Opus row is from December 22. The $100 Sol run was 38 days old. For a direct comparison, run the same workload on both accounts and log accepted results and weekly quota used, including retries. No matched $100 Astra 6.3 run was published. Older Sol and Astra 6.2 data cannot stand in for it. OpenAI Pro has a shared weekly limit without a five-hour cap. Claude Max offers 5× Pro within both windows. Shared usage and task complexity affect both.</p>
-<p>Top settings on the independent leaderboard are Opus 5.6 Max with default fallback and GPT-6.3 Astra Max. Subscription clients may use different settings. This sample cannot establish a universal winner for research, computer use or agent teams.</p>
+<p>December 26 snapshot. The $20 Opus row was refreshed December 25, Astra December 26. The $100 Opus row is from December 22. For context only, the older $100 GPT-6.2 Sol High and Opus 5.6 High tests each showed 1% weekly use. Sol’s run was 38 days old. For a direct comparison, run the same workload on both accounts and log accepted results and weekly quota used, including retries. No matched $100 Astra 6.3 run was published. Older Sol and Astra 6.2 data cannot stand in for it. OpenAI Pro has a shared weekly limit without a five-hour cap. Claude Max offers 5× Pro within both windows. Shared usage and task complexity affect both.</p>
+<p>The leaderboard uses the selected effort for both models. The <a href="https://research.auditless.com/p/best-ai-subscriptions-in-december">3,500 vs 2,900 monthly estimate</a> uses Medium and API pricing, so it is excluded from this comparison. Subscription clients may use different settings. This sample cannot establish a universal winner for research, computer use or agent teams.</p>
 </details>
 <div class="sourcebar"><a href="https://aicodingdaily.com/subscription-usage">Coding meter tests ↗</a><a href="https://artificialanalysis.ai/leaderboards/models">Model scores ↗</a><a href="https://support.claude.com/en/articles/19096155">Claude offer ↗</a><a href="https://claude.com/pricing">Claude plans ↗</a><a href="https://help.openai.com/en/articles/9793128">Pro limits ↗</a><a href="https://learn.chatgpt.com/docs/pricing">Codex plans ↗</a></div>
 </section>
@@ -760,15 +760,19 @@ const tier=el('tiers').value,i=el('level').selectedIndex,s=el('season').selected
 const o=[[4,45,91.12,'48m 11s'],[4,48,91.63,'51m 52s'],[5,54,91.24,'74m 17s']][i]
 const a=[[5,32,88.99,'29m 19s'],[7,44,92.08,'37m 52s'],[14,93,92.85,'90m 19s']][i]
 const w=(max?1:o[0])*(1+s),ratio=a[0]/w,lead=ratio>=1?'Claude':'OpenAI'
-el('call').textContent=pro?lead+' fits about '+Math.max(ratio,1/ratio).toFixed(2).replace(/0$/,'')+'× as many prompts per week': 'No matched Astra 6.3 reading at $100'
-el('story').textContent=pro?(['Opus scored higher. Astra finished the batch faster.','Astra scored 0.45 points higher and ran faster.','Astra scored 1.61 points higher. Opus finished the batch faster.'][i]+(s?' This scenario removes Claude’s temporary usage boost.':' Claude’s temporary 2× offer may affect these readings.')):'OpenAI Pro can run in longer bursts. At $100 and High, the older Sol 6.2 test and Opus both used a rounded 1% per batch. Sol scored 88.47 versus 91.24 for Opus. This does not establish Astra capacity.'
+el('call').textContent=pro?lead+' fits about '+Math.max(ratio,1/ratio).toFixed(2).replace(/0$/,'')+'× as many prompts per week': 'Opus leads on capability. Weekly volume is unresolved.'
+el('story').textContent=pro?(['Opus scored higher. Astra finished the batch faster.','Astra scored 0.45 points higher and ran faster.','Astra scored 1.61 points higher. Opus finished the batch faster.'][i]+(s?' This scenario removes Claude’s temporary usage boost.':' Claude’s temporary 2× offer may affect these readings.')):'Choose Claude for difficult coding and automation. Choose OpenAI for uninterrupted runs. Pro 100 has no five-hour cap. The same Astra 6.3 quota test is missing at $100.'
+const [c,g]=[[[58.71, 4.39, 64.6, 79.4, 54.3, 42.0], [38.63, 1.36, 48.5, 61.0, 23.3, 42.2]], [[58.91, 4.71, 66.2, 82.1, 52.9, 41.0], [53.68, 3.27, 60.6, 71.3, 44.8, 45.2]], [[61.2, 6.1, 67.7, 83.7, 53.2, 42.2], [57.64, 5.63, 64.1, 77.7, 45.0, 45.8]]][i]
 function row(label,model,burn,volume,score,time,window){
 const h=volume?Math.round(2000/volume):null
-return '<div class="r"><div><b>'+model+'</b><small>'+label+'</small></div><div><b>'+(h?'≈ '+h+' prompts':burn?burn+'% weekly':'No test')+'</b>'+(h?'<span class="bar"><i style="width:'+100*Math.min(w,a[0])/volume+'%"></i></span>':'')+'<small>'+(h?burn+'% weekly per batch':burn?'Base reading rounded to 1%':'Weekly limit only')+'</small></div><div><b>'+score+'</b><small>Coding / 100</small></div><div><b>'+time+'</b><small>Batch time</small></div><div><b>'+window+'</b><small>5h used</small></div></div>'}
-el('pairs').innerHTML=row(max?'Claude Max · $100':'Claude Pro · $20','Opus 5.6',w,max?null:w,o[2],max?['52m 23s','56m 23s','80m 45s'][i]:o[3],(max?[15,16,18][i]:o[1])*(1+s)+'%')+row(pro?'ChatGPT Plus · $20':'ChatGPT Pro · $100','GPT-6.3 Astra',pro?a[0]:null,pro?a[0]:null,pro?a[2]:'—',pro?a[3]:'—',pro?a[1]+'%':'No cap')
+return '<div class="r"><div><b>'+model+'</b><small>'+label+'</small></div><div><b>'+(h?'≈ '+h+' prompts':burn?(s?'≈ ':'')+burn+'% weekly':'Unmeasured')+'</b>'+(h?'<span class="bar"><i style="width:'+100*Math.min(w,a[0])/volume+'%"></i></span>':'')+'<small>'+(h?burn+'% weekly per batch':burn?'Rounded meter reading':'No matched $100 batch')+'</small></div><div><b>'+score.toFixed(2)+'</b><small>AA index</small></div><div><b>'+time+'</b><small>Batch time</small></div><div><b>'+window+'</b><small>5h used</small></div></div>'}
+el('pairs').innerHTML=row(max?'Claude Max · $100':'Claude Pro · $20','Opus 5.6',w,max?null:w,c[0],max?['52m 23s','56m 23s','80m 45s'][i]:o[3],(max?[15,16,18][i]:o[1])*(1+s)+'%')+row(pro?'ChatGPT Plus · $20':'ChatGPT Pro · $100','GPT-6.3 Astra',pro?a[0]:null,pro?a[0]:null,g[0],pro?a[3]:'—',pro?a[1]+'%':'No cap')
+el('bench').querySelector('.mini').innerHTML=['Terminal-Bench 4.1','AutomationBench','FrontierCode 2.0','GDP PDF'].map((l,j)=>[l,c[j+2]+'%',g[j+2]+'%']).map(([l,x,y])=>'<div><small>'+l+'</small><b><span style="color:var(--peach)">'+x+'</span> / <span style="color:var(--mint)">'+y+'</span></b></div>').join('')
+
+el('bench').querySelector('summary').textContent=['Low','Medium','High'][i]+' effort · Opus 5.6 / Astra 6.3'
+el('benchtext').textContent='Opus leads by '+(c[0]-g[0]).toFixed(2)+' index points. Astra leads on GDP PDF and averaged '+g[1].toFixed(2)+' minutes per index task versus '+c[1].toFixed(2)+' for Opus. '+(pro?'On the separate coding test Opus scored '+o[2]+' and Astra scored '+a[2]+'.':'AI Coding Daily has no matching Pro 100 result for Astra 6.3. A one-point meter change for Opus is too coarse for a reliable weekly count.')
 }
 for(const id of ['tiers','level','season'])el(id).onchange=draw
-el('bench').querySelector('.mini').innerHTML=[['AA index',65.23,61.46],['Terminal-Bench 4.1','73.7%','66.2%'],['FrontierCode 2.0','50.9%','48.4%'],['GDP PDF','42.0%','47.6%']].map(([l,x,y])=>'<div><small>'+l+'</small><b><span style="color:var(--peach)">'+x+'</span> / <span style="color:var(--mint)">'+y+'</span></b></div>').join('')
 const evidence=()=>{if(location.hash==='#evidence'){el('evidence').open=true;el('evidence').scrollIntoView()}}
 window.addEventListener('hashchange',evidence);draw();evidence()
 })()
